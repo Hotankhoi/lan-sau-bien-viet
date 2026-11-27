@@ -22,6 +22,7 @@ Ghi lại các lựa chọn tự quyết khi gặp điều chưa rõ. Mỗi dòn
 | 27/11/2026 | Bật lại "Tự hiện ảnh thật khi gặp loài mới" | Thêm công tắc Bật/Tắt trong Cài đặt (`settings.compareAutoShow`). Nút "Hiện lại hướng dẫn" đặt lại cả hướng dẫn lần đầu mới (`onboardingDone = false`). | Người chơi tắt được trên màn So sánh nhưng trước đó không có chỗ bật lại. |
 | 27/11/2026 | Màn "Nguồn dữ liệu & Kê khai AI" | Sửa câu "không dùng ảnh của bên thứ ba" (không còn đúng) → nói rõ ảnh thật của tác giả iNaturalist/Commons, giấy phép, thu nhỏ WebP; thêm nút "📷 Nguồn ảnh" và "🔎 Nguồn và thẩm định"; chuyển chuỗi màn này và màn Cài đặt sang i18n (`about.json`, `settings.json`). | Không được ghi sai về bản quyền; nguyên tắc i18n. |
 | 27/11/2026 | Câu đố "Theo Sách Đỏ IUCN…" | Đổi thành "Theo Danh sách Đỏ IUCN…" trong `Quiz.ts`. Bộ câu kiểm tra trước/sau đã đóng băng, không đổi theo (giáo viên sửa trong `prepost-questions.json` nếu muốn). | Tên đúng của IUCN Red List, tránh nhầm với Sách Đỏ Việt Nam. |
+| 27/11/2026 | Duyệt ảnh thật | Người dùng xem `docs/DUYET_ANH.html` và xác nhận "đúng hết" → đặt `verifiedByHuman: true` cho cả 41 ảnh; trang duyệt hiện "Đã được người duyệt" (sửa `renderReviewHtml` để dòng trạng thái theo `verifiedByHuman`). | Duyệt đúng loài là việc của người thật (mục 5.9); AI không tự đặt. |
 
 <!-- BEGIN CAC_LUONG -->
 

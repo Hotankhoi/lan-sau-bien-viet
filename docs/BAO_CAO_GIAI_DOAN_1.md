@@ -14,7 +14,7 @@ Ngày: 27/11/2026 · Nhánh: `phase-1` (chưa gộp vào `main`, **chưa deploy*
 | HS4 | Không chơi cùng bạn | Chưa có | GĐ 2. |
 | HS5 | Chỉ chơi khi GV giao | Chưa có | GĐ 2. |
 | HS6 | Mất tiến trình khi đổi máy, khó điều khiển trên điện thoại | Một phần | ✅ **Xong** – mã sao lưu + khôi phục, chạm để ngắm, nút ≥ 48 px, vùng chạm mở rộng, chậm khi ngắm, hướng dẫn lần đầu, gợi ý xoay ngang, đo FPS. |
-| HS7 | Chưa có hình ảnh chân thật | Chưa có | ✅ **Xong, chờ người duyệt** – 41/46 loài có ảnh thật hợp lệ, màn So sánh, trang Nguồn ảnh. |
+| HS7 | Chưa có hình ảnh chân thật | Chưa có | ✅ **Xong** – 41/46 loài có ảnh thật hợp lệ (nhóm đã duyệt 27/11/2026), màn So sánh, trang Nguồn ảnh. |
 | GV1 | 5 câu cố định | Một phần | GĐ 2 (có thêm 10 câu kiểm tra trước/sau cố định). |
 | GV2 | GV không xem được kết quả | Chưa có | GĐ 2 (giai đoạn 1 chỉ có CSV từng máy). |
 | GV3 | Không vừa tiết 45 phút / phòng máy | Một phần | ✅ **Xong** – tiết học theo link + QR, đồng hồ, chiếu chung, chơi khi mất mạng (PWA). |
@@ -124,7 +124,7 @@ Thử mất mạng: mở game một lần, tắt Wi-Fi, tải lại trang → ga
 ## 7. Việc nhóm phải tự làm
 
 1. **Duyệt giai đoạn 1** → khi đồng ý, báo để merge `phase-1` vào `main` và deploy (chưa làm).
-2. **Duyệt 41 ảnh thật**: mở `docs/DUYET_ANH.html` bằng trình duyệt, đối chiếu đúng loài và phù hợp học sinh, đổi `verifiedByHuman` thành `true` trong `src/data/image-credits.json`. 9 ảnh nên xem kỹ được liệt kê trong `docs/NOI_DUNG_CAN_XAC_MINH.md` (Luồng C).
+2. ~~**Duyệt 41 ảnh thật**~~ – **đã xong 27/11/2026**: nhóm xác nhận đúng hết, đã đặt `verifiedByHuman: true`.
 3. **Xác minh nội dung**: Sách Đỏ Việt Nam của từng loài (đang "dự kiến"), 10 loài `needsVerification`, `activeTime` ngày/đêm, nguồn riêng từng loài – xem `docs/NOI_DUNG_CAN_XAC_MINH.md`.
 4. **Mời chuyên gia/giáo viên thẩm định** và ghi tên (khi họ đồng ý) vào `src/data/reviewers.json`.
 5. **Giáo viên bộ môn duyệt** 10 câu kiểm tra trước/sau (`docs/giao-vien/bai-kiem-tra-truoc-sau.md`, sửa trong `src/data/prepost-questions.json`, đặt `reviewed: true`) và 7 tài liệu `docs/giao-vien/`.
@@ -139,7 +139,7 @@ Thử mất mạng: mở game một lần, tắt Wi-Fi, tải lại trang → ga
 
 | Rủi ro | Mức | Đề xuất |
 |---|---|---|
-| Ảnh thật chưa có người duyệt – có thể sai loài | Cao (trước khi nộp) | Duyệt `docs/DUYET_ANH.html` trước khi deploy công khai; hoặc deploy nhưng ghi rõ "đang duyệt". |
+| ~~Ảnh thật chưa có người duyệt~~ | Đã xử lý | Nhóm đã duyệt 41 ảnh ngày 27/11/2026. |
 | Máy phòng máy không có GPU: 9–10 FPS ở chất lượng Cao | Trung bình | Hướng dẫn GV chọn chất lượng Thấp (tài liệu GV có ghi); GĐ 2: tự gợi ý chuyển Thấp khi FPS < 30, tạm dừng cảnh nền Phaser khi mở các trang che kín màn hình. |
 | Chưa thử trên điện thoại thật | Trung bình | Nhóm chơi thử 5 phút theo mục 6 trên 1–2 điện thoại thật. |
 | Sách Đỏ VN, `activeTime` chưa xác minh → mọi loài xuất hiện cả ngày lẫn đêm | Trung bình | Xác minh rồi điền dữ liệu; game tự dùng, không phải sửa mã. |

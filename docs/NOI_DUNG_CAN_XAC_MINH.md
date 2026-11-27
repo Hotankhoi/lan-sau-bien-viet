@@ -16,7 +16,7 @@ Không ai được tự điền số liệu/khoa học khi chưa có nguồn. Kh
 ## 2. Phát sinh trong giai đoạn 1
 
 Gộp từ ghi chép của từng luồng (`docs/luong/CAN_XAC_MINH_<X>.md`). Tóm tắt việc lớn nhất:
-- **41 ảnh thật** chưa có người thật xác nhận đúng loài (`verifiedByHuman: false`) → `docs/DUYET_ANH.html`.
+- ~~41 ảnh thật chưa có người duyệt~~ → **nhóm đã duyệt ngày 27/11/2026** (`verifiedByHuman: true`).
 - **5 loài chưa có ảnh thật** (mực ống; 2 tên mới tới bậc giống; 2 tên cấp họ) → hiện "Chưa có ảnh thật – đang cập nhật".
 - **10 câu kiểm tra trước/sau** và câu hỏi chiếu chung `reviewed: false` → giáo viên duyệt.
 - **Tài liệu giáo viên** `docs/giao-vien/` là bản nháp → giáo viên bộ môn duyệt.
@@ -53,21 +53,8 @@ Không có chữ nào về loài do luồng C tự viết: Sổ tay, thẻ nhanh
 | `sua_hop` | *Chironex sp.* | Như trên. | Như trên. |
 | `ca_den_long` | Myctophidae (họ) | Tên cấp họ. | Nếu muốn có ảnh: chuyên gia chọn một loài đại diện có ở Biển Đông và sửa `nameSci`. |
 | `ca_riu_bien` | Sternoptychidae (họ) | Tên cấp họ. | Như trên. |
-| **41 loài có ảnh** | | `verifiedByHuman: false` – máy đã lọc giấy phép + tên loài, tôi đã xem bằng mắt, nhưng **chưa có người thật đối chiếu đúng loài**. | Mở `docs/DUYET_ANH.html`, đối chiếu từng ảnh, đổi `verifiedByHuman` thành `true` trong `src/data/image-credits.json` (chạy lại script sẽ giữ nguyên ảnh đã duyệt). |
 
-##### Ảnh nên được người duyệt xem kỹ
-
-| Loài | Lý do |
-|---|---|
-| `ran_bien_khoanh` (*Hydrophis cyanocinctus*) | Chỉ 1 ứng viên; rắn nằm trên bãi cát cạnh một con cá – kiểm tra đúng loài và có phù hợp không. |
-| `bo_bien_khong_lo` (*Bathynomus jamesi*) | Chỉ 1 ứng viên; mẫu vật trong bể. |
-| `ca_can_cau` (*Melanocetus johnsonii*) | Ảnh chính (iNat) là mẫu vật bảo tàng; ứng viên 2 (Commons) thấy rõ "cần câu" hơn – có thể đổi bằng cách thêm ảnh 1 vào `exclude.json`. |
-| `oc_coi_dia_ly` (*Conus geographus*) | Ảnh vỏ ốc – kiểm tra có thấy con vật sống không. |
-| `sao_bien_goi` (*Protoreaster nodosus*) | Mẫu vật nền trắng. |
-| `trai_tai_tuong` (*Tridacna squamosa*) | Có chữ ký "© Dan Schofield" in trên ảnh; giấy phép CC BY 4.0 vẫn cho dùng, ghi nguồn đầy đủ. |
-| `ca_heo_trang` (*Sousa chinensis*) | Kiểm tra đúng loài (ảnh lần chạy 2 khác lần chạy 1). |
-| `duoi_o_dom` (*Aetobatus ocellatus*) | Ảnh Ifremer (tên file ghi *Aetobatus ocellatus*) – kiểm tra đúng loài; các ảnh mẫu vật đã bị loại tay. |
-| `ca_thu_vach` (*Scomberomorus commerson*) | Ảnh gốc nhỏ (11 KB sau nén) – xem có đủ rõ không. |
+Nhóm dự án đã duyệt 41 ảnh chính ngày 27/11/2026 qua `docs/DUYET_ANH.html` (đúng loài, phù hợp học sinh) → `verifiedByHuman: true` trong `src/data/image-credits.json`.
 
 #### 2. Thông tin loài hiển thị "Đang cập nhật"
 

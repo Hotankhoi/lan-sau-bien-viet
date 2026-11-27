@@ -69,7 +69,7 @@ Repo đã có sẵn `.github/workflows/deploy.yml`: mỗi lần push lên nhánh
 
 1. **Điền thông tin nhóm** vào `src/data/credits.json` (tên nhóm, trường, thành viên, giáo viên hướng dẫn) – hiện ở màn hình "Nguồn dữ liệu & Kê khai AI".
 2. **Kiểm chứng dữ liệu khoa học** các loài có `"needsVerification": true` trong `src/data/species.json` (chạy `npm run validate:data` để xem danh sách) và các mục trong `docs/NOI_DUNG_CAN_XAC_MINH.md`.
-3. **Duyệt ảnh thật** ở `docs/DUYET_ANH.html` (đúng loài, phù hợp học sinh) rồi đổi `verifiedByHuman` thành `true` trong `src/data/image-credits.json`.
+3. ~~**Duyệt ảnh thật**~~ – đã xong 27/11/2026 (41 ảnh `verifiedByHuman: true`). Ảnh mới thêm sau này vẫn phải duyệt ở `docs/DUYET_ANH.html`.
 4. **Duyệt câu hỏi** bài kiểm tra trước/sau (`reviewed: false`) và tài liệu giáo viên.
 5. Nếu muốn có nút **Báo lỗi nội dung**: điền email của nhóm/giáo viên (không dùng email học sinh) vào `contentReportEmail` trong `src/data/contact.json`.
 6. **Chơi thử** trên laptop và máy tính bảng, ghi lại góp ý.
@@ -121,7 +121,7 @@ Cấu trúc mã: `src/art` (hình vẽ sinh vật/môi trường), `src/scenes` 
 
 - Dữ liệu sinh vật (`src/data/species.json`) tổng hợp từ: IUCN Red List (iucnredlist.org), FishBase (fishbase.se), World Register of Marine Species – WoRMS (marinespecies.org), Sách Đỏ Việt Nam. Các loài đánh dấu `"needsVerification": true` cần đội kiểm chứng lại.
 - Hình ảnh trong lúc chơi: sinh vật và môi trường được vẽ bằng mã (SVG/WebGL). Ảnh Wikimedia Commons dùng để tham khảo khi vẽ được liệt kê ở `docs/THAM_KHAO_ANH.md` và không đưa lên repo.
-- Ảnh chụp thật (màn "So sánh: Trong game – Ngoài đời", từ giai đoạn 1): 41/46 loài có ảnh của các tác giả trên iNaturalist và Wikimedia Commons, **chỉ** giấy phép CC0, Public Domain, CC BY hoặc CC BY-SA (không NC, không ND), đã thu nhỏ và chuyển sang WebP (`public/species/`). Tác giả, giấy phép, nguồn từng ảnh: `src/data/image-credits.json` và trang "📷 Nguồn ảnh" trong game. Trước khi nộp, một thành viên nhóm mở `docs/DUYET_ANH.html` để xác nhận đúng loài rồi đổi `verifiedByHuman` thành `true`. Tải lại ảnh: `npx tsx scripts/images/fetch-species-images.ts [--only id1,id2] [--html-only]`; ảnh loại tay vì không phù hợp học sinh: `scripts/images/exclude.json`.
+- Ảnh chụp thật (màn "So sánh: Trong game – Ngoài đời", từ giai đoạn 1): 41/46 loài có ảnh của các tác giả trên iNaturalist và Wikimedia Commons, **chỉ** giấy phép CC0, Public Domain, CC BY hoặc CC BY-SA (không NC, không ND), đã thu nhỏ và chuyển sang WebP (`public/species/`). Tác giả, giấy phép, nguồn từng ảnh: `src/data/image-credits.json` và trang "📷 Nguồn ảnh" trong game. Nhóm đã duyệt đúng loài cả 41 ảnh ngày 27/11/2026 (`verifiedByHuman: true`; trang duyệt: `docs/DUYET_ANH.html`). Tải lại ảnh: `npx tsx scripts/images/fetch-species-images.ts [--only id1,id2] [--html-only]`; ảnh loại tay vì không phù hợp học sinh: `scripts/images/exclude.json`.
 - Âm thanh tạo trực tiếp bằng Web Audio. Phông chữ Be Vietnam Pro (Google Fonts, giấy phép SIL Open Font License).
 
 ## Kê khai sử dụng AI

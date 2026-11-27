@@ -407,7 +407,7 @@ export function renderReviewHtml(report: Report, credits: ImageCredit[]): string
   <div class="photo">${main}</div>
   <h2>${esc(e.nameVi)}</h2>
   <p class="sci"><i>${esc(e.nameSci)}</i> · <code>${esc(e.id)}</code></p>
-  <p class="status">${esc(STATUS_VI[e.status])}</p>
+  <p class="status">${esc(c?.verifiedByHuman && e.status === 'ok' ? STATUS_VI.kept_verified : STATUS_VI[e.status])}</p>
   ${why}${meta}
   ${alts ? `<h3>Ứng viên khác</h3><ul class="alts">${alts}</ul>` : ''}${sample}
 </article>`;

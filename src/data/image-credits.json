@@ -11,7 +11,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:33:46.572Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "sua_ro",
@@ -25,7 +25,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:33:51.874Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_ngua_den",
@@ -39,7 +39,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:33:56.980Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "sam_bien",
@@ -53,7 +53,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:34:02.830Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "bao_ngu_chin_lo",
@@ -67,7 +67,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:34:07.768Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_heo_trang",
@@ -81,7 +81,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:34:12.637Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_duoi_bong",
@@ -95,7 +95,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:34:26.292Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_song_cham_nau",
@@ -109,7 +109,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:34:34.856Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_khoang_co",
@@ -123,7 +123,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:34:40.097Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "sao_bien_gai",
@@ -137,7 +137,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:34:45.328Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_mao_tien",
@@ -151,7 +151,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:34:51.994Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_mat_quy",
@@ -165,7 +165,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:35:08.130Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "oc_coi_dia_ly",
@@ -179,7 +179,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:39:35.661Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "trai_tai_tuong",
@@ -193,7 +193,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:35:23.587Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_map_vay_den",
@@ -207,7 +207,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:35:29.180Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "rua_doi_moi",
@@ -221,7 +221,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:35:37.863Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "muc_nang",
@@ -235,7 +235,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:35:42.417Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_vet_dau_gu",
@@ -249,7 +249,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:35:51.413Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "duoi_o_dom",
@@ -263,7 +263,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:46:43.372Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "sao_bien_goi",
@@ -277,7 +277,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:36:00.769Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "hai_sam_den",
@@ -291,7 +291,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:36:05.929Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_dia",
@@ -305,7 +305,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:36:10.935Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ran_bien_khoanh",
@@ -319,7 +319,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:36:16.056Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "rua_xanh",
@@ -333,7 +333,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:36:23.852Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_heo_irrawaddy",
@@ -347,7 +347,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:36:28.063Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "bo_bien",
@@ -361,7 +361,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:36:37.105Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "muc_la",
@@ -375,7 +375,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:36:42.413Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_thu_vach",
@@ -389,7 +389,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:36:47.575Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_buom_chi",
@@ -403,7 +403,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:36:53.904Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_napoleon",
@@ -417,7 +417,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:36:59.756Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_ngu_vay_vang",
@@ -431,7 +431,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:37:04.770Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_co",
@@ -445,7 +445,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:43:35.962Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "duoi_manta",
@@ -459,7 +459,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:37:14.877Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_map_dau_bua",
@@ -473,7 +473,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:37:19.327Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_nham_voi",
@@ -487,7 +487,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:37:24.957Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_can_cau",
@@ -501,7 +501,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:43:40.534Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "bo_bien_khong_lo",
@@ -515,7 +515,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:37:33.636Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "ca_map_sau_mang",
@@ -529,7 +529,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:44:48.641Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "rua_da",
@@ -543,7 +543,7 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:37:45.349Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "oc_anh_vu",
@@ -557,7 +557,7 @@
     "source": "wikimedia",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:37:50.120Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   },
   {
     "speciesId": "hai_sam_vu",
@@ -571,6 +571,6 @@
     "source": "inaturalist",
     "changes": "Đã thu nhỏ và chuyển sang WebP",
     "retrievedAt": "2026-11-26T17:37:55.514Z",
-    "verifiedByHuman": false
+    "verifiedByHuman": true
   }
 ]
