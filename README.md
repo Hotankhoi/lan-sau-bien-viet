@@ -33,23 +33,46 @@ Repo đã có sẵn `.github/workflows/deploy.yml`: mỗi lần push lên nhánh
 |---|---|---|
 | Bơi | W A S D / phím mũi tên | Joystick bên trái |
 | Bơi nhanh | Giữ Shift | Nút "Tăng tốc" |
-| Ngắm máy ảnh | Giữ Space / chuột phải | Giữ nút "Chụp" |
-| Chụp | Thả Space / click trái khi đang ngắm | Thả nút "Chụp" |
+| Ngắm máy ảnh | Giữ Space / chuột phải | **Chạm vào sinh vật** (khung bám theo), hoặc giữ nút 📷 |
+| Chụp | Thả Space / click trái khi đang ngắm | **Chạm lần nữa**, hoặc thả nút 📷 · chạm chỗ trống = thôi ngắm |
 | Quét sinh vật ngụy trang | E | Nút "Quét" |
 | Bật/tắt đèn | F | Nút "Đèn" |
 | Nổi lên | Giữ Q 1 giây | Giữ nút "Nổi lên" |
 | Sổ tay | Tab / J | Nút "Sổ tay" |
 | Tạm dừng | Esc / P | – |
 
+- Khung ngắm tự co giãn theo cỡ sinh vật (ống kính macro cho khung nhỏ hơn); lúc đang ngắm, sinh vật trong khung bơi chậm lại một nửa. Mọi nút cảm ứng ≥ 48 px.
+- Sao của ảnh: 1★ chụp được · 2★ sinh vật ở giữa khung, đủ lớn, không bị che · 3★ thêm "khoảnh khắc đặc biệt" theo kiểu hành vi (ví dụ cá bơi đàn: ≥ 3 con trong khung; sinh vật vùi cát: đang nhô lên). Tổng mục tiêu 46 × 3 = 138★.
+- Lần đầu bấm "Lặn ngay" có hướng dẫn nhanh 5 trang (có nút Bỏ qua; xem lại ở Cài đặt → "Hiện lại hướng dẫn"). Điện thoại để dọc thì có dải gợi ý xoay ngang.
+- Mỗi ngày bãi lặn sắp xếp khác nhau; 18:00–5:59 theo giờ máy là ban đêm. "Tin đồn hôm nay" (🎯 Mục tiêu) là một loài hiếm dễ gặp hơn trong ngày.
+
 ## Chế độ lớp học
 
 Ở màn hình tiêu đề bấm **🏫 Chế độ lớp học**: giáo viên chọn một vùng biển đã mở và tầng độ sâu → học sinh lặn một lượt → sau khi nổi lên làm **5 câu trắc nghiệm** sinh tự động từ chính các loài vừa ghi nhận (tên loài, mức nguy hiểm, tình trạng bảo tồn, "Bạn có biết?", kỹ năng an toàn) → hiện điểm và đáp án có giải thích để cả lớp thảo luận. Câu hỏi lấy trực tiếp từ `src/data/species.json` nên khi đội sửa dữ liệu thì câu hỏi tự đổi theo.
 
+## Tiết học theo link, chiếu chung, bài kiểm tra (giai đoạn 1)
+
+| Địa chỉ (thêm vào sau `/lan-sau-bien-viet/`) | Dùng để |
+|---|---|
+| `?mode=lesson&task=<id>&class=<mã lớp>&minutes=15` | Học sinh mở là vào thẳng nhiệm vụ tiết học, có đồng hồ đếm ngược và bảng tổng kết + 5 câu hỏi. Giáo viên tạo link và mã QR ở nút **⏱️ Tạo tiết học** trên màn tiêu đề. Mã nhiệm vụ: `src/data/lesson-tasks.json`. |
+| `?mode=projector` | Chiếu chung cả lớp: "Đây là loài gì?", phím Space/Enter/mũi tên để hiện đáp án, sang câu. |
+| `?mode=pretest` / `?mode=posttest` | Bài kiểm tra trước/sau 10 câu cố định (`src/data/prepost-questions.json`, tạo bằng `npx tsx scripts/prepost/build-prepost.ts [--write\|--doc]`). Không ghi tên; kết quả lưu trên chính máy đó. |
+| `?research=1` | Hiện nút **📊 Xuất dữ liệu thử nghiệm** (CSV mở được bằng Excel, chỉ số liệu ẩn danh trên máy này). |
+
+- Tài liệu giáo viên (**bản nháp, cần giáo viên bộ môn duyệt**): `docs/giao-vien/`.
+- Người thẩm định nội dung: `src/data/reviewers.json` (đang trống → mọi loài hiện "Đang chờ thẩm định").
+- Game cài được như ứng dụng (PWA) và chơi tiếp khi mất mạng sau lần tải đầu.
+- **🎯 Mục tiêu**: nhiệm vụ hằng ngày, chuỗi ngày chơi, huy hiệu, cửa hàng Điểm Xanh, "Rạn san hô của tôi". **Cài đặt → Sao lưu / Khôi phục**: mã sao lưu để chuyển tiến trình sang máy khác.
+- Không có tài khoản, không chat, không quảng cáo, không gửi dữ liệu đi đâu.
+
 ## Việc đội dự án cần làm
 
 1. **Điền thông tin nhóm** vào `src/data/credits.json` (tên nhóm, trường, thành viên, giáo viên hướng dẫn) – hiện ở màn hình "Nguồn dữ liệu & Kê khai AI".
-2. **Kiểm chứng dữ liệu khoa học** các loài có `"needsVerification": true` trong `src/data/species.json` (chạy `npm run validate:data` để xem danh sách).
-3. **Chơi thử** trên laptop và máy tính bảng, ghi lại góp ý.
+2. **Kiểm chứng dữ liệu khoa học** các loài có `"needsVerification": true` trong `src/data/species.json` (chạy `npm run validate:data` để xem danh sách) và các mục trong `docs/NOI_DUNG_CAN_XAC_MINH.md`.
+3. **Duyệt ảnh thật** ở `docs/DUYET_ANH.html` (đúng loài, phù hợp học sinh) rồi đổi `verifiedByHuman` thành `true` trong `src/data/image-credits.json`.
+4. **Duyệt câu hỏi** bài kiểm tra trước/sau (`reviewed: false`) và tài liệu giáo viên.
+5. Nếu muốn có nút **Báo lỗi nội dung**: điền email của nhóm/giáo viên (không dùng email học sinh) vào `contentReportEmail` trong `src/data/contact.json`.
+6. **Chơi thử** trên laptop và máy tính bảng, ghi lại góp ý.
 
 ### Chế độ kiểm thử (dành cho đội dự án)
 
@@ -81,6 +104,8 @@ Khi bật, góc trên màn hình có dải cam **CHẾ ĐỘ KIỂM THỬ**. L�
 | Lệnh | Tác dụng |
 |---|---|
 | `npm run typecheck` | Kiểm tra kiểu TypeScript |
+| `npm test` | Unit test (Vitest) cho phần logic trong `src/core/` |
+| `npm run e2e` | Kiểm thử giao diện tự động (Playwright, dùng trình duyệt Edge có sẵn; tự build và chạy bản production) trên khung máy tính 1366×768 và điện thoại 390×844 |
 | `npm run validate:data` | Kiểm tra dữ liệu sinh vật |
 | `npm run art:preview -- <id>` | Vẽ thử một loài → `preview/species/<id>.png` (không tham số: tất cả + `preview/contact-sheet.png`) |
 | `npx tsx tools/env-preview.ts <vùng>` | Xem thử môi trường một vùng → `preview/env/<vùng>.png` |
@@ -95,7 +120,8 @@ Cấu trúc mã: `src/art` (hình vẽ sinh vật/môi trường), `src/scenes` 
 ## Nguồn dữ liệu
 
 - Dữ liệu sinh vật (`src/data/species.json`) tổng hợp từ: IUCN Red List (iucnredlist.org), FishBase (fishbase.se), World Register of Marine Species – WoRMS (marinespecies.org), Sách Đỏ Việt Nam. Các loài đánh dấu `"needsVerification": true` cần đội kiểm chứng lại.
-- Hình ảnh: toàn bộ sinh vật và môi trường được vẽ bằng mã (SVG/WebGL), không dùng ảnh chụp hay hình vẽ của bên thứ ba. Ảnh Wikimedia Commons chỉ dùng để tham khảo khi vẽ (danh sách và giấy phép: `docs/THAM_KHAO_ANH.md`), không nằm trong game và không được đưa lên repo.
+- Hình ảnh trong lúc chơi: sinh vật và môi trường được vẽ bằng mã (SVG/WebGL). Ảnh Wikimedia Commons dùng để tham khảo khi vẽ được liệt kê ở `docs/THAM_KHAO_ANH.md` và không đưa lên repo.
+- Ảnh chụp thật (màn "So sánh: Trong game – Ngoài đời", từ giai đoạn 1): 41/46 loài có ảnh của các tác giả trên iNaturalist và Wikimedia Commons, **chỉ** giấy phép CC0, Public Domain, CC BY hoặc CC BY-SA (không NC, không ND), đã thu nhỏ và chuyển sang WebP (`public/species/`). Tác giả, giấy phép, nguồn từng ảnh: `src/data/image-credits.json` và trang "📷 Nguồn ảnh" trong game. Trước khi nộp, một thành viên nhóm mở `docs/DUYET_ANH.html` để xác nhận đúng loài rồi đổi `verifiedByHuman` thành `true`. Tải lại ảnh: `npx tsx scripts/images/fetch-species-images.ts [--only id1,id2] [--html-only]`; ảnh loại tay vì không phù hợp học sinh: `scripts/images/exclude.json`.
 - Âm thanh tạo trực tiếp bằng Web Audio. Phông chữ Be Vietnam Pro (Google Fonts, giấy phép SIL Open Font License).
 
 ## Kê khai sử dụng AI

@@ -7,6 +7,7 @@ import type { Species } from '../data/types';
 import type { CreatureView } from '../entities/CreatureView';
 import type { World } from './World';
 import { CONFIG } from '../config';
+import type { Rect } from '../core/aim';
 
 export interface DiverInfo {
   x: number;
@@ -46,6 +47,8 @@ export class Creature {
   /** mức được đèn chiếu (0..1) – cho deep_glow */
   litAmt = 0;
   contactCooldown = 0;
+  /** loài tò mò đang chủ động bơi quanh/lại gần thợ lặn (điều kiện ảnh 3★ "approach") */
+  approachMode = false;
   /** biên độ lượn theo chiều dọc quanh điểm nhà (px) – loài sống sát đáy thì nhỏ */
   roamY = 150;
   roamX = 450;
@@ -77,6 +80,13 @@ export class Creature {
     const w = this.view.halfW * 2 * 0.86;
     const h = this.view.halfH * 2 * 0.8;
     return new Phaser.Geom.Rectangle(this.x - w / 2, this.y - h / 2, w, h);
+  }
+
+  /** Khung bao dạng thuần (cho các hàm trong core/aim.ts) – cùng kích thước với bounds. */
+  get rect(): Rect {
+    const w = this.view.halfW * 2 * 0.86;
+    const h = this.view.halfH * 2 * 0.8;
+    return { x: this.x - w / 2, y: this.y - h / 2, w, h };
   }
 
   /** Có thể được nhìn/chụp/nhận diện không? */
@@ -166,7 +176,8 @@ export function updateCreature(c: Creature, d: DiverInfo, world: World, dt: numb
     case 'buried': {
       const gy = world.groundY(c.x);
       const near = dist < 190 && d.speed < CONFIG.diver.calmSpeed * 1.4;
-      const target = c.alarm > 0.8 ? 1 : near || c.revealT > 0 ? 0.25 : 1;
+      // thợ lặn ở gần và giữ yên một lúc → sinh vật nhô hẳn khỏi cát (điều kiện ảnh 3★ "emerged")
+      const target = c.alarm > 0.8 ? 1 : near && d.stillTime > 0.8 ? 0 : near || c.revealT > 0 ? 0.25 : 1;
       c.hidden += (target - c.hidden) * Math.min(1, dt * 1.5);
       c.y = gy - c.view.halfH * 0.3 + c.hidden * c.view.halfH * 0.95;
       c.view.setAlpha(1 - c.hidden * 0.35);
@@ -222,7 +233,8 @@ export function updateCreature(c: Creature, d: DiverInfo, world: World, dt: numb
       break;
     }
     case 'curious': {
-      if (d.stillTime > 1.2 && dist < 800 && c.fleeT <= 0) {
+      c.approachMode = d.stillTime > 1.2 && dist < 800 && c.fleeT <= 0;
+      if (c.approachMode) {
         const ang = time * 0.0004 + c.homeX;
         steerTo(d.x + Math.cos(ang) * 210, d.y + Math.sin(ang) * 90, sp0 * 0.8);
       } else {

@@ -4,3 +4,7 @@ preview/tmp
 *.log
 .DS_Store
 references/
+test-results/
+playwright-report/
+scripts/images/.cache/
+dev-dist/

@@ -1,0 +1,31 @@
+{
+  "title": "📚 Nguồn dữ liệu & Kê khai AI",
+  "data": {
+    "h": "Nguồn dữ liệu sinh vật",
+    "iucn": "IUCN Red List (iucnredlist.org)",
+    "fishbase": "FishBase (fishbase.se)",
+    "worms": "World Register of Marine Species – WoRMS (marinespecies.org)",
+    "redbook": "Sách Đỏ Việt Nam",
+    "btn": "🔎 Nguồn và thẩm định"
+  },
+  "images": {
+    "h": "Hình ảnh",
+    "art": "Sinh vật và môi trường trong lúc chơi được vẽ bằng mã (SVG/WebGL).",
+    "photos": "Màn \"So sánh: Trong game – Ngoài đời\" dùng ảnh chụp thật của các tác giả trên iNaturalist và Wikimedia Commons, chỉ với giấy phép CC0, Public Domain, CC BY hoặc CC BY-SA; mỗi ảnh đã được thu nhỏ và chuyển sang WebP. Danh sách tác giả và giấy phép: nút \"📷 Nguồn ảnh\".",
+    "other": "Âm thanh được tạo trực tiếp bằng Web Audio. Phông chữ Be Vietnam Pro (Google Fonts, giấy phép SIL Open Font License).",
+    "btn": "📷 Nguồn ảnh"
+  },
+  "ai": {
+    "h": "Kê khai sử dụng AI",
+    "quote": "“Mã nguồn và hình minh họa của game được xây dựng với sự hỗ trợ của công cụ AI (Claude). Ý tưởng, thiết kế lối chơi, lựa chọn và kiểm chứng dữ liệu khoa học do nhóm học sinh thực hiện.”",
+    "photos": "Ảnh chụp thật trong màn So sánh không do AI tạo: đó là ảnh của các tác giả ghi trong trang Nguồn ảnh. AI chỉ viết công cụ tải, thu nhỏ và ghi nguồn ảnh."
+  },
+  "team": {
+    "h": "Nhóm thực hiện",
+    "name": "Tên nhóm",
+    "school": "Trường",
+    "members": "Thành viên",
+    "advisor": "Giáo viên hướng dẫn",
+    "none": "(chưa điền)"
+  }
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "pp-name-rua_doi_moi",
+    "speciesId": "rua_doi_moi",
+    "stem": "Đây là loài sinh vật nào?",
+    "options": [
+      "Cá vẹt đầu gù",
+      "Cá đuối ó đốm",
+      "Sao biển gai",
+      "Rùa đồi mồi"
+    ],
+    "answer": 3,
+    "explanation": "Đây là Rùa đồi mồi (Eretmochelys imbricata). Sống quanh rạn san hô, ăn bọt biển, giúp san hô có chỗ phát triển.",
+    "reviewed": false
+  },
+  {
+    "id": "pp-name-ca_co",
+    "speciesId": "ca_co",
+    "stem": "Đây là loài sinh vật nào?",
+    "options": [
+      "Cá mập sáu mang",
+      "Bọ biển khổng lồ",
+      "Cá cờ",
+      "Cá cần câu biển sâu"
+    ],
+    "answer": 2,
+    "explanation": "Đây là Cá cờ (Istiophorus platypterus). Thợ săn đại dương, dựng vây buồm để dồn đàn cá mồi.",
+    "reviewed": false
+  },
+  {
+    "id": "pp-danger-sua_ro",
+    "speciesId": "sua_ro",
+    "stem": "Khi gặp Sứa rô dưới biển, mức độ nguy hiểm với con người là gì?",
+    "options": [
+      "Cực kỳ nguy hiểm",
+      "An toàn",
+      "Nguy hiểm",
+      "Cẩn thận"
+    ],
+    "answer": 3,
+    "explanation": "Sứa rô: Cẩn thận. Tế bào châm trên tay miệng có thể gây ngứa rát da.",
+    "reviewed": false
+  },
+  {
+    "id": "pp-danger-ca_mao_tien",
+    "speciesId": "ca_mao_tien",
+    "stem": "Khi gặp Cá mao tiên dưới biển, mức độ nguy hiểm với con người là gì?",
+    "options": [
+      "Cực kỳ nguy hiểm",
+      "An toàn",
+      "Nguy hiểm",
+      "Cẩn thận"
+    ],
+    "answer": 2,
+    "explanation": "Cá mao tiên: Nguy hiểm. Gai vây lưng, vây bụng và vây hậu môn có nọc độc gây đau dữ dội.",
+    "reviewed": false
+  },
+  {
+    "id": "pp-iucn-ca_map_vay_den",
+    "speciesId": "ca_map_vay_den",
+    "stem": "Theo Sách Đỏ IUCN, tình trạng bảo tồn của Cá mập vây đen là gì?",
+    "options": [
+      "Cực kỳ nguy cấp (CR)",
+      "Sắp bị đe dọa (NT)",
+      "Sẽ nguy cấp (VU)",
+      "Nguy cấp (EN)"
+    ],
+    "answer": 2,
+    "explanation": "Sẽ nguy cấp (VU): Loài đối mặt nguy cơ tuyệt chủng cao ngoài tự nhiên. Số lượng đang giảm hoặc vùng sống bị thu hẹp. Bị đánh bắt lấy vây. Mỗi rạn san hô khỏe đều cần cá mập để giữ cân bằng sinh thái.",
+    "reviewed": false
+  },
+  {
+    "id": "pp-iucn-rua_xanh",
+    "speciesId": "rua_xanh",
+    "stem": "Theo Sách Đỏ IUCN, tình trạng bảo tồn của Rùa xanh là gì?",
+    "options": [
+      "Cực kỳ nguy cấp (CR)",
+      "Sắp bị đe dọa (NT)",
+      "Nguy cấp (EN)",
+      "Ít lo ngại (LC)"
+    ],
+    "answer": 2,
+    "explanation": "Nguy cấp (EN): Loài đối mặt nguy cơ tuyệt chủng rất cao ngoài tự nhiên. Cần hành động bảo tồn khẩn cấp. Rác nhựa (túi nilon trông giống sứa), lưới đánh cá và trộm trứng là mối đe dọa lớn nhất.",
+    "reviewed": false
+  },
+  {
+    "id": "pp-fact-ca_buom_chi",
+    "speciesId": "ca_buom_chi",
+    "stem": "Điều nào sau đây đúng về Cá bướm chỉ?",
+    "options": [
+      "Napoleon là một trong số ít loài dám ăn sao biển gai và cá nóc độc, giúp bảo vệ rạn san hô.",
+      "Hoa văn đốm trên lưng mỗi con là duy nhất, như dấu vân tay.",
+      "Dải đen che mắt và đốm đen giả trên vây khiến kẻ săn mồi nhầm đầu và đuôi.",
+      "Ánh sáng ở đầu cần câu do vi khuẩn phát quang sống cộng sinh tạo ra. Cá cần câu có thể nuốt con mồi to gần bằng mình."
+    ],
+    "answer": 2,
+    "explanation": "Bạn có biết? Dải đen che mắt và đốm đen giả trên vây khiến kẻ săn mồi nhầm đầu và đuôi.",
+    "reviewed": false
+  },
+  {
+    "id": "pp-behavior-ran_bien_khoanh",
+    "speciesId": "ran_bien_khoanh",
+    "stem": "Muốn tìm và chụp được Rắn biển khoanh, cách nào phù hợp nhất?",
+    "options": [
+      "Bơi lượn quanh rạn – kiên nhẫn quan sát.",
+      "Thường nằm yên trên đáy hoặc bám đá – hãy nhìn kỹ dưới chân.",
+      "Sống vùi trong cát ở vùng đáy – lại gần chậm rãi để nó nhô lên.",
+      "Lướt qua rất nhanh rồi biến mất – chuẩn bị máy ảnh sẵn."
+    ],
+    "answer": 0,
+    "explanation": "Rắn biển khoanh: Bơi lượn quanh rạn – kiên nhẫn quan sát.",
+    "reviewed": false
+  },
+  {
+    "id": "pp-habitat-sam_bien",
+    "speciesId": "sam_bien",
+    "stem": "Trong game, Sam biển sống ở vùng biển nào?",
+    "options": [
+      "Biển miền Nam",
+      "Biển miền Trung",
+      "Vịnh Bắc Bộ",
+      "Vùng khơi xa"
+    ],
+    "answer": 2,
+    "explanation": "Sam biển được ghi nhận ở Vịnh Bắc Bộ, Tầng 1 – Nắng (0–30 m).",
+    "reviewed": false
+  },
+  {
+    "id": "pp-safety",
+    "speciesId": null,
+    "stem": "Ngoài đời thật, nếu bị sinh vật biển chích hoặc đốt, em nên làm gì?",
+    "options": [
+      "Tiếp tục bơi cho quen rồi sẽ hết đau",
+      "Bắt con vật đó mang về để mọi người xem",
+      "Tự nặn vết thương rồi giấu không cho ai biết",
+      "Lên bờ ngay, báo người lớn và gọi cấp cứu 115"
+    ],
+    "answer": 3,
+    "explanation": "Ngoài đời thật: tuyệt đối không chạm vào sinh vật biển. Nếu bị chích/đốt, lên bờ ngay, báo người lớn và gọi cấp cứu 115.",
+    "reviewed": false
+  }
+]

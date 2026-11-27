@@ -1,0 +1,20 @@
+{
+  "title": "⚙️ Cài đặt",
+  "volume": "🔊 Âm lượng chung",
+  "music": "🎵 Âm nền",
+  "quality": "🖥️ Chất lượng đồ họa",
+  "qualityLow": "Thấp",
+  "qualityHigh": "Cao",
+  "qualityHint": "Chế độ Thấp tắt các hiệu ứng nặng (caustics, gợn nước, độ phân giải cao) cho máy yếu.",
+  "qualityChanged": "Đã đổi chất lượng đồ họa – đang tải lại cảnh…",
+  "compareAuto": "📷 Tự hiện ảnh thật khi gặp loài mới",
+  "on": "Bật",
+  "off": "Tắt",
+  "tutorial": "🎓 Hướng dẫn ở lượt lặn đầu",
+  "tutorialBtn": "Hiện lại hướng dẫn",
+  "tutorialDone": "✓ Sẽ hiện lại",
+  "data": "Dữ liệu lưu",
+  "resetBtn": "🗑️ Xóa dữ liệu lưu",
+  "resetConfirm": "Bấm lần nữa để xóa vĩnh viễn",
+  "resetDone": "Đã xóa toàn bộ dữ liệu lưu."
+}

@@ -1,0 +1,16 @@
+[
+  { "id": "photo_any_3", "titleKey": "progress.mission.photo_any_3", "goal": { "kind": "photo_species", "count": 3 }, "reward": 15 },
+  { "id": "photo_t1_4", "titleKey": "progress.mission.photo_t1_4", "goal": { "kind": "photo_species", "count": 4, "tier": 1 }, "reward": 15 },
+  { "id": "photo_t2_2", "titleKey": "progress.mission.photo_t2_2", "goal": { "kind": "photo_species", "count": 2, "tier": 2 }, "reward": 20 },
+  { "id": "photo_mien_trung_3", "titleKey": "progress.mission.photo_mien_trung_3", "goal": { "kind": "photo_species", "count": 3, "region": "mien_trung" }, "reward": 15 },
+  { "id": "photo_new_1", "titleKey": "progress.mission.photo_new_1", "goal": { "kind": "photo_species", "count": 1, "newOnly": true }, "reward": 20, "weight": 0.6 },
+  { "id": "stars2_3", "titleKey": "progress.mission.stars2_3", "goal": { "kind": "photo_stars", "count": 3, "minStars": 2 }, "reward": 15 },
+  { "id": "stars3_1", "titleKey": "progress.mission.stars3_1", "goal": { "kind": "photo_stars", "count": 1, "minStars": 3 }, "reward": 20 },
+  { "id": "trash_8", "titleKey": "progress.mission.trash_8", "goal": { "kind": "trash", "count": 8 }, "reward": 15 },
+  { "id": "trash_15", "titleKey": "progress.mission.trash_15", "goal": { "kind": "trash", "count": 15 }, "reward": 20 },
+  { "id": "dives_2", "titleKey": "progress.mission.dives_2", "goal": { "kind": "dives", "count": 2 }, "reward": 10 },
+  { "id": "dives_t2_1", "titleKey": "progress.mission.dives_t2_1", "goal": { "kind": "dives", "count": 1, "tier": 2 }, "reward": 15 },
+  { "id": "no_coral_1", "titleKey": "progress.mission.no_coral_1", "goal": { "kind": "no_coral_dive", "count": 1 }, "reward": 15 },
+  { "id": "no_coral_2", "titleKey": "progress.mission.no_coral_2", "goal": { "kind": "no_coral_dive", "count": 2 }, "reward": 20 },
+  { "id": "night_1", "titleKey": "progress.mission.night_1", "goal": { "kind": "night_dive", "count": 1 }, "reward": 20, "weight": 0.5 }
+]

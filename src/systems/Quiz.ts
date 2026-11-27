@@ -78,7 +78,7 @@ export function makeQuiz(seenIds: string[], region: RegionId, count = 5, r: () =
           kind: 'iucn',
           speciesId: sp.id,
           showArt: true,
-          text: `Theo Sách Đỏ IUCN, tình trạng bảo tồn của ${sp.nameVi} là gì?`,
+          text: `Theo Danh sách Đỏ IUCN, tình trạng bảo tồn của ${sp.nameVi} là gì?`,
           explain: `${IUCN_INFO[sp.iucn].name}: ${IUCN_INFO[sp.iucn].text}${sp.conservation ? ' ' + sp.conservation : ''}`,
         },
         IUCN_INFO[sp.iucn].name,

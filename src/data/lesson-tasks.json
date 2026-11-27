@@ -1,0 +1,8 @@
+[
+  { "id": "mien_trung_3_loai", "region": "mien_trung", "tier": 1, "titleKey": "lesson.task.mien_trung_3_loai", "goal": { "kind": "photo_species", "count": 3 }, "minutes": 15 },
+  { "id": "mien_trung_nhat_rac", "region": "mien_trung", "tier": 1, "titleKey": "lesson.task.mien_trung_nhat_rac", "goal": { "kind": "trash", "count": 5 }, "minutes": 10 },
+  { "id": "mien_trung_anh_dep", "region": "mien_trung", "tier": 1, "titleKey": "lesson.task.mien_trung_anh_dep", "goal": { "kind": "photo_stars", "count": 2, "minStars": 2 }, "minutes": 15 },
+  { "id": "bac_bo_3_loai", "region": "bac_bo", "tier": 1, "titleKey": "lesson.task.bac_bo_3_loai", "goal": { "kind": "photo_species", "count": 3 }, "minutes": 15 },
+  { "id": "mien_nam_co_bien", "region": "mien_nam", "tier": 1, "titleKey": "lesson.task.mien_nam_co_bien", "goal": { "kind": "photo_species", "count": 3 }, "minutes": 15 },
+  { "id": "khoi_xa_ran_vong", "region": "khoi_xa", "tier": 1, "titleKey": "lesson.task.khoi_xa_ran_vong", "goal": { "kind": "photo_species", "count": 2 }, "minutes": 15 }
+]

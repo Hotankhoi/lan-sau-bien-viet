@@ -1,6 +1,7 @@
 /** Bàn phím, chuột và điều khiển cảm ứng (joystick ảo + nút). */
-import { Input } from '../game/input';
+import { Input, isTouchDevice } from '../game/input';
 import { Sound } from '../systems/Audio';
+import { t } from '../core/i18n';
 import { h } from './dom';
 
 const keys = new Set<string>();
@@ -28,13 +29,17 @@ export function installControls(hotkey: (k: 'journal' | 'pause') => void) {
   onHotkey = hotkey;
   if (installed) return;
   installed = true;
-  const isTyping = (e: KeyboardEvent) => (e.target as HTMLElement)?.tagName === 'INPUT' || (e.target as HTMLElement)?.tagName === 'SELECT';
+  const isTyping = (e: KeyboardEvent) => {
+    const el = e.target as HTMLElement | null;
+    return !!el && (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+  };
   window.addEventListener('keydown', (e) => {
     if (isTyping(e)) return;
     Sound.unlock();
     if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
     if (e.repeat) return;
     Input.usingTouch = false;
+    Input.keyboardUsed = true;
     keys.add(e.code);
     if (e.code === 'Space') Input.aimFromSpace = true;
     if (e.code === 'KeyF') Input.lampToggle = true;
@@ -68,11 +73,13 @@ export function installControls(hotkey: (k: 'journal' | 'pause') => void) {
   });
   canvasHost.addEventListener('pointerdown', (e) => {
     Sound.unlock();
-    if (e.pointerType !== 'mouse') Input.usingTouch = true;
+    if (e.pointerType !== 'mouse') markTouch();
   });
   // Dùng mousedown/mouseup: khi đang giữ chuột phải mà bấm thêm chuột trái,
   // trình duyệt KHÔNG phát pointerdown lần hai (chỉ phát pointermove).
   canvasHost.addEventListener('mousedown', (e) => {
+    // chuột giả lập từ một lần chạm (một số trình duyệt vẫn phát) → bỏ qua
+    if ((e as MouseEvent & { sourceCapabilities?: { firesTouchEvents?: boolean } }).sourceCapabilities?.firesTouchEvents) return;
     Input.usingTouch = false;
     Input.pointerX = e.clientX;
     Input.pointerY = e.clientY;
@@ -92,6 +99,11 @@ export function installControls(hotkey: (k: 'journal' | 'pause') => void) {
   });
 }
 
+function markTouch() {
+  Input.usingTouch = true;
+  Input.keyboardUsed = false;
+}
+
 export function resetControls() {
   keys.clear();
   mouseAim = touchAim = touchSprint = touchSurface = false;
@@ -107,17 +119,16 @@ function capture(el: HTMLElement, id: number) {
   }
 }
 
-const isTouchDevice = () => 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-
 /** Lớp điều khiển cảm ứng (chỉ hiện trên thiết bị cảm ứng). */
 export function touchLayer(onJournal: () => void): HTMLElement | null {
   if (!isTouchDevice()) return null;
   const knob = h('i');
-  const joy = h('div', { class: 'joy' }, knob);
+  const joy = h('div', { class: 'joy', role: 'application', 'aria-label': t('controls.touch.joystick') }, knob);
   let jid: number | null = null;
-  const R = 60;
   const moveJoy = (e: PointerEvent) => {
     const r = joy.getBoundingClientRect();
+    // bán kính hành trình theo cỡ joystick thật (joystick nhỏ hơn trên màn dọc)
+    const R = Math.max(30, r.width * 0.4);
     let dx = e.clientX - (r.left + r.width / 2);
     let dy = e.clientY - (r.top + r.height / 2);
     const l = Math.hypot(dx, dy);
@@ -131,7 +142,7 @@ export function touchLayer(onJournal: () => void): HTMLElement | null {
   };
   joy.addEventListener('pointerdown', (e) => {
     Sound.unlock();
-    Input.usingTouch = true;
+    markTouch();
     jid = e.pointerId;
     capture(joy, e.pointerId);
     moveJoy(e);
@@ -149,10 +160,10 @@ export function touchLayer(onJournal: () => void): HTMLElement | null {
   joy.addEventListener('pointercancel', endJoy);
 
   const hold = (label: string, icon: string, cls: string, down: () => void, up: () => void) => {
-    const b = h('button', { class: `tbtn ${cls}` }, h('b', {}, icon), label);
+    const b = h('button', { class: `tbtn ${cls}`, 'aria-label': label }, h('b', { 'aria-hidden': 'true' }, icon), h('span', {}, label));
     b.addEventListener('pointerdown', (e) => {
       Sound.unlock();
-      Input.usingTouch = true;
+      markTouch();
       capture(b, e.pointerId);
       b.classList.add('held');
       down();
@@ -168,17 +179,29 @@ export function touchLayer(onJournal: () => void): HTMLElement | null {
     b.addEventListener('pointercancel', release);
     return b;
   };
-  const tap = (label: string, icon: string, fn: () => void) => hold(label, icon, '', fn, () => {});
+  const tap = (label: string, icon: string, cls: string, fn: () => void) => hold(label, icon, cls, fn, () => {});
   const btns = h(
     'div',
     { class: 'tbtns' },
-    tap('Đèn', '🔦', () => (Input.lampToggle = true)),
-    tap('Quét', '📡', () => (Input.scan = true)),
-    hold('Tăng tốc', '💨', '', () => (touchSprint = true), () => (touchSprint = false)),
-    hold('Nổi lên', '⬆️', '', () => (touchSurface = true), () => (touchSurface = false)),
-    tap('Sổ tay', '📖', onJournal),
+    tap(t('controls.touch.lamp'), '🔦', 't-lamp', () => (Input.lampToggle = true)),
+    tap(t('controls.touch.scan'), '📡', 't-scan', () => (Input.scan = true)),
     hold(
-      'Chụp',
+      t('controls.touch.sprint'),
+      '💨',
+      't-sprint',
+      () => (touchSprint = true),
+      () => (touchSprint = false),
+    ),
+    hold(
+      t('controls.touch.surface'),
+      '⬆️',
+      't-surface',
+      () => (touchSurface = true),
+      () => (touchSurface = false),
+    ),
+    tap(t('controls.touch.journal'), '📖', 't-journal', onJournal),
+    hold(
+      t('controls.touch.shoot'),
       '📷',
       'cam',
       () => (touchAim = true),

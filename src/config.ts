@@ -27,9 +27,6 @@ export const CONFIG = {
   photo: {
     frameW: 300,
     frameH: 210,
-    /** sao theo điểm chất lượng */
-    star3: 0.76,
-    star2: 0.5,
     starMul: { 1: 1, 2: 1.5, 3: 2 } as Record<number, number>,
     repeatFactor: 0.25,
     cooldown: 0.55,

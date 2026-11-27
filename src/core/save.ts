@@ -1,0 +1,156 @@
+/**
+ * Dữ liệu lưu: giá trị mặc định + chuyển đổi (migrate) mọi phiên bản cũ về phiên bản hiện tại (mục 4.2).
+ * Logic thuần – không đụng localStorage (phần đó ở src/systems/Save.ts).
+ *
+ * Lịch sử phiên bản:
+ *  - v1 (trước giai đoạn 1): { version: 1, research, researchTotal, green, species, upgrades, achievements, stats, settings, tutorialDone }
+ *    Một số bản lưu rất cũ có thể thiếu "version" hoặc thiếu vài trường → coi là v1.
+ *  - v2 (giai đoạn 1): thêm greenTotal, onboardingDone, daily, streak, badges, shop, metrics, prepost,
+ *    stats.nightDives, stats.threeStarPhotos, settings.compareAutoShow.
+ */
+import { SAVE_VERSION, type SaveData, type SpeciesRecord, type Tier } from './types';
+import { defaultMetrics } from './metrics';
+
+export function defaultSave(): SaveData {
+  return {
+    version: SAVE_VERSION,
+    research: 0,
+    researchTotal: 0,
+    green: 0,
+    greenTotal: 0,
+    species: {},
+    upgrades: {},
+    achievements: {},
+    stats: {
+      dives: 0,
+      divesByRegion: {},
+      trashTotal: 0,
+      noCoralStreak: 0,
+      touchedDanger: [],
+      scanned: [],
+      deepestTier: 1,
+      photos: 0,
+      nightDives: 0,
+      threeStarPhotos: 0,
+    },
+    settings: { volume: 0.8, music: 0.6, quality: 'high', tutorial: true, compareAutoShow: true },
+    tutorialDone: false,
+    onboardingDone: false,
+    daily: null,
+    streak: { current: 0, best: 0, lastDay: null },
+    badges: {},
+    shop: {},
+    metrics: defaultMetrics(),
+    prepost: {},
+  };
+}
+
+type Obj = Record<string, unknown>;
+const isObj = (v: unknown): v is Obj => !!v && typeof v === 'object' && !Array.isArray(v);
+const num = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+const bool = (v: unknown, d: boolean) => (typeof v === 'boolean' ? v : d);
+const strArr = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+const numMap = (v: unknown): Record<string, number> => {
+  const out: Record<string, number> = {};
+  if (isObj(v)) for (const [k, x] of Object.entries(v)) if (typeof x === 'number' && Number.isFinite(x)) out[k] = x;
+  return out;
+};
+
+/** Phiên bản ghi trong dữ liệu (thiếu → 1). */
+export function versionOf(raw: unknown): number {
+  if (!isObj(raw)) return 0;
+  const v = raw.version;
+  return typeof v === 'number' && Number.isFinite(v) ? v : 1;
+}
+
+function migrateSpecies(v: unknown): Record<string, SpeciesRecord> {
+  const out: Record<string, SpeciesRecord> = {};
+  if (!isObj(v)) return out;
+  for (const [id, r] of Object.entries(v)) {
+    if (!isObj(r)) continue;
+    const rec: SpeciesRecord = { count: Math.max(1, num(r.count, 1)), bestStars: Math.max(0, Math.min(3, num(r.bestStars, 1))), firstSeen: num(r.firstSeen, 0) };
+    if (typeof r.photo === 'string' && r.photo) rec.photo = r.photo;
+    out[id] = rec;
+  }
+  return out;
+}
+
+/**
+ * Chuyển dữ liệu lưu bất kỳ (v1, v2, thiếu trường, sai kiểu) về SaveData hiện tại.
+ * Không bao giờ ném lỗi: dữ liệu hỏng → bộ lưu mặc định (người gọi tự quyết có ghi đè hay không).
+ * Phiên bản MỚI HƠN hiện tại cũng được đọc "hết sức có thể" (giữ các trường biết); mã sao lưu kiểm tra riêng.
+ */
+export function migrate(raw: unknown): SaveData {
+  const base = defaultSave();
+  if (!isObj(raw)) return base;
+  const v = versionOf(raw);
+  const stats = isObj(raw.stats) ? raw.stats : {};
+  const settings = isObj(raw.settings) ? raw.settings : {};
+  const species = migrateSpecies(raw.species);
+  const green = Math.max(0, num(raw.green, 0));
+  const out: SaveData = {
+    ...base,
+    research: Math.max(0, num(raw.research, 0)),
+    researchTotal: Math.max(0, num(raw.researchTotal, num(raw.research, 0))),
+    green,
+    // v1 không có tổng Điểm Xanh từng kiếm → ước lượng bằng số đang có
+    greenTotal: v >= 2 ? Math.max(green, num(raw.greenTotal, green)) : green,
+    species,
+    upgrades: numMap(raw.upgrades),
+    achievements: numMap(raw.achievements),
+    stats: {
+      dives: Math.max(0, num(stats.dives, 0)),
+      divesByRegion: numMap(stats.divesByRegion),
+      trashTotal: Math.max(0, num(stats.trashTotal, 0)),
+      noCoralStreak: Math.max(0, num(stats.noCoralStreak, 0)),
+      touchedDanger: strArr(stats.touchedDanger),
+      scanned: strArr(stats.scanned),
+      deepestTier: ([1, 2, 3].includes(num(stats.deepestTier, 1)) ? num(stats.deepestTier, 1) : 1) as Tier,
+      photos: Math.max(0, num(stats.photos, 0)),
+      nightDives: Math.max(0, num(stats.nightDives, 0)),
+      // v1 không đếm ảnh 3 sao → ước lượng bằng số loài đã có ảnh 3 sao
+      threeStarPhotos: v >= 2 ? Math.max(0, num(stats.threeStarPhotos, 0)) : Object.values(species).filter((s) => s.bestStars >= 3).length,
+    },
+    settings: {
+      volume: Math.max(0, Math.min(1, num(settings.volume, base.settings.volume))),
+      music: Math.max(0, Math.min(1, num(settings.music, base.settings.music))),
+      quality: settings.quality === 'low' ? 'low' : 'high',
+      tutorial: bool(settings.tutorial, true),
+      compareAutoShow: bool(settings.compareAutoShow, true),
+    },
+    tutorialDone: bool(raw.tutorialDone, false),
+  };
+  if (v < 2) {
+    // người chơi cũ đã lặn rồi thì không bắt xem lại màn hướng dẫn lần đầu
+    out.onboardingDone = out.tutorialDone || out.stats.dives > 0;
+    return out;
+  }
+  // ---- v2 trở lên ----
+  out.onboardingDone = bool(raw.onboardingDone, out.tutorialDone || out.stats.dives > 0);
+  if (isObj(raw.daily) && typeof raw.daily.day === 'string' && Array.isArray(raw.daily.missions)) {
+    out.daily = {
+      day: raw.daily.day,
+      missions: raw.daily.missions
+        .filter(isObj)
+        .map((m) => ({ id: String(m.id ?? ''), progress: Math.max(0, num(m.progress, 0)), done: bool(m.done, false), claimed: bool(m.claimed, false) }))
+        .filter((m) => m.id),
+    };
+  }
+  if (isObj(raw.streak)) {
+    out.streak = { current: Math.max(0, num(raw.streak.current, 0)), best: Math.max(0, num(raw.streak.best, 0)), lastDay: typeof raw.streak.lastDay === 'string' ? raw.streak.lastDay : null };
+  }
+  out.badges = numMap(raw.badges);
+  out.shop = numMap(raw.shop);
+  if (isObj(raw.metrics)) {
+    const m = raw.metrics;
+    out.metrics = {
+      firstDay: typeof m.firstDay === 'string' ? m.firstDay : null,
+      days: strArr(m.days),
+      dives: Math.max(0, num(m.dives, 0)),
+      diveLog: Array.isArray(m.diveLog) ? (m.diveLog.filter(isObj) as unknown as SaveData['metrics']['diveLog']) : [],
+      readMore: numMap(m.readMore),
+    };
+  }
+  if (isObj(raw.prepost)) out.prepost = raw.prepost as SaveData['prepost'];
+  return out;
+}

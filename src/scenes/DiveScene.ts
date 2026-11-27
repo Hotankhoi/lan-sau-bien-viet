@@ -4,7 +4,8 @@
  */
 import Phaser from 'phaser';
 import { CONFIG } from '../config';
-import { SPECIES_BY_ID, RARITY_INFO, DANGER_INFO, speciesOf, type RegionId, type Species, type Tier } from '../data/types';
+import { SPECIES, SPECIES_BY_ID, RARITY_INFO, DANGER_INFO, speciesOf, type RegionId, type Species, type Tier } from '../data/types';
+import shopData from '../data/shop.json';
 import { getArt } from '../art/species';
 import { displayLengthFor } from '../art/contract';
 import { buildCreature, buildStatic } from '../art/rasterize';
@@ -19,15 +20,53 @@ import { Save } from '../systems/Save';
 import { Sound } from '../systems/Audio';
 import { checkAchievements } from '../systems/Achievement';
 import { bus, type DiveSummary, type HudState, type PhotoResult } from '../game/bus';
-import { Input } from '../game/input';
+import { Input, preferTouchHints } from '../game/input';
 import { View } from '../game/view';
 import { rng } from '../art/style-bible';
 import { TEST_MODE, TestOpts } from '../systems/testFlag';
+import { dayKey, diveSeed, isNight } from '../core/date';
+import { hashSeed } from '../core/rng';
+import { isActiveNow, rumorOfDay, RARE_SPAWN_CHANCE, RUMOR_SPAWN_CHANCE } from '../core/daily';
+import { CENTER_ZONE, MIN_FILL, MIN_VISIBLE, scorePhoto, specialFor } from '../core/photoScore';
+import { gearBonus } from '../core/shop';
+import { t } from '../core/i18n';
+import type { PhotoScoreInput, ShopItem, SpecialKind, Stars } from '../core/types';
+import {
+  creatureSpeedFactor,
+  expandHitArea,
+  fitFrameWidth,
+  frameAt,
+  FRAME_ASPECT,
+  HIT_SCALE,
+  intersectArea,
+  isInFrame,
+  LENS_MIN_W,
+  MACRO_MIN_W,
+  MIN_TOUCH_PX,
+  photoInput,
+  specialActive,
+  unionRect,
+  type Rect,
+} from '../core/aim';
 
 export interface DiveParams {
   region: RegionId;
   tier: Tier;
   mode: 'dive' | 'title';
+}
+
+/** Gợi ý dưới khung ngắm (sự kiện 'aim:hud' gửi cho HUD). */
+export interface AimHud {
+  /** có sinh vật trong khung không */
+  subject: boolean;
+  /** số sao dự kiến nếu chụp ngay */
+  stars: number;
+  /** gợi ý (đã dịch): điều kiện 3★, "đưa vào giữa khung"… */
+  hint: string;
+  /** khung đang bám theo sinh vật được chạm chọn */
+  locked: boolean;
+  /** hiện "chạm lần nữa để chụp" */
+  tapAgain: boolean;
 }
 
 interface Trash {
@@ -48,14 +87,30 @@ interface Mote {
   par: number;
 }
 
-const TUTORIAL = [
-  { id: 'move', text: 'Dùng W A S D (hoặc phím mũi tên / joystick) để bơi. Giữ Shift để bơi nhanh – nhưng tốn oxy và làm cá hoảng!' },
-  { id: 'aim', text: 'Giữ Space hoặc chuột phải để NGẮM máy ảnh. Khung ngắm hiện ra trước mặt bạn.' },
-  { id: 'photo', text: 'Đưa sinh vật vào giữa khung, đủ gần, giữ yên tay rồi nhả Space (hoặc bấm chuột trái) để CHỤP. Thử chụp cá khoang cổ quanh hải quỳ!' },
-  { id: 'calm', text: 'Bơi CHẬM khi lại gần sinh vật – nếu lao tới, chúng sẽ hoảng sợ bỏ chạy. Đừng chạm vào san hô nhé!' },
-  { id: 'trash', text: 'Thấy rác nhựa trôi? Bơi chạm vào để nhặt và nhận Điểm Xanh ♻️' },
-  { id: 'surface', text: 'Theo dõi thanh OXY. Giữ Q một giây để nổi lên khi muốn kết thúc lượt lặn.' },
-];
+/** Kết quả chấm một khung ảnh */
+interface Grade {
+  c: Creature | null;
+  stars: Stars;
+  /** điểm phụ 0..1 để so hai ảnh cùng số sao */
+  q: number;
+  input: PhotoScoreInput | null;
+  special?: SpecialKind;
+  reason?: string;
+}
+
+/** Thiết bị mua bằng Điểm Xanh (luồng A điền src/data/shop.json) */
+const SHOP_ITEMS: readonly ShopItem[] = (shopData as { items?: ShopItem[] }).items ?? [];
+
+/** Các bước hướng dẫn trong lượt lặn đầu. Bước có hai bản (bàn phím / cảm ứng) đọc theo thiết bị. */
+const TUTORIAL = ['move', 'aim', 'photo', 'calm', 'trash', 'surface'] as const;
+type TutorialId = (typeof TUTORIAL)[number];
+const DEVICE_STEPS = new Set<TutorialId>(['move', 'aim', 'photo', 'surface']);
+function tutorialText(id: TutorialId): string {
+  if (DEVICE_STEPS.has(id)) return t(`controls.tutorial.${preferTouchHints() ? 'touch' : 'keys'}.${id}`);
+  return t(`controls.tutorial.${id}`);
+}
+
+const toRect = (r: Phaser.Geom.Rectangle): Rect => ({ x: r.x, y: r.y, w: r.width, h: r.height });
 
 export class DiveScene extends Phaser.Scene {
   params!: DiveParams;
@@ -85,6 +140,16 @@ export class DiveScene extends Phaser.Scene {
   slowmo = 1;
   slowmoT = 0;
   elapsed = 0;
+  /** thời điểm bắt đầu lượt (ms, giờ máy) */
+  startedAt = 0;
+  /** lượt lặn ban đêm theo giờ máy */
+  night = false;
+  /** seed của lượt (theo ngày + số lượt đã lặn) */
+  seed = 0;
+  /** loài "tin đồn hôm nay" */
+  rumorId: string | null = null;
+  /** thiết bị mua bằng Điểm Xanh */
+  gear = { oxygenSec: 0, lampMul: 1, speedMul: 1 };
   ended = false;
   hudT = 0;
   lowO2Beep = 0;
@@ -100,6 +165,14 @@ export class DiveScene extends Phaser.Scene {
   tutorialT = 0;
   camDriftX = 0;
   titleY = 0;
+  /** sinh vật đang được "ngắm nhanh" bằng một lần chạm (cảm ứng) */
+  lock: Creature | null = null;
+  lockT = 0;
+  /** chiều rộng khung ngắm hiện tại (đơn vị thế giới) – co giãn mượt theo sinh vật */
+  frameW = 0;
+  /** khung ngắm (thế giới) của khung hình hiện tại khi đang ngắm */
+  private aimFrame: Rect | null = null;
+  private creatureOf = new Map<Phaser.GameObjects.GameObject, Creature>();
   private offs: (() => void)[] = [];
 
   constructor() {
@@ -115,14 +188,22 @@ export class DiveScene extends Phaser.Scene {
     this.motes = [];
     this.rays = [];
     this.shadows = new Map();
+    this.creatureOf = new Map();
     this.diver = null;
     this.oxygen = 1;
     this.elapsed = 0;
+    this.startedAt = Date.now();
+    this.night = isNight(new Date(this.startedAt));
     this.surfaceT = 0;
     this.session = { photos: [], newSpecies: [], research: 0, green: 0, trash: 0, coralHits: 0, dangerHits: [] };
     this.lampOn = p.tier >= 2;
     this.slowmo = 1;
     this.tutorialStep = -1;
+    this.lock = null;
+    this.lockT = 0;
+    this.frameW = 0;
+    this.aimFrame = null;
+    this.aiming = false;
   }
 
   create() {
@@ -144,23 +225,28 @@ export class DiveScene extends Phaser.Scene {
   private cleanup() {
     this.offs.forEach((f) => f());
     this.offs = [];
+    this.input.off('pointerdown', this.onTap, this);
     Sound.stopAmbient();
   }
 
   private async setup() {
     const p = this.params;
     const quality = Save.data.settings.quality;
-    const seed = (Date.now() & 0xffff) + p.tier * 101;
-    this.world = new World(this, p.region, p.tier, seed);
+    const day = dayKey(new Date(this.startedAt));
+    // lượt lặn: seed theo ngày + số lượt đã lặn (cả lớp cùng ngày, cùng lượt thứ n thấy cùng bản đồ); nền tiêu đề: ngẫu nhiên
+    this.seed = p.mode === 'dive' ? diveSeed(day, Save.data.stats.dives, p.region, p.tier) : (Date.now() & 0xffff) + p.tier * 101;
+    this.rumorId = rumorOfDay(day, SPECIES.filter((s) => s.rarity === 'hiem'));
+    this.gear = gearBonus(Save.data.shop ?? {}, SHOP_ITEMS);
+    this.world = new World(this, p.region, p.tier, this.seed);
     bus.emit('loading', 0.1);
     await this.world.build(quality);
     bus.emit('loading', 0.45);
     this.makeSharedTextures();
     this.makeRays();
     this.makeMotes();
-    await this.spawnCreatures(seed);
+    await this.spawnCreatures(this.seed);
     bus.emit('loading', 0.85);
-    await this.spawnTrash(seed);
+    await this.spawnTrash(this.seed);
     if (p.mode === 'dive') await this.spawnDiver();
     const cam = this.cameras.main;
     const camTop = p.tier === 1 ? -260 : 0;
@@ -173,6 +259,9 @@ export class DiveScene extends Phaser.Scene {
     } else {
       cam.centerOn(this.dx, this.dy);
       Sound.startAmbient((p.tier - 1) / 2);
+      // chạm vào sinh vật (cảm ứng) = ngắm nhanh vào nó; chạm lần nữa = chụp
+      this.input.setTopOnly(false);
+      this.input.on('pointerdown', this.onTap, this);
     }
     const onResize = () => this.applyZoom();
     window.addEventListener('resize', onResize);
@@ -180,7 +269,7 @@ export class DiveScene extends Phaser.Scene {
     const skip = () => this.setTutorial(TUTORIAL.length);
     bus.on('tutorial:skip', skip);
     this.offs.push(() => bus.off('tutorial:skip', skip));
-    const force = () => this.diver && this.endDive('surface');
+    const force = (reason?: 'timeout') => this.diver && this.endDive(reason === 'timeout' ? 'timeout' : 'surface');
     bus.on('force:surface', force);
     this.offs.push(() => bus.off('force:surface', force));
     if (p.mode === 'dive' && !Save.data.tutorialDone && Save.data.settings.tutorial && p.region === 'mien_trung' && p.tier === 1) this.setTutorial(0);
@@ -195,6 +284,12 @@ export class DiveScene extends Phaser.Scene {
     const h = Math.round(View.cssH * dpr);
     if (this.scale.width !== w || this.scale.height !== h) this.scale.resize(w, h);
     this.cameras.main.setZoom(View.baseZoom * dpr * (this.params.mode === 'title' ? 0.9 : 1));
+    for (const c of this.creatures) this.updateHitArea(c);
+  }
+
+  /** Số CSS px của một đơn vị thế giới (zoom camera / dpr). */
+  pxPerUnit(): number {
+    return this.cameras.main.zoom / View.dpr;
   }
 
   // ---------------- Dựng ----------------
@@ -303,8 +398,9 @@ export class DiveScene extends Phaser.Scene {
 
   private pickSpecies(seed: number): { sp: Species; n: number }[] {
     const p = this.params;
-    const r = rng(seed * 7 + 3);
-    const pool = speciesOf(p.region, p.tier);
+    const r = rng(hashSeed(seed, 'species'));
+    // loài chỉ hoạt động ban đêm/ban ngày (activeTime) – chưa xác minh = "both" nên luôn có mặt
+    const pool = speciesOf(p.region, p.tier).filter((sp) => isActiveNow(sp.activeTime, this.night));
     if (!pool.length) return [];
     const total = CONFIG.spawn.creaturesPerDive[p.tier];
     const picks: { sp: Species; n: number }[] = [];
@@ -320,10 +416,10 @@ export class DiveScene extends Phaser.Scene {
       used.set(sp.id, (used.get(sp.id) ?? 0) + 1);
       picks.push({ sp, n: groupOf(sp) });
     };
-    // bảo đảm mỗi loài thường/ít gặp xuất hiện ít nhất 1 lần; loài hiếm 65%
+    // bảo đảm mỗi loài thường/ít gặp xuất hiện ít nhất 1 lần; loài hiếm 65%, loài "tin đồn hôm nay" cao hơn hẳn
     for (const sp of pool) {
       if (sp.rarity === 'thuong_gap' || sp.rarity === 'it_gap') add(sp);
-      else if (sp.rarity === 'hiem' && r() < 0.65) add(sp);
+      else if (sp.rarity === 'hiem' && r() < (sp.id === this.rumorId ? RUMOR_SPAWN_CHANCE : RARE_SPAWN_CHANCE)) add(sp);
     }
     const legend = pool.filter((s) => s.rarity === 'huyen_thoai');
     const dives = Save.data.stats.divesByRegion[p.region] ?? 0;
@@ -350,7 +446,7 @@ export class DiveScene extends Phaser.Scene {
 
   private async spawnCreatures(seed: number) {
     const picks = this.pickSpecies(seed);
-    const r = rng(seed + 99);
+    const r = rng(hashSeed(seed, 'creatures'));
     const W = this.world.W;
     const anemones = [...this.world.anemones];
     let ai = 0;
@@ -373,7 +469,7 @@ export class DiveScene extends Phaser.Scene {
       const hab = CONFIG.habitat[sp.id];
       const group: Creature[] = [];
       for (let i = 0; i < groupSize; i++) {
-        const gx = x + (r() - 0.5) * (sp.id === "ca_khoang_co" ? 90 : 160);
+        const gx = x + (r() - 0.5) * (sp.id === 'ca_khoang_co' ? 90 : 160);
         let y: number;
         const ground = this.world.groundY(gx);
         if (sp.behavior === 'static' || sp.behavior === 'camouflage' || sp.behavior === 'buried') y = ground - 10;
@@ -383,6 +479,7 @@ export class DiveScene extends Phaser.Scene {
         const view = new CreatureView(this, gx, y, built);
         view.setDepth(sp.behavior === 'buried' ? 9 : 15 + r() * 2);
         const c = new Creature(sp, view, gx, y);
+        c.passCooldown = 6 + r() * 10;
         if (hab) c.roamY = Math.max(30, hab * 0.5);
         if (sp.id === 'ca_khoang_co') {
           c.homeX = x;
@@ -395,9 +492,28 @@ export class DiveScene extends Phaser.Scene {
           group.push(c);
         }
         view.face(r() < 0.5 ? 1 : -1, true);
-        this.creatures.push(c);
+        this.addCreature(c);
       }
     }
+  }
+
+  /** Đưa sinh vật vào cảnh + bật vùng nhận chạm mở rộng (chỉ lượt lặn). */
+  private addCreature(c: Creature) {
+    this.creatures.push(c);
+    if (this.params.mode !== 'dive') return;
+    const v = c.view;
+    // Container của Phaser 3.90: hit area tính trong hệ toạ độ có gốc ở góc trên-trái khung setSize (đã cộng displayOrigin)
+    v.setInteractive(new Phaser.Geom.Rectangle(0, 0, v.width, v.height), Phaser.Geom.Rectangle.Contains);
+    this.creatureOf.set(v, c);
+    this.updateHitArea(c);
+  }
+
+  /** Vùng chạm = hình vẽ × HIT_SCALE, tối thiểu MIN_TOUCH_PX CSS px (đổi theo zoom). */
+  private updateHitArea(c: Creature) {
+    const hit = c.view.input?.hitArea as Phaser.Geom.Rectangle | undefined;
+    if (!hit) return;
+    const r = expandHitArea({ x: 0, y: 0, w: c.view.width, h: c.view.height }, { scale: HIT_SCALE, minPx: MIN_TOUCH_PX, pxPerUnit: this.pxPerUnit() });
+    hit.setTo(r.x, r.y, r.w, r.h);
   }
 
   /**
@@ -424,12 +540,12 @@ export class DiveScene extends Phaser.Scene {
     const hab = CONFIG.habitat[sp.id];
     if (hab) c.roamY = Math.max(30, hab * 0.5);
     view.face(-f as 1 | -1, true);
-    this.creatures.push(c);
+    this.addCreature(c);
     return true;
   }
 
   private async spawnTrash(seed: number) {
-    const r = rng(seed + 5);
+    const r = rng(hashSeed(seed, 'trash'));
     const n = this.params.tier === 3 ? 4 : CONFIG.spawn.trashPerDive;
     for (let i = 0; i < n; i++) {
       const t = TRASH[Math.floor(r() * TRASH.length)];
@@ -455,7 +571,7 @@ export class DiveScene extends Phaser.Scene {
     this.dvx = 0;
     this.dvy = 40;
     const tankLv = Save.level('tank');
-    this.oxygenMax = CONFIG.oxygen.baseSeconds + tankLv * CONFIG.oxygen.perTankLevel;
+    this.oxygenMax = CONFIG.oxygen.baseSeconds + tankLv * CONFIG.oxygen.perTankLevel + Math.max(0, this.gear.oxygenSec);
   }
 
   // ---------------- Hướng dẫn ----------------
@@ -468,19 +584,53 @@ export class DiveScene extends Phaser.Scene {
       if (!Save.data.tutorialDone) Save.update((d) => (d.tutorialDone = true));
       return;
     }
-    bus.emit('tutorial', { step, total: TUTORIAL.length, text: TUTORIAL[step].text });
+    bus.emit('tutorial', { step, total: TUTORIAL.length, text: tutorialText(TUTORIAL[step]) });
   }
 
   private tutorialTick(dt: number) {
     if (this.tutorialStep < 0 || this.tutorialStep >= TUTORIAL.length) return;
     this.tutorialT += dt;
-    const id = TUTORIAL[this.tutorialStep].id;
+    const id = TUTORIAL[this.tutorialStep];
     let done = false;
     if (id === 'move') done = this.tutorialMoved > 350;
     else if (id === 'aim') done = this.aiming && this.tutorialT > 0.5;
     else if (id === 'photo') done = this.session.photos.length > 0;
     else done = this.tutorialT > 7;
     if (done) this.setTutorial(this.tutorialStep + 1);
+  }
+
+  // ---------------- Chạm để ngắm (cảm ứng) ----------------
+
+  /**
+   * Chạm (không phải chuột) lên cảnh lặn: chạm vào sinh vật = khung ngắm bám theo nó;
+   * chạm lần nữa vào chính nó = chụp; chạm vào chỗ trống = thôi ngắm. Chuột/bàn phím giữ nguyên như cũ.
+   */
+  private onTap(p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) {
+    if (!p.wasTouch || this.params.mode !== 'dive' || !this.diver || this.ended || Input.paused) return;
+    Input.usingTouch = true;
+    Input.keyboardUsed = false;
+    let best: Creature | null = null;
+    let bestD = Infinity;
+    for (const o of over) {
+      const c = this.creatureOf.get(o);
+      if (!c || !c.identifiable || !c.view.visible) continue;
+      const d = Math.hypot(c.x - p.worldX, c.y - p.worldY) / Math.max(20, c.view.halfW);
+      if (d < bestD) {
+        bestD = d;
+        best = c;
+      }
+    }
+    if (!best) {
+      if (this.lock) this.lock = null;
+      return;
+    }
+    if (best === this.lock) {
+      Input.shoot = true;
+      return;
+    }
+    this.lock = best;
+    this.lockT = 0;
+    Sound.ui();
   }
 
   // ---------------- Vòng lặp ----------------
@@ -501,6 +651,7 @@ export class DiveScene extends Phaser.Scene {
     const cam = this.cameras.main;
 
     if (this.params.mode === 'dive' && this.diver && !this.ended) this.updateDiver(dt);
+    else this.aiming = false;
     if (this.params.mode === 'title') {
       this.camDriftX += dt * 28;
       if (this.camDriftX > this.world.W - 900) this.camDriftX = 600;
@@ -509,6 +660,8 @@ export class DiveScene extends Phaser.Scene {
       this.titleY += (targetY - this.titleY) * Math.min(1, dt * 0.8);
       cam.centerOn(this.camDriftX, this.titleY);
     }
+    // khung ngắm của khung hình này (sinh vật trong khung bơi chậm lại)
+    this.aimFrame = this.aiming ? toRect(this.frameRects().world) : null;
 
     const info: DiverInfo = this.diver
       ? { x: this.dx, y: this.dy, vx: this.dvx, vy: this.dvy, speed: Math.hypot(this.dvx, this.dvy), stillTime: this.stillTime, lampOn: this.lampOn, lampAng: this.lampAng, lampRange: this.lampRange(), lampCone: this.lampCone() }
@@ -522,14 +675,16 @@ export class DiveScene extends Phaser.Scene {
         c.view.setVisible(false);
         continue;
       }
-      const res = updateCreature(c, info, this.world, dt, time);
+      const inFrame = !!this.aimFrame && c.view.visible && isInFrame(c.rect, this.aimFrame);
+      const cdt = dt * creatureSpeedFactor(this.aiming, inFrame);
+      const res = updateCreature(c, info, this.world, cdt, time);
       if (res.scaredRare && this.params.mode === 'dive') {
-        this.addGreen(CONFIG.green.scareRare, `Bạn làm ${c.sp.nameVi} hoảng sợ`);
+        this.addGreen(CONFIG.green.scareRare, t('controls.dive.scareRare', { name: c.sp.nameVi }));
       }
       c.view.setPosition(c.x, c.y);
       const onScreen = c.x > viewL && c.x < viewR;
       if (c.sp.behavior !== 'fast_pass') c.view.setVisible(onScreen);
-      if (c.view.visible) c.view.tick(dt);
+      if (c.view.visible) c.view.tick(cdt);
       this.shadowFor(c.uid, c.x, c.y, c.view.halfW, c.view.visible && c.hidden < 0.5 && c.sp.behavior !== 'camouflage' ? c.view.alpha : 0);
       if (this.diver && !this.ended) this.checkDanger(c);
     }
@@ -587,7 +742,7 @@ export class DiveScene extends Phaser.Scene {
   }
 
   lampRange() {
-    return Save.level('lamp') ? CONFIG.lamp.rangeHi : CONFIG.lamp.range;
+    return (Save.level('lamp') ? CONFIG.lamp.rangeHi : CONFIG.lamp.range) * Math.max(0.5, this.gear.lampMul);
   }
   lampCone() {
     return Save.level('lamp') ? CONFIG.lamp.coneHi : CONFIG.lamp.cone;
@@ -605,7 +760,7 @@ export class DiveScene extends Phaser.Scene {
       iy /= il;
     }
     const sprint = Input.sprint && il > 0.1 && !this.aiming;
-    const maxSpeed = (sprint ? d.sprintSpeed : d.maxSpeed) * (1 + finsLv * 0.12) * (this.aiming ? 0.55 : 1);
+    const maxSpeed = (sprint ? d.sprintSpeed : d.maxSpeed) * (1 + finsLv * 0.12) * Math.max(0.5, this.gear.speedMul) * (this.aiming ? 0.55 : 1);
     this.dvx += ix * d.accel * (sprint ? 1.4 : 1) * dt;
     this.dvy += iy * d.accel * (sprint ? 1.4 : 1) * dt;
     const drag = Math.exp(-d.drag * dt * (il > 0.1 ? 0.6 : 1));
@@ -656,7 +811,7 @@ export class DiveScene extends Phaser.Scene {
       if (nx * nx + ny * ny < 1 && c.hitT <= 0) {
         c.hitT = 2.5;
         this.session.coralHits++;
-        this.addGreen(CONFIG.green.coralHit, 'San hô cần hàng chục năm để phục hồi');
+        this.addGreen(CONFIG.green.coralHit, t('controls.dive.coral'));
         Sound.coral();
         bus.emit('coral');
         this.dvx *= -0.4;
@@ -718,11 +873,14 @@ export class DiveScene extends Phaser.Scene {
       this.doScan();
     }
     // ---- máy ảnh ----
+    this.updateLock(dt);
     this.photoCooldown -= dt;
     const wasAiming = this.aiming;
-    this.aiming = Input.aim;
+    this.aiming = Input.aim || !!this.lock;
     if (this.aiming) this.aimFocus = Math.min(1, this.aimFocus + dt * 2.2 * (speedNow < 60 ? 1 : 0.4));
     else this.aimFocus = 0;
+    if (this.aiming) this.updateFrameFit(wasAiming ? dt : 1);
+    else this.frameW = 0;
     if (Input.shoot && (wasAiming || this.aiming) && this.photoCooldown <= 0) this.takePhoto();
     Input.shoot = false;
     // ---- oxy ----
@@ -747,8 +905,19 @@ export class DiveScene extends Phaser.Scene {
     }
   }
 
+  /** Bỏ "ngắm nhanh" khi sinh vật không còn nhìn thấy/nhận diện được, ra khỏi màn hình hoặc quá lâu không chụp. */
+  private updateLock(dt: number) {
+    const c = this.lock;
+    if (!c) return;
+    this.lockT += dt;
+    const v = this.cameras.main.worldView;
+    const off = c.x < v.x - 40 || c.x > v.right + 40 || c.y < v.y - 40 || c.y > v.bottom + 40;
+    if (!c.identifiable || !c.view.visible || off || this.lockT > 12) this.lock = null;
+  }
+
   /** Tâm khung ngắm (toạ độ thế giới). */
   aimPoint(): Phaser.Math.Vector2 {
+    if (this.lock) return new Phaser.Math.Vector2(this.lock.x, this.lock.y);
     const cam = this.cameras.main;
     const recentMouse = !Input.usingTouch && performance.now() - Input.pointerMovedAt < 2500;
     if (recentMouse) {
@@ -759,13 +928,59 @@ export class DiveScene extends Phaser.Scene {
     return new Phaser.Math.Vector2(this.dx + f * 250, this.dy - 10);
   }
 
+  /** Giới hạn chiều rộng khung (đơn vị thế giới): [ống kính, vừa màn hình]; mặc định = khung 300×210 CSS px cũ. */
+  private frameLimits() {
+    const ppu = this.pxPerUnit();
+    const minW = Save.level('macro') > 0 ? MACRO_MIN_W : LENS_MIN_W;
+    const maxW = Math.max(minW, Math.min(View.cssW - 16, (View.cssH - 120) * FRAME_ASPECT) / ppu);
+    const defW = Phaser.Math.Clamp(CONFIG.photo.frameW / ppu, minW, maxW);
+    return { minW, maxW, defW };
+  }
+
+  /**
+   * Khung ngắm tự "lấy khung" theo sinh vật gần tâm nhất (như máy ảnh thật zoom vào chủ thể):
+   * khung co lại vừa sinh vật nên ảnh chụp to rõ; sinh vật lệch tâm thì khung phải rộng ra.
+   * Với loài bơi đàn, chủ thể là cả đàn trong vùng ngắm.
+   */
+  private updateFrameFit(dt: number) {
+    const { minW, maxW, defW } = this.frameLimits();
+    const p = this.aimPoint();
+    const search = frameAt(p.x, p.y, defW);
+    let subject: Rect | null = null;
+    if (this.lock) subject = this.subjectRect(this.lock, search);
+    else {
+      let bestD = Infinity;
+      for (const c of this.creatures) {
+        if (!c.view.visible || !c.identifiable) continue;
+        const b = c.rect;
+        if (!isInFrame(b, search)) continue;
+        const d = Math.hypot(c.x - p.x, c.y - p.y);
+        if (d < bestD) {
+          bestD = d;
+          subject = this.subjectRect(c, search);
+        }
+      }
+    }
+    const target = subject ? fitFrameWidth(subject, p.x, p.y, { minW, maxW }) : defW;
+    this.frameW = this.frameW > 0 ? this.frameW + (target - this.frameW) * Math.min(1, dt * 7) : target;
+  }
+
+  /** Khung bao của chủ thể: một con, hoặc cả đàn cùng loài nằm trong vùng `area`. */
+  private subjectRect(c: Creature, area: Rect): Rect {
+    if (c.sp.behavior !== 'school') return c.rect;
+    const members = this.creatures.filter((o) => o.sp.id === c.sp.id && o.view.visible && o.identifiable && (o === c || isInFrame(o.rect, area))).map((o) => o.rect);
+    return unionRect(members) ?? c.rect;
+  }
+
   /** Khung ngắm theo px CSS (cho DOM) và theo thế giới. */
   frameRects() {
     const cam = this.cameras.main;
     const p = this.aimPoint();
     const dpr = View.dpr;
-    const fw = CONFIG.photo.frameW;
-    const fh = CONFIG.photo.frameH;
+    const ppu = this.pxPerUnit();
+    const worldW = this.frameW > 0 ? this.frameW : this.frameLimits().defW;
+    const fw = worldW * ppu;
+    const fh = fw / FRAME_ASPECT;
     // toạ độ màn hình (CSS px) của tâm
     const sx = ((p.x - cam.worldView.x) * cam.zoom) / dpr;
     const sy = ((p.y - cam.worldView.y) * cam.zoom) / dpr;
@@ -777,61 +992,70 @@ export class DiveScene extends Phaser.Scene {
     return { screen, world };
   }
 
-  private grade(frame: Phaser.Geom.Rectangle): { c: Creature | null; q: number; reason?: string } {
-    let best: Creature | null = null;
-    let bestQ = 0;
-    let reason = 'Không có sinh vật nào trong khung';
-    const macro = Save.level('macro') > 0;
-    const fArea = frame.width * frame.height;
+  /**
+   * Chấm khung ảnh theo luật sao mới (core/photoScore.scorePhoto): chọn chủ thể cho nhiều sao nhất
+   * (bằng sao thì chọn con gần tâm, to rõ hơn).
+   */
+  private grade(frameP: Phaser.Geom.Rectangle): Grade {
+    const frame = toRect(frameP);
+    let best: Grade = { c: null, stars: 0, q: 0, input: null, reason: t('controls.photo.none') };
     const speed = Math.hypot(this.dvx, this.dvy);
     for (const c of this.creatures) {
       if (!c.view.visible || !c.identifiable) continue;
-      const b = c.bounds;
-      const inter = Phaser.Geom.Rectangle.Intersection(frame, b);
-      const bArea = b.width * b.height;
-      const frac = (inter.width * inter.height) / bArea;
-      const covers = (inter.width * inter.height) / fArea;
-      if (frac < 0.4 && covers < 0.5) continue;
-      const fr = Math.min(1, frac / 0.92);
-      const dc = Math.hypot(b.centerX - frame.centerX, b.centerY - frame.centerY);
-      const center = 1 - Math.min(1, dc / (0.5 * Math.hypot(frame.width, frame.height)));
-      const fill = bArea / fArea;
-      const small = c.sp.sizeCm < 25;
-      const lo = small ? (macro ? 0.05 : 0.14) : 0.12;
-      let fillS = fill < lo ? fill / lo : fill > 1.6 ? 0.75 : 1;
-      if (small && !macro) fillS *= 0.85;
-      const motion = Math.abs(c.vy) / (Math.abs(c.vx) + Math.abs(c.vy) + 1);
-      const side = (c.view.flipping ? 0.35 : 1) * (1 - motion * 0.5);
-      let occl = 1;
-      for (const o of this.creatures) {
-        if (o === c || !o.view.visible || o.sp.id === c.sp.id) continue;
-        if (o.view.depth < c.view.depth) continue;
-        const ob = Phaser.Geom.Rectangle.Intersection(b, o.bounds);
-        occl -= ((ob.width * ob.height) / bArea) * 0.8;
-      }
-      occl = Math.max(0, occl);
-      const steady = speed < 45 ? 1 : speed < 140 ? 1 - (speed - 45) / 190 : 0.45;
-      const light = this.params.tier > 1 ? 0.55 + 0.45 * Math.min(1, c.litAmt * 1.6) : 1;
-      const focus = 0.75 + 0.25 * this.aimFocus;
-      const q = (center * 0.27 + fillS * 0.27 + fr * 0.14 + side * 0.1 + occl * 0.1 + steady * 0.12) * light * focus;
-      if (q > bestQ) {
-        bestQ = q;
-        best = c;
-      }
+      if (intersectArea(c.rect, frame) <= 0) continue;
+      const subject = this.subjectRect(c, frame);
+      const special = specialFor(c.sp.behavior);
+      const base = photoInput(subject, frame, special, false);
+      if (!base.captured) continue;
+      const same = this.creatures.filter((o) => o.sp.id === c.sp.id && o.view.visible && o.identifiable && isInFrame(o.rect, frame)).length;
+      const on = specialActive(special, {
+        alarm: c.alarm,
+        fleeing: c.fleeT > 0,
+        sameSpeciesInFrame: same,
+        x: c.x,
+        y: c.y,
+        vx: c.vx,
+        vy: c.vy,
+        flipping: c.view.flipping,
+        diverX: this.dx,
+        diverY: this.dy,
+        diverSpeed: speed,
+        approachMode: c.approachMode,
+        fill: base.fill,
+        hidden: c.hidden,
+        litAmt: c.litAmt,
+      });
+      const input: PhotoScoreInput = { ...base, specialActive: !!special && on };
+      const stars = scorePhoto(input);
+      const q = (1 - input.centerOffset) * 0.45 + Math.min(1, input.fill / 0.3) * 0.3 + input.visibleFrac * 0.25;
+      if (stars > best.stars || (stars === best.stars && q > best.q)) best = { c, stars, q, input, special };
     }
-    if (!best && this.creatures.some((c) => c.sp.behavior === 'camouflage' && c.revealT <= 0 && frame.contains(c.x, c.y))) reason = 'Có gì đó lạ lẫn trong đá… thử dùng máy quét (E)';
-    return { c: best, q: bestQ, reason };
+    if (!best.c && this.creatures.some((c) => c.sp.behavior === 'camouflage' && c.revealT <= 0 && frameP.contains(c.x, c.y))) best.reason = t(preferTouchHints() ? 'controls.photo.camoTouch' : 'controls.photo.camoKeys');
+    return best;
+  }
+
+  /** Gợi ý hiện dưới khung ngắm cho kết quả chấm hiện tại. */
+  private hintFor(g: Grade): string {
+    if (!g.c || !g.input) return '';
+    if (g.stars >= 3) return t('controls.hint.ready');
+    if (g.stars === 2) return g.special ? t(`controls.hint.${g.special}`) : '';
+    const i = g.input;
+    if (i.fill < MIN_FILL && Save.level('macro') === 0) return t('controls.hint.small');
+    if (i.visibleFrac < MIN_VISIBLE) return t('controls.hint.partial');
+    if (i.centerOffset > CENTER_ZONE) return t('controls.hint.center');
+    return '';
   }
 
   private takePhoto() {
     this.photoCooldown = CONFIG.photo.cooldown;
     const { screen, world } = this.frameRects();
     const g = this.grade(world);
+    this.lock = null; // chụp xong thì thôi "ngắm nhanh": chạm lần nữa để chọn lại
     Sound.shutter();
     bus.emit('flash');
     const dpr = View.dpr;
     const cap = (cb: (url: string) => void) => {
-      this.game.renderer.snapshotArea(Math.round(screen.x * dpr), Math.round(screen.y * dpr), Math.round(screen.w * dpr), Math.round(screen.h * dpr), (img) => {
+      this.game.renderer.snapshotArea(Math.round(screen.x * dpr), Math.round(screen.y * dpr), Math.max(1, Math.round(screen.w * dpr)), Math.max(1, Math.round(screen.h * dpr)), (img) => {
         try {
           const cv = document.createElement('canvas');
           cv.width = 300;
@@ -845,16 +1069,19 @@ export class DiveScene extends Phaser.Scene {
       });
     };
     cap((photo) => {
-      const res: PhotoResult = { speciesId: null, stars: 0, points: 0, isNew: false, photo, quality: g.q, reason: g.reason };
-      if (g.c) {
+      const res: PhotoResult = { speciesId: null, stars: 0, points: 0, isNew: false, photo, quality: 0, reason: g.reason };
+      if (g.c && g.stars > 0) {
         const sp = g.c.sp;
-        const stars = g.q >= CONFIG.photo.star3 ? 3 : g.q >= CONFIG.photo.star2 ? 2 : 1;
+        const stars = g.stars;
         const known = Save.discovered(sp.id) || this.session.newSpecies.includes(sp.id);
+        // Điểm Nghiên cứu giữ công thức cũ: điểm theo độ hiếm × hệ số theo số sao
         const base = RARITY_INFO[sp.rarity].points * CONFIG.photo.starMul[stars];
         const points = Math.round(known ? base * CONFIG.photo.repeatFactor : base);
         res.speciesId = sp.id;
         res.stars = stars;
         res.points = points;
+        res.quality = stars + Math.min(0.99, g.q);
+        res.reason = undefined;
         res.isNew = !Save.discovered(sp.id);
         this.session.research += points;
         if (res.isNew) this.session.newSpecies.push(sp.id);
@@ -862,10 +1089,12 @@ export class DiveScene extends Phaser.Scene {
           d.research += points;
           d.researchTotal += points;
           d.stats.photos++;
+          if (stars >= 3) d.stats.threeStarPhotos++;
           const rec = d.species[sp.id];
           if (!rec) d.species[sp.id] = { count: 1, bestStars: stars, photo, firstSeen: Date.now() };
           else {
             rec.count++;
+            // sao cũ không bao giờ bị hạ; ảnh chỉ thay khi bằng hoặc nhiều sao hơn
             if (stars >= rec.bestStars) {
               rec.bestStars = stars;
               rec.photo = photo;
@@ -886,7 +1115,7 @@ export class DiveScene extends Phaser.Scene {
 
   private doScan() {
     if (!Save.level('scanner')) {
-      bus.emit('toast', { text: 'Cần nâng cấp “Máy quét sinh học” để dùng Quét (E).', kind: 'info' });
+      bus.emit('toast', { text: t(preferTouchHints() ? 'controls.dive.scanLockedTouch' : 'controls.dive.scanLockedKeys'), kind: 'info' });
       return;
     }
     if (this.scanCooldown > 0) return;
@@ -909,7 +1138,7 @@ export class DiveScene extends Phaser.Scene {
         found++;
       }
     }
-    bus.emit('toast', { text: found ? `Máy quét phát hiện ${found} sinh vật ẩn mình!` : 'Không phát hiện sinh vật ẩn mình gần đây.', kind: found ? 'good' : 'info' });
+    bus.emit('toast', { text: found ? t('controls.dive.scanFound', { n: found }) : t('controls.dive.scanNone'), kind: found ? 'good' : 'info' });
     checkAchievements();
   }
 
@@ -936,19 +1165,20 @@ export class DiveScene extends Phaser.Scene {
   }
 
   private updateTrash(dt: number, time: number) {
-    for (const t of this.trash) {
-      if (t.taken) continue;
-      t.x += t.vx * dt;
-      const bob = Math.sin(time * 0.001 + t.phase) * 6;
-      t.img.setPosition(t.x, t.y + bob);
-      t.img.rotation = Math.sin(time * 0.0007 + t.phase) * 0.25;
-      if (this.diver && !this.ended && Math.hypot(t.x - this.dx, t.y + bob - this.dy) < 60) {
-        t.taken = true;
+    for (const tr of this.trash) {
+      if (tr.taken) continue;
+      tr.x += tr.vx * dt;
+      const bob = Math.sin(time * 0.001 + tr.phase) * 6;
+      tr.img.setPosition(tr.x, tr.y + bob);
+      tr.img.rotation = Math.sin(time * 0.0007 + tr.phase) * 0.25;
+      if (this.diver && !this.ended && Math.hypot(tr.x - this.dx, tr.y + bob - this.dy) < 60) {
+        tr.taken = true;
         this.session.trash++;
         Save.update((d) => d.stats.trashTotal++);
-        this.addGreen(CONFIG.green.trash, `Đã nhặt ${t.img.getData('name')}`);
+        this.addGreen(CONFIG.green.trash, t('controls.dive.trash', { name: String(tr.img.getData('name')) }));
         Sound.pickup();
-        this.tweens.add({ targets: t.img, scale: 0, alpha: 0, y: t.y - 40, duration: 380, onComplete: () => t.img.destroy() });
+        bus.emit('trash:pick');
+        this.tweens.add({ targets: tr.img, scale: 0, alpha: 0, y: tr.y - 40, duration: 380, onComplete: () => tr.img.destroy() });
         checkAchievements();
       }
     }
@@ -957,8 +1187,11 @@ export class DiveScene extends Phaser.Scene {
   private addGreen(v: number, text: string) {
     if (this.params.mode !== 'dive') return;
     this.session.green += v;
-    Save.update((d) => (d.green = Math.max(0, d.green + v)));
-    bus.emit('toast', { text: `${v > 0 ? '+' : ''}${v} Điểm Xanh · ${text}`, kind: v > 0 ? 'good' : 'bad' });
+    Save.update((d) => {
+      d.green = Math.max(0, d.green + v);
+      if (v > 0) d.greenTotal += v;
+    });
+    bus.emit('toast', { text: t('controls.dive.green', { v: `${v > 0 ? '+' : ''}${v}`, text }), kind: v > 0 ? 'good' : 'bad' });
   }
 
   private updateMotes(dt: number, cam: Phaser.Cameras.Scene2D.Camera) {
@@ -966,8 +1199,8 @@ export class DiveScene extends Phaser.Scene {
     for (const m of this.motes) {
       m.x += m.vx * dt;
       m.y += m.vy * dt;
-      const wx = v.x + (((m.x - v.x * (m.par - 1)) % (v.width + 100)) + (v.width + 100)) % (v.width + 100) - 50;
-      const wy = v.y + (((m.y - v.y * (m.par - 1)) % (v.height + 100)) + (v.height + 100)) % (v.height + 100) - 50;
+      const wx = v.x + ((((m.x - v.x * (m.par - 1)) % (v.width + 100)) + (v.width + 100)) % (v.width + 100)) - 50;
+      const wy = v.y + ((((m.y - v.y * (m.par - 1)) % (v.height + 100)) + (v.height + 100)) % (v.height + 100)) - 50;
       m.img.setPosition(wx, wy);
     }
   }
@@ -983,6 +1216,9 @@ export class DiveScene extends Phaser.Scene {
     const absorb = t === 1 ? Math.min(0.35, depth / 90) : t === 2 ? Math.min(0.92, 0.35 + (depth - 30) / 140) : 0.95;
     p.absorb = absorb;
     p.dark = t === 1 ? 0 : t === 2 ? Math.min(0.3, (depth - 30) / 420) : 0.86;
+    // ban đêm (theo giờ máy): nước Tầng 1–2 tối hơn một chút, nắng lấp lánh yếu đi
+    const nightDim = this.night && this.params.mode === 'dive' && t < 3;
+    if (nightDim) p.dark = Math.max(p.dark, t === 1 ? 0.22 : 0.32);
     p.emissive = t === 3 ? 1 : 0;
     p.water = this.world.waterRGB();
     p.fog = t === 1 ? 0.06 : t === 2 ? 0.18 : 0.12;
@@ -999,7 +1235,7 @@ export class DiveScene extends Phaser.Scene {
     p.lampAng = this.lampAng;
     p.lampRange = this.lampRange() * zoom;
     p.lampCone = this.lampCone();
-    p.caustic = Save.data.settings.quality === 'high' ? (t === 1 ? Math.max(0.05, 0.42 - depth / 70) : t === 2 ? 0.05 : 0) : 0;
+    p.caustic = Save.data.settings.quality === 'high' ? (t === 1 ? Math.max(0.05, 0.42 - depth / 70) : t === 2 ? 0.05 : 0) * (nightDim ? 0.35 : 1) : 0;
     p.scrollX = cam.worldView.x * zoom;
     p.scrollY = cam.worldView.y * zoom;
     p.zoom = zoom;
@@ -1029,10 +1265,12 @@ export class DiveScene extends Phaser.Scene {
       }
     }
     let frame: HudState['frame'];
-    if (this.aiming) {
+    let aim: AimHud | null = null;
+    if (this.aiming && !this.ended) {
       const fr = this.frameRects();
       const g = this.grade(fr.world);
-      frame = { ...fr.screen, focus: this.aimFocus, label: g.c ? (Save.discovered(g.c.sp.id) ? g.c.sp.nameVi : '??? Loài mới!') : '' };
+      frame = { ...fr.screen, focus: this.aimFocus, label: g.c ? (Save.discovered(g.c.sp.id) ? g.c.sp.nameVi : t('controls.hud.newSpecies')) : '' };
+      aim = { subject: !!g.c, stars: g.stars, hint: this.hintFor(g), locked: !!this.lock, tapAgain: !!this.lock };
     }
     const ground: number[] = [];
     for (let i = 0; i < 64; i++) ground.push(this.world.groundY((i / 63) * this.world.W));
@@ -1057,25 +1295,29 @@ export class DiveScene extends Phaser.Scene {
         W: this.world.W,
         H: this.world.H,
         ground,
-        dots: this.trash.filter((t) => !t.taken).map((t) => ({ x: t.x, y: t.y, c: '#7CFFB2' })),
+        dots: this.trash.filter((tr) => !tr.taken).map((tr) => ({ x: tr.x, y: tr.y, c: '#7CFFB2' })),
       },
     };
     bus.emit('hud', hud);
+    bus.emit('aim:hud', aim);
   }
 
-  private endDive(reason: 'surface' | 'oxygen') {
+  private endDive(reason: 'surface' | 'oxygen' | 'timeout') {
     if (this.ended) return;
     this.ended = true;
     Input.aim = false;
+    this.lock = null;
     const p = this.params;
+    const night = this.night;
     Save.update((d) => {
       d.stats.dives++;
+      if (night) d.stats.nightDives++;
       d.stats.divesByRegion[p.region] = (d.stats.divesByRegion[p.region] ?? 0) + 1;
       d.stats.noCoralStreak = this.session.coralHits === 0 ? d.stats.noCoralStreak + 1 : 0;
       if (p.tier > d.stats.deepestTier) d.stats.deepestTier = p.tier;
     });
     checkAchievements();
-    const summary: DiveSummary = { region: p.region, tier: p.tier, ...this.session, reason, seconds: Math.round(this.elapsed) };
+    const summary: DiveSummary = { region: p.region, tier: p.tier, ...this.session, reason, seconds: Math.round(this.elapsed), startedAt: this.startedAt, night };
     // hiệu ứng nổi lên
     this.bubbles.explode(30, this.dx, this.dy);
     this.tweens.add({ targets: this.diver, y: this.dy - 400, alpha: 0, duration: 1400, ease: 'Sine.easeIn' });

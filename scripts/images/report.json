@@ -1,0 +1,2158 @@
+{
+  "generatedAt": "2026-11-26T17:46:43.383Z",
+  "entries": [
+    {
+      "id": "sa_sung",
+      "nameVi": "Sá sùng",
+      "nameSci": "Sipunculus nudus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sipunculus_nudus.jpeg",
+          "author": "Mandalorian",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Sipunculus nudus.jpeg",
+          "preview": "scripts/images/.cache/sa_sung/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sipunculus_nudus_P5033280.jpg",
+          "author": "Marinko Babić",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Sipunculus nudus P5033280.jpg",
+          "preview": "scripts/images/.cache/sa_sung/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sipunculus_nudus_DSC_0565.jpg",
+          "author": "Marinko Babić",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Sipunculus nudus DSC 0565.jpg",
+          "preview": "scripts/images/.cache/sa_sung/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 3,
+        "wikimedia": 7
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/133619270 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/3253241 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/213685978 – giấy phép không được nhận: cc-by-nc",
+        "Commons · File:Sipunculus nudus Japan.JPG – không phải ảnh sinh vật sống phù hợp (\"Museum\")",
+        "Commons · File:Sipunculid worm jelly.jpg – không phải ảnh sinh vật sống phù hợp (\"dishes\")",
+        "Commons · File:The Biological bulletin (20383421591).jpg – giấy phép không được nhận: No restrictions",
+        "Commons · File:The Biological bulletin (20186905808).jpg – giấy phép không được nhận: No restrictions",
+        "Commons · File:EB1911 Sipunculoidea - Sipunculus nudus (1).jpg – ảnh quá nhỏ (478×1573)"
+      ]
+    },
+    {
+      "id": "sua_ro",
+      "nameVi": "Sứa rô",
+      "nameSci": "Rhopilema esculentum",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/24499191",
+          "author": "(c) Bill Abbott, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 24499191",
+          "preview": "scripts/images/.cache/sua_ro/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rhopilema_esculentum.jpg",
+          "author": "TealAlligator",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Rhopilema esculentum.jpg",
+          "preview": "scripts/images/.cache/sua_ro/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rhopilema_esculentum_at_Monterey_Bay_Aquarium.jpg",
+          "author": "Bill Abbott",
+          "license": "CC BY-SA 2.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "title": "Rhopilema esculentum at Monterey Bay Aquarium.jpg",
+          "preview": "scripts/images/.cache/sua_ro/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 2,
+        "wikimedia": 2
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/25568201 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/7305896 – giấy phép không được nhận: cc-by-nc",
+        "Commons · File:Rhopilema esculenta by OpenCage.jpg – không rõ tác giả",
+        "Commons · File:Dalian jellyfish dishes.jpg – không phải ảnh sinh vật sống phù hợp (\"dishes\")"
+      ]
+    },
+    {
+      "id": "ca_ngua_den",
+      "nameVi": "Cá ngựa đen",
+      "nameSci": "Hippocampus kuda",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hippocampus_kuda,_Kagoshima.jpg",
+          "author": "KimonBerlin",
+          "license": "CC BY-SA 2.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "title": "Hippocampus kuda, Kagoshima.jpg",
+          "preview": "scripts/images/.cache/ca_ngua_den/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hippocampus_kuda,_hembra.jpg",
+          "author": "prilfish",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Hippocampus kuda, hembra.jpg",
+          "preview": "scripts/images/.cache/ca_ngua_den/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hal_-_Hippocampus_kuda_-_6.jpg",
+          "author": "Emőke Dénes",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Hal - Hippocampus kuda - 6.jpg",
+          "preview": "scripts/images/.cache/ca_ngua_den/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 10,
+        "wikimedia": 6
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/49705000 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/88125644 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/452542 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/88855699 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/5853910 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/5867048 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/543694 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/543706 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "sam_bien",
+      "nameVi": "Sam biển",
+      "nameSci": "Tachypleus tridentatus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/63302779",
+          "author": "(c) 呂一起(Lyu yi-chi), some rights reserved (CC BY), uploaded by 呂一起(Lyu yi-chi)",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 63302779",
+          "preview": "scripts/images/.cache/sam_bien/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Limules.jpg",
+          "author": "Didier Descouens",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Limules.jpg",
+          "preview": "scripts/images/.cache/sam_bien/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Limule(dD).jpg",
+          "author": "Didier Descouens",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Limule(dD).jpg",
+          "preview": "scripts/images/.cache/sam_bien/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 11,
+        "wikimedia": 14
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/119098937 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/127775349 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/5685196 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/55678828 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/18814406 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/237126508 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/51837482 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/26602686 – giấy phép không được nhận: all rights reserved"
+      ]
+    },
+    {
+      "id": "bao_ngu_chin_lo",
+      "nameVi": "Bào ngư chín lỗ",
+      "nameSci": "Haliotis diversicolor",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haliotis_diversicolor_01.jpg",
+          "author": "H. Zell",
+          "license": "CC BY-SA 3.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Haliotis diversicolor 01.jpg",
+          "preview": "scripts/images/.cache/bao_ngu_chin_lo/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haliotis_diversicolor_squamata_01.JPG",
+          "author": "H. Zell",
+          "license": "CC BY-SA 3.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Haliotis diversicolor squamata 01.JPG",
+          "preview": "scripts/images/.cache/bao_ngu_chin_lo/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haliotis_diversicolor_002.jpg",
+          "author": "Jan Delsing",
+          "license": "Public Domain",
+          "licenseCode": "pd",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "title": "Haliotis diversicolor 002.jpg",
+          "preview": "scripts/images/.cache/bao_ngu_chin_lo/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 4,
+        "wikimedia": 4
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/169666346 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/40122593 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/40122602 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/39414510 – giấy phép không được nhận: cc-by-nc-sa",
+        "Commons · File:Korean cuisine-Jeju Island-Obunjagi ttukbaegi-01.jpg – không phải ảnh sinh vật sống phù hợp (\"cuisine\")",
+        "Commons · File:Korean abalone stew-Obunjagi ttukbaegi-01.jpg – không phải ảnh sinh vật sống phù hợp (\"dishes\")",
+        "Commons · File:Haliotis diversicolor aquatilis IMG 5353 Beijing Museum of Natural History - NHM of Guangxi - Gulf of Tonkin collection.jpg – không phải ảnh sinh vật sống phù hợp (\"Museum\")",
+        "Commons · File:Haliotis diversicolor aquatilis IMG 5353 Beijing Museum of Natural History - NHM of Guangxi - Gulf of Tonkin collection - Copy.jpg – không phải ảnh sinh vật sống phù hợp (\"Museum\")"
+      ]
+    },
+    {
+      "id": "ca_heo_trang",
+      "nameVi": "Cá heo trắng Trung Hoa",
+      "nameSci": "Sousa chinensis",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wajah_Sousa_chinensis.jpg",
+          "author": "Bpprakoso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Wajah Sousa chinensis.jpg",
+          "preview": "scripts/images/.cache/ca_heo_trang/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sousa_chinensis_Singapure.jpg",
+          "author": "Gordon Wrigley",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Sousa chinensis Singapure.jpg",
+          "preview": "scripts/images/.cache/ca_heo_trang/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sousa_chinensis_(4)_by_Zureks.jpg",
+          "author": "Zureks",
+          "license": "CC0 1.0",
+          "licenseCode": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "title": "Sousa chinensis (4) by Zureks.jpg",
+          "preview": "scripts/images/.cache/ca_heo_trang/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 11,
+        "wikimedia": 12
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/75164828 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/108405913 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/24406370 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/24406307 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/7188846 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/57886651 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/33119005 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/6340370 – giấy phép không được nhận: all rights reserved"
+      ]
+    },
+    {
+      "id": "muc_ong",
+      "nameVi": "Mực ống",
+      "nameSci": "Uroteuthis chinensis",
+      "status": "none",
+      "candidates": [],
+      "rejectedCount": {
+        "inaturalist": 2,
+        "wikimedia": 3
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/250024233 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/3695377 – giấy phép không được nhận: cc-by-nc",
+        "Commons · File:Korean cuisine-Hanchi mulhoe-Sliced raw mitra squid and vegetables in cold and spicy soup-01.jpg – không phải ảnh sinh vật sống phù hợp (\"cuisine\")",
+        "Commons · File:Specimen of Uroteuthis (Photololigo) chinensis in National Museum of Natural Science in Taiwan.JPG – không phải ảnh sinh vật sống phù hợp (\"Specimen\")",
+        "Commons · File:Hanchi-sukhoe.jpg – không phải ảnh sinh vật sống phù hợp (\"dishes\")"
+      ],
+      "reason": "Không có ảnh nào đạt điều kiện (giấy phép CC0/PD/CC BY/CC BY-SA, đúng tên loài, ảnh chụp thật). iNaturalist loại 2, Commons loại 3."
+    },
+    {
+      "id": "ca_duoi_bong",
+      "nameVi": "Cá đuối bồng",
+      "nameSci": "Hemitrygon akajei",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/88657150",
+          "author": "(c) Coughdrop12, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 88657150",
+          "preview": "scripts/images/.cache/ca_duoi_bong/cand-1.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/89641301",
+          "author": "(c) Ishikawa Ken, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 89641301",
+          "preview": "scripts/images/.cache/ca_duoi_bong/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hemitrygon_akajei_Albino.jpg",
+          "author": "Coughdrop12",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Hemitrygon akajei Albino.jpg",
+          "preview": "scripts/images/.cache/ca_duoi_bong/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 9,
+        "wikimedia": 17
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/387811786 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/22497952 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/4412296 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/22660923 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/27485590 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/74833229 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/65590540 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/89641302 – giấy phép không được nhận: cc-by-nc-sa"
+      ]
+    },
+    {
+      "id": "ca_song_cham_nau",
+      "nameVi": "Cá song chấm nâu",
+      "nameSci": "Epinephelus coioides",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/34186056",
+          "author": "(c) Ewout Knoester, some rights reserved (CC BY-SA), uploaded by Ewout Knoester",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 34186056",
+          "preview": "scripts/images/.cache/ca_song_cham_nau/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epinephelus_coioides_Uotto.jpg",
+          "author": "タウナギ",
+          "license": "CC0 1.0",
+          "licenseCode": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "title": "Epinephelus coioides Uotto.jpg",
+          "preview": "scripts/images/.cache/ca_song_cham_nau/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epinephelus_coioides_129018144.jpg",
+          "author": "Bruce Deagle",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Epinephelus coioides 129018144.jpg",
+          "preview": "scripts/images/.cache/ca_song_cham_nau/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 11,
+        "wikimedia": 12
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/187446351 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/5840750 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/41960323 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/26274385 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/37403228 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/5399910 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/33533088 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/74268586 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "ca_khoang_co",
+      "nameVi": "Cá khoang cổ (cá hề)",
+      "nameSci": "Amphiprion ocellaris",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_by_Nick_Hobgood.jpg",
+          "author": "Nick Hobgood",
+          "license": "CC BY-SA 3.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Amphiprion ocellaris (Clown anemonefish) by Nick Hobgood.jpg",
+          "preview": "scripts/images/.cache/ca_khoang_co/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bali_Marine_Life.jpg",
+          "author": "Kaysan1212",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Bali Marine Life.jpg",
+          "preview": "scripts/images/.cache/ca_khoang_co/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ocellaris_clownfish_(Amphiprion_ocellaris)_and_Threespot_dascyllus_(Dascyllus_trimaculatus)_(48272091521).jpg",
+          "author": "Rickard Zerpe",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Ocellaris clownfish (Amphiprion ocellaris) and Threespot dascyllus (Dascyllus trimaculatus) (48272091521).jpg",
+          "preview": "scripts/images/.cache/ca_khoang_co/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 3,
+        "wikimedia": 8
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/106318566 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/70548606 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/66706727 – giấy phép không được nhận: cc-by-nc",
+        "Commons · File:Clownfish.jpg – không rõ tác giả",
+        "Commons · File:Amphiprion percula 3d.jpg – ảnh quá nhỏ (600×377)",
+        "Commons · File:Amoce u0.png – không phải ảnh chụp JPEG (image/png)",
+        "Commons · File:OcellarisClownfish.PNG – không phải ảnh chụp JPEG (image/png)",
+        "Commons · File:Amphiprion ocellaris (Cuvier, 1830).jpg – ảnh quá nhỏ (325×480)"
+      ]
+    },
+    {
+      "id": "sao_bien_gai",
+      "nameVi": "Sao biển gai",
+      "nameSci": "Acanthaster planci",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acanthaster_planci_-_Sirinat.jpg",
+          "author": "The Cosmonaut",
+          "license": "CC BY-SA 2.5",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "title": "Acanthaster planci - Sirinat.jpg",
+          "preview": "scripts/images/.cache/sao_bien_gai/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acanthaster_planci_1694.jpg",
+          "author": "Amada44",
+          "license": "CC BY-SA 3.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Acanthaster planci 1694.jpg",
+          "preview": "scripts/images/.cache/sao_bien_gai/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acanthaster_planci_(26226798354).jpg",
+          "author": "Ryan McMinds",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Acanthaster planci (26226798354).jpg",
+          "preview": "scripts/images/.cache/sao_bien_gai/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 5,
+        "wikimedia": 4
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/11943164 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/60635728 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/11943121 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/6064297 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/179479811 – giấy phép không được nhận: cc-by-nc",
+        "Commons · File:Acanthaster planci - National Museum of Nature and Science, Tokyo - DSC07039.JPG – không phải ảnh sinh vật sống phù hợp (\"Museum\")",
+        "Commons · File:9961National Museum of Natural History Manila 03.jpg – không phải ảnh sinh vật sống phù hợp (\"Museum\")",
+        "Commons · File:Acanthaster planci 122645230.png – không phải ảnh chụp JPEG (image/png)"
+      ]
+    },
+    {
+      "id": "ca_mao_tien",
+      "nameVi": "Cá mao tiên",
+      "nameSci": "Pterois volitans",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/70521568",
+          "author": "(c) Jens Petersen, some rights reserved (CC BY)",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 70521568",
+          "preview": "scripts/images/.cache/ca_mao_tien/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pez_le%C3%B3n_colorado_(Pterois_volitans),_Anilao,_Filipinas,_2023-08-21,_DD_139.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Pez león colorado (Pterois volitans), Anilao, Filipinas, 2023-08-21, DD 139.jpg",
+          "preview": "scripts/images/.cache/ca_mao_tien/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pez_le%C3%B3n_colorado_(Pterois_volitans),_Anilao,_Filipinas,_2023-08-21,_DD_140.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Pez león colorado (Pterois volitans), Anilao, Filipinas, 2023-08-21, DD 140.jpg",
+          "preview": "scripts/images/.cache/ca_mao_tien/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 10,
+        "wikimedia": 7
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/4675175 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/70678299 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/13375992 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/36571403 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/53637204 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/32889005 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/11976016 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/70678300 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "ca_mat_quy",
+      "nameVi": "Cá mặt quỷ",
+      "nameSci": "Synanceia verrucosa",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/127651323",
+          "author": "(c) Ewout Knoester, some rights reserved (CC BY-SA), uploaded by Ewout Knoester",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 127651323",
+          "preview": "scripts/images/.cache/ca_mat_quy/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pez_piedra_de_arrecife_(Synanceia_verrucosa),_Mauricio,_2025-09-24,_DD_01.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Pez piedra de arrecife (Synanceia verrucosa), Mauricio, 2025-09-24, DD 01.jpg",
+          "preview": "scripts/images/.cache/ca_mat_quy/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pez_piedra_de_arrecife_(Synanceia_verrucosa),_Mauricio,_2025-09-23,_DD_36.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Pez piedra de arrecife (Synanceia verrucosa), Mauricio, 2025-09-23, DD 36.jpg",
+          "preview": "scripts/images/.cache/ca_mat_quy/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 10,
+        "wikimedia": 18
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/78498234 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/19312997 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/240296548 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/241208930 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/163749005 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/76659416 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/2848402 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/2848359 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "oc_coi_dia_ly",
+      "nameVi": "Ốc cối địa lý",
+      "nameSci": "Conus geographus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/258290671",
+          "author": "(c) James St. John, some rights reserved (CC BY)",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 258290671",
+          "preview": "scripts/images/.cache/oc_coi_dia_ly/cand-1.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/116455008",
+          "author": "(c) Walliang C., some rights reserved (CC BY)",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 116455008",
+          "preview": "scripts/images/.cache/oc_coi_dia_ly/cand-2.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/2851851",
+          "author": "(c) Almed2, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 2851851",
+          "preview": "scripts/images/.cache/oc_coi_dia_ly/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 7,
+        "wikimedia": 0
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/478025983 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/20401517 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/258290662 – iNaturalist \"pd\" (no known copyright restrictions) – trạng thái bản quyền không rõ ràng",
+        "iNat · https://www.inaturalist.org/photos/173578798 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/2851848 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/72923892 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/2851847 – giấy phép không được nhận: cc-by-nc-sa"
+      ]
+    },
+    {
+      "id": "trai_tai_tuong",
+      "nameVi": "Trai tai tượng vảy",
+      "nameSci": "Tridacna squamosa",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/53950126",
+          "author": "(c) Dan Schofield, some rights reserved (CC BY), uploaded by Dan Schofield",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 53950126",
+          "preview": "scripts/images/.cache/trai_tai_tuong/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tridacna_estriada_(Tridacna_squamosa),_Ambalihabe,_Madagascar,_2025-09-16,_DD_75.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Tridacna estriada (Tridacna squamosa), Ambalihabe, Madagascar, 2025-09-16, DD 75.jpg",
+          "preview": "scripts/images/.cache/trai_tai_tuong/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tridacna_estriada_(Tridacna_squamosa),_Nosy_Antanimora,_Madagascar,_2025-09-15,_DD_149.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Tridacna estriada (Tridacna squamosa), Nosy Antanimora, Madagascar, 2025-09-15, DD 149.jpg",
+          "preview": "scripts/images/.cache/trai_tai_tuong/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 7,
+        "wikimedia": 13
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/387696514 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/341250285 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/6449368 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/11905900 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/52204312 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/2282529 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/515555645 – giấy phép không được nhận: all rights reserved",
+        "Commons · File:Haeckel Acephala.jpg – không phải ảnh sinh vật sống phù hợp (\"illustrations\")"
+      ]
+    },
+    {
+      "id": "bach_tuoc_dom_xanh",
+      "nameVi": "Bạch tuộc đốm xanh",
+      "nameSci": "Hapalochlaena sp.",
+      "status": "skipped_not_species",
+      "candidates": [],
+      "rejectedCount": {
+        "inaturalist": 0,
+        "wikimedia": 0
+      },
+      "rejectedSample": [],
+      "reason": "Tên khoa học \"Hapalochlaena sp.\" không ở bậc loài (chi/họ/\"sp.\") → không thể tìm ảnh đúng loài. Cần nhóm xác định loài cụ thể."
+    },
+    {
+      "id": "ca_map_vay_den",
+      "nameVi": "Cá mập vây đen",
+      "nameSci": "Carcharhinus melanopterus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/87114974",
+          "author": "(c) Leon Brocard, some rights reserved (CC BY)",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 87114974",
+          "preview": "scripts/images/.cache/ca_map_vay_den/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blacktip_reef_shark_(Carcharhinus_melanopterus)_Moorea_4.jpg",
+          "author": "Charles J. Sharp",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Blacktip reef shark (Carcharhinus melanopterus) Moorea 4.jpg",
+          "preview": "scripts/images/.cache/ca_map_vay_den/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blacktip_reef_shark_(Carcharhinus_melanopterus)_Moorea_3.jpg",
+          "author": "Charles J. Sharp",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Blacktip reef shark (Carcharhinus melanopterus) Moorea 3.jpg",
+          "preview": "scripts/images/.cache/ca_map_vay_den/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 10,
+        "wikimedia": 4
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/236362778 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/608947383 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/675226740 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/87114970 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/556351316 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/198813138 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/109260961 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/415490222 – giấy phép không được nhận: all rights reserved"
+      ]
+    },
+    {
+      "id": "rua_doi_moi",
+      "nameVi": "Rùa đồi mồi",
+      "nameSci": "Eretmochelys imbricata",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/464186508",
+          "author": "(c) B.navez, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 464186508",
+          "preview": "scripts/images/.cache/rua_doi_moi/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eretmochelys_imbricata_(penyu_sisik).jpg",
+          "author": "Toni chua",
+          "license": "Public Domain",
+          "licenseCode": "pd",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "title": "Eretmochelys imbricata (penyu sisik).jpg",
+          "preview": "scripts/images/.cache/rua_doi_moi/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eretmochelys_imbricata_(penyu_sisik)_(rotated).jpg",
+          "author": "Toni chua",
+          "license": "Public Domain",
+          "licenseCode": "pd",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "title": "Eretmochelys imbricata (penyu sisik) (rotated).jpg",
+          "preview": "scripts/images/.cache/rua_doi_moi/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 11,
+        "wikimedia": 9
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/308087101 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/243369264 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/464186515 – iNaturalist \"pd\" (no known copyright restrictions) – trạng thái bản quyền không rõ ràng",
+        "iNat · https://www.inaturalist.org/photos/9696846 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/608220400 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/176475621 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/99337506 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/578452878 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "muc_nang",
+      "nameVi": "Mực nang vằn",
+      "nameSci": "Sepia pharaonis",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sepia_fara%C3%B3n_(Acanthosepion_pharaonis),_Yeda,_Arabia_Saudita,_2025-05-21,_DD_94.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Sepia faraón (Acanthosepion pharaonis), Yeda, Arabia Saudita, 2025-05-21, DD 94.jpg",
+          "preview": "scripts/images/.cache/muc_nang/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_RMNH.MOL.311412_-_Sepia_pharaonis_Ehrenberg,_1831_-_Sepiidae_-_Mollusc_shell.jpeg",
+          "author": "Ehrenberg, 1831",
+          "license": "CC0 1.0",
+          "licenseCode": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "title": "Naturalis Biodiversity Center - RMNH.MOL.311412 - Sepia pharaonis Ehrenberg, 1831 - Sepiidae - Mollusc shell.jpeg",
+          "preview": "scripts/images/.cache/muc_nang/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_RMNH.MOL.311413_-_Sepia_pharaonis_Ehrenberg,_1831_-_Sepiidae_-_Mollusc_shell.jpeg",
+          "author": "Ehrenberg, 1831",
+          "license": "CC0 1.0",
+          "licenseCode": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "title": "Naturalis Biodiversity Center - RMNH.MOL.311413 - Sepia pharaonis Ehrenberg, 1831 - Sepiidae - Mollusc shell.jpeg",
+          "preview": "scripts/images/.cache/muc_nang/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 1,
+        "wikimedia": 6
+      },
+      "rejectedSample": [
+        "iNat · Sepia pharaonis – không có taxon bậc loài trùng khớp chính xác",
+        "Commons · File:PharoahCuttlefish-HeadOnView-MonteraryAquarium-April2-07.png – không phải ảnh chụp JPEG (image/png)",
+        "Commons · File:PharoahCuttlefish-SideView-MonteraryAquarium-April2-07.png – không phải ảnh chụp JPEG (image/png)",
+        "Commons · File:Naturalis Biodiversity Center - ZMA.MOLL.408920 - cf. Sepia pharaonis Ehrenberg, 1831 - Sepiidae - Mollusc shell.jpeg – không phải ảnh sinh vật sống phù hợp (\"Museum\")",
+        "Commons · File:Naturalis Biodiversity Center - ZMA.MOLL.408921 - Sepia pharaonis Ehrenberg, 1831 - Sepiidae - Mollusc shell.jpeg – không phải ảnh sinh vật sống phù hợp (\"Museum\")",
+        "Commons · File:Pharaoh Cuttlefish, Cebu, PH imported from iNaturalist photo 358680784.png – không phải ảnh chụp JPEG (image/png)",
+        "Commons · File:Pharaoh Cuttlefish, Cebu, PH imported from iNaturalist photo 358680752.png – không phải ảnh chụp JPEG (image/png)"
+      ]
+    },
+    {
+      "id": "ca_vet_dau_gu",
+      "nameVi": "Cá vẹt đầu gù",
+      "nameSci": "Bolbometopon muricatum",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/96717561",
+          "author": "(c) Rickard Zerpe, some rights reserved (CC BY)",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 96717561",
+          "preview": "scripts/images/.cache/ca_vet_dau_gu/cand-1.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/40899956",
+          "author": "(c) desertnaturalist, some rights reserved (CC BY), uploaded by desertnaturalist",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 40899956",
+          "preview": "scripts/images/.cache/ca_vet_dau_gu/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agincourt_Reef,_Great_Barrier_Reef,_Queensland_(483813)_(9440784547).jpg",
+          "author": "Robert Linsdell from St. Andrews, Canada",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Agincourt Reef, Great Barrier Reef, Queensland (483813) (9440784547).jpg",
+          "preview": "scripts/images/.cache/ca_vet_dau_gu/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 10,
+        "wikimedia": 10
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/709279 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/422435458 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/703210 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/3019876 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/8380949 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/5360022 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/1406727 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/456905648 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "duoi_o_dom",
+      "nameVi": "Cá đuối ó đốm",
+      "nameSci": "Aetobatus ocellatus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raies-l%C3%A9opards_(Aetobatus_ocellatus)_(Ifremer_00619-73085_-_29070).jpg",
+          "author": "Jerome Paillet (IFREMER, Laboratoire d'Océanographie Physique et Spatiale, Centre Bretagne - ZI de la Pointe du Diable - CS 10070 - 29280 Plouzané)",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Raies-léopards (Aetobatus ocellatus) (Ifremer 00619-73085 - 29070).jpg",
+          "preview": "scripts/images/.cache/duoi_o_dom/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raies-l%C3%A9opards_(Aetobatus_ocellatus)_(Ifremer_00619-73085_-_29069).jpg",
+          "author": "Jerome Paillet (IFREMER, Laboratoire d'Océanographie Physique et Spatiale, Centre Bretagne - ZI de la Pointe du Diable - CS 10070 - 29280 Plouzané)",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Raies-léopards (Aetobatus ocellatus) (Ifremer 00619-73085 - 29069).jpg",
+          "preview": "scripts/images/.cache/duoi_o_dom/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raies-l%C3%A9opards_(Aetobatus_ocellatus)_(Ifremer_00619-73085_-_29071).jpg",
+          "author": "Jerome Paillet (IFREMER, Laboratoire d'Océanographie Physique et Spatiale, Centre Bretagne - ZI de la Pointe du Diable - CS 10070 - 29280 Plouzané)",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Raies-léopards (Aetobatus ocellatus) (Ifremer 00619-73085 - 29071).jpg",
+          "preview": "scripts/images/.cache/duoi_o_dom/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 8,
+        "wikimedia": 2
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/31735623 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/668839145 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/235608574 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/476254688 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/109252679 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/480295760 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/169904719 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/47100241 – giấy phép không được nhận: cc-by-nc",
+        "Commons · https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus.jpg – loại tay: Nhiều con đuối chết bày ở chợ cá – không phù hợp trẻ em",
+        "Commons · https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus_kar01.jpg – loại tay: Mẫu vật chết chụp cận mặt bụng – không phù hợp trẻ em",
+        "Commons · https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus_kar06.jpg – loại tay: Mẫu vật chết nằm trên bàn đo – không phù hợp trẻ em",
+        "Commons · https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus_kar02.jpg – loại tay: Mẫu vật chết chụp mặt bụng – không thấy đốm trắng để nhận dạng",
+        "Commons · https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus_kar05.jpg – loại tay: Cận đầu mẫu vật chết – không cho thấy toàn thân con vật",
+        "Commons · https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus_kar04.jpg – loại tay: Mẫu vật chết trên bàn đo – đã có ảnh con vật sống dưới nước (Ifremer), ưu tiên ảnh sống"
+      ]
+    },
+    {
+      "id": "sao_bien_goi",
+      "nameVi": "Sao biển gối",
+      "nameSci": "Protoreaster nodosus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horned_Starfish_Macro.JPG",
+          "author": "“Jon Zander ( Digon3 )\"",
+          "license": "CC BY-SA 3.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Horned Starfish Macro.JPG",
+          "preview": "scripts/images/.cache/sao_bien_goi/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Knobbly_sea_star_(Protoreaster_nodosus).jpg",
+          "author": "Ria Tan from singapore",
+          "license": "CC BY-SA 2.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "title": "Knobbly sea star (Protoreaster nodosus).jpg",
+          "preview": "scripts/images/.cache/sao_bien_goi/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chocolate_Chip_Starfish_(Protoreaster_nodosus)_(6055618147).jpg",
+          "author": "Bernard DUPONT from FRANCE",
+          "license": "CC BY-SA 2.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "title": "Chocolate Chip Starfish (Protoreaster nodosus) (6055618147).jpg",
+          "preview": "scripts/images/.cache/sao_bien_goi/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 10,
+        "wikimedia": 17
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/59226 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/12678328 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/59225 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/442270 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/2270694 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/5823191 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/109296202 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/129259014 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "hai_sam_den",
+      "nameVi": "Hải sâm đen",
+      "nameSci": "Holothuria atra",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pepino_de_mar_(Holothuria_atra),_Anilao,_Filipinas,_2023-08-23,_DD_155.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Pepino de mar (Holothuria atra), Anilao, Filipinas, 2023-08-23, DD 155.jpg",
+          "preview": "scripts/images/.cache/hai_sam_den/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pepino_de_mar_(Holothuria_atra),_islas_Ad_Dimaniyat,_Om%C3%A1n,_2024-08-13,_DD_119.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Pepino de mar (Holothuria atra), islas Ad Dimaniyat, Omán, 2024-08-13, DD 119.jpg",
+          "preview": "scripts/images/.cache/hai_sam_den/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Holothuria_atra_in_Pulau_Perhentian,_Malaysia.jpg",
+          "author": "Tim Parkinson from Sheffield, UK",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Holothuria atra in Pulau Perhentian, Malaysia.jpg",
+          "preview": "scripts/images/.cache/hai_sam_den/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 5,
+        "wikimedia": 7
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/163566549 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/243588778 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/222921676 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/30471200 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/458338503 – giấy phép không được nhận: cc-by-nc",
+        "Commons · File:Holothuria atra 001.png – không phải ảnh chụp JPEG (image/png)",
+        "Commons · File:The Great Barrier Reef of Australia (PLATE XXXIV) (7044665859).jpg – thể loại cho thấy hình vẽ/tranh/ảnh AI",
+        "Commons · File:Holothuria atra.webm – không phải ảnh chụp JPEG (video/webm)"
+      ]
+    },
+    {
+      "id": "ca_dia",
+      "nameVi": "Cá dìa",
+      "nameSci": "Siganus guttatus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siganus_guttatus,_Akwarium_Gdy%C5%84skie.jpg",
+          "author": "Aneta Pawska",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Siganus guttatus, Akwarium Gdyńskie.jpg",
+          "preview": "scripts/images/.cache/ca_dia/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gold_-_saddle_Rabbitfish_-_Siganus_guttatus.jpg",
+          "author": "Bernd",
+          "license": "CC BY-SA 2.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "title": "Gold - saddle Rabbitfish - Siganus guttatus.jpg",
+          "preview": "scripts/images/.cache/ca_dia/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siganus_guttatus_Golden_Rabbitfish.jpg",
+          "author": "Elias Levy",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Siganus guttatus Golden Rabbitfish.jpg",
+          "preview": "scripts/images/.cache/ca_dia/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 5,
+        "wikimedia": 5
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/34715173 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/19667893 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/2382646 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/19724022 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/19667913 – giấy phép không được nhận: cc-by-nc",
+        "Commons · File:Fishes of India. Atlas. Plate XL.jpg – không phải ảnh sinh vật sống phù hợp (\"Plate\")",
+        "Commons · File:Siganus guttatus (Day).png – không phải ảnh chụp JPEG (image/png)",
+        "Commons · File:Teuthis concatenata Ford 40.jpg – không phải ảnh sinh vật sống phù hợp (\"illustrations\")"
+      ]
+    },
+    {
+      "id": "ran_bien_khoanh",
+      "nameVi": "Rắn biển khoanh",
+      "nameSci": "Hydrophis cyanocinctus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hydrophis_cyanocinctus_from_iNaturalist_photo_50907365.jpg",
+          "author": "evannazareth",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Hydrophis cyanocinctus from iNaturalist photo 50907365.jpg",
+          "preview": "scripts/images/.cache/ran_bien_khoanh/cand-1.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 12,
+        "wikimedia": 8
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/85428907 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/477239945 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/477227476 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/181194805 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/167071183 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/156470630 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/334239648 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/460377674 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "sua_hop",
+      "nameVi": "Sứa hộp",
+      "nameSci": "Chironex sp.",
+      "status": "skipped_not_species",
+      "candidates": [],
+      "rejectedCount": {
+        "inaturalist": 0,
+        "wikimedia": 0
+      },
+      "rejectedSample": [],
+      "reason": "Tên khoa học \"Chironex sp.\" không ở bậc loài (chi/họ/\"sp.\") → không thể tìm ảnh đúng loài. Cần nhóm xác định loài cụ thể."
+    },
+    {
+      "id": "rua_xanh",
+      "nameVi": "Rùa xanh",
+      "nameSci": "Chelonia mydas",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/160686955",
+          "author": "(c) Paul Asman and Jill Lenoble, some rights reserved (CC BY), uploaded by Paul Asman and Jill Lenoble",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 160686955",
+          "preview": "scripts/images/.cache/rua_xanh/cand-1.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/464187430",
+          "author": "(c) Andresvilla92, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 464187430",
+          "preview": "scripts/images/.cache/rua_xanh/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suppenschildkr%C3%B6te_(Chelonia_mydas)_DSCF1115WI.jpg",
+          "author": "Kora27",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Suppenschildkröte (Chelonia mydas) DSCF1115WI.jpg",
+          "preview": "scripts/images/.cache/rua_xanh/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 9,
+        "wikimedia": 9
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/197457958 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/675226735 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/248337518 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/39375107 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/22928436 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/177740428 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/75876185 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/178968985 – giấy phép không được nhận: cc-by-nc-nd"
+      ]
+    },
+    {
+      "id": "ca_heo_irrawaddy",
+      "nameVi": "Cá heo Irrawaddy",
+      "nameSci": "Orcaella brevirostris",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/44308923",
+          "author": "(c) Sevin Dee, some rights reserved (CC BY), uploaded by Sevin Dee",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 44308923",
+          "preview": "scripts/images/.cache/ca_heo_irrawaddy/cand-1.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/99593391",
+          "author": "(c) Long Vu, some rights reserved (CC BY), uploaded by Long Vu",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 99593391",
+          "preview": "scripts/images/.cache/ca_heo_irrawaddy/cand-2.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/14998880",
+          "author": "(c) 2eight, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 14998880",
+          "preview": "scripts/images/.cache/ca_heo_irrawaddy/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 5,
+        "wikimedia": 0
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/106836235 – ảnh quá nhỏ (450×152)",
+        "iNat · https://www.inaturalist.org/photos/345657581 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/93981493 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/20464853 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/129799 – giấy phép không được nhận: cc-by-nc-sa"
+      ]
+    },
+    {
+      "id": "bo_bien",
+      "nameVi": "Bò biển (Dugong)",
+      "nameSci": "Dugong dugon",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/50639803",
+          "author": "(c) Lord Mountbatten, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 50639803",
+          "preview": "scripts/images/.cache/bo_bien/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dugong_dugon._Seekuh._%D0%94%D1%8E%D0%B3%D0%BE%D0%BD%D1%8C..Rotes_Meer.._DSCF9593WI.jpg",
+          "author": "Kora27",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Dugong dugon. Seekuh. Дюгонь..Rotes Meer.. DSCF9593WI.jpg",
+          "preview": "scripts/images/.cache/bo_bien/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dugong_dugon._Seekuh._%D0%94%D1%8E%D0%B3%D0%BE%D0%BD%D1%8C..Rotes_Meer.._DSCF9601WI.jpg",
+          "author": "Kora27",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Dugong dugon. Seekuh. Дюгонь..Rotes Meer.. DSCF9601WI.jpg",
+          "preview": "scripts/images/.cache/bo_bien/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 11,
+        "wikimedia": 21
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/415728148 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/415728141 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/189598291 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/277564751 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/118402932 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/163258305 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/115081372 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/103985068 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "muc_la",
+      "nameVi": "Mực lá",
+      "nameSci": "Sepioteuthis lessoniana",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calamar_de_arrecifes_(Sepioteuthis_lessoniana),_Nosy_Iranja,_Madagascar,_2025-09-17,_DD_92.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Calamar de arrecifes (Sepioteuthis lessoniana), Nosy Iranja, Madagascar, 2025-09-17, DD 92.jpg",
+          "preview": "scripts/images/.cache/muc_la/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calamar_de_arrecifes_(Sepioteuthis_lessoniana),_Nosy_Iranja,_Madagascar,_2025-09-17,_DD_90.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Calamar de arrecifes (Sepioteuthis lessoniana), Nosy Iranja, Madagascar, 2025-09-17, DD 90.jpg",
+          "preview": "scripts/images/.cache/muc_la/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calamar_de_arrecifes_(Sepioteuthis_lessoniana),_Nosy_Iranja,_Madagascar,_2025-09-17,_DD_134.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Calamar de arrecifes (Sepioteuthis lessoniana), Nosy Iranja, Madagascar, 2025-09-17, DD 134.jpg",
+          "preview": "scripts/images/.cache/muc_la/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 12,
+        "wikimedia": 10
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/114424866 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/116945418 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/187973973 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/57586397 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/42779079 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/464273083 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/115066463 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/185028 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "ca_thu_vach",
+      "nameVi": "Cá thu vạch",
+      "nameSci": "Scomberomorus commerson",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Narrow-barred_spanish_mackerel_(Scomberomorus_commerson).jpg",
+          "author": "Rickard Zerpe",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Narrow-barred spanish mackerel (Scomberomorus commerson).jpg",
+          "preview": "scripts/images/.cache/ca_thu_vach/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scomberomorus_commerson_Philippines.jpg",
+          "author": "ppericard",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Scomberomorus commerson Philippines.jpg",
+          "preview": "scripts/images/.cache/ca_thu_vach/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scomberomorus_commerson_-_DSC02703.jpg",
+          "author": "JIBON",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Scomberomorus commerson - DSC02703.jpg",
+          "preview": "scripts/images/.cache/ca_thu_vach/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 10,
+        "wikimedia": 15
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/672640225 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/218054568 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/8171387 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/469526036 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/5608682 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/218055148 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/556696 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/715430 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "ca_buom_chi",
+      "nameVi": "Cá bướm chỉ",
+      "nameSci": "Chaetodon auriga",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/14193990",
+          "author": "(c) zsispeo, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 14193990",
+          "preview": "scripts/images/.cache/ca_buom_chi/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pez_mariposa_auriga_(Chaetodon_auriga),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-30,_DD_03.jpg",
+          "author": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Pez mariposa auriga (Chaetodon auriga), parque nacional Ras Muhammad, Egipto, 2022-03-30, DD 03.jpg",
+          "preview": "scripts/images/.cache/ca_buom_chi/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pacific_double-saddle_butterflyfish_(Chaetodon_ulietensis)_and_other_Chaetodon_Moorea.jpg",
+          "author": "Charles J. Sharp",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Pacific double-saddle butterflyfish (Chaetodon ulietensis) and other Chaetodon Moorea.jpg",
+          "preview": "scripts/images/.cache/ca_buom_chi/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 8,
+        "wikimedia": 6
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/14193992 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/2686674 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/14193993 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/19754237 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/6973141 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/11929507 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/19652484 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/386289722 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "ca_napoleon",
+      "nameVi": "Cá Napoleon",
+      "nameSci": "Cheilinus undulatus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:21-Indonesia-Bali_Tulamben_46_(Female_Napoleon_Wrasse)-APiazza.JPG",
+          "author": "Andrepiazza",
+          "license": "CC BY-SA 3.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "21-Indonesia-Bali Tulamben 46 (Female Napoleon Wrasse)-APiazza.JPG",
+          "preview": "scripts/images/.cache/ca_napoleon/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big_Lips.jpg",
+          "author": "rickpilot_2000",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Big Lips.jpg",
+          "preview": "scripts/images/.cache/ca_napoleon/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011-11-23_11-26_Las_Vegas_281_Mandalay_Bay,_Aquarium.jpg",
+          "author": "Allie_Caulfield",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "2011-11-23 11-26 Las Vegas 281 Mandalay Bay, Aquarium.jpg",
+          "preview": "scripts/images/.cache/ca_napoleon/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 11,
+        "wikimedia": 13
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/107582757 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/254222229 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/40148653 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/59009748 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/101302356 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/260175695 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/379569658 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/164956457 – giấy phép không được nhận: cc-by-nc-nd"
+      ]
+    },
+    {
+      "id": "ca_ngu_vay_vang",
+      "nameVi": "Cá ngừ vây vàng",
+      "nameSci": "Thunnus albacares",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/207078977",
+          "author": "(c) Almcglashan, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 207078977",
+          "preview": "scripts/images/.cache/ca_ngu_vay_vang/cand-1.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/235707654",
+          "author": "(c) Tatsutomo Chin, some rights reserved (CC BY), uploaded by Tatsutomo Chin",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 235707654",
+          "preview": "scripts/images/.cache/ca_ngu_vay_vang/cand-2.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/61729759",
+          "author": "(c) nmoorhatch, some rights reserved (CC BY), uploaded by nmoorhatch",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 61729759",
+          "preview": "scripts/images/.cache/ca_ngu_vay_vang/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 9,
+        "wikimedia": 0
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/516160741 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/59012812 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/164610045 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/33852236 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/4091335 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/77916352 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/23803646 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/59012808 – giấy phép không được nhận: cc-by-nc-nd"
+      ]
+    },
+    {
+      "id": "ca_co",
+      "nameVi": "Cá cờ",
+      "nameSci": "Istiophorus platypterus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Istiophorus_platypterus_in_a_tank.jpg",
+          "author": "出羽雀台",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Istiophorus platypterus in a tank.jpg",
+          "preview": "scripts/images/.cache/ca_co/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Istiophorus_platypterus_313572306.jpg",
+          "author": "Vsevolod",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Istiophorus platypterus 313572306.jpg",
+          "preview": "scripts/images/.cache/ca_co/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Istiophorus_platypterus_in_an_aquarium.jpg",
+          "author": "出羽雀台",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Istiophorus platypterus in an aquarium.jpg",
+          "preview": "scripts/images/.cache/ca_co/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 12,
+        "wikimedia": 9
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/152543 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/537908997 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/258576873 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/268937375 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/192032411 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/9197846 – iNaturalist \"pd\" (no known copyright restrictions) – trạng thái bản quyền không rõ ràng",
+        "iNat · https://www.inaturalist.org/photos/105238873 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/215176328 – giấy phép không được nhận: cc-by-nc",
+        "Commons · https://commons.wikimedia.org/wiki/File:Mahe_Beach_-_author_with_the_sailfish_by_J._Strzelecki.JPG – loại tay: Người cầm cá đã bị câu – không phù hợp thông điệp bảo tồn"
+      ]
+    },
+    {
+      "id": "duoi_manta",
+      "nameVi": "Cá đuối manta",
+      "nameSci": "Mobula birostris",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/84538845",
+          "author": "(c) Stevelaycock21, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 84538845",
+          "preview": "scripts/images/.cache/duoi_manta/cand-1.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/87122115",
+          "author": "(c) Elias Levy, some rights reserved (CC BY)",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 87122115",
+          "preview": "scripts/images/.cache/duoi_manta/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giant_Manta_AdF.jpg",
+          "author": "Arturo de Frias Marques",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Giant Manta AdF.jpg",
+          "preview": "scripts/images/.cache/duoi_manta/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 9,
+        "wikimedia": 13
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/33852153 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/103323686 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/177202542 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/12272695 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/59021145 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/105461853 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/59021177 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/61105151 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "ca_map_dau_bua",
+      "nameVi": "Cá mập đầu búa vây vòm",
+      "nameSci": "Sphyrna lewini",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/86555463",
+          "author": "(c) Kris Mikael Krister, some rights reserved (CC BY)",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 86555463",
+          "preview": "scripts/images/.cache/ca_map_dau_bua/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:-37B_-_Breaking_News!_(8473461961).jpg",
+          "author": "USFWS Headquarters",
+          "license": "Public Domain",
+          "licenseCode": "pd",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "title": "-37B - Breaking News! (8473461961).jpg",
+          "preview": "scripts/images/.cache/ca_map_dau_bua/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reef3303_(27688506694).jpg",
+          "author": "NOAA Photo Library",
+          "license": "Public Domain",
+          "licenseCode": "pd",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "title": "Reef3303 (27688506694).jpg",
+          "preview": "scripts/images/.cache/ca_map_dau_bua/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 6,
+        "wikimedia": 19
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/342963923 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/308747532 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/13485830 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/112960165 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/242803932 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/348113013 – giấy phép không được nhận: cc-by-nc",
+        "Commons · File:Hamerhaai1a.jpg – ảnh quá nhỏ (300×189)",
+        "Commons · File:Hamerhaai1.jpg – ảnh quá nhỏ (493×148)"
+      ]
+    },
+    {
+      "id": "ca_nham_voi",
+      "nameVi": "Cá nhám voi",
+      "nameSci": "Rhincodon typus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/229381770",
+          "author": "(c) Daniel Benák, some rights reserved (CC BY), uploaded by Daniel Benák",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 229381770",
+          "preview": "scripts/images/.cache/ca_nham_voi/cand-1.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/335706911",
+          "author": "(c) Zac Wolf, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 335706911",
+          "preview": "scripts/images/.cache/ca_nham_voi/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leviathan_-_Part_2_(2073740228).jpg",
+          "author": "LASZLO ILYES from Cleveland, Ohio, USA",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Leviathan - Part 2 (2073740228).jpg",
+          "preview": "scripts/images/.cache/ca_nham_voi/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 10,
+        "wikimedia": 7
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/519729370 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/11193947 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/556501466 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/12122747 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/395097791 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/151593991 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/277726170 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/196262970 – giấy phép không được nhận: all rights reserved"
+      ]
+    },
+    {
+      "id": "ca_den_long",
+      "nameVi": "Cá đèn lồng",
+      "nameSci": "Myctophidae",
+      "status": "skipped_not_species",
+      "candidates": [],
+      "rejectedCount": {
+        "inaturalist": 0,
+        "wikimedia": 0
+      },
+      "rejectedSample": [],
+      "reason": "Tên khoa học \"Myctophidae\" không ở bậc loài (chi/họ/\"sp.\") → không thể tìm ảnh đúng loài. Cần nhóm xác định loài cụ thể."
+    },
+    {
+      "id": "ca_riu_bien",
+      "nameVi": "Cá rìu biển",
+      "nameSci": "Sternoptychidae",
+      "status": "skipped_not_species",
+      "candidates": [],
+      "rejectedCount": {
+        "inaturalist": 0,
+        "wikimedia": 0
+      },
+      "rejectedSample": [],
+      "reason": "Tên khoa học \"Sternoptychidae\" không ở bậc loài (chi/họ/\"sp.\") → không thể tìm ảnh đúng loài. Cần nhóm xác định loài cụ thể."
+    },
+    {
+      "id": "ca_can_cau",
+      "nameVi": "Cá cần câu biển sâu",
+      "nameSci": "Melanocetus johnsonii",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/111151451",
+          "author": "(c) Emőke Dénes, some rights reserved (CC BY-SA)",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "iNaturalist photo 111151451",
+          "preview": "scripts/images/.cache/ca_can_cau/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melanocetus_johnsonii1.jpg",
+          "author": "Ryan Somma",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Melanocetus johnsonii1.jpg",
+          "preview": "scripts/images/.cache/ca_can_cau/cand-2.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 6,
+        "wikimedia": 21
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/468285045 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/374037918 – iNaturalist \"pd\" (no known copyright restrictions) – trạng thái bản quyền không rõ ràng",
+        "iNat · https://www.inaturalist.org/photos/171069905 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/54647958 – iNaturalist \"pd\" (no known copyright restrictions) – trạng thái bản quyền không rõ ràng",
+        "iNat · https://www.inaturalist.org/photos/111151450 – giấy phép không được nhận: cc-by-nc-sa",
+        "iNat · https://www.inaturalist.org/photos/111151452 – iNaturalist \"pd\" (no known copyright restrictions) – trạng thái bản quyền không rõ ràng",
+        "Commons · File:Humpback anglerfish.png – không phải ảnh chụp JPEG (image/png)",
+        "Commons · File:Melanocetus johnsonii.jpg – ảnh quá nhỏ (644×342)",
+        "Commons · https://commons.wikimedia.org/wiki/File:Melanocetus_johnsonii_by_NOAA.jpg – loại tay: Cá lẫn trong đống cá đánh bắt có máu – không phù hợp trẻ em"
+      ]
+    },
+    {
+      "id": "bo_bien_khong_lo",
+      "nameVi": "Bọ biển khổng lồ",
+      "nameSci": "Bathynomus jamesi",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bathynomus_jamesi_Enosui.jpg",
+          "author": "Totti",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Bathynomus jamesi Enosui.jpg",
+          "preview": "scripts/images/.cache/bo_bien_khong_lo/cand-1.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 0,
+        "wikimedia": 11
+      },
+      "rejectedSample": [
+        "Commons · File:Bathynomus vaderi and Bathynomus jamesi appendix masculina (Fig. 10).jpg – không phải ảnh sinh vật sống phù hợp (\"Fig\")",
+        "Commons · File:Bathynomus jamesi for sale at a seafood market, Hanoi, Vietnam (Fig. 11).jpg – không phải ảnh sinh vật sống phù hợp (\"market\")",
+        "Commons · File:Bathynomus jamesi pleotelson (Fig. 3).jpg – không phải ảnh sinh vật sống phù hợp (\"Fig\")",
+        "Commons · File:Bathynomus jamesi dorsal views (Fig. 2).jpg – không phải ảnh sinh vật sống phù hợp (\"Fig\")",
+        "Commons · File:Bathynomus jamesi colour in life (Fig. 1).jpg – không phải ảnh sinh vật sống phù hợp (\"Fig\")",
+        "Commons · File:Bathynomus vaderi holotype and Bathynomus jamesi closeups (Fig. 9).jpg – không thuộc thể loại / tiêu đề đúng tên loài",
+        "Commons · File:Bathynomus vaderi holotype illustration (Fig. 8).jpg – không thuộc thể loại / tiêu đề đúng tên loài",
+        "Commons · File:Bathynomus vaderi holotype illustration (Fig. 6).jpg – không thuộc thể loại / tiêu đề đúng tên loài"
+      ]
+    },
+    {
+      "id": "ca_map_sau_mang",
+      "nameVi": "Cá mập sáu mang",
+      "nameSci": "Hexanchus griseus",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hexanchus_griseus.jpg",
+          "author": "Operation Deep Scope 2005 Expedition: NOAA Office of Ocean Exploration; Harbor Branch Oceanographic Institution",
+          "license": "Public Domain",
+          "licenseCode": "pd",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "title": "Hexanchus griseus.jpg",
+          "preview": "scripts/images/.cache/ca_map_sau_mang/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hexanchus_griseus_santa_rosa.jpg",
+          "author": "NOAA Ocean Explorer from USA",
+          "license": "CC BY-SA 2.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "title": "Hexanchus griseus santa rosa.jpg",
+          "preview": "scripts/images/.cache/ca_map_sau_mang/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pacific_2016_Selachii013.jpg",
+          "author": "NOAA",
+          "license": "Public Domain",
+          "licenseCode": "pd",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "title": "Pacific 2016 Selachii013.jpg",
+          "preview": "scripts/images/.cache/ca_map_sau_mang/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 6,
+        "wikimedia": 17
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/559648696 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/136094629 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/152128366 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/94498219 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/41918488 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/165015767 – giấy phép không được nhận: cc-by-nc",
+        "Commons · File:Six-gill shark.jpg – ảnh quá nhỏ (600×450)",
+        "Commons · File:Hexanchus griseus (Bluntnose sixgill shark).gif – không phải ảnh chụp JPEG (image/gif)",
+        "Commons · https://commons.wikimedia.org/wiki/File:Hexanchus_griseus_30421679.jpg – loại tay: Cá mập chết bị trói, có máu, nằm trên sàn chợ – không phù hợp trẻ em",
+        "Commons · https://commons.wikimedia.org/wiki/File:Hexanchus_griseus_piel_macrofotografia_JGuallart.jpg – loại tay: Ảnh hiển vi da cá – không cho thấy con vật",
+        "Commons · https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_31318_Cities_in_Israel.JPG – loại tay: Cá mập chết bày bán ở chợ – không phù hợp trẻ em",
+        "Commons · https://commons.wikimedia.org/wiki/File:Shark_1300283.jpg – loại tay: Cận thịt/da cá mập bị cắt, có máu – không phù hợp trẻ em"
+      ]
+    },
+    {
+      "id": "rua_da",
+      "nameVi": "Rùa da",
+      "nameSci": "Dermochelys coriacea",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/32807091",
+          "author": "(c) Bill Levine, some rights reserved (CC BY), uploaded by Bill Levine",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 32807091",
+          "preview": "scripts/images/.cache/rua_da/cand-1.webp"
+        },
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/23833432",
+          "author": "(c) Pam Kleinsasser, some rights reserved (CC BY), uploaded by Pam Kleinsasser",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 23833432",
+          "preview": "scripts/images/.cache/rua_da/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leatherback_Sea_Turtle_(Dermochelys_coriacea)_(10628948135).jpg",
+          "author": "Bernard DUPONT from FRANCE",
+          "license": "CC BY-SA 2.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "title": "Leatherback Sea Turtle (Dermochelys coriacea) (10628948135).jpg",
+          "preview": "scripts/images/.cache/rua_da/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 9,
+        "wikimedia": 23
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/244918310 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/109118806 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/419945 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/337795652 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/247854737 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/484080499 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/247303195 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/449029171 – giấy phép không được nhận: cc-by-nc"
+      ]
+    },
+    {
+      "id": "oc_anh_vu",
+      "nameVi": "Ốc anh vũ",
+      "nameSci": "Nautilus pompilius",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nautilus_Pompilius.jpg",
+          "author": "Daniel Davis from Southsea, UK",
+          "license": "CC BY 2.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "title": "Nautilus Pompilius.jpg",
+          "preview": "scripts/images/.cache/oc_anh_vu/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nautilus_pompilius_1.jpg",
+          "author": "Emőke Dénes",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Nautilus pompilius 1.jpg",
+          "preview": "scripts/images/.cache/oc_anh_vu/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nautilus_pompilius_-_1.jpg",
+          "author": "Emőke Dénes",
+          "license": "CC BY-SA 4.0",
+          "licenseCode": "cc-by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Nautilus pompilius - 1.jpg",
+          "preview": "scripts/images/.cache/oc_anh_vu/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 5,
+        "wikimedia": 14
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/58051104 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/112270018 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/467149038 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/617951854 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/528405042 – giấy phép không được nhận: cc-by-nc",
+        "Commons · File:Nautilus.jpg – không rõ tác giả",
+        "Commons · File:Nautilus pompilius.jpg – không rõ tác giả",
+        "Commons · File:Juvenile Nautilus pompilius.png – không phải ảnh chụp JPEG (image/png)"
+      ]
+    },
+    {
+      "id": "hai_sam_vu",
+      "nameVi": "Hải sâm vú",
+      "nameSci": "Holothuria whitmaei",
+      "status": "ok",
+      "candidates": [
+        {
+          "source": "inaturalist",
+          "sourceUrl": "https://www.inaturalist.org/photos/440680550",
+          "author": "(c) Robin White, some rights reserved (CC BY), uploaded by Robin White",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "iNaturalist photo 440680550",
+          "preview": "scripts/images/.cache/hai_sam_vu/cand-1.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Holothuria_whitmaei_(19260385).jpg",
+          "author": "Don Loarie",
+          "license": "CC BY 4.0",
+          "licenseCode": "cc-by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Holothuria whitmaei (19260385).jpg",
+          "preview": "scripts/images/.cache/hai_sam_vu/cand-2.webp"
+        },
+        {
+          "source": "wikimedia",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Holothuria_whitmaei_(2714950).JPG",
+          "author": "Jesse Rorabaugh",
+          "license": "CC0 1.0",
+          "licenseCode": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "title": "Holothuria whitmaei (2714950).JPG",
+          "preview": "scripts/images/.cache/hai_sam_vu/cand-3.webp"
+        }
+      ],
+      "rejectedCount": {
+        "inaturalist": 4,
+        "wikimedia": 1
+      },
+      "rejectedSample": [
+        "iNat · https://www.inaturalist.org/photos/304562203 – giấy phép không được nhận: cc-by-nc",
+        "iNat · https://www.inaturalist.org/photos/253845385 – giấy phép không được nhận: all rights reserved",
+        "iNat · https://www.inaturalist.org/photos/59019822 – giấy phép không được nhận: cc-by-nc-nd",
+        "iNat · https://www.inaturalist.org/photos/1921894 – giấy phép không được nhận: cc-by-nc",
+        "Commons · File:The Great Barrier Reef of Australia (PLATE XXXIV) (7044665859).jpg – thể loại cho thấy hình vẽ/tranh/ảnh AI"
+      ]
+    }
+  ]
+}

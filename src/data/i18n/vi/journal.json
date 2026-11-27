@@ -1,0 +1,108 @@
+{
+  "title": "📖 Sổ tay Biển Việt",
+  "close": "Đóng",
+  "seaBtn": "🌏 Biển Đông cần chúng",
+  "progress": "{found}/{total} loài · {pct}%",
+  "starsTotal": "⭐ {got}/{max}",
+  "starsTotalTitle": "Tổng số sao cao nhất của mọi loài (mỗi loài tối đa 3 sao)",
+  "tab": {
+    "all": "Tất cả",
+    "protect": "🛡️ Cần bảo vệ",
+    "missing": "🔍 Chưa tìm thấy",
+    "count": "{name} · {n}/{total}",
+    "missingCount": "{name} · {n}"
+  },
+  "filter": {
+    "tier": "Mọi tầng",
+    "rarity": "Mọi độ hiếm",
+    "danger": "Mọi mức nguy hiểm",
+    "iucn": "Mọi bậc bảo tồn",
+    "none": "Không có loài nào khớp bộ lọc."
+  },
+  "protectBanner": {
+    "title": "Đã ghi nhận {found}/{total} loài cần được bảo vệ",
+    "text": "Gồm các loài IUCN xếp Sẽ nguy cấp (VU), Nguy cấp (EN), Cực kỳ nguy cấp (CR) hoặc có tên trong Sách Đỏ Việt Nam."
+  },
+  "missingBanner": {
+    "title": "Còn {n} loài chưa tìm thấy",
+    "text": "Mỗi thẻ là một manh mối: nơi loài sống và cách tiếp cận. Lặn tới đúng vùng, đúng tầng nước để ghi nhận chúng!",
+    "done": "Bạn đã ghi nhận đủ mọi loài! 🎉"
+  },
+  "unknown": "Loài chưa ghi nhận",
+  "unknownName": "???",
+  "where": "{region} · Tầng {tier}",
+  "clue": {
+    "livesIn": "Sống ở: {eco}",
+    "title": "🔍 Manh mối",
+    "hint": "Lặn tới đúng vùng và tầng nước để tìm loài này. Tên và hình của loài chỉ hiện sau khi bạn chụp được nó.",
+    "region": "Vùng biển",
+    "tier": "Tầng nước"
+  },
+  "stars": "{n}/{max} sao",
+  "starsTitle": "Số sao cao nhất bạn đã đạt với loài này",
+  "quick": {
+    "yourPhoto": "📸 Ảnh đẹp nhất của bạn",
+    "artwork": "🎨 Hình vẽ – bạn chưa có ảnh chụp loài này",
+    "photoAlt": "Ảnh {name} bạn chụp",
+    "artAlt": "Hình vẽ {name}",
+    "fact": "💡 Bạn có biết?",
+    "readMore": "📖 Đọc thêm",
+    "compare": "🔍 So sánh với ảnh thật",
+    "report": "✉️ Báo lỗi nội dung",
+    "reportSubject": "[Lặn Sâu] Báo lỗi nội dung – {name} ({id})",
+    "seen": "Đã chụp {n} lần"
+  },
+  "cons": {
+    "iucn": "IUCN: {name}",
+    "iucnUnknown": "IUCN: Đang cập nhật",
+    "iucnTitle": "Bấm để xem giải thích",
+    "redBook": "Sách Đỏ VN",
+    "redBookProvisional": "Sách Đỏ VN · dự kiến",
+    "redBookProvisionalTitle": "Dữ liệu dự kiến – đang chờ thẩm định với Sách Đỏ Việt Nam (2007)",
+    "redBookUnknown": "Sách Đỏ VN: Đang cập nhật",
+    "redBookNo": "Không có trong Sách Đỏ VN",
+    "redBookWhat": "Sách Đỏ Việt Nam là gì? ",
+    "redBookPending": "Thông tin Sách Đỏ của loài này là dự kiến, nhóm đang tra lại với Sách Đỏ Việt Nam (2007).",
+    "message": "🛡️ Thông điệp bảo tồn",
+    "title": "🛡️ Tình trạng bảo tồn"
+  },
+  "detail": {
+    "close": "Đóng phần đọc thêm",
+    "identify": "🔎 Nhận dạng",
+    "ecoRole": "🌏 Vai trò trong hệ sinh thái Biển Đông",
+    "ecoMore": "🌏 Xem các loài của hệ này",
+    "size": "Kích thước tối đa",
+    "region": "Vùng biển",
+    "tier": "Tầng độ sâu",
+    "tierValue": "{name} ({range})",
+    "description": "Mô tả",
+    "danger": "⚠ Vì sao nguy hiểm?",
+    "sources": "📚 Nguồn",
+    "sourcesShared": "Loài này chưa có nguồn riêng – dưới đây là các nguồn chung của dữ liệu trong game.",
+    "lastVerified": "Ngày kiểm chứng: {date}",
+    "verify": "✎ Một số thông tin của loài này đang được nhóm kiểm chứng thêm.",
+    "meters": "{n} m",
+    "cm": "{n} cm"
+  },
+  "size": {
+    "human": "Người 1,7 m",
+    "times": "dài gấp {n} lần chiều cao người",
+    "hand": "nhỏ cỡ bàn tay",
+    "percent": "bằng {n}% chiều cao người"
+  },
+  "sea": {
+    "title": "🌏 Biển Đông cần chúng",
+    "met": "Đã gặp {found}/{total} loài",
+    "threats": "⚠ Mối đe dọa",
+    "intro": "Bốn hệ sinh thái của Biển Đông nối với nhau thành một mạng sống. Mỗi thẻ cho biết vì sao hệ đó quan trọng, điều gì đang đe dọa nó và những loài bạn đã gặp ở đó.",
+    "legendRed": "Có tên trong Sách Đỏ Việt Nam (dự kiến – đang chờ thẩm định)",
+    "legendUnknown": "Loài chưa gặp (bóng đen)",
+    "quote": "Mỗi loài là một mắt xích. Mất một mắt xích, cả chuỗi sẽ lung lay.",
+    "unknown": "Loài chưa gặp"
+  },
+  "eco": {
+    "chipTitle": "Bấm để xem tóm tắt hệ sinh thái",
+    "summary": "Tóm tắt",
+    "threats": "⚠ Mối đe dọa"
+  }
+}

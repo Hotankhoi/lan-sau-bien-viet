@@ -1,0 +1,317 @@
+/* Trang của luồng E: Nguồn và thẩm định, Các gói, Xuất dữ liệu thử nghiệm, bài kiểm tra trước/sau.
+   Dùng lại class chung trong ui.css (screen dim, glass, btn, pill, prose, stat, quiz…); ở đây chỉ thêm phần riêng. */
+
+.pg-screen .topbar {
+  flex-wrap: wrap;
+}
+.pg-screen .topbar h2 {
+  min-width: 0;
+  font-size: clamp(19px, 5.4vw, 26px);
+  overflow-wrap: anywhere;
+}
+.pg-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+.pg-body p {
+  margin: 0 0 8px;
+}
+.pg-body p:last-child {
+  margin-bottom: 0;
+}
+.pg-body a {
+  color: var(--accent);
+}
+.pg-wide {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 22px 22px;
+}
+.pg-lead {
+  color: #cfe9f2;
+}
+.pg-muted {
+  color: var(--ink-dim);
+}
+.pg-small {
+  font-size: 14px;
+}
+.pg-pending {
+  color: var(--gold);
+}
+.pg-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pg-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pg-badge.warn {
+  background: rgba(255, 199, 95, 0.16);
+  border: 1px solid rgba(255, 199, 95, 0.6);
+  color: var(--gold);
+}
+.pg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pg-chips .pill {
+  white-space: normal;
+}
+.pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.pg-actions .spacer {
+  flex: 1;
+}
+.pg-link {
+  word-break: break-all;
+}
+
+/* ---------- Nguồn và thẩm định ---------- */
+.src-region h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pg-count {
+  font-size: 14px;
+  color: var(--ink);
+}
+.src-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.src-row:first-of-type {
+  border-top: none;
+}
+.src-sci {
+  color: var(--ink-dim);
+}
+.src-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 14px;
+  margin: 6px 0 0;
+}
+.src-facts dt {
+  color: var(--ink-dim);
+}
+.src-facts dd {
+  margin: 0;
+  min-width: 0;
+}
+
+/* ---------- Các gói ---------- */
+.pg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 4px 0 14px;
+  color: var(--ink-dim);
+}
+.pg-ok,
+.pg-plan {
+  font-style: normal;
+  display: inline-block;
+  width: 22px;
+  text-align: center;
+  flex: none;
+}
+.pg-ok {
+  color: #6be28b;
+  font-weight: 800;
+}
+.pg-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+.pg-card {
+  min-width: 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pg-card-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+.pg-card h3 {
+  margin: 4px 0 0;
+  font-size: 22px;
+  color: var(--accent);
+}
+.pg-card-for {
+  font-weight: 700;
+  color: var(--gold);
+}
+.pg-feats {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pg-feats li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  min-width: 0;
+}
+.pg-feats li.planned {
+  color: var(--ink-dim);
+}
+.pg-contact {
+  margin-top: 14px;
+  padding: 16px 20px;
+}
+.pg-free {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* ---------- Xuất dữ liệu thử nghiệm ---------- */
+.pg-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 10px;
+}
+.pg-stats .stat {
+  min-width: 0;
+}
+.pg-stats .stat .v {
+  font-size: clamp(18px, 4.6vw, 26px);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Bài kiểm tra trước/sau ---------- */
+/* Màn che kín: bỏ backdrop-filter (cảnh Phaser vẫn vẽ phía sau → trình duyệt phải làm mờ lại mỗi khung hình,
+   nặng trên máy yếu của trường) – nền đặc giống .seaneeds. */
+.screen.dim.solid.pp-screen {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: radial-gradient(ellipse at 50% 20%, #072d4a, #020c18);
+}
+.pp-screen .quiz.glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--glass-strong);
+}
+/* Màn bài kiểm tra che kín → ẩn canvas Phaser phía sau (không thấy khác gì). Đo trên máy thử khi đang tải nặng:
+   1–38 khung hình/giây khi canvas hiện, 66–123 khi ẩn. Màn đóng → :has() hết khớp → canvas hiện lại. */
+body:has(.pp-screen) #game {
+  visibility: hidden;
+}
+.pp-screen .quiz {
+  overflow-x: hidden;
+}
+.pp-tag {
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+.pp-title {
+  margin: 6px 0 10px;
+}
+.quiz-opt.sel {
+  border-color: var(--accent);
+  background: rgba(79, 227, 211, 0.18);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.quiz-opt.sel .ql {
+  background: var(--accent);
+  color: #03263a;
+}
+.pp-exit-wrap .box-warn {
+  position: absolute;
+  right: 16px;
+  left: 16px;
+  z-index: 2;
+  background: var(--glass-strong);
+}
+.pp-screen .quiz {
+  position: relative;
+}
+.pp-exit {
+  min-height: 40px;
+  padding: 6px 14px;
+}
+.pp-confirm p {
+  margin: 0;
+}
+.pp-confirm .pg-actions {
+  margin-top: 10px;
+  justify-content: flex-end;
+}
+.pp-center {
+  text-align: center;
+}
+.pp-center-row {
+  justify-content: center;
+}
+.pp-thanks {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .pg-screen .topbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .pg-screen .prose,
+  .pg-wide {
+    padding: 0 12px 16px;
+  }
+  .pg-screen .prose section {
+    padding: 14px 14px;
+  }
+  .pp-screen .quiz {
+    padding: 16px;
+    width: 96vw;
+  }
+  .pp-screen .quiz-art {
+    height: 150px;
+  }
+  .pp-screen .quiz-art img {
+    max-height: 130px;
+  }
+  .pp-screen .quiz-q {
+    font-size: 19px;
+  }
+  .pp-screen .quiz-score span {
+    font-size: 72px;
+  }
+  .src-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .src-facts dd {
+    margin-bottom: 4px;
+  }
+}

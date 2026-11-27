@@ -2,10 +2,11 @@
 import { SPECIES, ECOSYSTEMS, ECOSYSTEM_ICON, REDBOOK_COLOR, type EcosystemId, type Species } from '../data/types';
 import { Save } from '../systems/Save';
 import { Sound } from '../systems/Audio';
+import { t } from '../core/i18n';
 import { h, thumbSvgUrl, thumbUrl } from './dom';
 import { BOOK_ICON } from './Hud';
 
-export const CHAIN_QUOTE = 'Mỗi loài là một mắt xích. Mất một mắt xích, cả chuỗi sẽ lung lay.';
+export const CHAIN_QUOTE = t('journal.sea.quote');
 
 export class SeaNeeds {
   el: HTMLElement;
@@ -21,32 +22,25 @@ export class SeaNeeds {
       return h(
         'section',
         { class: `eco-card glass eco-${e.id}`, id: `eco-${e.id}` },
+        h('div', { class: 'ec-head' }, h('span', { class: 'eco-ico' }, ECOSYSTEM_ICON[e.id]), h('h3', {}, e.name), h('span', { class: 'pill' }, t('journal.sea.met', { found, total: list.length }))),
+        h('p', { class: 'ec-sum' }, e.summary),
+        h('div', { class: 'eco-threat' }, h('h4', {}, t('journal.sea.threats')), h('p', {}, e.threats)),
         h(
           'div',
-          { class: 'ec-head' },
-          h('span', { class: 'eco-ico' }, ECOSYSTEM_ICON[e.id]),
-          h('h3', {}, e.name),
-          h('span', { class: 'pill' }, `Đã gặp ${found}/${list.length} loài`),
+          { class: 'ec-grid' },
+          list.map((s) => this.tile(s)),
         ),
-        h('p', { class: 'ec-sum' }, e.summary),
-        h('div', { class: 'eco-threat' }, h('h4', {}, '⚠ Mối đe dọa'), h('p', {}, e.threats)),
-        h('div', { class: 'ec-grid' }, list.map((s) => this.tile(s))),
       );
     });
     this.el = h(
       'div',
       { class: 'screen dim solid seaneeds' },
-      h('div', { class: 'topbar' }, h('button', { class: 'btn icon', title: 'Đóng', onclick: () => this.close() }, '✕'), h('h2', {}, '🌏 Biển Đông cần chúng')),
+      h('div', { class: 'topbar' }, h('button', { class: 'btn icon', title: t('common.close'), 'aria-label': t('common.close'), onclick: () => this.close() }, '✕'), h('h2', {}, t('journal.sea.title'))),
       h(
         'div',
         { class: 'sn-body scroll' },
-        h('p', { class: 'sn-intro' }, 'Bốn hệ sinh thái của Biển Đông nối với nhau thành một mạng sống. Mỗi thẻ cho biết vì sao hệ đó quan trọng, điều gì đang đe dọa nó và những loài bạn đã gặp ở đó.'),
-        h(
-          'div',
-          { class: 'sn-legend' },
-          h('span', {}, h('i', { class: 'lg-red' }), 'Có tên trong Sách Đỏ Việt Nam'),
-          h('span', {}, h('i', { class: 'lg-unk' }), 'Loài chưa gặp (bóng đen)'),
-        ),
+        h('p', { class: 'sn-intro' }, t('journal.sea.intro')),
+        h('div', { class: 'sn-legend' }, h('span', {}, h('i', { class: 'lg-red' }), t('journal.sea.legendRed')), h('span', {}, h('i', { class: 'lg-unk' }), t('journal.sea.legendUnknown'))),
         h('div', { class: 'sn-cards' }, cards),
         h('blockquote', { class: 'sn-quote' }, CHAIN_QUOTE),
       ),
@@ -64,20 +58,21 @@ export class SeaNeeds {
       Sound.ui();
       if (known) this.onOpenSpecies(sp);
     };
+    const label = known ? sp.nameVi : t('journal.sea.unknown');
     return h(
       'div',
       {
         class: `ec-tile${known ? '' : ' unknown'}${sp.redBookVN ? ' redbook' : ''}`,
         role: known ? 'button' : 'img',
         tabindex: known ? 0 : -1,
-        title: known ? sp.nameVi : 'Loài chưa gặp',
-        'aria-label': known ? sp.nameVi : 'Loài chưa gặp',
+        title: label,
+        'aria-label': label,
         onclick: open,
         onkeydown: (e: Event) => (e as KeyboardEvent).key === 'Enter' && open(),
       },
       sp.redBookVN ? h('span', { class: 'rb-mark', style: `color:${REDBOOK_COLOR}`, html: BOOK_ICON }) : null,
       h('div', { class: 'et-img' }, img),
-      h('div', { class: 'et-name' }, known ? sp.nameVi : '???'),
+      h('div', { class: 'et-name' }, known ? sp.nameVi : t('journal.unknownName')),
     );
   }
 

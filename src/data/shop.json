@@ -1,0 +1,22 @@
+{
+  "items": [
+    { "id": "o2_reserve", "icon": "🫧", "nameKey": "progress.item.o2_reserve.name", "descKey": "progress.item.o2_reserve.desc", "costs": [60, 140, 260], "effect": { "kind": "oxygen_bonus", "seconds": 15 }, "category": "gear" },
+    { "id": "fins_training", "icon": "🦶", "nameKey": "progress.item.fins_training.name", "descKey": "progress.item.fins_training.desc", "costs": [80, 180], "effect": { "kind": "speed_bonus", "mul": 1.05 }, "category": "gear" },
+    { "id": "lamp_battery", "icon": "🔋", "nameKey": "progress.item.lamp_battery.name", "descKey": "progress.item.lamp_battery.desc", "costs": [90, 200], "effect": { "kind": "lamp_bonus", "rangeMul": 1.1 }, "category": "gear" },
+    { "id": "reef_branch", "icon": "🪸", "nameKey": "progress.item.reef_branch.name", "descKey": "progress.item.reef_branch.desc", "costs": [50], "effect": { "kind": "reef_piece", "piece": "branch" }, "category": "reef" },
+    { "id": "reef_seagrass", "icon": "🌿", "nameKey": "progress.item.reef_seagrass.name", "descKey": "progress.item.reef_seagrass.desc", "costs": [60], "effect": { "kind": "reef_piece", "piece": "seagrass" }, "category": "reef" },
+    { "id": "reef_anemone", "icon": "🌸", "nameKey": "progress.item.reef_anemone.name", "descKey": "progress.item.reef_anemone.desc", "costs": [80], "effect": { "kind": "reef_piece", "piece": "anemone" }, "category": "reef" },
+    { "id": "reef_brain", "icon": "🧠", "nameKey": "progress.item.reef_brain.name", "descKey": "progress.item.reef_brain.desc", "costs": [100], "effect": { "kind": "reef_piece", "piece": "brain" }, "category": "reef" },
+    { "id": "reef_fan", "icon": "🪭", "nameKey": "progress.item.reef_fan.name", "descKey": "progress.item.reef_fan.desc", "costs": [120], "effect": { "kind": "reef_piece", "piece": "fan" }, "category": "reef" },
+    { "id": "reef_sponge", "icon": "🧽", "nameKey": "progress.item.reef_sponge.name", "descKey": "progress.item.reef_sponge.desc", "costs": [140], "effect": { "kind": "reef_piece", "piece": "sponge" }, "category": "reef" },
+    { "id": "reef_table", "icon": "🍄", "nameKey": "progress.item.reef_table.name", "descKey": "progress.item.reef_table.desc", "costs": [180], "effect": { "kind": "reef_piece", "piece": "table" }, "category": "reef" }
+  ],
+  "reefStages": [
+    { "minGreenTotal": 0, "nameKey": "progress.reef.stages.s0" },
+    { "minGreenTotal": 50, "nameKey": "progress.reef.stages.s1" },
+    { "minGreenTotal": 150, "nameKey": "progress.reef.stages.s2" },
+    { "minGreenTotal": 300, "nameKey": "progress.reef.stages.s3" },
+    { "minGreenTotal": 600, "nameKey": "progress.reef.stages.s4" },
+    { "minGreenTotal": 1000, "nameKey": "progress.reef.stages.s5" }
+  ]
+}

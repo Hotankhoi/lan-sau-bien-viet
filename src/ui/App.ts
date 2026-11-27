@@ -6,7 +6,7 @@ import { Save } from '../systems/Save';
 import { Sound } from '../systems/Audio';
 import { ACHIEVEMENTS, checkAchievements } from '../systems/Achievement';
 import { regionFound, regionLock, tierLock, totalFound } from '../systems/Progress';
-import { bus, type DiveSummary } from '../game/bus';
+import { bus, toLite, type DiveSummary } from '../game/bus';
 import { Flow } from '../game/flow';
 import { Input } from '../game/input';
 import { h, clear, stars, fmt } from './dom';
@@ -15,8 +15,26 @@ import { Journal } from './Journal';
 import { installControls, resetControls } from './controls';
 import { vnMapSvg, SPOTS, MAP_W, MAP_H } from './vnmap';
 import { classroomSetup, classroomQuiz } from './Classroom';
+import type { UiCtx } from './ctx';
+import { t } from '../core/i18n';
+import { parseAppMode } from '../core/lesson';
+import { LocalLog } from '../systems/LocalLog';
+import * as Progress from './progress';
+import * as Lesson from './lesson';
+import * as Pages from './pages';
+import { maybeOnboarding, installRotateHint } from './onboarding';
+import { openImageCredits } from './compare';
 
-type Screen = 'title' | 'map' | 'dive' | 'summary' | 'upgrades' | 'achievements' | 'credits' | 'settings' | 'classroom' | 'quiz';
+/** ?research=1: hiện nút "Xuất dữ liệu thử nghiệm" (mục 5.8) */
+const RESEARCH = (() => {
+  try {
+    return new URLSearchParams(window.location.search).get('research') === '1';
+  } catch {
+    return false;
+  }
+})();
+
+type Screen = 'title' | 'map' | 'dive' | 'summary' | 'upgrades' | 'achievements' | 'credits' | 'settings' | 'classroom' | 'quiz' | (string & {});
 
 const TIPS = [
   'Nước hấp thụ ánh sáng đỏ trước tiên – xuống sâu, mọi thứ ngả xanh lam.',
@@ -37,6 +55,9 @@ export class App {
   private selRegion: RegionId = 'mien_trung';
   /** đang ở Chế độ lớp học: sau lượt lặn sẽ làm bài trắc nghiệm */
   private classMode = false;
+  /** đã xử lý chế độ chạy từ URL (?mode=…) chưa */
+  private bootDone = false;
+  private _ctx: UiCtx | null = null;
 
   constructor(root: HTMLElement) {
     this.root = root;
@@ -47,8 +68,49 @@ export class App {
     bus.on('achievement', (a: { icon: string; name: string }) => {
       if (this.screen !== 'dive') toast(this.root, `${a.icon} Thành tựu mới: ${a.name}`, 'ach');
     });
-    if (!Save.available) setTimeout(() => toast(this.root, 'Trình duyệt đang chặn lưu dữ liệu – game vẫn chơi được nhưng tiến trình sẽ không được lưu.', 'info'), 1500);
+    if (!Save.available) setTimeout(() => toast(this.root, t('common.storageBlocked'), 'info'), 1500);
     checkAchievements();
+    LocalLog.playDay();
+    Progress.onAppStart(this.ctx());
+    Lesson.registerPwa(this.ctx());
+    installRotateHint(this.root);
+  }
+
+  /** Ngữ cảnh cho các mảng giao diện mới (src/ui/ctx.ts) */
+  ctx(): UiCtx {
+    if (this._ctx) return this._ctx;
+    this._ctx = {
+      root: this.root,
+      show: (name, el) => this.set(name, el),
+      topbar: (title, back, ...extra) => this.topbar(title, back, ...extra),
+      title: () => this.title(),
+      map: () => this.map(),
+      dive: (region, tier) => this.dive(region, tier),
+      openJournal: (id) => this.openJournal(id),
+      toast: (text, kind = 'info') => toast(this.root, text, kind),
+      settings: () => this.settings(),
+    };
+    return this._ctx;
+  }
+
+  /** Lần đầu vào màn tiêu đề: xử lý ?mode=lesson|projector|pretest|posttest. true = đã chuyển sang chế độ khác. */
+  private boot(): boolean {
+    if (this.bootDone) return false;
+    this.bootDone = true;
+    const mode = parseAppMode(window.location.search);
+    if (mode.mode === 'lesson') {
+      Lesson.startLesson(this.ctx(), mode);
+      return true;
+    }
+    if (mode.mode === 'projector') {
+      Lesson.startProjector(this.ctx());
+      return true;
+    }
+    if (mode.mode === 'pretest' || mode.mode === 'posttest') {
+      Pages.startPrePost(this.ctx(), mode.mode);
+      return true;
+    }
+    return false;
   }
 
   // ---------- tiện ích ----------
@@ -165,26 +227,40 @@ export class App {
     this.hud?.destroy();
     this.hud = null;
     if (Flow.params?.mode !== 'title') Flow.title(this.selRegion);
+    if (this.boot()) return;
     const n = totalFound();
+    const ctx = this.ctx();
     const el = h(
       'div',
       { class: 'screen' },
       h(
         'div',
         { class: 'title-wrap' },
-        h('div', { class: 'logo' }, h('div', { class: 'kicker' }, 'Game giáo dục'), h('h1', {}, 'LẶN SÂU'), h('div', { class: 'sub' }, 'SỔ TAY BIỂN VIỆT')),
+        h('div', { class: 'logo' }, h('div', { class: 'kicker' }, t('title.kicker')), h('h1', {}, t('title.name')), h('div', { class: 'sub' }, t('title.sub'))),
         h(
           'div',
           { class: 'menu' },
-          h('button', { class: 'btn primary', onclick: () => (Sound.unlock(), Sound.ui(), this.map()) }, '🤿 Lặn ngay'),
-          h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.openJournal()) }, '📖 Sổ tay'),
-          h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.upgrades()) }, '🛠️ Nâng cấp'),
-          h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.achievements()) }, '🏆 Thành tựu'),
-          h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.settings()) }, '⚙️ Cài đặt'),
-          h('button', { class: 'btn gold', style: 'grid-column:1/-1', onclick: () => (Sound.unlock(), Sound.ui(), this.classroom()) }, '🏫 Chế độ lớp học'),
-          h('button', { class: 'btn ghost', style: 'grid-column:1/-1', onclick: () => (Sound.unlock(), this.credits()) }, '📚 Nguồn dữ liệu & Kê khai AI'),
+          h('button', { class: 'btn primary', onclick: () => (Sound.unlock(), Sound.ui(), maybeOnboarding(ctx).then(() => this.map())) }, t('title.menu.dive')),
+          h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.openJournal()) }, t('title.menu.journal')),
+          h('button', { class: 'btn', onclick: () => (Sound.unlock(), Sound.ui(), Progress.openGoals(ctx)) }, t('title.menu.goals')),
+          h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.upgrades()) }, t('title.menu.upgrades')),
+          h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.achievements()) }, t('title.menu.achievements')),
+          h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.settings()) }, t('title.menu.settings')),
+          h('button', { class: 'btn gold', onclick: () => (Sound.unlock(), Sound.ui(), this.classroom()) }, t('title.menu.classroom')),
+          h('button', { class: 'btn gold', onclick: () => (Sound.unlock(), Sound.ui(), Lesson.openLessonBuilder(ctx)) }, t('title.menu.lesson')),
+          h('button', { class: 'btn ghost', onclick: () => (Sound.unlock(), Pages.openSources(ctx)) }, t('title.menu.sources')),
+          h('button', { class: 'btn ghost', onclick: () => (Sound.unlock(), Pages.openPackages(ctx)) }, t('title.menu.packages')),
+          h('button', { class: 'btn ghost', style: 'grid-column:1/-1', onclick: () => (Sound.unlock(), this.credits()) }, t('title.menu.credits')),
+          RESEARCH ? h('button', { class: 'btn ghost', style: 'grid-column:1/-1', onclick: () => Pages.openResearch(ctx) }, t('title.menu.research')) : null,
         ),
-        h('div', { class: 'title-foot' }, h('span', { class: 'pill' }, `📖 ${n}/${SPECIES.length} loài đã ghi nhận`), h('span', { class: 'pill' }, `🔬 ${fmt(Save.data.research)} điểm`), h('span', { class: 'pill' }, `♻️ ${fmt(Save.data.green)} Điểm Xanh`)),
+        Progress.titlePanel(ctx),
+        h(
+          'div',
+          { class: 'title-foot' },
+          h('span', { class: 'pill' }, t('title.foot.species', { n, total: SPECIES.length })),
+          h('span', { class: 'pill' }, t('title.foot.research', { n: fmt(Save.data.research) })),
+          h('span', { class: 'pill' }, t('title.foot.green', { n: fmt(Save.data.green) })),
+        ),
       ),
     );
     this.set('title', el);
@@ -317,6 +393,13 @@ export class App {
     Input.paused = false;
     resetControls();
     Flow.title(s.region as RegionId);
+    const lite = toLite(s);
+    LocalLog.dive(lite);
+    if (Lesson.isLessonActive()) {
+      this.set('lesson-summary', Lesson.lessonSummary(this.ctx(), lite));
+      return;
+    }
+    Progress.onDiveEnd(this.ctx(), lite);
     if (this.classMode) {
       this.set(
         'quiz',
@@ -444,41 +527,46 @@ export class App {
   credits() {
     const c = credits as { teamName: string; school: string; members: string[]; advisor: string };
     const members = c.members.filter((m) => m.trim());
+    const none = t('about.team.none');
     const el = h(
       'div',
       { class: 'screen dim' },
-      this.topbar('📚 Nguồn dữ liệu & Kê khai AI', () => this.title()),
+      this.topbar(t('about.title'), () => this.title()),
       h(
         'div',
         { class: 'prose scroll' },
         h(
           'section',
           { class: 'glass' },
-          h('h3', {}, 'Nguồn dữ liệu sinh vật'),
-          h('ul', {}, h('li', {}, 'IUCN Red List (iucnredlist.org)'), h('li', {}, 'FishBase (fishbase.se)'), h('li', {}, 'World Register of Marine Species – WoRMS (marinespecies.org)'), h('li', {}, 'Sách Đỏ Việt Nam')),
-        ),
-        h('section', { class: 'glass' }, h('h3', {}, 'Hình ảnh'), h('p', { style: 'margin:0' }, 'Toàn bộ hình minh họa sinh vật và môi trường được vẽ bằng mã (SVG/WebGL), không sử dụng ảnh chụp hay hình vẽ của bên thứ ba. Âm thanh được tạo trực tiếp bằng Web Audio. Phông chữ Be Vietnam Pro (Google Fonts, giấy phép SIL Open Font License).')),
-        h(
-          'section',
-          { class: 'glass' },
-          h('h3', {}, 'Kê khai sử dụng AI'),
-          h('p', { style: 'margin:0' }, '“Mã nguồn và hình minh họa của game được xây dựng với sự hỗ trợ của công cụ AI (Claude). Ý tưởng, thiết kế lối chơi, lựa chọn và kiểm chứng dữ liệu khoa học do nhóm học sinh thực hiện.”'),
+          h('h3', {}, t('about.data.h')),
+          h('ul', {}, h('li', {}, t('about.data.iucn')), h('li', {}, t('about.data.fishbase')), h('li', {}, t('about.data.worms')), h('li', {}, t('about.data.redbook'))),
+          h('button', { class: 'btn', onclick: () => (Sound.ui(), Pages.openSources(this.ctx())) }, t('about.data.btn')),
         ),
         h(
           'section',
           { class: 'glass' },
-          h('h3', {}, 'Nhóm thực hiện'),
+          h('h3', {}, t('about.images.h')),
+          h('p', {}, t('about.images.art')),
+          h('p', {}, t('about.images.photos')),
+          h('p', {}, t('about.images.other')),
+          h('button', { class: 'btn', onclick: () => (Sound.ui(), openImageCredits(this.ctx(), () => this.credits())) }, t('about.images.btn')),
+        ),
+        h('section', { class: 'glass' }, h('h3', {}, t('about.ai.h')), h('p', {}, t('about.ai.quote')), h('p', { style: 'margin:0' }, t('about.ai.photos'))),
+        h(
+          'section',
+          { class: 'glass' },
+          h('h3', {}, t('about.team.h')),
           h(
             'div',
             { class: 'facts' },
-            'Tên nhóm',
-            h('b', {}, c.teamName || '(chưa điền)'),
-            'Trường',
-            h('b', {}, c.school || '(chưa điền)'),
-            'Thành viên',
-            h('b', {}, members.length ? members.join(', ') : '(chưa điền)'),
-            'Giáo viên hướng dẫn',
-            h('b', {}, c.advisor || '(chưa điền)'),
+            t('about.team.name'),
+            h('b', {}, c.teamName || none),
+            t('about.team.school'),
+            h('b', {}, c.school || none),
+            t('about.team.members'),
+            h('b', {}, members.length ? members.join(', ') : none),
+            t('about.team.advisor'),
+            h('b', {}, c.advisor || none),
           ),
         ),
       ),
@@ -503,10 +591,19 @@ export class App {
         onclick: () => {
           if (Save.data.settings.quality === q) return;
           Save.update((d) => (d.settings.quality = q));
-          toast(this.root, 'Đã đổi chất lượng đồ họa – đang tải lại cảnh…', 'info');
+          toast(this.root, t('settings.qualityChanged'), 'info');
           setTimeout(() => location.reload(), 600);
         },
       }, label);
+    // Tự mở màn "So sánh: Trong game – Ngoài đời" sau khi ghi nhận loài mới (luồng C) – bật/tắt lại được ở đây
+    const autoBtn = (on: boolean) =>
+      h('button', {
+        class: `tab${(s.compareAutoShow !== false) === on ? ' on' : ''}`,
+        onclick: (e: Event) => {
+          Save.update((d) => (d.settings.compareAutoShow = on));
+          (e.target as HTMLElement).parentElement?.querySelectorAll('.tab').forEach((b, i) => b.classList.toggle('on', (i === 0) === on));
+        },
+      }, on ? t('settings.on') : t('settings.off'));
     let confirmReset = false;
     const resetBtn = h('button', {
       class: 'btn',
@@ -514,35 +611,37 @@ export class App {
       onclick: () => {
         if (!confirmReset) {
           confirmReset = true;
-          resetBtn.textContent = 'Bấm lần nữa để xóa vĩnh viễn';
+          resetBtn.textContent = t('settings.resetConfirm');
           return;
         }
         Save.reset();
-        toast(this.root, 'Đã xóa toàn bộ dữ liệu lưu.', 'info');
+        toast(this.root, t('settings.resetDone'), 'info');
         setTimeout(() => location.reload(), 500);
       },
-    }, '🗑️ Xóa dữ liệu lưu');
+    }, t('settings.resetBtn'));
     const el = h(
       'div',
       { class: 'screen dim' },
-      this.topbar('⚙️ Cài đặt', () => this.title()),
+      this.topbar(t('settings.title'), () => this.title()),
       h(
         'div',
         { class: 'prose scroll' },
         h(
           'section',
           { class: 'glass' },
-          h('div', { class: 'setting-row' }, h('label', {}, '🔊 Âm lượng chung'), range(s.volume, (v) => (Save.update((d) => (d.settings.volume = v)), Sound.setVolume(v, Save.data.settings.music)))),
-          h('div', { class: 'setting-row' }, h('label', {}, '🎵 Âm nền'), range(s.music, (v) => (Save.update((d) => (d.settings.music = v)), Sound.setVolume(Save.data.settings.volume, v)))),
-          h('div', { class: 'setting-row' }, h('label', {}, '🖥️ Chất lượng đồ họa'), qBtn('low', 'Thấp'), qBtn('high', 'Cao')),
-          h('div', { style: 'color:#a9c9d6;padding-top:8px' }, 'Chế độ Thấp tắt các hiệu ứng nặng (caustics, gợn nước, độ phân giải cao) cho máy yếu.'),
+          h('div', { class: 'setting-row' }, h('label', {}, t('settings.volume')), range(s.volume, (v) => (Save.update((d) => (d.settings.volume = v)), Sound.setVolume(v, Save.data.settings.music)))),
+          h('div', { class: 'setting-row' }, h('label', {}, t('settings.music')), range(s.music, (v) => (Save.update((d) => (d.settings.music = v)), Sound.setVolume(Save.data.settings.volume, v)))),
+          h('div', { class: 'setting-row' }, h('label', {}, t('settings.quality')), qBtn('low', t('settings.qualityLow')), qBtn('high', t('settings.qualityHigh'))),
+          h('div', { style: 'color:#a9c9d6;padding-top:8px' }, t('settings.qualityHint')),
+          h('div', { class: 'setting-row' }, h('label', {}, t('settings.compareAuto')), autoBtn(true), autoBtn(false)),
           h(
             'div',
             { class: 'setting-row' },
-            h('label', {}, '🎓 Hướng dẫn ở lượt lặn đầu'),
-            h('button', { class: 'tab', onclick: (e: Event) => (Save.update((d) => ((d.settings.tutorial = true), (d.tutorialDone = false))), ((e.target as HTMLElement).textContent = '✓ Sẽ hiện lại')) }, 'Hiện lại hướng dẫn'),
+            h('label', {}, t('settings.tutorial')),
+            h('button', { class: 'tab', onclick: (e: Event) => (Save.update((d) => ((d.settings.tutorial = true), (d.tutorialDone = false), (d.onboardingDone = false))), ((e.target as HTMLElement).textContent = t('settings.tutorialDone'))) }, t('settings.tutorialBtn')),
           ),
-          h('div', { class: 'setting-row', style: 'border:none' }, h('label', {}, 'Dữ liệu lưu'), resetBtn),
+          h('div', { class: 'setting-row' }, h('label', {}, t('title.settings.backup')), h('button', { class: 'btn', onclick: () => (Sound.ui(), Progress.openBackup(this.ctx())) }, t('title.settings.backupBtn'))),
+          h('div', { class: 'setting-row', style: 'border:none' }, h('label', {}, t('settings.data')), resetBtn),
         ),
       ),
     );

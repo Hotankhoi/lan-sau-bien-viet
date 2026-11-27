@@ -11,16 +11,32 @@
     "art:preview": "tsx tools/art-preview.ts",
     "art:thumbs": "tsx tools/make-thumbs.ts",
     "validate:data": "tsx tools/validate-data.ts",
-    "refs": "tsx tools/fetch-refs.ts"
+    "refs": "tsx tools/fetch-refs.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "format": "prettier --write \"src/core/**/*.ts\" \"scripts/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/core/**/*.ts\" \"scripts/**/*.ts\" \"tests/**/*.ts\"",
+    "check": "npm run typecheck && npm run test && npm run validate:data"
   },
   "dependencies": {
-    "phaser": "^3.90.0"
+    "phaser": "^3.90.0",
+    "qrcode": "^1.5.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
+    "@types/qrcode": "^1.5.6",
+    "happy-dom": "^21.0.4",
+    "jsqr": "^1.4.0",
     "playwright-core": "^1.65.0",
+    "prettier": "^3.10.1",
+    "sharp": "^0.35.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^8.3.6"
+    "vite": "^8.3.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-window": "^7.4.1"
   }
 }

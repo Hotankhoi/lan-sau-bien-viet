@@ -27,7 +27,11 @@ export function fullSave(prev?: SaveData): SaveData {
     scanned: SPECIES.filter((s) => s.behavior === 'camouflage' || s.behavior === 'buried').map((s) => s.id),
     deepestTier: 3,
     photos: SPECIES.length * 3,
+    nightDives: 5,
+    threeStarPhotos: SPECIES.length,
   };
+  d.greenTotal = 9999;
+  d.onboardingDone = true;
   if (prev) d.settings = { ...prev.settings };
   return d;
 }

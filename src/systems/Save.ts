@@ -1,65 +1,24 @@
 /**
- * Lưu tiến trình vào localStorage. Mọi thao tác có try/catch: nếu trình duyệt chặn storage,
- * game vẫn chạy bình thường, chỉ không lưu.
+ * Lưu tiến trình vào localStorage. Mọi thao tác có try/catch: nếu trình duyệt chặn storage
+ * (chế độ ẩn danh, chính sách trường học…), game vẫn chạy bình thường, chỉ không lưu.
+ * Định dạng + chuyển đổi phiên bản: src/core/save.ts (logic thuần, có test).
  */
-import type { RegionId, Tier } from '../data/types';
+import { defaultSave as coreDefault, migrate } from '../core/save';
+import type { SaveData as CoreSaveData, SpeciesRecord as CoreSpeciesRecord } from '../core/types';
 import { TEST_MODE } from './testFlag';
 
-/** Chế độ kiểm thử (?test=1) dùng khóa riêng – tiến trình thật không bị đọc hay ghi đè. */
+export type SaveData = CoreSaveData;
+export type SpeciesRecord = CoreSpeciesRecord;
+
+/**
+ * Giữ nguyên tên khóa cũ để đọc được tiến trình của người chơi hiện tại; dữ liệu bên trong ghi `version`.
+ * Chế độ kiểm thử (?test=1) dùng khóa riêng – tiến trình thật không bị đọc hay ghi đè.
+ */
 export const SAVE_KEY_REAL = 'lan-sau-save-v1';
 const KEY = TEST_MODE ? SAVE_KEY_REAL + '_test' : SAVE_KEY_REAL;
 
-export interface SpeciesRecord {
-  count: number;
-  bestStars: number;
-  photo?: string; // dataURL JPEG nhỏ
-  firstSeen: number;
-}
-
-export interface SaveData {
-  version: 1;
-  research: number;
-  researchTotal: number;
-  green: number;
-  species: Record<string, SpeciesRecord>;
-  upgrades: Record<string, number>;
-  achievements: Record<string, number>;
-  stats: {
-    dives: number;
-    divesByRegion: Partial<Record<RegionId, number>>;
-    trashTotal: number;
-    noCoralStreak: number;
-    touchedDanger: string[];
-    scanned: string[];
-    deepestTier: Tier;
-    photos: number;
-  };
-  settings: { volume: number; music: number; quality: 'high' | 'low'; tutorial: boolean };
-  tutorialDone: boolean;
-}
-
 export function defaultSave(): SaveData {
-  return {
-    version: 1,
-    research: 0,
-    researchTotal: 0,
-    green: 0,
-    species: {},
-    upgrades: {},
-    achievements: {},
-    stats: {
-      dives: 0,
-      divesByRegion: {},
-      trashTotal: 0,
-      noCoralStreak: 0,
-      touchedDanger: [],
-      scanned: [],
-      deepestTier: 1,
-      photos: 0,
-    },
-    settings: { volume: 0.8, music: 0.6, quality: 'high', tutorial: true },
-    tutorialDone: false,
-  };
+  return coreDefault();
 }
 
 let storageOk = true;
@@ -73,22 +32,23 @@ function load(): SaveData {
     const raw = window.localStorage.getItem(KEY);
     if (!raw) return defaultSave();
     hadStored = true;
-    const parsed = JSON.parse(raw);
-    const base = defaultSave();
-    return {
-      ...base,
-      ...parsed,
-      stats: { ...base.stats, ...(parsed.stats ?? {}) },
-      settings: { ...base.settings, ...(parsed.settings ?? {}) },
-      species: parsed.species ?? {},
-      upgrades: parsed.upgrades ?? {},
-      achievements: parsed.achievements ?? {},
-    };
+    return migrate(JSON.parse(raw));
   } catch {
     storageOk = false;
     return defaultSave();
   }
 }
+
+/** Xin trình duyệt giữ dữ liệu lâu dài (không bắt buộc thành công). */
+function requestPersist() {
+  try {
+    const st = (navigator as Navigator & { storage?: StorageManager }).storage;
+    if (st?.persist) st.persist().catch(() => {});
+  } catch {
+    /* bỏ qua */
+  }
+}
+requestPersist();
 
 export const Save = {
   get data(): SaveData {
@@ -101,9 +61,9 @@ export const Save = {
   get hadStored(): boolean {
     return hadStored;
   },
-  /** Thay toàn bộ dữ liệu (chỉ dùng cho chế độ kiểm thử) */
+  /** Thay toàn bộ dữ liệu (chế độ kiểm thử, khôi phục từ mã sao lưu). Dữ liệu được migrate trước khi dùng. */
   replace(d: SaveData): void {
-    data = d;
+    data = migrate(d);
     Save.persist();
   },
   persist(): void {

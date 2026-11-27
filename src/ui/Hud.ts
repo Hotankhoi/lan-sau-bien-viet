@@ -6,8 +6,9 @@ import { Save } from '../systems/Save';
 import { h, artUrl, stars, fmt } from './dom';
 import { touchLayer } from './controls';
 import type { AchievementDef } from '../systems/Achievement';
-
-const REAL_LIFE = 'Ngoài đời thật: tuyệt đối không chạm vào. Nếu bị chích/đốt, lên bờ ngay, báo người lớn và gọi cấp cứu 115.';
+import type { AimHud } from '../scenes/DiveScene';
+import { t } from '../core/i18n';
+import { maybeAutoCompare } from './compare';
 
 export function toast(root: HTMLElement, text: string, kind = 'info') {
   let box = root.querySelector('.toasts') as HTMLElement | null;
@@ -15,10 +16,10 @@ export function toast(root: HTMLElement, text: string, kind = 'info') {
     box = h('div', { class: 'toasts' });
     root.appendChild(box);
   }
-  const t = h('div', { class: `toast ${kind}` }, text);
-  box.appendChild(t);
+  const el = h('div', { class: `toast ${kind}` }, text);
+  box.appendChild(el);
   while (box.children.length > 4) box.firstChild!.remove();
-  setTimeout(() => t.remove(), 3600);
+  setTimeout(() => el.remove(), 3600);
 }
 
 export function rarityBadge(sp: Species) {
@@ -30,14 +31,16 @@ export const BOOK_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5C4 3.7 4.7 3 5.5 3H19v15H6a2 2 0 0 0-2 2z" fill="currentColor"/><path d="M4 20a2 2 0 0 0 2 2h13v-4H6a2 2 0 0 0-2 2z" fill="currentColor" opacity=".55"/><path d="M8 7h8M8 10h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>';
 /** Huy hiệu Sách Đỏ Việt Nam; onClick (nếu có) để hiện giải thích */
 export function redBookBadge(onClick?: () => void) {
-  const attrs = { class: 'badge redbook', style: `color:${REDBOOK_COLOR}`, title: onClick ? 'Bấm để xem Sách Đỏ Việt Nam là gì' : 'Sách Đỏ Việt Nam', onclick: onClick };
+  const name = t('controls.card.redBook');
+  const attrs = { class: 'badge redbook', style: `color:${REDBOOK_COLOR}`, title: onClick ? t('controls.card.redBookInfo') : name, onclick: onClick };
   const b = onClick ? h('button', attrs) : h('span', attrs);
-  b.innerHTML = BOOK_ICON + `<span>Sách Đỏ Việt Nam${onClick ? ' ⓘ' : ''}</span>`;
+  b.innerHTML = BOOK_ICON;
+  b.appendChild(h('span', {}, name + (onClick ? ' ⓘ' : '')));
   return b;
 }
 export function dangerBadge(sp: Species) {
   const d = DANGER_INFO[sp.danger];
-  return h('span', { class: 'badge', style: `color:${d.color}` }, (sp.danger === 'an_toan' ? '✓ ' : '⚠ ') + d.name);
+  return h('span', { class: 'badge', style: `color:${d.color}` }, (sp.danger === 'an_toan' ? t('controls.card.safe') : t('controls.card.warn')) + d.name);
 }
 
 export class Hud {
@@ -52,6 +55,9 @@ export class Hud {
   private newc: HTMLElement;
   private vf: HTMLElement;
   private vfLabel: HTMLElement;
+  private vfName: HTMLElement;
+  private vfStars: HTMLElement;
+  private vfHint: HTMLElement;
   private vfFocus: HTMLElement;
   private markers: HTMLElement;
   private surf: HTMLElement;
@@ -65,35 +71,39 @@ export class Hud {
   private offs: (() => void)[] = [];
   private queue: (() => void)[] = [];
   private modalOpen = false;
+  private lastStars = -1;
 
   constructor(
     private root: HTMLElement,
     private openJournal: (id?: string) => void,
   ) {
     this.o2Bar = h('i');
-    this.o2Txt = h('span', {}, '100%');
-    this.o2 = h('div', { class: 'o2' }, h('span', {}, 'O₂'), h('div', { class: 'o2-bar' }, this.o2Bar), this.o2Txt);
-    this.green = h('span', { class: 'pill', title: 'Điểm Xanh' }, '♻️ 0');
-    this.research = h('span', { class: 'pill', title: 'Điểm Nghiên cứu lượt này' }, '🔬 0');
-    this.newc = h('span', { class: 'pill', title: 'Loài mới trong lượt' }, '🆕 0');
+    this.o2Txt = h('span', { class: 'o2-txt' }, t('controls.hud.pct', { n: 100 }));
+    this.o2 = h('div', { class: 'o2' }, h('span', {}, t('controls.hud.o2')), h('div', { class: 'o2-bar' }, this.o2Bar), this.o2Txt);
+    this.green = h('span', { class: 'pill', title: t('controls.hud.greenTitle') }, t('controls.hud.green', { n: 0 }));
+    this.research = h('span', { class: 'pill', title: t('controls.hud.researchTitle') }, t('controls.hud.research', { n: 0 }));
+    this.newc = h('span', { class: 'pill', title: t('controls.hud.newTitle') }, t('controls.hud.newCount', { n: 0 }));
     this.depthM = h('div', { class: 'm' }, '0');
-    this.atm = h('div', { class: 'atm' }, '1.0 atm');
+    this.atm = h('div', { class: 'atm' }, t('controls.hud.pressure', { n: '1.0' }));
     this.mini = h('canvas', { width: 420, height: 184 });
-    this.vfLabel = h('div', { class: 'vf-label' });
+    this.vfName = h('span', { class: 'vf-name' });
+    this.vfStars = h('span', { class: 'vf-stars' });
+    this.vfLabel = h('div', { class: 'vf-label' }, this.vfName, this.vfStars);
+    this.vfHint = h('div', { class: 'vf-hint' });
     this.vfFocus = h('i');
-    this.vf = h('div', { class: 'viewfinder', style: 'opacity:0' }, this.vfLabel, h('div', { class: 'vf-focus' }, this.vfFocus));
+    this.vf = h('div', { class: 'viewfinder', style: 'opacity:0' }, this.vfLabel, h('div', { class: 'vf-focus' }, this.vfFocus), this.vfHint);
     this.markers = h('div', { class: 'passthru' });
     this.surf = h('div', { class: 'surfacing glass', style: 'display:none' });
     this.flash = h('div', { class: 'flash' });
-    this.lampBtn = h('button', { class: 'tool', title: 'Đèn lặn (F)', onclick: () => (Input.lampToggle = true) }, '🔦', h('span', { class: 'key' }, 'F'));
+    this.lampBtn = h('button', { class: 'tool', title: t('controls.hud.lamp'), 'aria-label': t('controls.hud.lamp'), onclick: () => (Input.lampToggle = true) }, '🔦', h('span', { class: 'key' }, 'F'));
     this.scanCd = h('div', { class: 'cd', style: 'transform:scaleY(0)' });
-    this.scanBtn = h('button', { class: 'tool', title: 'Quét sinh học (E)', onclick: () => (Input.scan = true) }, '📡', this.scanCd, h('span', { class: 'key' }, 'E'));
+    this.scanBtn = h('button', { class: 'tool', title: t('controls.hud.scan'), 'aria-label': t('controls.hud.scan'), onclick: () => (Input.scan = true) }, '📡', this.scanCd, h('span', { class: 'key' }, 'E'));
     const tools = h(
       'div',
       { class: 'hud-tools' },
       this.lampBtn,
       this.scanBtn,
-      h('button', { class: 'tool', title: 'Sổ tay (Tab)', onclick: () => this.openJournal() }, '📖', h('span', { class: 'key' }, 'Tab')),
+      h('button', { class: 'tool', title: t('controls.hud.journal'), 'aria-label': t('controls.hud.journal'), onclick: () => this.openJournal() }, '📖', h('span', { class: 'key' }, 'Tab')),
     );
     this.el = h(
       'div',
@@ -118,16 +128,17 @@ export class Hud {
       this.offs.push(() => bus.off(ev, fn));
     };
     on<HudState>('hud', (s) => this.update(s));
+    on<AimHud | null>('aim:hud', (a) => this.aimHud(a));
     on('flash', () => {
       this.flash.classList.remove('go');
       void this.flash.offsetWidth;
       this.flash.classList.add('go');
     });
     on<PhotoResult>('photo', (r) => this.photo(r));
-    on<{ text: string; kind: string }>('toast', (t) => toast(this.root, t.text, t.kind));
+    on<{ text: string; kind: string }>('toast', (x) => toast(this.root, x.text, x.kind));
     on<{ id: string; loss: number }>('danger', (d) => this.enqueue(() => this.danger(d.id, d.loss)));
-    on<{ step: number; total: number; text: string } | null>('tutorial', (t) => this.tutorial(t));
-    on<AchievementDef>('achievement', (a) => toast(this.root, `${a.icon} Thành tựu mới: ${a.name}`, 'ach'));
+    on<{ step: number; total: number; text: string } | null>('tutorial', (x) => this.tutorial(x));
+    on<AchievementDef>('achievement', (a) => toast(this.root, t('controls.hud.achievement', { icon: a.icon, name: a.name }), 'ach'));
   }
 
   destroy() {
@@ -152,42 +163,62 @@ export class Hud {
   private update(s: HudState) {
     const pct = Math.max(0, s.oxygen) * 100;
     this.o2Bar.style.width = `${pct}%`;
-    this.o2Txt.textContent = `${Math.ceil(pct)}%`;
+    this.o2Txt.textContent = t('controls.hud.pct', { n: Math.ceil(pct) });
     this.o2.classList.toggle('low', s.oxygen < 0.25);
-    this.depthM.innerHTML = `${s.depth.toFixed(0)}<small> m</small>`;
-    this.atm.textContent = `Áp suất ${s.pressure.toFixed(1)} atm`;
-    this.green.textContent = `♻️ ${fmt(s.green)}`;
-    this.research.textContent = `🔬 +${fmt(s.research)}`;
-    this.newc.textContent = `🆕 ${s.newCount} loài mới`;
+    this.depthM.textContent = s.depth.toFixed(0);
+    this.depthM.appendChild(h('small', {}, t('controls.hud.depthUnit')));
+    this.atm.textContent = t('controls.hud.pressure', { n: s.pressure.toFixed(1) });
+    this.green.textContent = t('controls.hud.green', { n: fmt(s.green) });
+    this.research.textContent = t('controls.hud.research', { n: fmt(s.research) });
+    this.newc.textContent = t('controls.hud.newCount', { n: s.newCount });
     this.lampBtn.classList.toggle('on', s.lamp);
     this.scanBtn.classList.toggle('locked', !s.hasScanner);
     this.scanCd.style.transform = `scaleY(${s.hasScanner ? 1 - s.scanReady : 0})`;
     if (s.frame) {
       const f = s.frame;
       this.vf.style.cssText = `opacity:1;left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px`;
-      this.vfLabel.textContent = f.label;
+      this.vfName.textContent = f.label;
       this.vfFocus.style.width = `${f.focus * 100}%`;
-    } else this.vf.style.opacity = '0';
+      this.vf.classList.toggle('small', f.w < 140);
+    } else {
+      this.vf.style.opacity = '0';
+      this.aimHud(null);
+    }
     // markers
     const ms = this.markers;
     while (ms.children.length < s.markers.length) ms.appendChild(h('div', { class: 'marker' }));
     while (ms.children.length > s.markers.length) ms.lastChild!.remove();
     s.markers.forEach((m, i) => {
       const el = ms.children[i] as HTMLElement;
-      el.className = `marker ${m.kind}${m.label && m.label !== 'Cẩn thận' ? ' d' : ''}`;
+      el.className = `marker ${m.kind}${m.label && m.label !== DANGER_INFO.can_than.name ? ' d' : ''}`;
       el.style.left = `${m.x}px`;
       el.style.top = `${m.y}px`;
-      el.textContent = m.kind === 'warn' ? `⚠ ${m.label ?? ''}` : '';
+      el.textContent = m.kind === 'warn' ? t('controls.danger.marker', { label: m.label ?? '' }) : '';
     });
     if (s.surfacing > 0.02) {
       this.surf.style.display = '';
-      this.surf.textContent = `⬆️ Đang nổi lên… ${Math.round(s.surfacing * 100)}%`;
+      this.surf.textContent = t('controls.hud.surfacing', { n: Math.round(s.surfacing * 100) });
     } else this.surf.style.display = 'none';
     this.drawMini(s);
   }
 
+  /** Gợi ý dưới khung ngắm: số sao dự kiến + điều kiện ảnh 3★ (hoặc "chạm lần nữa để chụp"). */
+  private aimHud(a: AimHud | null) {
+    const stars = a && a.subject ? a.stars : -1;
+    if (stars !== this.lastStars) {
+      this.lastStars = stars;
+      this.vfStars.textContent = stars >= 0 ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '';
+      this.vfStars.className = `vf-stars s${Math.max(0, stars)}`;
+    }
+    const hint = a ? [a.hint, a.tapAgain ? t('controls.hud.tapAgain') : ''].filter(Boolean).join(' · ') : '';
+    if (this.vfHint.textContent !== hint) this.vfHint.textContent = hint;
+    this.vf.classList.toggle('ready', !!a && a.stars >= 3);
+    this.vf.classList.toggle('locked', !!a && a.locked);
+  }
+
   private drawMini(s: HudState) {
     const c = this.mini;
+    if (!c.offsetParent) return; // minimap bị ẩn (màn hẹp) → không vẽ
     const ctx = c.getContext('2d');
     if (!ctx) return;
     const W = c.width;
@@ -228,11 +259,14 @@ export class Hud {
     const sp = r.speciesId ? SPECIES_BY_ID.get(r.speciesId) : null;
     const pop = h(
       'div',
-      { class: 'photo-pop glass' },
-      r.photo ? h('img', { src: r.photo, alt: 'Ảnh vừa chụp' }) : null,
+      { class: 'photo-pop glass', role: 'status' },
+      r.photo ? h('img', { src: r.photo, alt: t('controls.photo.alt') }) : null,
       sp
-        ? [h('div', { class: 'pp-name' }, sp.nameVi), h('div', {}, stars(r.stars), ' ', h('b', {}, `+${r.points} điểm`), r.isNew ? h('span', { class: 'pill', style: 'margin-left:8px;color:#4FE3D3' }, 'MỚI') : null)]
-        : h('div', { class: 'pp-name', style: 'font-size:17px' }, r.reason ?? 'Không có sinh vật nào trong khung'),
+        ? [
+            h('div', { class: 'pp-name' }, sp.nameVi),
+            h('div', {}, stars(r.stars), ' ', h('b', {}, t('controls.photo.points', { n: r.points })), r.isNew ? h('span', { class: 'pill pp-new' }, t('controls.photo.new')) : null),
+          ]
+        : h('div', { class: 'pp-name pp-none' }, r.reason ?? t('controls.photo.none')),
     );
     this.el.appendChild(pop);
     this.popT = window.setTimeout(() => pop.remove(), 3200);
@@ -247,9 +281,14 @@ export class Hud {
     Input.paused = true;
     Input.aim = false;
     const legend = sp.rarity === 'huyen_thoai';
-    const close = () => {
+    const closeNow = () => {
       wrap.remove();
       this.closeModal();
+    };
+    // sau thẻ "Ghi nhận loài mới": tự mở màn "So sánh: Trong game – Ngoài đời" (nếu cài đặt bật)
+    const close = () => {
+      wrap.remove();
+      maybeAutoCompare(this.root, sp.id).then(() => this.closeModal());
     };
     const wrap = h(
       'div',
@@ -260,7 +299,7 @@ export class Hud {
         h(
           'div',
           { class: 'dcard glass shine' },
-          h('div', { class: 'new-tag' }, legend ? '★ LOÀI HUYỀN THOẠI ★' : 'GHI NHẬN LOÀI MỚI'),
+          h('div', { class: 'new-tag' }, legend ? t('controls.card.legend') : t('controls.card.new')),
           h('div', { class: 'art' }, h('img', { src: artUrl(sp.id), alt: sp.nameVi })),
           h('h3', {}, sp.nameVi),
           h('div', { class: 'sci' }, sp.nameSci),
@@ -269,14 +308,18 @@ export class Hud {
           h(
             'div',
             { style: 'display:flex;gap:10px;justify-content:center;flex-wrap:wrap' },
-            h('button', { class: 'btn primary', onclick: close }, 'Tiếp tục lặn'),
-            h('button', {
-              class: 'btn',
-              onclick: () => {
-                close();
-                this.openJournal(sp.id);
+            h('button', { class: 'btn primary', onclick: close }, t('controls.card.continue')),
+            h(
+              'button',
+              {
+                class: 'btn',
+                onclick: () => {
+                  closeNow();
+                  this.openJournal(sp.id);
+                },
               },
-            }, '📖 Xem trong Sổ tay'),
+              t('controls.card.openJournal'),
+            ),
           ),
         ),
       ),
@@ -292,7 +335,7 @@ export class Hud {
     const legend = sp.rarity === 'huyen_thoai';
     const close = () => {
       wrap.remove();
-      this.closeModal();
+      maybeAutoCompare(this.root, sp.id).then(() => this.closeModal());
     };
     const wrap = h(
       'div',
@@ -303,14 +346,14 @@ export class Hud {
         h(
           'div',
           { class: 'dcard pcard glass' },
-          h('div', { class: 'new-tag' }, 'LOÀI CẦN ĐƯỢC BẢO VỆ'),
-          h('div', { class: 'p-photo' }, h('img', { src: photo || artUrl(sp.id), alt: photo ? `Ảnh bạn vừa chụp ${sp.nameVi}` : sp.nameVi })),
+          h('div', { class: 'new-tag' }, t('controls.card.protectTag')),
+          h('div', { class: 'p-photo' }, h('img', { src: photo || artUrl(sp.id), alt: photo ? t('controls.card.photoAlt', { name: sp.nameVi }) : sp.nameVi })),
           h('h3', {}, sp.nameVi),
           h('div', { class: 'sci' }, sp.nameSci),
           h('div', { class: 'badges', style: 'margin:10px 0' }, rarityBadge(sp), sp.redBookVN ? redBookBadge() : null),
-          h('div', { class: 'p-sec' }, h('h4', {}, '🌏 Vai trò trong hệ sinh thái'), h('p', {}, sp.ecoRole)),
-          h('div', { class: 'p-sec cons' }, h('h4', {}, '🛡️ Thông điệp bảo tồn'), h('p', {}, sp.conservation ?? CONSERVATION_FALLBACK)),
-          h('div', { class: 'p-actions' }, h('button', { class: 'btn primary pledge', onclick: close }, '🤝 Tôi sẽ bảo vệ loài này')),
+          h('div', { class: 'p-sec' }, h('h4', {}, t('controls.card.ecoRole')), h('p', {}, sp.ecoRole)),
+          h('div', { class: 'p-sec cons' }, h('h4', {}, t('controls.card.conservation')), h('p', {}, sp.conservation ?? CONSERVATION_FALLBACK)),
+          h('div', { class: 'p-actions' }, h('button', { class: 'btn primary pledge', onclick: close }, t('controls.card.pledge'))),
         ),
       ),
     );
@@ -332,27 +375,27 @@ export class Hud {
       { class: 'modal warn' },
       h(
         'div',
-        { class: 'panel glass warn-card' },
-        h('h3', {}, `⚠ Bạn đã chạm vào ${sp.nameVi}!`),
-        h('div', { style: 'margin:6px 0 10px;color:#ffb3b3;font-weight:700' }, `Mất ${Math.round(loss * 100)}% oxy · ${DANGER_INFO[sp.danger].name}`),
-        h('p', { style: 'margin:0' }, h('b', {}, 'Vì sao nguy hiểm? '), sp.dangerNote ?? sp.description),
-        h('div', { class: 'real-life' }, REAL_LIFE),
-        h('div', { style: 'margin-top:16px;text-align:right' }, h('button', { class: 'btn primary', onclick: close }, 'Đã hiểu')),
+        { class: 'panel glass warn-card', role: 'alertdialog' },
+        h('h3', {}, t('controls.danger.title', { name: sp.nameVi })),
+        h('div', { class: 'warn-loss' }, t('controls.danger.loss', { n: Math.round(loss * 100), level: DANGER_INFO[sp.danger].name })),
+        h('p', { style: 'margin:0' }, h('b', {}, t('controls.danger.why')), sp.dangerNote ?? sp.description),
+        h('div', { class: 'real-life' }, t('controls.danger.realLife')),
+        h('div', { class: 'warn-actions' }, h('button', { class: 'btn primary', onclick: close }, t('controls.danger.ok'))),
       ),
     );
     this.root.appendChild(m);
   }
 
-  private tutorial(t: { step: number; total: number; text: string } | null) {
+  private tutorial(x: { step: number; total: number; text: string } | null) {
     this.tut?.remove();
     this.tut = null;
-    if (!t) return;
+    if (!x) return;
     this.tut = h(
       'div',
-      { class: 'tutorial glass' },
-      h('span', { class: 'step' }, `Hướng dẫn ${t.step + 1}/${t.total}`),
-      h('span', {}, t.text),
-      h('button', { class: 'btn ghost', style: 'min-height:40px;padding:6px 14px', onclick: () => bus.emit('tutorial:skip') }, 'Bỏ qua'),
+      { class: `tutorial glass${this.el.classList.contains('has-touch') ? ' on-touch' : ''}`, role: 'status' },
+      h('span', { class: 'step' }, t('controls.tutorial.step', { n: x.step + 1, total: x.total })),
+      h('span', { class: 'tut-text' }, x.text),
+      h('button', { class: 'btn ghost', onclick: () => bus.emit('tutorial:skip') }, t('controls.tutorial.skip')),
     );
     this.root.appendChild(this.tut);
   }

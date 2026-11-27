@@ -1,0 +1,22 @@
+[
+  { "id": "eco_ran_san_ho", "icon": "🪸", "nameKey": "progress.badge.eco_ran_san_ho.name", "descKey": "progress.badge.eco_ran_san_ho.desc", "rule": { "kind": "species_group", "group": "ecosystem", "value": "ran_san_ho" } },
+  { "id": "eco_co_bien", "icon": "🌿", "nameKey": "progress.badge.eco_co_bien.name", "descKey": "progress.badge.eco_co_bien.desc", "rule": { "kind": "species_group", "group": "ecosystem", "value": "co_bien" } },
+  { "id": "eco_bien_khoi", "icon": "🌊", "nameKey": "progress.badge.eco_bien_khoi.name", "descKey": "progress.badge.eco_bien_khoi.desc", "rule": { "kind": "species_group", "group": "ecosystem", "value": "bien_khoi" } },
+  { "id": "eco_bien_sau", "icon": "🌑", "nameKey": "progress.badge.eco_bien_sau.name", "descKey": "progress.badge.eco_bien_sau.desc", "rule": { "kind": "species_group", "group": "ecosystem", "value": "bien_sau" } },
+  { "id": "tier_1_13", "icon": "☀️", "nameKey": "progress.badge.tier_1_13.name", "descKey": "progress.badge.tier_1_13.desc", "rule": { "kind": "species_group", "group": "tier", "value": "1", "count": 13 } },
+  { "id": "tier_2_7", "icon": "🌆", "nameKey": "progress.badge.tier_2_7.name", "descKey": "progress.badge.tier_2_7.desc", "rule": { "kind": "species_group", "group": "tier", "value": "2", "count": 7 } },
+  { "id": "tier_3_3", "icon": "🔦", "nameKey": "progress.badge.tier_3_3.name", "descKey": "progress.badge.tier_3_3.desc", "rule": { "kind": "species_group", "group": "tier", "value": "3", "count": 3 } },
+  { "id": "protected_5", "icon": "🛡️", "nameKey": "progress.badge.protected_5.name", "descKey": "progress.badge.protected_5.desc", "rule": { "kind": "species_group", "group": "protected", "count": 5 } },
+  { "id": "protected_10", "icon": "💚", "nameKey": "progress.badge.protected_10.name", "descKey": "progress.badge.protected_10.desc", "rule": { "kind": "species_group", "group": "protected", "count": 10 } },
+  { "id": "trash_25", "icon": "♻️", "nameKey": "progress.badge.trash_25.name", "descKey": "progress.badge.trash_25.desc", "rule": { "kind": "trash_total", "count": 25 } },
+  { "id": "trash_100", "icon": "🧤", "nameKey": "progress.badge.trash_100.name", "descKey": "progress.badge.trash_100.desc", "rule": { "kind": "trash_total", "count": 100 } },
+  { "id": "trash_250", "icon": "🌏", "nameKey": "progress.badge.trash_250.name", "descKey": "progress.badge.trash_250.desc", "rule": { "kind": "trash_total", "count": 250 } },
+  { "id": "night_1", "icon": "🌙", "nameKey": "progress.badge.night_1.name", "descKey": "progress.badge.night_1.desc", "rule": { "kind": "night_dives", "count": 1 } },
+  { "id": "night_5", "icon": "🦉", "nameKey": "progress.badge.night_5.name", "descKey": "progress.badge.night_5.desc", "rule": { "kind": "night_dives", "count": 5 } },
+  { "id": "night_15", "icon": "🌌", "nameKey": "progress.badge.night_15.name", "descKey": "progress.badge.night_15.desc", "rule": { "kind": "night_dives", "count": 15 } },
+  { "id": "stars3_5", "icon": "📷", "nameKey": "progress.badge.stars3_5.name", "descKey": "progress.badge.stars3_5.desc", "rule": { "kind": "three_star_photos", "count": 5 } },
+  { "id": "stars3_20", "icon": "📸", "nameKey": "progress.badge.stars3_20.name", "descKey": "progress.badge.stars3_20.desc", "rule": { "kind": "three_star_photos", "count": 20 } },
+  { "id": "stars3_46", "icon": "🏅", "nameKey": "progress.badge.stars3_46.name", "descKey": "progress.badge.stars3_46.desc", "rule": { "kind": "three_star_photos", "count": 46 } },
+  { "id": "streak_3", "icon": "🔥", "nameKey": "progress.badge.streak_3.name", "descKey": "progress.badge.streak_3.desc", "rule": { "kind": "streak", "count": 3 } },
+  { "id": "streak_7", "icon": "🏆", "nameKey": "progress.badge.streak_7.name", "descKey": "progress.badge.streak_7.desc", "rule": { "kind": "streak", "count": 7 } }
+]

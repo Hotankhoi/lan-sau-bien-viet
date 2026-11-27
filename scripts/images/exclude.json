@@ -1,0 +1,15 @@
+{
+  "_ghiChu": "Ảnh đã qua lọc tự động (giấy phép, tên loài) nhưng KHÔNG phù hợp người chơi là học sinh (xác chết ở chợ cá, máu, mẫu vật mổ) hoặc không cho thấy con vật. Khóa = trang nguồn của ảnh; giá trị = lý do. Script bỏ qua các ảnh này khi chọn. Người duyệt có thể thêm/bớt.",
+  "https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus.jpg": "Nhiều con đuối chết bày ở chợ cá – không phù hợp trẻ em",
+  "https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus_kar01.jpg": "Mẫu vật chết chụp cận mặt bụng – không phù hợp trẻ em",
+  "https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus_kar06.jpg": "Mẫu vật chết nằm trên bàn đo – không phù hợp trẻ em",
+  "https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus_kar02.jpg": "Mẫu vật chết chụp mặt bụng – không thấy đốm trắng để nhận dạng",
+  "https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus_kar04.jpg": "Mẫu vật chết trên bàn đo – đã có ảnh con vật sống dưới nước (Ifremer), ưu tiên ảnh sống",
+  "https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus_kar05.jpg": "Cận đầu mẫu vật chết – không cho thấy toàn thân con vật",
+  "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_31318_Cities_in_Israel.JPG": "Cá mập chết bày bán ở chợ – không phù hợp trẻ em",
+  "https://commons.wikimedia.org/wiki/File:Shark_1300283.jpg": "Cận thịt/da cá mập bị cắt, có máu – không phù hợp trẻ em",
+  "https://commons.wikimedia.org/wiki/File:Hexanchus_griseus_30421679.jpg": "Cá mập chết bị trói, có máu, nằm trên sàn chợ – không phù hợp trẻ em",
+  "https://commons.wikimedia.org/wiki/File:Hexanchus_griseus_piel_macrofotografia_JGuallart.jpg": "Ảnh hiển vi da cá – không cho thấy con vật",
+  "https://commons.wikimedia.org/wiki/File:Mahe_Beach_-_author_with_the_sailfish_by_J._Strzelecki.JPG": "Người cầm cá đã bị câu – không phù hợp thông điệp bảo tồn",
+  "https://commons.wikimedia.org/wiki/File:Melanocetus_johnsonii_by_NOAA.jpg": "Cá lẫn trong đống cá đánh bắt có máu – không phù hợp trẻ em"
+}

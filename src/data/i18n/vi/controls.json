@@ -1,0 +1,136 @@
+{
+  "hud": {
+    "o2": "O₂",
+    "pct": "{n}%",
+    "greenTitle": "Điểm Xanh",
+    "researchTitle": "Điểm Nghiên cứu lượt này",
+    "newTitle": "Loài mới trong lượt",
+    "green": "♻️ {n}",
+    "research": "🔬 +{n}",
+    "newCount": "🆕 {n} loài mới",
+    "depthUnit": " m",
+    "pressure": "Áp suất {n} atm",
+    "surfacing": "⬆️ Đang nổi lên… {n}%",
+    "lamp": "Đèn lặn (F)",
+    "scan": "Quét sinh học (E)",
+    "journal": "Sổ tay (Tab)",
+    "newSpecies": "??? Loài mới!",
+    "tapAgain": "👆 Chạm lần nữa để chụp",
+    "achievement": "{icon} Thành tựu mới: {name}"
+  },
+  "touch": {
+    "lamp": "Đèn",
+    "scan": "Quét",
+    "sprint": "Tăng tốc",
+    "surface": "Nổi lên",
+    "journal": "Sổ tay",
+    "shoot": "Chụp",
+    "joystick": "Joystick: kéo để bơi"
+  },
+  "hint": {
+    "calm": "✨ 3★: tiến lại thật chậm, đừng để nó hoảng",
+    "group": "✨ 3★: đưa ít nhất 3 con vào khung",
+    "side": "✨ 3★: chờ nó bơi ngang",
+    "approach": "✨ 3★: đứng yên, chờ nó tự bơi lại gần",
+    "steady": "✨ 3★: giữ yên, đừng bơi khi chụp",
+    "closeup": "✨ 3★: lại gần hơn để chụp cận cảnh",
+    "emerged": "✨ 3★: giữ yên, chờ nó nhô khỏi cát",
+    "lit": "✨ 3★: chiếu đèn thật gần vào nó",
+    "ready": "✨ Đúng lúc rồi – chụp ngay!",
+    "center": "🎯 Đưa nó vào giữa khung",
+    "small": "🔍 Nhỏ quá – ống kính macro giúp chụp rõ hơn",
+    "partial": "↔️ Đưa trọn thân nó vào khung"
+  },
+  "photo": {
+    "alt": "Ảnh vừa chụp",
+    "points": "+{n} điểm",
+    "new": "MỚI",
+    "none": "Không có sinh vật nào trong khung",
+    "camoKeys": "Có gì đó lạ lẫn trong đá… thử dùng máy quét (E)",
+    "camoTouch": "Có gì đó lạ lẫn trong đá… thử dùng nút 📡 Quét"
+  },
+  "dive": {
+    "green": "{v} Điểm Xanh · {text}",
+    "scareRare": "Bạn làm {name} hoảng sợ",
+    "coral": "San hô cần hàng chục năm để phục hồi",
+    "trash": "Đã nhặt {name}",
+    "scanLockedKeys": "Cần nâng cấp “Máy quét sinh học” để dùng Quét (E).",
+    "scanLockedTouch": "Cần nâng cấp “Máy quét sinh học” để dùng nút 📡 Quét.",
+    "scanFound": "Máy quét phát hiện {n} sinh vật ẩn mình!",
+    "scanNone": "Không phát hiện sinh vật ẩn mình gần đây."
+  },
+  "tutorial": {
+    "step": "Hướng dẫn {n}/{total}",
+    "skip": "Bỏ qua",
+    "keys": {
+      "move": "Dùng W A S D (hoặc phím mũi tên) để bơi. Giữ Shift để bơi nhanh – nhưng tốn oxy và làm cá hoảng!",
+      "aim": "Giữ Space hoặc chuột phải để NGẮM máy ảnh. Khung ngắm hiện ra trước mặt bạn.",
+      "photo": "Đưa sinh vật vào giữa khung, giữ yên tay rồi nhả Space (hoặc bấm chuột trái) để CHỤP. Thử chụp cá khoang cổ quanh hải quỳ!",
+      "surface": "Theo dõi thanh OXY. Giữ Q một giây để nổi lên khi muốn kết thúc lượt lặn."
+    },
+    "touch": {
+      "move": "Kéo joystick bên trái để bơi. Giữ nút 💨 Tăng tốc để bơi nhanh – nhưng tốn oxy và làm cá hoảng!",
+      "aim": "Chạm vào một sinh vật để NGẮM – khung ngắm sẽ bám theo nó (hoặc giữ nút 📷 Chụp).",
+      "photo": "Chạm lần nữa vào sinh vật (hoặc thả nút 📷) để CHỤP. Thử chụp cá khoang cổ quanh hải quỳ!",
+      "surface": "Theo dõi thanh OXY. Giữ nút ⬆️ Nổi lên một giây khi muốn kết thúc lượt lặn."
+    },
+    "calm": "Bơi CHẬM khi lại gần sinh vật – nếu lao tới, chúng sẽ hoảng sợ bỏ chạy. Đừng chạm vào san hô nhé!",
+    "trash": "Thấy rác nhựa trôi? Bơi chạm vào để nhặt và nhận Điểm Xanh ♻️"
+  },
+  "card": {
+    "legend": "★ LOÀI HUYỀN THOẠI ★",
+    "new": "GHI NHẬN LOÀI MỚI",
+    "continue": "Tiếp tục lặn",
+    "openJournal": "📖 Xem trong Sổ tay",
+    "protectTag": "LOÀI CẦN ĐƯỢC BẢO VỆ",
+    "photoAlt": "Ảnh bạn vừa chụp {name}",
+    "ecoRole": "🌏 Vai trò trong hệ sinh thái",
+    "conservation": "🛡️ Thông điệp bảo tồn",
+    "pledge": "🤝 Tôi sẽ bảo vệ loài này",
+    "redBook": "Sách Đỏ Việt Nam",
+    "redBookInfo": "Bấm để xem Sách Đỏ Việt Nam là gì",
+    "safe": "✓ ",
+    "warn": "⚠ "
+  },
+  "danger": {
+    "title": "⚠ Bạn đã chạm vào {name}!",
+    "loss": "Mất {n}% oxy · {level}",
+    "why": "Vì sao nguy hiểm? ",
+    "realLife": "Ngoài đời thật: tuyệt đối không chạm vào. Nếu bị chích/đốt, lên bờ ngay, báo người lớn và gọi cấp cứu 115.",
+    "ok": "Đã hiểu",
+    "marker": "⚠ {label}"
+  },
+  "onboarding": {
+    "title": "Hướng dẫn nhanh",
+    "page": "Trang {n}/{total}",
+    "next": "Tiếp",
+    "start": "Bắt đầu lặn",
+    "skip": "Bỏ qua",
+    "swim": {
+      "title": "Bơi",
+      "keys": "Dùng W A S D hoặc phím mũi tên để bơi. Giữ Shift để bơi nhanh – nhưng tốn oxy hơn.",
+      "touch": "Kéo joystick ở góc trái dưới để bơi. Giữ nút 💨 Tăng tốc để bơi nhanh – nhưng tốn oxy hơn."
+    },
+    "photo": {
+      "title": "Ngắm và chụp",
+      "keys": "Giữ Space hoặc chuột phải để ngắm. Nhả Space hoặc bấm chuột trái để chụp. Sinh vật nằm giữa khung, thấy rõ cả thân sẽ được nhiều sao.",
+      "touch": "Chạm vào một sinh vật để ngắm – khung ngắm sẽ bám theo nó. Chạm lần nữa (hoặc giữ rồi thả nút 📷 Chụp) để chụp ảnh."
+    },
+    "slow": {
+      "title": "Bơi chậm",
+      "text": "Bơi chậm khi lại gần sinh vật: nếu lao tới, chúng sẽ hoảng sợ bỏ chạy. Lúc bạn đang ngắm, sinh vật trong khung bơi chậm lại để dễ chụp."
+    },
+    "trash": {
+      "title": "Nhặt rác",
+      "text": "Thấy rác nhựa trôi? Bơi chạm vào để nhặt và nhận Điểm Xanh ♻️."
+    },
+    "coral": {
+      "title": "Không chạm san hô",
+      "text": "Đừng va vào san hô – nhiều rạn cần hàng chục năm mới phục hồi. Cũng đừng chạm vào sinh vật có biển cảnh báo ⚠."
+    }
+  },
+  "rotate": {
+    "text": "Xoay ngang điện thoại để chơi thoải mái hơn",
+    "close": "Đóng gợi ý xoay ngang"
+  }
+}

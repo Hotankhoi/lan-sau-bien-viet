@@ -1,0 +1,28 @@
+{
+  "kicker": "Game giáo dục",
+  "name": "LẶN SÂU",
+  "sub": "SỔ TAY BIỂN VIỆT",
+  "menu": {
+    "dive": "🤿 Lặn ngay",
+    "journal": "📖 Sổ tay",
+    "goals": "🎯 Mục tiêu",
+    "upgrades": "🛠️ Nâng cấp",
+    "achievements": "🏆 Thành tựu",
+    "settings": "⚙️ Cài đặt",
+    "classroom": "🏫 Chế độ lớp học",
+    "lesson": "⏱️ Tạo tiết học",
+    "sources": "🔎 Nguồn và thẩm định",
+    "packages": "📦 Các gói",
+    "credits": "📚 Nguồn dữ liệu & Kê khai AI",
+    "research": "📊 Xuất dữ liệu thử nghiệm"
+  },
+  "foot": {
+    "species": "📖 {n}/{total} loài đã ghi nhận",
+    "research": "🔬 {n} điểm",
+    "green": "♻️ {n} Điểm Xanh"
+  },
+  "settings": {
+    "backup": "💾 Sao lưu tiến trình",
+    "backupBtn": "Sao lưu / Khôi phục"
+  }
+}

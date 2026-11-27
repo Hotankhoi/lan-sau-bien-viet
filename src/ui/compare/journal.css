@@ -1,0 +1,272 @@
+/* Sổ tay 3 lớp (thẻ nhanh → Đọc thêm → Nguồn), tab "Chưa tìm thấy", tổng sao (luồng C). Bổ sung cho ui.css. */
+
+/* ---------- đầu Sổ tay: gói dòng trên màn hẹp ---------- */
+.journal-screen .topbar {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.journal-screen .topbar h2 {
+  min-width: 0;
+}
+.journal-screen .progress-row {
+  gap: 8px 12px;
+}
+.journal-screen .progress-row .bar {
+  width: 200px;
+}
+.pill.stars-total {
+  color: var(--gold);
+  border-color: rgba(255, 199, 95, 0.5);
+}
+.journal .tabs .tab.missing {
+  border-color: rgba(255, 199, 95, 0.6);
+}
+.journal .tabs .tab.missing.on {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #3a2300;
+}
+.missing-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 199, 95, 0.55);
+  background: linear-gradient(90deg, rgba(255, 199, 95, 0.16), rgba(255, 199, 95, 0.04));
+}
+.missing-banner b {
+  font-size: 18px;
+}
+.missing-banner span {
+  color: var(--ink-dim);
+  font-size: 15px;
+}
+.grid-empty {
+  color: var(--ink-dim);
+  padding: 20px;
+}
+.scard .q-bubble {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--gold);
+  border: 2px dashed rgba(255, 199, 95, 0.6);
+  background: rgba(255, 199, 95, 0.08);
+}
+.scard .hint.clue {
+  color: #ffe2a8;
+}
+.scard .card-stars {
+  margin-top: auto;
+}
+
+/* ---------- thẻ nhanh + thẻ manh mối ---------- */
+.detail.qc-wrap {
+  perspective: none;
+}
+.qcard {
+  width: min(480px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--glass-strong) !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  animation: rise 0.3s ease;
+}
+.qc-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.qc-title {
+  flex: 1;
+  min-width: 0;
+}
+.qc-title h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.qc-title .sci {
+  font-size: 17px;
+}
+.qc-photo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.qc-img {
+  width: 100%;
+  aspect-ratio: 10 / 7;
+  max-height: 30vh;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 40%, rgba(63, 193, 217, 0.3), rgba(2, 14, 26, 0.9) 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qc-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.qc-img img.art {
+  width: 84%;
+  height: 84%;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+}
+.qc-img.q-big {
+  font-size: 96px;
+  font-weight: 800;
+  color: var(--gold);
+  max-height: 22vh;
+}
+.qc-photo figcaption {
+  color: var(--ink-dim);
+  font-size: 14px;
+}
+.qc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.qc-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+}
+.qc-stars b {
+  font-size: 15px;
+  color: var(--gold);
+}
+.qc-row .badge,
+.detail.full .badge.qc-iucn,
+.detail.full .badge.qc-red {
+  font-size: 14px;
+}
+.badge.muted {
+  color: var(--ink-dim) !important;
+  border-style: dashed;
+}
+.qc-fact {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+}
+.qc-fact h4 {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 16px;
+}
+.qc-fact p,
+.qc-fact ul {
+  margin: 0;
+  line-height: 1.45;
+}
+.qc-fact ul {
+  padding-left: 20px;
+}
+.clue-box {
+  border-color: rgba(255, 199, 95, 0.55);
+  background: rgba(255, 199, 95, 0.08);
+}
+.clue-box h4 {
+  color: var(--gold);
+}
+.clue-hint {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 15px;
+}
+.qc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.qc-actions .btn {
+  flex: 1 1 auto;
+  padding: 8px 16px;
+  text-decoration: none;
+}
+
+/* ---------- "Đọc thêm" (thẻ chi tiết cũ, nằm trên thẻ nhanh) ---------- */
+.detail.full {
+  z-index: 57;
+}
+.src-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+.src-box h4 {
+  margin: 0 0 4px;
+}
+.src-box ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+.src-box a {
+  color: #9fdcf0;
+}
+.src-note {
+  color: var(--ink-dim);
+  font-size: 15px;
+}
+.rb-pending {
+  margin: 6px 0 0;
+  color: var(--gold);
+}
+
+@media (max-width: 700px) {
+  .journal-screen .topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .journal-screen .topbar h2 {
+    font-size: 20px;
+    flex: 1;
+  }
+  .journal-screen .topbar .spacer {
+    display: none;
+  }
+  .journal-screen .progress-row {
+    flex: 1 1 100%;
+  }
+  .journal-screen .progress-row .bar {
+    flex: 1;
+    width: auto;
+    min-width: 80px;
+  }
+  .journal-screen .journal {
+    padding: 0 12px 12px;
+  }
+  .journal-screen .grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .qcard {
+    padding: 12px;
+    gap: 8px;
+  }
+  .qc-title h2 {
+    font-size: 22px;
+  }
+}

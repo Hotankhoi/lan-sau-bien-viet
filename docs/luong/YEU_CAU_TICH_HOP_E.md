@@ -1,0 +1,16 @@
+# Yêu cầu tích hợp – luồng E
+
+Việc agent chính cần làm (hoặc kiểm tra) khi gộp nhánh `phase-1-E-pages`. Luồng E không sửa file nào ngoài phần sở hữu.
+
+| # | File | Việc cần làm | Vì sao |
+|---|---|---|---|
+| 1 | `src/ui/pages/model.ts` (của E – agent chính sửa khi gộp) | Kiểm lại danh sách `PACKAGES`: tính năng đánh dấu `available` của luồng khác phải thật sự có trong bản gộp – A: nhiệm vụ ngày, chuỗi ngày, huy hiệu, cửa hàng Điểm Xanh, sao lưu bằng mã; C: trang Nguồn ảnh; D: tạo tiết học + QR, chiếu chung `?mode=projector`, chơi khi mạng yếu (PWA). Thiếu cái nào → đổi `'available'` thành `'planned'`. | Trang "Các gói" không được hứa tính năng chưa có. |
+| 2 | `src/data/lesson-tasks.json` (luồng D) | Nhiệm vụ `khoi_xa_ran_vong` yêu cầu chụp **3 loài** ở Vùng khơi xa – Tầng 1, nhưng `species.json` chỉ có **2 loài** ở đó (`ca_buom_chi`, `ca_napoleon`). Cần đổi mục tiêu (2 loài) hoặc tầng, hoặc xác nhận luật đếm. Sau khi sửa, cập nhật ghi chú trong `docs/giao-vien/huong-dan-nhanh.md` và `ban-do-bai-hoc.md`. | Nhiệm vụ có thể không hoàn thành được. |
+| 3 | `src/ui/compare/index.ts` (luồng C) | Trang "Nguồn và thẩm định" gọi `openImageCredits(ctx)` (nút "🖼️ Xem trang Nguồn ảnh"). Bản gộp cần hàm này chạy thật (hiện là khung TODO hiện toast). | Liên kết giữa hai trang. |
+| 4 | `src/ui/Journal.ts` (luồng C) | Xác nhận Sổ tay gọi `LocalLog.readMore(id)` khi mở "Đọc thêm" – nếu không, cột "Số lần mở Đọc thêm" trong CSV luôn = 0. | Số liệu TR2. |
+| 5 | `src/ui/ctx.ts`, `src/ui/App.ts` (agent chính) – *đề xuất, không bắt buộc* | Thêm vào `UiCtx` một cách tạm dừng/giảm cảnh Phaser nền khi mở màn DOM che toàn màn (bài kiểm tra, trang Nguồn, Các gói…). | Cảnh nền vẫn vẽ phía sau màn che kín → tốn pin/GPU trên máy yếu. Đo ở màn bài kiểm tra (máy thử đang tải nặng): 1–38 khung hình/giây khi canvas hiện, 66–123 khi ẩn; e2e từng treo > 4 phút ở một cú bấm. Luồng E đã tự xử lý riêng màn bài kiểm tra bằng CSS (`body:has(.pp-screen) #game { visibility: hidden }` trong `pages.css`); các màn che kín khác (`.screen.dim.solid`: Sổ tay, Chế độ lớp học…) có thể dùng cùng cách hoặc tạm dừng vòng lặp Phaser. |
+| 6 | `src/systems/Quiz.ts` (agent chính) – *đề xuất* | Câu dẫn "Theo Sách Đỏ IUCN…" → "Theo Danh sách Đỏ IUCN…". | Tên đúng của IUCN Red List; dễ nhầm với Sách Đỏ Việt Nam. Bộ câu pretest/posttest đã đóng băng nên không đổi theo – giáo viên sửa riêng trong `prepost-questions.json`. |
+| 7 | `README.md` (agent chính) | Thêm mục ngắn: bài kiểm tra trước/sau (`?mode=pretest`, `?mode=posttest`), xuất dữ liệu thử nghiệm (`?research=1`), tài liệu giáo viên `docs/giao-vien/`, lệnh `npx tsx scripts/prepost/build-prepost.ts [--write|--doc]`, file `src/data/reviewers.json`. | Đội dự án biết cách dùng. |
+| 8 | `docs/QUYET_DINH_KY_THUAT.md`, `docs/NOI_DUNG_CAN_XAC_MINH.md` | Gộp `docs/luong/QUYET_DINH_E.md` và `docs/luong/CAN_XAC_MINH_E.md`. | Theo hợp đồng mục 4. |
+| 9 | `src/core/metrics.ts` (của E) – ghi chú | `metricsCsvRows(save, totalSpecies, bank?)` có thêm tham số **tùy chọn** `bank` (để điền cột "Đúng (1/0)"); chữ ký cũ vẫn dùng được. | Thông báo thay đổi điểm nối. |
+| 10 | Prettier – ghi chú | `npm run format:check` báo `src/core/{i18n,save,types}.ts` (file của agent chính, có từ commit hợp đồng) chưa định dạng; file của luồng E đã định dạng. | Để agent chính quyết định có chạy `npm run format` không. |

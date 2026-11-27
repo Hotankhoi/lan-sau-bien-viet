@@ -1,5 +1,6 @@
 import speciesJson from './species.json';
 import ecosystemsJson from './ecosystems.json';
+import type { SpeciesJsonExtra } from '../core/types';
 
 export type RegionId = 'bac_bo' | 'mien_trung' | 'mien_nam' | 'khoi_xa';
 export type Tier = 1 | 2 | 3;
@@ -19,7 +20,8 @@ export type Behavior =
   | 'curious'
   | 'deep_glow';
 
-export interface Species {
+/** Trường cũ giữ nguyên; trường mới giai đoạn 1 (activeTime, sources, lastVerified) đều tùy chọn. */
+export interface Species extends SpeciesJsonExtra {
   id: string;
   nameVi: string;
   nameSci: string;
