@@ -190,10 +190,14 @@ export class Hud {
     while (ms.children.length > s.markers.length) ms.lastChild!.remove();
     s.markers.forEach((m, i) => {
       const el = ms.children[i] as HTMLElement;
-      el.className = `marker ${m.kind}${m.label && m.label !== DANGER_INFO.can_than.name ? ' d' : ''}`;
+      el.className = `marker ${m.kind}${m.kind === 'warn' && m.label && m.label !== DANGER_INFO.can_than.name ? ' d' : ''}`;
       el.style.left = `${m.x}px`;
       el.style.top = `${m.y}px`;
-      el.textContent = m.kind === 'warn' ? t('controls.danger.marker', { label: m.label ?? '' }) : '';
+      // 'new' = loài bí ẩn: dấu "?" lấp lánh (DiveScene.emitHud)
+      const text = m.kind === 'warn' ? t('controls.danger.marker', { label: m.label ?? '' }) : m.kind === 'new' ? (m.label ?? '?') : '';
+      if (el.textContent !== text) el.textContent = text;
+      if (m.kind === 'new') el.title = t('controls.mystery.marker');
+      else if (el.title) el.title = '';
     });
     if (s.surfacing > 0.02) {
       this.surf.style.display = '';

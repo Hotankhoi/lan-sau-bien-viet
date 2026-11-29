@@ -109,3 +109,143 @@ Câu sinh tự động bằng mẫu câu của Chế độ lớp học (`src/sys
 | Các tính năng ghi "Đã có" của luồng A, C, D | Trang mô tả bản sau khi gộp giai đoạn 1; nếu tính năng nào không vào bản gộp thì đổi sang `planned` trong `src/ui/pages/model.ts`. |
 
 <!-- END CAC_LUONG -->
+
+## 3. Phát sinh trong giai đoạn 2
+
+<!-- BEGIN CAC_LUONG_GD2 -->
+
+### Luồng F – Thử thách khi lặn
+
+_(gộp từ `docs/luong/CAN_XAC_MINH_F.md`)_
+
+**Kết luận: luồng F không thêm nội dung khoa học mới.** Không có chỗ nào phải đánh dấu `CAN_XAC_MINH` trong code hay dữ liệu.
+
+Danh sách dưới đây ghi lại những chỗ có dính tới kiến thức, để nhóm nội dung biết nguồn gốc và tự quyết định có cần soát lại không.
+
+| Chỗ | Nội dung | Nguồn gốc | Cần làm |
+|---|---|---|---|
+| `controls.coral.hit` | "Đừng chạm san hô – san hô cần hàng chục năm để phục hồi" | Dùng lại câu đã có: MASTER_PROMPT dòng 148, màn tổng kết trong `App.ts`, `lesson.json` (`coralSome`) | Không. Nếu nhóm nội dung sửa câu gốc thì sửa luôn khóa này cho khớp |
+| Vùng dòng chảy (`controls.current.enter`) | "Nước đang đẩy bạn trôi theo hướng các vệt sáng – bơi ngược dòng sẽ chậm hơn" | **Cơ chế trò chơi.** Vị trí và lực đẩy sinh ngẫu nhiên theo seed, không mô tả dòng hải lưu thật của vùng biển nào | Không. Đừng gắn tên hải lưu thật vào câu này khi chưa có nguồn |
+| Oxy tốn hơn khi bơi nhanh / tăng tốc | Chỉ là số cân bằng trong `src/config.ts`. Không có câu chữ nào trong game nói tới con số cụ thể | Ý chung "gắng sức thì tốn khí hơn". Các hệ số 2,2 / 35 % là số chơi, không phải số đo | Không. Nếu sau này muốn đưa thành kiến thức (vd. "lượng khí tiêu thụ tăng X lần") thì phải có nguồn rồi mới viết |
+| Loài nhút nhát bỏ chạy khi lại gần nhanh | Áp dụng cho loài có `behavior: "shy"` trong `species.json` (dữ liệu sẵn có, luồng F không sửa) | Bán kính 320 px và ngưỡng 160 px/s là số chơi | Không |
+| Tầng 3 tối, vòng sáng theo cấp đèn | Giữ nguyên ý của giai đoạn 1 ("Tầng 3 tối"). Chỉ thêm bán kính vòng sáng tăng theo cấp đèn | Cơ chế trò chơi | Không |
+| Loài bí ẩn | Chỉ hiện tên loài (từ `species.json`) trong lời chúc mừng. Không thêm mô tả | Dữ liệu sẵn có | Không |
+
+### Luồng G – Máy chủ lớp học (Firebase), Security Rules, bộ lọc biệt danh
+
+_(gộp từ `docs/luong/CAN_XAC_MINH_G.md`)_
+
+Các điểm dưới đây luồng G chưa tự kiểm chứng được. Mục 1 là nội dung; các mục còn lại phải xem trên dự án Firebase thật, mà dự án đó chưa có (người dùng sẽ tạo).
+
+| # | Nội dung | Vì sao chưa chắc | Ai xác minh, bằng cách nào |
+|---|---|---|---|
+| 1 | Danh sách từ cấm cho biệt danh (`src/data/blocked-words.json`) | Nhóm tự soạn từ những từ tục và xúc phạm phổ biến. Danh sách chưa đầy đủ: tiếng lóng của học sinh thay đổi nhanh. Một số từ chặn được hay không còn tùy cách hiểu (ví dụ "súc vật", "đái", "cc"). | Giáo viên chủ nhiệm hoặc Ngữ văn rà lại danh sách và thêm từ hay gặp ở trường, theo HDKT_G mục 5. Chạy `npx vitest run src/core/filter.test.ts` để chắc không chặn nhầm. |
+| 2 | Hạn mức tạo tài khoản: 100 tài khoản/giờ/IP; mức tối đa và thời hạn khi xin tăng tạm thời ("Sign-up quota") | Tài liệu Firebase không nói rõ giới hạn này có tính tài khoản ẩn danh hay không. Mức tăng tối đa và số ngày thì chỉ thấy trong console. | Người tạo dự án mở Authentication → Settings → Sign-up quota và ghi lại số liệu vào `docs/QUYET_DINH_KY_THUAT.md`. |
+| 3 | Hạn mức người dùng hoạt động của Authentication trên gói Spark (3000 DAU hay 50K MAU) | Hai trang tài liệu ghi khác nhau (agent chính đã ghi CAN_XAC_MINH). | Xem Authentication → Usage sau vài buổi dùng thử. |
+| 4 | Giới hạn khóa API theo trang web (HDKT_G mục 6 bước 11) không làm hỏng đăng nhập Google | Chưa thử được trên dự án thật. | Làm bước 11 rồi thử đăng nhập giáo viên trên `hotankhoi.github.io`; hỏng thì bỏ giới hạn. |
+| 5 | Ngân sách biểu thức của rules trên máy chủ thật | Giới hạn đã đo trên emulator (1000 biểu thức, chuỗi `&&` dài). Firebase ghi đúng giới hạn này cho bản thật, nhưng chưa thử trên máy chủ thật. | Sau khi deploy, nộp một bài 40 câu và lưu một đề 40 câu tự soạn dài nhất trên bản thật. Bị từ chối thì báo luồng G. |
+| 6 | Thời gian luật mới có hiệu lực sau `firebase deploy` | Tài liệu Firebase nói có thể mất vài phút. | Deploy xong chờ vài phút rồi mới thử. |
+
+### Luồng H – Ngân hàng câu hỏi, trình làm bài, trang giáo viên
+
+_(gộp từ `docs/luong/CAN_XAC_MINH_H.md`)_
+
+Mọi câu trong `src/data/questions.json` do script `scripts/questions/` **sinh tự động** từ dữ liệu có sẵn của game (`src/data/species.json`, `src/data/ecosystems.json`, chữ an toàn trong `src/systems/Quiz.ts` và `src/data/i18n/vi/controls.json`). Không có kiến thức mới; mọi câu `reviewed: false` và hiện nhãn **"Câu tự động – chờ giáo viên duyệt"** cho tới khi giáo viên bộ môn duyệt.
+
+#### 1. Những gì KHÔNG dùng để sinh câu
+
+- **10 loài `needsVerification: true`** (không làm câu hỏi, không làm đáp án nhiễu): `ca_heo_trang` (Cá heo trắng Trung Hoa), `ca_duoi_bong` (Cá đuối bồng), `trai_tai_tuong` (Trai tai tượng vảy), `bach_tuoc_dom_xanh` (Bạch tuộc đốm xanh), `sua_hop` (Sứa hộp), `bo_bien_khong_lo` (Bọ biển khổng lồ), `ca_map_sau_mang` (Cá mập sáu mang), `rua_da` (Rùa da), `oc_anh_vu` (Ốc anh vũ), `hai_sam_vu` (Hải sâm vú).
+- Trường **`redBookVN`** (Sách Đỏ Việt Nam – giá trị còn "dự kiến", đội dự án cần kiểm chứng) và mọi chuỗi `CAN_XAC_MINH` – test `scripts/questions/generate.test.ts` chặn.
+- `activeTime` (chưa có dữ liệu).
+
+#### 2. Cần giáo viên bộ môn kiểm tra (toàn ngân hàng)
+
+1. **Bậc IUCN** (`q_iucn_*`, `q_iucncode_*`, `q_tf_iucn_*`, `q_buy_*`): lấy từ trường `iucn` của `species.json`. Danh sách Đỏ IUCN được cập nhật định kỳ – cần đối chiếu lại với bản hiện hành trước khi giao đề.
+2. **Mức nguy hiểm** (`q_danger_*`, `q_tf_danger_*`): là thang 4 mức **của game** (an toàn / cần thận trọng / nguy hiểm / cực kỳ nguy hiểm), không phải phân loại khoa học chính thức. Câu dẫn có ghi "theo Sổ tay".
+3. **Hệ sinh thái** (`q_eco_*`, `q_threat_*`, `q_ecosum_*`): "được xếp vào" là cách xếp của game (mỗi loài một hệ sinh thái chính); ngoài đời nhiều loài sống ở nhiều hệ sinh thái.
+4. **Câu Đúng/Sai về loài** (`q_tf_<loài>`): mệnh đề đúng trích nguyên văn từ mô tả/vai trò/"Bạn có biết?"; mệnh đề sai lấy từ loài khác nhóm – cần đọc lại để chắc mệnh đề "sai" không vô tình cũng đúng với loài được hỏi.
+5. **Đáp án nhiễu** của câu nhận dạng/vai trò/"Bạn có biết?" lấy nguyên văn từ loài **khác nhóm** và không nhắc tên loài được hỏi (test kiểm tra) – vẫn nên đọc lại.
+
+#### 3. Câu vận dụng (tình huống) – 44 câu, cần duyệt từng câu
+
+Lý do theo mẫu câu:
+
+| Mẫu | Số câu | Vì sao cần duyệt |
+|---|---|---|
+| `q_sting_*` (trắc nghiệm) | 9 | Đáp án đúng luôn là "Lên bờ ngay, báo người lớn và gọi cấp cứu 115" (chữ an toàn có sẵn trong game). Với loài gây hại nhẹ (ví dụ Sứa rô: "ngứa rát da") giáo viên cân nhắc có cần gọi 115 hay chỉ cần báo người lớn/sơ cứu. Ba đáp án sai lấy nguyên văn từ `src/systems/Quiz.ts`. |
+| `q_buy_*` (trắc nghiệm) | 10 | Đáp án đúng từ `CONSERVATION_FALLBACK`; **ba đáp án sai do script viết** (hành vi sai rõ ràng: mua làm quà, mua một ít, mua giúp người bán) – không phải kiến thức khoa học nhưng là câu chữ mới. Câu trích "Sổ tay ghi" lấy từ trường `conservation`. Chỉ loài IUCN VU/EN/CR có ghi chú bị khai thác. |
+| `q_help_*` (trắc nghiệm) | 11 | Tình huống "loài nào giúp…" (tảo phủ san hô, bọt biển lan rộng, sao biển gai ăn san hô, lọc cát, gặm cỏ biển, "làm vườn" cỏ biển, chỉ thị cỏ biển/rạn san hô, nước giàu dinh dưỡng, nước sạch) do script dựng từ câu trích trong `ecoRole`/`description`/`funFact` (test kiểm tra câu trích có thật). Đáp án nhiễu là loài khác **không có từ khóa** của vấn đề – nhưng ngoài đời một loài nhiễu vẫn có thể có vai trò tương tự, cần giáo viên xác nhận. |
+| `q_helpshort_*` (trả lời ngắn) | 10 | Cùng tình huống như trên; chỉ chấp nhận tên các loài có câu trích (học sinh nêu loài khác đúng ngoài đời sẽ bị chấm sai). |
+| `q_tf_an_toan_1..3` (Đúng/Sai) | 3 | Mệnh đề hành vi khi đi biển **diễn đạt lại** (không nguyên văn) từ các câu trích ghi trong `BEHAVIORS` của `scripts/questions/generate.ts`. |
+| `q_sos_115` (trả lời ngắn) | 1 | Số cấp cứu 115 lấy từ `controls.json` (`touch.realLife`). |
+
+Danh sách đầy đủ (sinh bằng `npx tsx scripts/questions/build-questions.ts --list-vd`):
+
+| id | dạng | loài / chủ đề | câu dẫn |
+|---|---|---|---|
+| `q_sting_sua_ro` | mcq4 | sua_ro | Tình huống: Khi đi biển, một bạn chạm phải Sứa rô và bị thương. Sổ tay ghi: "Tế bào châm trên tay miệng có thể gây ngứa rát da." Bạn ấy nên làm gì ngay? |
+| `q_buy_ca_ngua_den` | mcq4 | ca_ngua_den | Tình huống: Ở một khu chợ ven biển, có người mời em mua sản phẩm làm từ Cá ngựa đen. Sổ tay ghi: "Bị khai thác quá mức để làm thuốc và cá cảnh. Thảm cỏ biển, nhà của cá ngựa, đang bị thu hẹp." Em nên làm gì? |
+| `q_buy_sam_bien` | mcq4 | sam_bien | Tình huống: Ở một khu chợ ven biển, có người mời em mua sản phẩm làm từ Sam biển. Sổ tay ghi: "Bị bắt làm thực phẩm và mất bãi đẻ. Số lượng giảm mạnh ở khắp châu Á." Em nên làm gì? |
+| `q_sting_sao_bien_gai` | mcq4 | sao_bien_gai | Tình huống: Khi đi biển, một bạn chạm phải Sao biển gai và bị thương. Sổ tay ghi: "Gai có nọc, đâm vào da gây đau, sưng và buồn nôn." Bạn ấy nên làm gì ngay? |
+| `q_sting_ca_mao_tien` | mcq4 | ca_mao_tien | Tình huống: Khi đi biển, một bạn chạm phải Cá mao tiên và bị thương. Sổ tay ghi: "Gai vây lưng, vây bụng và vây hậu môn có nọc độc gây đau dữ dội." Bạn ấy nên làm gì ngay? |
+| `q_sting_ca_mat_quy` | mcq4 | ca_mat_quy | Tình huống: Khi đi biển, một bạn chạm phải Cá mặt quỷ và bị thương. Sổ tay ghi: "13 gai vây lưng chứa nọc cực mạnh, giẫm phải có thể nguy hiểm đến tính mạng. Luôn mang giày khi đi trên rạn." Bạn ấy nên làm gì ngay? |
+| `q_sting_oc_coi_dia_ly` | mcq4 | oc_coi_dia_ly | Tình huống: Khi đi biển, một bạn chạm phải Ốc cối địa lý và bị thương. Sổ tay ghi: "Răng như kim tiêm có nọc độc, đã ghi nhận trường hợp tử vong ở người. Không bao giờ nhặt vỏ ốc hình nón còn sống." Bạn ấy nên làm gì ngay? |
+| `q_buy_ca_map_vay_den` | mcq4 | ca_map_vay_den | Tình huống: Ở một khu chợ ven biển, có người mời em mua sản phẩm làm từ Cá mập vây đen. Sổ tay ghi: "Bị đánh bắt lấy vây. Mỗi rạn san hô khỏe đều cần cá mập để giữ cân bằng sinh thái." Em nên làm gì? |
+| `q_buy_rua_doi_moi` | mcq4 | rua_doi_moi | Tình huống: Ở một khu chợ ven biển, có người mời em mua sản phẩm làm từ Rùa đồi mồi. Sổ tay ghi: "Cực kỳ nguy cấp. Từng bị săn để lấy mai làm đồ mỹ nghệ. Mua bán sản phẩm từ đồi mồi là vi phạm pháp luật." Em nên làm gì? |
+| `q_buy_ca_vet_dau_gu` | mcq4 | ca_vet_dau_gu | Tình huống: Ở một khu chợ ven biển, có người mời em mua sản phẩm làm từ Cá vẹt đầu gù. Sổ tay ghi: "Lớn chậm, ngủ theo đàn ở chỗ cố định nên rất dễ bị săn bắt bằng súng bắn cá ban đêm." Em nên làm gì? |
+| `q_sting_duoi_o_dom` | mcq4 | duoi_o_dom | Tình huống: Khi đi biển, một bạn chạm phải Cá đuối ó đốm và bị thương. Sổ tay ghi: "Có gai độc ở gốc đuôi. Giữ khoảng cách." Bạn ấy nên làm gì ngay? |
+| `q_buy_duoi_o_dom` | mcq4 | duoi_o_dom | Tình huống: Ở một khu chợ ven biển, có người mời em mua sản phẩm làm từ Cá đuối ó đốm. Sổ tay ghi: "Bị đánh bắt nhiều, sinh sản chậm (mỗi lần chỉ vài con)." Em nên làm gì? |
+| `q_sting_ca_dia` | mcq4 | ca_dia | Tình huống: Khi đi biển, một bạn chạm phải Cá dìa và bị thương. Sổ tay ghi: "Gai vây có nọc nhẹ, chích phải gây đau buốt." Bạn ấy nên làm gì ngay? |
+| `q_sting_ran_bien_khoanh` | mcq4 | ran_bien_khoanh | Tình huống: Khi đi biển, một bạn chạm phải Rắn biển khoanh và bị thương. Sổ tay ghi: "Nọc độc rất mạnh, nhưng rắn biển hiếm khi cắn nếu không bị bắt hay dồn ép." Bạn ấy nên làm gì ngay? |
+| `q_buy_ca_napoleon` | mcq4 | ca_napoleon | Tình huống: Ở một khu chợ ven biển, có người mời em mua sản phẩm làm từ Cá Napoleon. Sổ tay ghi: "Bị săn bắt để bán làm món ăn đắt tiền và cá cảnh. Sinh sản chậm nên rất khó phục hồi." Em nên làm gì? |
+| `q_sting_ca_co` | mcq4 | ca_co | Tình huống: Khi đi biển, một bạn chạm phải Cá cờ và bị thương. Sổ tay ghi: "Mỏ nhọn có thể gây thương tích khi cá phóng nhanh. Giữ khoảng cách." Bạn ấy nên làm gì ngay? |
+| `q_buy_duoi_manta` | mcq4 | duoi_manta | Tình huống: Ở một khu chợ ven biển, có người mời em mua sản phẩm làm từ Cá đuối manta. Sổ tay ghi: "Bị săn để lấy tấm mang. Mỗi con cái chỉ sinh một con non sau vài năm." Em nên làm gì? |
+| `q_buy_ca_map_dau_bua` | mcq4 | ca_map_dau_bua | Tình huống: Ở một khu chợ ven biển, có người mời em mua sản phẩm làm từ Cá mập đầu búa vây vòm. Sổ tay ghi: "Cực kỳ nguy cấp vì bị cắt vây. Số lượng đã giảm hơn 80% trong vài thập kỷ." Em nên làm gì? |
+| `q_buy_ca_nham_voi` | mcq4 | ca_nham_voi | Tình huống: Ở một khu chợ ven biển, có người mời em mua sản phẩm làm từ Cá nhám voi. Sổ tay ghi: "Bị va chạm tàu, mắc lưới và săn bắt. Cần được bảo vệ ở mọi vùng biển." Em nên làm gì? |
+| `q_help_tao_1` | mcq4 | ca_vet_dau_gu | Tình huống: Ở một rạn san hô, tảo mọc dày đang phủ kín san hô. Theo Sổ tay, loài nào sau đây giúp san hô không bị tảo phủ kín? |
+| `q_help_tao_2` | mcq4 | ca_dia | Tình huống: Ở một rạn san hô, tảo mọc dày đang phủ kín san hô. Theo Sổ tay, loài nào sau đây giúp san hô không bị tảo phủ kín? |
+| `q_helpshort_tao` | short_answer | ca_vet_dau_gu | Tình huống: Ở một rạn san hô, tảo mọc dày đang phủ kín san hô. Theo Sổ tay, hãy ghi tên một loài giúp san hô không bị tảo phủ kín. |
+| `q_help_bot_bien` | mcq4 | rua_doi_moi | Tình huống: Ở một rạn san hô, bọt biển mọc lan rộng, chiếm chỗ sống của san hô. Theo Sổ tay, bảo vệ loài nào sau đây giúp san hô có chỗ phát triển? |
+| `q_helpshort_bot_bien` | short_answer | rua_doi_moi | Tình huống: Ở một rạn san hô, bọt biển mọc lan rộng, chiếm chỗ sống của san hô. Theo Sổ tay, loài nào ăn bọt biển, giúp san hô có chỗ phát triển? |
+| `q_help_sao_bien_gai` | mcq4 | ca_napoleon | Tình huống: Sao biển gai bùng phát và đang ăn trụi san hô ở một rạn. Theo Sổ tay, loài nào sau đây là một trong số ít loài ăn sao biển gai? |
+| `q_helpshort_sao_bien_gai` | short_answer | ca_napoleon | Tình huống: Sao biển gai bùng phát và đang ăn trụi san hô ở một rạn. Theo Sổ tay, loài cá nào là một trong số ít loài ăn sao biển gai? |
+| `q_help_loc_cat` | mcq4 | hai_sam_den | Tình huống: Đáy cát ở một vùng biển nông tích nhiều chất hữu cơ. Theo Sổ tay, loài nào sau đây được ví như "máy lọc cát", nuốt cát rồi thải ra cát sạch? |
+| `q_helpshort_loc_cat` | short_answer | hai_sam_den | Tình huống: Đáy cát ở một vùng biển nông tích nhiều chất hữu cơ. Theo Sổ tay, loài nào được ví như "máy lọc cát" của đại dương? |
+| `q_help_cat_co` | mcq4 | rua_xanh | Tình huống: Một thảm cỏ biển cần được giữ cho mọc khỏe. Theo Sổ tay, loài nào sau đây gặm cỏ biển như "người cắt cỏ", giúp thảm cỏ mọc khỏe? |
+| `q_helpshort_cat_co` | short_answer | rua_xanh | Tình huống: Một thảm cỏ biển cần được giữ cho mọc khỏe. Theo Sổ tay, loài rùa biển nào gặm cỏ biển như "người cắt cỏ"? |
+| `q_help_lam_vuon_co` | mcq4 | bo_bien | Tình huống: Ở một vùng biển, cỏ non trên thảm cỏ biển mọc kém. Theo Sổ tay, loài thú biển nào sau đây vừa gặm vừa xới đáy, kích thích cỏ non mọc lên? |
+| `q_helpshort_lam_vuon_co` | short_answer | bo_bien | Tình huống: Ở một vùng biển, cỏ non trên thảm cỏ biển mọc kém. Theo Sổ tay, loài thú biển ăn cỏ nào vừa gặm vừa xới đáy, kích thích cỏ non mọc lên? |
+| `q_help_chi_thi_co` | mcq4 | ca_ngua_den | Tình huống: Nhóm em muốn biết một thảm cỏ biển còn khỏe hay không. Theo Sổ tay, nơi nào còn loài nào sau đây thì thảm cỏ biển ở đó còn khỏe? |
+| `q_helpshort_chi_thi_co` | short_answer | ca_ngua_den | Tình huống: Nhóm em muốn biết một thảm cỏ biển còn khỏe hay không. Theo Sổ tay, "loài chỉ thị" nào cho biết thảm cỏ biển còn khỏe? |
+| `q_help_chi_thi_ran` | mcq4 | ca_buom_chi | Tình huống: Nhóm em khảo sát một rạn san hô. Theo Sổ tay, thấy nhiều loài nào sau đây nghĩa là san hô ở đó còn khỏe? |
+| `q_helpshort_chi_thi_ran` | short_answer | ca_buom_chi | Tình huống: Nhóm em khảo sát một rạn san hô. Theo Sổ tay, thấy nhiều loài cá nào nghĩa là san hô ở đó còn khỏe? |
+| `q_help_giau_dinh_duong` | mcq4 | duoi_manta | Tình huống: Thợ lặn muốn tìm vùng biển giàu dinh dưỡng. Theo Sổ tay, gặp loài nào sau đây là dấu hiệu của vùng biển giàu dinh dưỡng? |
+| `q_helpshort_giau_dinh_duong` | short_answer | duoi_manta | Tình huống: Thợ lặn muốn tìm vùng biển giàu dinh dưỡng. Theo Sổ tay, loài đuối nào là dấu hiệu của vùng biển giàu dinh dưỡng? |
+| `q_help_nuoc_sach` | mcq4 | ca_heo_irrawaddy | Tình huống: Người dân ở một cửa sông muốn biết nước nơi đây còn sạch không. Theo Sổ tay, loài nào sau đây chỉ sống được ở nơi nước còn sạch và nhiều cá? |
+| `q_helpshort_nuoc_sach` | short_answer | ca_heo_irrawaddy | Tình huống: Người dân ở một cửa sông muốn biết nước nơi đây còn sạch không. Theo Sổ tay, loài cá heo nào chỉ sống được ở nơi nước còn sạch và nhiều cá? |
+| `q_tf_an_toan_1` | true_false_4 | an_toan | Tình huống: Lớp em đi tham quan biển và lặn ngắm san hô. Theo Sổ tay, mỗi việc làm sau đúng hay sai? |
+| `q_tf_an_toan_2` | true_false_4 | an_toan | Tình huống: Lớp em đi tham quan biển và lặn ngắm san hô. Theo Sổ tay, mỗi việc làm sau đúng hay sai? |
+| `q_tf_an_toan_3` | true_false_4 | an_toan | Tình huống: Lớp em đi tham quan biển và lặn ngắm san hô. Theo Sổ tay, mỗi việc làm sau đúng hay sai? |
+| `q_sos_115` | short_answer | an_toan | Tình huống: Một bạn bị sinh vật biển chích, đau dữ dội. Sau khi lên bờ và báo người lớn, cần gọi số điện thoại cấp cứu nào? |
+
+#### 4. Câu nhập từ CSV / câu giáo viên tự soạn
+
+Không nằm trong ngân hàng chung, chỉ lưu trong đề của lớp (`QuizDoc.customQuestions`). Câu nhập CSV có nhãn "Câu nhập từ file – chờ giáo viên duyệt" cho tới khi giáo viên bấm "Đánh dấu đã duyệt"; nội dung do giáo viên chịu trách nhiệm.
+
+### Luồng I – Lớp của em, bài về nhà, thách đấu, chứng nhận, trang tin cậy
+
+_(gộp từ `docs/luong/CAN_XAC_MINH_I.md`)_
+
+Những điều luồng I **không tự khẳng định** trong game; cần nhóm dự án / nhà trường / giáo viên bộ môn xác nhận trước khi dùng chính thức.
+
+| # | Nội dung | Ở đâu trong game | Vì sao cần xác minh | Đề xuất |
+|---|---|---|---|---|
+| 1 | **Thời hạn lưu trữ** dữ liệu lớp trên Firebase | Trang Quyền riêng tư (`trust.privacy.keep`), thư phụ huynh | Nhóm chưa có chính sách lưu trữ; trang chỉ ghi "game không tự xóa theo lịch – còn đến khi em rời lớp hoặc giáo viên xóa lớp" | Nhóm quyết định (ví dụ xóa lớp sau mỗi năm học) rồi sửa `trust.json` |
+| 2 | **Nhật ký kỹ thuật** của GitHub Pages / Firebase / Google Fonts (IP, thời điểm) | `trust.privacy.whereLogs`, `trust.privacy.noTrack` | Luồng không biết chính xác các dịch vụ này ghi gì, giữ bao lâu – chỉ ghi "có thể tự ghi nhật ký kỹ thuật, ví dụ địa chỉ IP" | Đọc điều khoản của từng dịch vụ; cân nhắc tự lưu phông chữ trong `public/` để bỏ Google Fonts |
+| 3 | **Yêu cầu pháp lý về dữ liệu của trẻ em** (đồng ý của cha mẹ, thông báo xử lý dữ liệu) theo quy định bảo vệ dữ liệu cá nhân của Việt Nam | Thư phụ huynh, trang Quyền riêng tư | Biệt danh + mã ẩn danh + kết quả học tập có thể được coi là dữ liệu cá nhân; luồng không khẳng định game đã đáp ứng quy định | Nhà trường / người có chuyên môn pháp lý xem lại thư và trang trước khi dùng; nếu cần, thêm phiếu đồng ý của phụ huynh |
+| 4 | **"15–20 phút mỗi lần chơi"** | Thư phụ huynh (`trust.parents.time`) | Đây là gợi ý của nhóm, không có nguồn khoa học – trong thư đã ghi rõ "không phải khuyến nghị y khoa" | Giáo viên/nhà trường sửa theo quy định của trường nếu có |
+| 5 | **Tiêu chí chứng nhận 15 loài** (`CERT_MIN_SPECIES`) | Chứng nhận "Nhà nghiên cứu biển nhí" | Con số do luồng chọn (xem `QUYET_DINH_I.md` mục 24) | Giáo viên bộ môn duyệt, đổi hằng số nếu cần |
+| 6 | **"Thông tin loài được tổng hợp từ nguồn công khai và ghi rõ nguồn trong game"** | Thư phụ huynh (`trust.parents.purpose`) | Đúng với trang Nguồn của giai đoạn 1, nhưng nhiều loài còn "Đang chờ thẩm định" | Giữ câu này; khi có người thẩm định, có thể thêm "đã được … thẩm định" |
+| 7 | **Firebase Anonymous Auth trên máy dùng chung** (máy phòng tin học) | Vào lớp | Nhiều em dùng chung một trình duyệt → cùng một mã ẩn danh; em sau vào lớp sẽ ghi đè biệt danh của em trước trên máy đó | Hướng dẫn giáo viên: mỗi em một máy/trình duyệt, hoặc em trước bấm "Rời lớp" trước khi đổi người (ghi vào hướng dẫn lớp học của luồng H) |
+
+<!-- END CAC_LUONG_GD2 -->

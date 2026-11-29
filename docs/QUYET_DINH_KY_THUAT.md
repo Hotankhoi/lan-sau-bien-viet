@@ -1,4 +1,4 @@
-# Quyết định kỹ thuật (giai đoạn 1)
+# Quyết định kỹ thuật (giai đoạn 1 và 2)
 
 Ghi lại các lựa chọn tự quyết khi gặp điều chưa rõ. Mỗi dòng: vấn đề → lựa chọn → lý do. Các luồng thêm dòng vào mục của mình.
 
@@ -466,3 +466,350 @@ Mỗi dòng: vấn đề → lựa chọn → lý do. Ngày 26–27/11/2026.
 | Cú bấm "chờ ổn định" treo ở màn bài kiểm tra | Không dùng `force`. Sửa gốc trong `pages.css`: màn bài kiểm tra bỏ `backdrop-filter` (nền đặc như `.seaneeds`) và ẩn canvas Phaser (`body:has(.pp-screen) #game { visibility: hidden }`) khi màn che kín đang mở; e2e kiểm canvas ẩn lúc làm bài, hiện lại khi về màn tiêu đề. | Đo trên máy thử (nhiều trình duyệt chạy song song): 1–38 khung hình/giây khi canvas hiện (có câu chỉ 1 khung/giây → Playwright chờ "ổn định" quá 4 phút), 66–123 khi ẩn. Máy yếu của trường cũng được lợi. Không đụng file của agent chính; cách tổng quát cho mọi màn che kín vẫn là đề xuất ở YEU_CAU_TICH_HOP_E mục 5. |
 
 <!-- END CAC_LUONG -->
+
+## Giai đoạn 2 – chung (agent chính)
+
+### Hạn mức miễn phí của Firebase (gói Spark) – tra tài liệu chính thức ngày 27/11/2026
+
+Nguồn: [firebase.google.com/pricing](https://firebase.google.com/pricing), [Firestore – Quotas and limits](https://firebase.google.com/docs/firestore/quotas), [Authentication – Limits](https://firebase.google.com/docs/auth/limits). Các trang không ghi ngày cập nhật. Firebase ghi rõ hạn mức "có thể thay đổi không báo trước" → kiểm tra lại trước khi dùng thật.
+
+| Mục | Hạn mức Spark (miễn phí) | Ý nghĩa với game |
+|---|---|---|
+| Firestore – đọc tài liệu | 50.000 lượt/ngày | Một lớp 40 em: vào lớp, xem tiến độ, làm bài ≈ vài trăm lượt đọc/tiết. Giáo viên mở trang kết quả: mỗi học sinh/kết quả là 1 lượt đọc. Dư cho hàng chục lớp/ngày. |
+| Firestore – ghi tài liệu | 20.000 lượt/ngày | Mỗi lần đồng bộ sau lượt lặn là 1 lần ghi theo lô (2–3 tài liệu). 40 em × 10 lượt ≈ 1.200 ghi/lớp/ngày. |
+| Firestore – xóa tài liệu | 20.000 lượt/ngày | Xóa một lớp = số học sinh + kết quả + đề + 3. |
+| Dung lượng lưu | 1 GiB tổng | Tài liệu nhỏ (vài trăm byte). Không lưu ảnh lên máy chủ. |
+| Dữ liệu ra (egress) | 10 GiB/tháng | Đủ dư. |
+| Số cơ sở dữ liệu miễn phí | đúng 1 cơ sở dữ liệu/dự án | Dùng cơ sở dữ liệu `(default)`. |
+| Thời điểm làm mới hạn mức | khoảng nửa đêm giờ Thái Bình Dương (≈ 14–15 giờ chiều giờ Việt Nam) | Hết hạn mức giữa buổi học → máy chủ từ chối tới lúc làm mới; game vẫn chơi một mình được. |
+| Giới hạn tài liệu | tối đa 1 MiB/tài liệu; tối đa 20 cấp lồng; tối đa 500 phép biến đổi trường/lần ghi | Đề tối đa 40 câu, kết quả tối đa 40 câu trả lời → vài KB. |
+| Security Rules | tối đa 10 lệnh `get()`/`exists()`/`getAfter()` cho mỗi yêu cầu một tài liệu, 20 cho ghi theo lô | Luật kiểm tra "là thành viên lớp" bằng `exists()` – trong giới hạn. |
+| Chỉ mục (không bật thanh toán) | 200 chỉ mục ghép, 200 cấu hình trường đơn | Chỉ cần vài chỉ mục. |
+| Tính năng phải trả phí (không dùng) | xóa theo TTL, PITR, sao lưu/khôi phục, nhân bản | Không dùng. Xóa lớp do giáo viên bấm, chạy ở trình duyệt. |
+| Authentication – người dùng hoạt động | trang Limits ghi "Tier 1: 3000 Daily Active Users/ngày" cho Firebase Authentication with Identity Platform trên Spark; trang Pricing ghi "50K MAUs" (mục "With Identity Platform") | Không bật Identity Platform. Hai trang không tách riêng giới hạn cho đăng nhập ẩn danh/Google → **CAN_XAC_MINH** khi tạo dự án thật. Vài lớp học dùng cùng lúc vẫn rất xa mức này. |
+| Authentication – tạo tài khoản mới | 100 tài khoản/giờ cho mỗi địa chỉ IP (xin tăng tạm thời được trong Firebase console) | **Quan trọng:** cả lớp dùng chung một mạng Wi-Fi trường = một IP. Mỗi học sinh tạo 1 tài khoản ẩn danh lần đầu → tối đa 100 em mới/giờ/IP. Đủ cho 2 lớp/giờ; trường đông nên xin tăng trước buổi dùng thử (ghi trong `docs/HUONG_DAN_KY_THUAT.md`). Trang không nói rõ giới hạn này có tính tài khoản ẩn danh không → coi như có. |
+| Authentication – tài khoản ẩn danh | tối đa 100 triệu | Không lo. Các trang trên **không nói** tài khoản ẩn danh có tự xóa hay không → không dựa vào việc tự xóa (CAN_XAC_MINH). |
+| Cloud Functions | "Not applicable" ở cột Spark (chỉ có ở gói Blaze trả theo dùng) | **Không dùng** Cloud Functions (đúng mục 6.2): mọi kiểm tra nằm trong Security Rules, mọi thao tác chạy ở trình duyệt. |
+
+### Quyết định
+
+| Ngày | Vấn đề | Lựa chọn | Lý do |
+|---|---|---|---|
+| 27/11/2026 | Thư viện Firebase | `firebase` 13.4.0 (SDK modular), chỉ dùng `firebase/app`, `firebase/auth`, `firebase/firestore`. Tải lười (import động trong `src/services/index.ts`) → người chỉ chơi một mình không tải SDK. Dev: `firebase-tools` 15.37.0 (emulator), `@firebase/rules-unit-testing` 6.0.0. | Đúng mục 6.2 (Spark, không Cloud Functions); không tăng thời gian tải game cho người không dùng lớp học. |
+| 27/11/2026 | Chưa có dự án Firebase thật | `src/services/config.ts`: `FIREBASE_CONFIG = null` → các trang lớp học báo "Chưa kết nối máy chủ lớp học", phần chơi một mình không đổi. Phát triển + kiểm thử bằng **Emulator Suite** với dự án `demo-lan-sau` (tiền tố `demo-` = không chạm tới Firebase thật, không cần khóa). Build có `VITE_FIREBASE_EMULATOR=1` mới nối emulator; bản deploy không bao giờ có cờ này. | Mục 6.2 + điểm dừng 2: người dùng tự tạo dự án; trong lúc chờ chỉ dùng emulator. |
+| 27/11/2026 | Java cho emulator | Microsoft OpenJDK 21 (cài qua winget, người dùng đồng ý). `scripts/firebase/emu.mjs` tự tìm JDK và chạy `firebase emulators:exec` → `npm run test:rules`, `npm run emu`. | Firestore Emulator cần Java ≥ 11; không phải sửa PATH của Windows. |
+| 27/11/2026 | Giáo viên và học sinh trên cùng một máy | Hai danh tính tách riêng (bản Firebase: hai app Firebase tên khác nhau, mỗi app một phiên đăng nhập). Giáo viên đăng nhập Google không làm mất uid ẩn danh của học sinh. | Giáo viên hay thử game trên máy của mình; mất uid ẩn danh = mất liên kết lớp. |
+| 27/11/2026 | Đổi máy / xóa dữ liệu trình duyệt | Tiến trình chơi vẫn chuyển bằng **mã sao lưu** (5.1). Dữ liệu lớp: học sinh **nhập lại mã lớp + biệt danh** → tạo bản ghi học sinh MỚI (uid ẩn danh mới), không mật khẩu, không gộp bản ghi cũ. `classLink.uid` khác uid hiện tại → trang "Lớp của em" mời vào lại lớp. Bản ghi cũ ở lại cho tới khi giáo viên xóa lớp. | Đúng mục 6.2; không thu thông tin để nhận ra "cùng một em" trên hai máy. |
+| 27/11/2026 | Bảng xếp hạng giữa các lớp | Lớp chỉ hiện trên bảng xếp hạng khi giáo viên **bật** ("Hiện lớp trên bảng xếp hạng"), mặc định **tắt**. Bảng chỉ có tên lớp + tổng Điểm Xanh (`publicClasses/{id}`). Không có bảng xếp hạng cá nhân công khai. | Phương án an toàn nhất cho trẻ vị thành niên; tên lớp do người lớn đặt. Nhắc giáo viên không ghi tên người vào tên lớp. |
+| 27/11/2026 | Mục tiêu chung của lớp | Hai loại: số rác (`trash`) hoặc Điểm Xanh (`green`). Lớp có thêm trường `trashTotal` (ngoài `greenPointsTotal` của mô hình gốc) để làm được ví dụ "1.000 rác". | Mục 6.3 lấy ví dụ "1.000 rác". |
+| 27/11/2026 | Cộng điểm cho lớp | Chỉ điểm kiếm được **sau khi vào lớp** mới tính (`classLink.syncedGreen/syncedTrash`). Mỗi lần đồng bộ tăng tối đa 300 Điểm Xanh và 60 rác (`MAX_GREEN_PER_SYNC`, `MAX_TRASH_PER_SYNC`); phần dư gửi ở lần sau. Rules kiểm tra mức chênh, chỉ cho tăng. | Mục 6.2 "chỉ tăng, mỗi lần tối đa một mức hợp lý". Một lượt lặn thường kiếm < 100 Điểm Xanh. |
+| 27/11/2026 | "Loài ít người tìm thấy nhất" | Bản ghi học sinh có thêm `found` (danh sách id loài đã ghi nhận, tối đa 200). | Mô hình gốc chỉ có `speciesCount` → không tính được thống kê theo loài của mục 6.6. Id loài không phải thông tin cá nhân. |
+| 27/11/2026 | Chấm điểm | Điểm chấm ở trình duyệt học sinh rồi ghi vào `results`; học sinh trong lớp đọc được đề (kể cả đáp án của câu tự soạn). | Không có Cloud Functions để chấm phía máy chủ. Chấp nhận được với bài luyện tập ở trường; ghi vào rủi ro của báo cáo. |
+| 27/11/2026 | Chấm câu `true_false_4` | Chấm từng mệnh đề theo thang của đề thi tốt nghiệp THPT từ 2025: đúng 1 ý = 0,1; 2 ý = 0,25; 3 ý = 0,5; 4 ý = 1 điểm (hằng số trong mã, có test). Mọi câu khác: đúng = 1 điểm. | Giáo viên quen thang này; "chấm từng mệnh đề" (mục 6.5). |
+| 27/11/2026 | Loài bí ẩn (6.4) | Chọn trong 46 loài CÓ SẴN mà học sinh chưa ghi nhận, ưu tiên loài hiếm của vùng tiết học và vùng/tầng học sinh đã mở ở chế độ thường (`src/core/mystery.ts`); tối đa 3 loài đang chờ. Chỉ xuất hiện khi chơi thường. | Không bịa loài mới (nguyên tắc 3). |
+| 27/11/2026 | Dữ liệu lưu | `SaveData` lên **v3**: thêm `stats.visitedTiers`, `classLink`, `mystery`. Bản v2 (giai đoạn 1 đang chạy) và mã sao lưu `LSBV2…` đọc được, có test. | Nguyên tắc 2: không mất tiến trình. |
+| 27/11/2026 | Thời gian trong dữ liệu lớp | Lưu số mili giây do trình duyệt ghi (`Date.now()`), không dùng Firestore Timestamp. | Bản giả và bản thật giống nhau; rules kiểm tra kiểu số. |
+| 27/11/2026 | Bản giả cho kiểm thử | `src/services/memory.ts` kiểm tra quyền giống rules; chỉ bật khi `?test=1&backend=fake` (dữ liệu ở localStorage của trình duyệt kiểm thử). | Các luồng giao diện làm song song khi backend thật chưa xong; người chơi thật không bao giờ dùng. |
+| 27/11/2026 | Màn tiêu đề | Thêm 3 nút: "🧑‍🎓 Lớp của em", "👩‍🏫 Trang giáo viên", "🔒 Quyền riêng tư". Giữ nguyên các nút cũ (tài liệu giáo viên giai đoạn 1 nhắc tới chúng). | Không phá hướng dẫn đã in; thêm ít nút nhất. |
+
+<!-- BEGIN CAC_LUONG_GD2 -->
+
+### Luồng F – Thử thách khi lặn
+
+_(gộp từ `docs/luong/QUYET_DINH_F.md`)_
+
+Người dùng vắng mặt nên luồng F tự quyết các điểm dưới đây. Mỗi mục: vấn đề → lựa chọn → lý do. Mọi số là **số cân bằng trò chơi** (giây, px, px/s), nằm trong `src/config.ts`, không phải dữ kiện khoa học.
+
+#### Khảo sát ban đầu (đã có gì từ giai đoạn 1)
+
+| Phần | Đã có ở giai đoạn 1 | Còn thiếu (luồng F làm) |
+|---|---|---|
+| Oxy | giảm theo thời gian, ×2,2 khi tăng tốc, theo tầng, cấp bình; hết oxy → `endDive('oxygen')` | bơi nhanh (không tăng tốc) chưa tốn thêm; logic nằm trong DiveScene, chưa có test; tổng kết chụp lại lúc `endDive` nên ảnh chụp ngay trước khi nổi có thể thiếu điểm/loài mới |
+| Loài nhút nhát | thanh "độ hoảng" tăng dần cho mọi loài, `shy` ×1,5 | chưa có luật "ngưỡng tốc độ + bán kính R" rõ ràng, chưa có hằng số, chưa có test |
+| San hô | trừ 3 Điểm Xanh, chờ 2,5 giây **theo từng khóm** | lướt qua nhiều khóm liền nhau bị trừ dồn dập; phần ghi vào lượt (`session.green`) có thể âm hơn số thật bị trừ; chưa có test |
+| Tầng 3 | tối (`dark` 0,86), chùm đèn theo cấp đèn | vòng sáng quanh thân cố định 170/250 px, không theo cấp đèn |
+| Dòng chảy | không có | làm mới |
+| Seed | `diveSeed(...)` + luồng con `hashSeed(seed,'species'|'creatures'|'trash')` | logic nằm trong DiveScene, chưa có test "cùng seed → cùng vị trí" |
+| Lặn nhanh, loài bí ẩn | khung rỗng | làm mới |
+
+#### 1. Tách logic thành hàm thuần `src/core/dive/`
+- **Lựa chọn:** 8 module (`oxygen`, `shy`, `coral`, `current`, `spawn`, `explored`, `light`, `mystery`), mỗi module một file test. Hàm nhận cấu hình làm tham số; DiveScene/Behavior truyền `CONFIG.*` vào. Test dùng chính `CONFIG` để kiểm hằng số thật.
+- **Lý do:** đúng nguyên tắc "logic tách khỏi Phaser"; đổi số cân bằng ở một chỗ, test vẫn kiểm đúng số đang dùng.
+
+#### 2. Oxy
+- **Lựa chọn:**
+  - Tốc độ tiêu (giây oxy / giây chơi) = hệ số tầng × (tăng tốc ? `sprintMul`×(1 − 0,12×cấp chân vịt), không dưới 1 : 1 + `fastSwimExtra`×mức nhanh).
+  - "Mức nhanh" tăng tuyến tính từ 0 ở `diver.calmSpeed` (70 px/s) tới 1 ở `diver.maxSpeed` (205 px/s); `fastSwimExtra` = 0,35.
+  - Dung tích = `baseSeconds` + cấp bình × `perTankLevel` + giây từ thiết bị Điểm Xanh (giữ nguyên số của giai đoạn 1).
+  - Chạm sinh vật nguy hiểm vẫn không bao giờ làm oxy về 0 (giữ như cũ, tối thiểu 0,001).
+- **Lý do:** đề yêu cầu "nhanh hơn khi bơi nhanh"; bơi chậm để quan sát được thưởng bằng thời gian lặn dài hơn, khớp thông điệp "bơi chậm".
+
+#### 3. Hết oxy: không "chết", giữ ảnh và rác
+- **Lựa chọn:** hết oxy → `endDive('oxygen')` như cũ (thợ lặn nổi lên, màn tổng kết ghi "Hết oxy – bạn đã tự động nổi lên an toàn…"). Bản tổng kết giờ được dựng bằng `finishDive(session, reason)` **lúc phát `dive:end`** (sau 1,45 giây), không phải lúc bắt đầu nổi.
+- **Lý do:** ảnh được chấm và lưu trong callback chụp màn hình (khung hình kế tiếp). Trước đây tổng kết sao chép `research` ngay lúc `endDive` nên điểm của ảnh chụp sát lúc hết oxy bị thiếu. Ảnh, loài mới và rác đều đã được ghi vào bộ lưu ngay khi xảy ra nên tiến trình không bao giờ mất.
+
+#### 4. Loài nhút nhát: luật ngưỡng + bán kính
+- **Lựa chọn:** `CONFIG.shy = { radius: 320, fleeSpeed: 160 }`.
+  - "Tốc độ lại gần" = thành phần vận tốc **bơi** của thợ lặn hướng về sinh vật (bơi ngang qua, bơi ra xa → ≤ 0).
+  - Trong bán kính R và tốc độ lại gần > 160 px/s → bỏ chạy ngay. Ngược lại không chạy, kể cả khi ở sát bên.
+  - Độ "lo lắng" 0..1 (tăng từ `calmSpeed` tới ngưỡng, tối đa 0,9 trên thanh hoảng) chỉ để hiện thanh hoảng và cho điều kiện ảnh 3★ "calm"; tự nó không làm bỏ chạy.
+  - Bỏ hai luật cũ cho riêng loài `shy` (hoảng khi ở gần < 70 px, hoảng vì đèn ở tầng > 1) vì trái với "lại gần chậm thì không chạy". Mọi loài `shy` hiện ở Tầng 1 nên luật đèn vốn không áp dụng. Các hành vi khác giữ nguyên.
+- **Vì sao 160:** bơi thường tối đa 205 px/s (> ngưỡng → lao tới là cá chạy); vừa ngắm vừa bơi tốc độ ×0,55, kể cả chân vịt cấp 2 và thiết bị "tập bơi" cấp 2 chỉ ≈ 154 px/s (< ngưỡng). Người chơi bàn phím (không có cần analog) vẫn có cách lại gần chậm: giữ ngắm. Có test kiểm bất đẳng thức này.
+- **Không tính phần trôi theo dòng chảy** vào tốc độ lại gần (sinh vật cũng trôi theo dòng).
+
+#### 5. San hô: thời gian chờ chung
+- **Lựa chọn:** `CONFIG.coral.cooldownSec = 3`, tính **chung cho mọi khóm** (trước đây 2,5 giây theo từng khóm). Thời gian theo giờ trong game (`elapsed`), nên lúc tạm dừng không trôi.
+  - Lần chạm được tính: trừ `|green.coralHit|` = 3 Điểm Xanh nhưng không để tổng xuống dưới 0; đếm `coralHits`; hiện lời nhắc `controls.coral.hit`; nảy ra như cũ.
+  - Hết Điểm Xanh: vẫn đếm va chạm và hiện lời nhắc (không kèm số điểm).
+  - Trong thời gian chờ: không trừ, không đếm, không nảy (giống giai đoạn 1 trong lúc khóm đang chờ).
+  - `session.green` ghi **phần thật sự bị trừ** (hàm `applyGreen`) – áp dụng cho mọi lần cộng/trừ Điểm Xanh, kể cả "làm loài hiếm hoảng sợ".
+- **Lý do:** đề yêu cầu "thời gian chờ giữa hai lần trừ"; tính chung thì cọ dọc một rạn dày không bị trừ dồn dập; màn tổng kết không hiện số âm lớn hơn số thật.
+
+#### 6. Vùng dòng chảy
+- **Có trong mọi tầng:** Tầng 1: 2 vùng, Tầng 2: 3 vùng, Tầng 3: 2 vùng (`CONFIG.current.perTier`). Lý do: thử thách đều ở mọi nơi; Tầng 2 rộng nhất về chiều cao nên nhiều hơn.
+- **Hình dạng:** ellipse ở giữa nước, bán trục 380–620 × 130–200 px, mép dưới cách đáy ≥ 180 px (ít đẩy vào san hô), không đặt trong 650 px + bán trục quanh điểm xuất phát (x = 700), không chồng nhau. Hướng gần như nằm ngang (nghiêng tối đa ±0,25 rad), sang trái hoặc phải.
+- **Lực đẩy:** 55–95 px/s ở tâm, giảm mượt (smoothstep) ra mép. Cộng thẳng vào **vị trí** (không cộng vào vận tốc bơi) → không bị giới hạn tốc độ bơi "nuốt" mất, đứng yên thì trôi rõ, bơi ngược dòng chậm hơn, nhưng luôn bơi ngược được (sức đẩy < 205 px/s). Không làm tốn thêm oxy, không làm loài nhút nhát hoảng.
+- **Nhìn thấy được:** vệt nước sáng (texture `streak`, hòa trộn ADD) chạy theo hướng dòng: 26 vệt/vùng ở chất lượng Cao, 14 ở Thấp; chỉ cập nhật vùng gần camera. Tầng 3 dùng màu xanh lam sáng ít đỏ để còn thấy qua bóng tối của shader. Lần đầu trôi vào mỗi vùng: lời nhắc `controls.current.enter`.
+- **Không áp dụng cho sinh vật và rác**, không có ở nền màn tiêu đề. Lý do: đơn giản, không đổi hành vi đã cân bằng ở giai đoạn 1.
+- Đây là **cơ chế trò chơi**, không mô phỏng hải lưu thật; chữ hiển thị không nêu dữ kiện khoa học nào.
+
+#### 7. Seed: vị trí sinh vật + rác (+ dòng chảy)
+- **Lựa chọn:** `pickSpawns` / `placeCreatures` / `placeTrash` / `planCurrents` nhận `seed` của lượt và tự tách luồng con `hashSeed(seed, 'species' | 'creatures' | 'trash' | 'currents')`, dùng `mulberry32` của `src/core/rng.ts` (thay cho `rng` xorshift của `art/style-bible.ts`).
+- **Hệ quả:** cùng một seed cho bố cục khác với bản giai đoạn 1 (chỉ đổi bộ sinh số), nhưng vẫn "cả lớp cùng ngày, cùng lượt thứ n thấy cùng một biển" khi dùng cùng phiên bản. Địa hình (`World`) giữ nguyên bộ sinh số cũ nên đáy biển không đổi.
+- Sau khi sinh ra, sinh vật bơi theo AI dùng `Math.random` (không theo seed) – đề chỉ yêu cầu vị trí.
+
+#### 8. Tầng 3: vòng sáng theo cấp đèn
+- **Lựa chọn:** `lampLight()` – bán kính vòng sáng quanh thân = 170 px (thợ lặn) / 250 px (tàu lặn) × (1 + 0,3 × cấp đèn) × hệ số pin đèn; tầm và nón chùm đèn giữ số cũ. Độ tối Tầng 3 (`dark` 0,86) giữ nguyên.
+- **Lý do:** đề yêu cầu "tầm nhìn là vòng sáng bán kính theo cấp đèn"; trước đây chỉ chùm đèn theo cấp, vòng sáng cố định. Tầng 3 vốn cần đèn cấp 1 (`tierLock`), chỉ tiết học mới vào được Tầng 3 với đèn cấp 0 – khi đó vòng sáng nhỏ hơn.
+
+#### 9. Lặn nhanh
+- **Ghi `stats.visitedTiers`** ngay đầu mỗi lượt lặn (`mode === 'dive'`), mọi chế độ (thường, tiết học, bài về nhà, Chế độ lớp học), chỉ ghi khi chưa có.
+- **`quickDiveMenu(ctx)`:** một hàng dưới menu màn tiêu đề: "⚡ Lặn nhanh" + theo từng vùng: tên ngắn + nút "T1", "T2"… (≥ 48×48 px). Tầng = `exploredTiers(visitedTiers, loài đã ghi nhận, REGIONS)`.
+- **Tôn trọng khóa:** tầng đang bị `regionLock`/`tierLock` **không hiện nút** (thay vì hiện nút mờ) để hàng luôn gọn; còn lại không tầng nào → `null`. Ví dụ: tiết học từng đưa học sinh xuống vùng chưa mở → vùng đó không có nút cho tới khi mở khóa.
+- Màn hẹp (≤ 600 px): hàng không xuống dòng, cuộn ngang trong hàng (không làm trang tràn ngang, không làm màn tiêu đề cao thêm quá ~56 px).
+- Bấm nút → `maybeOnboarding(ctx)` (thường bỏ qua ngay) → `ctx.dive(vùng, tầng)`.
+
+#### 10. Loài bí ẩn trong lượt lặn
+- **Lựa chọn:** chỉ chế độ thường: `diveModeOf({ lesson: isLessonActive(), homework: isHomeworkActive() })` → `activeMystery(...)`. Loài được thêm vào danh sách chọn loài nếu chưa có (không phụ thuộc tỉ lệ hiếm/huyền thoại, không lọc ngày/đêm – mọi loài hiện đều chưa xác minh `activeTime` nên vốn luôn có mặt), vị trí theo seed như loài khác.
+- **Dấu hiệu nhẹ:** chấm vàng "?" lấp lánh (CSS, tắt hiệu ứng khi `prefers-reduced-motion`) trên đầu loài đó cho tới khi chụp được; dùng loại marker `'new'` đã có trong `HudState` nên không phải sửa `bus.ts`. Đầu lượt có lời nhắc "Có một loài bí ẩn ở quanh đây…" (không lộ tên).
+- **Chụp được (≥ 1★)** → lời chúc `controls.mystery.found` (lúc này mới hiện tên – thẻ ghi nhận cũng hiện tên). Không ghi `foundAt` (luồng I làm ở `onDiveEnd`).
+- **"Chế độ lớp học" cũ** (cờ riêng `classMode` trong App.ts): đã thêm `DiveParams.classroom` + `Flow.dive(region, tier, { classroom })`, cảnh lặn coi như tiết học. App.ts chưa truyền cờ này (không thuộc luồng F) → cho tới khi tích hợp, loài bí ẩn vẫn có thể xuất hiện ở chế độ đó. Yêu cầu tích hợp số 2.
+
+#### 11. Chữ hiển thị
+- Chữ mới: `controls.coral.hit`, `controls.current.enter`, `controls.mystery.{hint,found,marker}`, `controls.quickdive.{title,hint,tier,aria}`. Bỏ `controls.dive.coral` (không còn ai dùng). Lời nhắc san hô dùng lại câu đã có trong repo ("San hô cần hàng chục năm để phục hồi").
+
+#### 12. E2E
+- `tests/e2e/dive.spec.ts`: 4 bài, mỗi bài tải tối đa một lượt lặn (tải cảnh lặn là phần chậm nhất).
+  1. Một lượt Miền Trung T1: ghi `visitedTiers` → giữ thợ lặn trong một khóm san hô (xa sinh vật nguy hiểm, không sát đá) cho tới lần trừ thứ hai, kiểm tra lần 1 trừ đúng 3, lần 2 cách lần 1 ≥ 3 giây giờ trong game → chụp ảnh → nhặt rác → đặt oxy ≈ 0 → tổng kết "Hết oxy", đủ ảnh, đủ rác, bộ lưu còn loài + `stats.dives` tăng.
+  2. Lặn nhanh: bộ lưu có `visitedTiers` + một loài + một loài bí ẩn; chỉ hiện các tầng không khóa; bấm → lặn thẳng; loài bí ẩn có mặt + dấu "?".
+  3. Mở hết 9 tầng: hàng dài hơn màn hình dọc vẫn nằm gọn trong khung, menu không bị đẩy tràn ra ngoài, nút cuối tới được bằng cách cuộn ngang trong hàng.
+  4. Chưa khám phá gì → không có hàng Lặn nhanh.
+- Điều khiển thợ lặn trong test bằng cách đặt toạ độ qua `window.__game` (không lái bằng phím) để test ổn định; phần chạm/joystick đã có `controls.spec.ts` kiểm.
+
+#### 13. Kiểu xuống dòng
+- Giữ nguyên kiểu xuống dòng của từng file (DiveScene/Behavior/Hud dùng CRLF, các file khác LF) để khi gộp không bị diff cả file.
+
+#### 14. Bố cục màn tiêu đề khi hàng Lặn nhanh dài
+- **Lỗi tìm thấy khi chụp ảnh kiểm tra:** khi đã khám phá nhiều tầng, chiều rộng tự nhiên của hàng Lặn nhanh làm `.title-wrap` rộng hơn 390 px. Kết quả là cả menu bị đẩy tràn ra mép phải trên điện thoại. Bài e2e số 2 không bắt được vì chỉ có 2 nút.
+- **Cách sửa (chỉ trong CSS luồng F):** `.quickdive { width: 0; min-width: 100% }`. Hàng góp chiều rộng 0 vào khung cha, rồi giãn bằng khung cha; danh sách bên trong tự cuộn ngang. Chọn cách này thay vì `contain: inline-size` vì chạy được cả trên Safari cũ (máy tính bảng trường học).
+- Desktop: các nội dung căn giữa hàng; điện thoại: căn trái để cuộn tự nhiên.
+- Thêm bài e2e số 3 (mở hết 9 tầng). Đã thử bài này với CSS cũ: nó báo lỗi (menu tràn tới x ≈ 866 px trên màn 390 px).
+
+#### 15. Màn tiêu đề cuộn dọc được ở mọi cỡ màn hình
+- Ở 1366×768, màn tiêu đề **đã** cao hơn màn hình từ trước khi có Lặn nhanh: các nút giai đoạn 2 đẩy bảng nhiệm vụ và các ô cuối xuống dưới mép, mà trước đây chỉ bản điện thoại cuộn được.
+- Hàng Lặn nhanh nằm ngay dưới menu nên cũng bị khuất. Vì `ui.css` thuộc luồng F, đã cho `.screen:has(> .title-wrap)` cuộn dọc ở mọi cỡ màn hình (thanh cuộn mảnh). Khi nội dung vừa màn hình thì không có gì thay đổi.
+- Bài e2e số 2 kiểm tra cuộn tới hàng Lặn nhanh trên cả desktop lẫn mobile.
+
+### Luồng G – Máy chủ lớp học (Firebase), Security Rules, bộ lọc biệt danh
+
+_(gộp từ `docs/luong/QUYET_DINH_G.md`)_
+
+Mỗi dòng: vấn đề → lựa chọn → lý do. Ngày 27–28/11/2026. Người dùng vắng mặt → chọn phương án đơn giản và an toàn nhất, ghi lại ở đây.
+
+#### Luật Firestore (`firestore.rules`)
+
+| Vấn đề | Lựa chọn | Lý do |
+|---|---|---|
+| Phân biệt giáo viên / học sinh | `request.auth.token.firebase.sign_in_provider`: `'google.com'` = giáo viên, `'anonymous'` = học sinh. Chỉ giáo viên được tạo lớp; học sinh không thể "đóng vai" giáo viên. | Mục 4: "giáo viên đăng nhập Google, không phải ẩn danh". Trường này do máy chủ Auth ký, client không sửa được. |
+| Hằng số trong luật | Mỗi hằng số là một hàm `C_TEN()` ở đầu file, chép từ `src/core/types.ts` (và `src/services/firebase-limits.ts` cho số types.ts chưa có). `src/services/firebase-rules.test.ts` (chạy trong `npm test`) đọc file rules, so từng hằng số với mã TypeScript, và báo lỗi nếu thân luật có số trần (ngoài 0/1). | Rules không import được TypeScript. Sửa `types.ts` mà quên rules → `npm test` đỏ ngay, không cần emulator. |
+| Ngân sách của engine rules (đo trên emulator) | Mỗi yêu cầu tối đa 1000 biểu thức; tham số hàm bị tính lại mỗi lần dùng, `let` không ghi nhớ; chuỗi `&&` quá dài (~100) không biên dịch được; `string.size()` đếm UTF-16. → `results.answers` (tối đa 40 câu) và `quizzes.customQuestions` (tối đa 40 câu) **chỉ kiểm số phần tử + kiểu list**, nội dung từng phần tử do client kiểm (`src/services/firebase-validate.ts`). Test emulator xác nhận 40 câu trả lời / 40 câu tự soạn dài nhất vẫn qua. | Kiểm từng trường của 40 phần tử vượt 1000 biểu thức → mọi bài làm đủ 40 câu sẽ bị từ chối. Nội dung này chỉ giáo viên lớp đó đọc được; giao diện phải hiển thị phòng thủ (YEU_CAU_TICH_HOP_G mục 5). |
+| Danh sách id (`found`, `questionIds`) | Kiểm bằng `l.join(',')` + regex, cộng `l.join(',').split(',') == l` để chắc mọi phần tử là chuỗi. | `join` tự đổi số thành chữ → `found: [1]` lọt qua regex nếu không có bước so lại. Duyệt từng phần tử của 200 id thì vượt ngân sách. |
+| Cộng điểm lớp | Lần ghi của thành viên chỉ được đụng `greenPointsTotal` / `trashTotal` (hoặc đúng một `cheers.<id>` +1). Mức tăng 0…`MAX_*_PER_SYNC` **và phải bằng đúng** mức tăng của tài liệu học sinh trong cùng lô (`get()` vs `getAfter()`); `publicClasses` tăng đúng bằng mức tăng của lớp. | Không ai cộng điểm cho lớp mà không cộng cho chính mình → giáo viên thấy được ai cộng; chặn cộng "khống" vào bảng xếp hạng. |
+| `classes` – `get` khi chưa vào lớp | Cho `get` nếu tài liệu **không tồn tại** (`resource == null`); lớp đang có thì chỉ chủ lớp + thành viên đọc được. | Bản giả (`memory.ts`) trả `null` cho lớp không có; Firebase phải trả được "không có" thay vì lỗi quyền để hai bản cư xử giống nhau. |
+| `classes` – `list` | Chỉ chủ lớp, và truy vấn phải có `where('ownerUid', '==', uid)` (rules từ chối truy vấn rộng hơn). | Không ai liệt kê được lớp của người khác. |
+| `joinCodes` | `get`: ai đã đăng nhập; `list`: không ai. Tạo: giáo viên, mã đúng 6 ký tự trong bảng chữ, trỏ tới lớp của chính mình (`getAfter`). Không sửa. | Đúng mục 4; không dò được danh sách mã. |
+| `publicClasses` – `list` | Ai cũng list được, nhưng phải có `limit ≤ LEADERBOARD_MAX` (50). | Chặn đọc cả bảng một lần (hạn mức 50.000 lượt đọc/ngày của gói Spark). |
+| Mặc định | `match /{document=**} { allow read, write: if false; }` ở cuối; test hằng số kiểm có dòng này và chỉ đúng một chỗ `allow get: if true` (bảng xếp hạng). | Mục 4: "Mặc định: chặn hết". |
+| Chỉ mục (`firestore.indexes.json`) | **Để trống.** Mọi truy vấn của FirebaseBackend chỉ dùng một trường: bảng xếp hạng `orderBy('greenPointsTotal','desc') + limit` (chỉ mục một trường – Firestore tự tạo cả chiều tăng lẫn giảm), lớp của tôi `where ownerUid ==`, kết quả theo đề `where quizId ==` (xếp theo thời gian ở client). Hai lớp bằng điểm → client xếp theo tên. | Không cần chỉ mục ghép; ít cấu hình phải deploy hơn. Thêm truy vấn nhiều trường sau này → phải thêm chỉ mục vào file này (emulator không báo thiếu chỉ mục!). |
+
+#### FirebaseBackend (`src/services/firebase.ts`)
+
+| Vấn đề | Lựa chọn | Lý do |
+|---|---|---|
+| Hai danh tính trên một máy | App `lan-sau-hs` (ẩn danh, `browserLocalPersistence` – giữ lâu dài) và `lan-sau-gv` (Google, `browserSessionPersistence` – mất khi đóng thẻ). Trong Node (test) dùng `inMemoryPersistence`. | Hợp đồng chung; máy ở trường dùng chung → phiên giáo viên không nên ở lại sau khi đóng trình duyệt. |
+| Ghi khi mất mạng | **Mọi lệnh ghi đi qua `runTransaction`** (không dùng `writeBatch`/`setDoc`). Lệnh không lặp lại được (cộng điểm, nộp bài, biểu tượng, tạo lớp, vào lớp) chạy `maxAttempts: 1`; lệnh lặp lại vô hại (sửa lớp, lưu/xóa đề, xóa lớp) 5 lần. | `writeBatch`/`setDoc` khi mất mạng nằm trong hàng đợi ghi của SDK và tự gửi lại khi có mạng (có thể sau khi giao diện đã chờ quá lâu, báo lỗi và game đã thử lại → cộng điểm 2 lần). Transaction không vào hàng đợi (đã đọc mã `TransactionRunner` của SDK 13.4.0 và thử trên emulator với máy chủ không tới được): mất mạng → lỗi `unavailable` → `'offline'`, game (luồng I) thử lại lần sau mà không sợ trùng. |
+| Đọc | `getDocFromServer` / `getDocsFromServer` (không đọc bộ nhớ đệm), hạn chờ `READ_TIMEOUT_MS` = 15 giây → `'offline'`. Firestore dùng `memoryLocalCache` (không lưu dữ liệu lớp xuống ổ đĩa). | Không treo giao diện khi mạng trường chập chờn; máy dùng chung không giữ lại danh sách học sinh/kết quả. |
+| Xóa lớp | Đọc + xóa từng trang `DELETE_PAGE` = 100 tài liệu (mỗi trang một transaction ≤ `BATCH_MAX` = 500 thao tác) cho `students`, `results`, `quizzes`; cuối cùng một transaction xóa mã vào lớp, mục bảng xếp hạng và lớp. Lớp xóa **sau cùng**. | Mục 5 G "≤ 500 thao tác/lô". Trang 500 tài liệu từng quá hạn chờ 15 giây trên emulator khi máy bận → 100 an toàn hơn cả với mạng chậm. Bị ngắt giữa chừng thì lớp vẫn còn → giáo viên bấm xóa lại được. |
+| Sinh mã vào lớp | Transaction: đọc `joinCodes/{mã}`, có rồi → sinh mã khác (tối đa `JOIN_CODE_ATTEMPTS` = 20 lần); chưa có → ghi lớp + mã (+ `publicClasses`) cùng lúc. | 31^6 ≈ 887 triệu mã; trùng gần như không xảy ra nhưng vẫn phải xử lý. |
+| `joinClass` – lớp có tồn tại không? | Đọc mã → classId; đọc thử lớp: được trả "không có" → `join_code_not_found`; bị từ chối quyền → nghĩa là lớp có (chưa là thành viên) → tạo tài liệu học sinh. | Rules không cho người ngoài đọc lớp đang có; dùng chính câu trả lời của rules để phân biệt, không cần mở thêm quyền. |
+| Biệt danh khi vào lớp | `joinClass` gọi lại `checkNickname` đầy đủ (bộ lọc từ) trước khi ghi; rules chỉ kiểm độ dài + ký tự. | Giao diện có thể quên kiểm; bộ lọc từ không chạy được trong rules. Bản giả hiện chỉ kiểm độ dài → YEU_CAU_TICH_HOP_G mục 2. |
+| `submitResult` – biệt danh | Ghi biệt danh **đang lưu trong tài liệu học sinh** (bỏ qua biệt danh client gửi lên). Rules bắt buộc `results.nickname == students/{uid}.nickname`. | Không giả mạo biệt danh bạn khác trong bảng kết quả của giáo viên. |
+| `resolveJoinCode` khi chưa đăng nhập | Tự tạo danh tính học sinh ẩn danh rồi mới tra mã (nếu giáo viên đang đăng nhập thì tra bằng danh tính giáo viên). | Rules chỉ cho người đã đăng nhập tra mã; bản giả không cần đăng nhập → giao diện gọi như nhau. |
+| Giáo viên đăng nhập trên emulator | `signInWithCredential(GoogleAuthProvider.credential(JSON{sub, email, name}))`; `sub` giả sinh một lần và giữ trong `localStorage['lan-sau-emu-teacher-v1']` → đăng nhập lại vẫn là cùng một giáo viên (cùng uid). Test truyền `emulatorTeacher.sub` riêng cho từng "máy". | Không cần popup; thử được cả luồng "đăng xuất – đăng nhập lại thấy lớp của mình". Bản thật: `signInWithPopup` + `prompt: 'select_account'` (máy dùng chung → luôn hỏi chọn tài khoản). |
+| Email / tên Google | Không ghi vào Firestore (test emulator quét toàn bộ dữ liệu sau kịch bản đầy đủ: không có email, không có tên Google). `displayName` chỉ đưa cho giao diện từ phiên đăng nhập trên máy. | Nguyên tắc 1 của hợp đồng giai đoạn 2. |
+| Lỗi → `BackendError` | `toBackendError` (`firebase-validate.ts`): `permission-denied`→`permission`; `unauthenticated`→`not_signed_in`; `not-found`→`not_found`; `invalid-argument`/`out-of-range`/`already-exists`→`invalid`; `unavailable`/`deadline-exceeded`/`cancelled`, `auth/network-request-failed`, lỗi `fetch`→`offline`; `auth/popup-closed-by-user`/`cancelled-popup-request`/`user-cancelled`/`popup-blocked`→`popup_closed`; `auth/operation-not-allowed`/`unauthorized-domain`/`invalid-api-key`/`configuration-not-found`→`not_configured`; còn lại (kể cả `resource-exhausted` = hết hạn mức, `auth/too-many-requests`) → `unknown`. | `BackendErrorCode` của hợp đồng không có mã "hết hạn mức"; không tự thêm mã (không sửa `types.ts`). Giao diện hiện thông báo chung cho `unknown`. |
+| Kiểm tra phía client | `firebase-validate.ts` (thuần, có test): câu tự soạn (đúng dạng đáp án theo loại câu; `short_answer` 1–4 đáp án chấp nhận), cài đặt đề (`minutes` nguyên 0–240), bài làm (từng câu trả lời: `points ≤ max`, `qid` đúng dạng), tiến trình, tên lớp, mục tiêu. Sai → `invalid` trước khi gửi. Id: `ID_RE` = `[A-Za-z0-9_-]{1,40}`, id câu hỏi `QID_RE` (không dấu phẩy/khoảng trắng). | Bù phần rules không kiểm được (ngân sách). Chặt hơn bản giả một chút → YEU_CAU_TICH_HOP_G mục 2, 5. |
+| Hằng số types.ts chưa có | `src/services/firebase-limits.ts`: `ID_MAX` 40, `STARS_PER_SPECIES` 3, `LEADERBOARD_MAX` 50, `QUIZ_MINUTES_MAX` = `RESULT_DURATION_MAX/60`, `BATCH_MAX`, `DELETE_PAGE`, `JOIN_CODE_ATTEMPTS`, `READ_TIMEOUT_MS`, `QUESTION_OPTIONS`. | Không được sửa `types.ts` (file của agent chính); `memory.ts` đang viết trần các số này → đề nghị chuyển (YEU_CAU_TICH_HOP_G mục 1). |
+| Test tích hợp | `tests/rules/backend.test.ts`: mỗi "máy" là một `createFirebaseBackend({ emulator: true, appSuffix })` riêng (app Firebase tên riêng = danh tính riêng); `clearFirestore()` trước mỗi test. Chạy lại 10 kịch bản của `memory.test.ts` + 10 ca riêng của bản thật. | Hợp đồng: "hai bản cư xử giống nhau". `appSuffix` chỉ dùng trong test (giao diện không truyền). |
+| `.firebaserc` | Giữ `default: "demo-lan-sau"`. Hướng dẫn deploy dùng `--project <id>` (hoặc thêm bí danh `prod`), không đổi `default`. | Lỡ gõ `firebase deploy` không kèm `--project` → nhắm vào dự án demo (không tồn tại) thay vì dự án thật. `emu.mjs` luôn truyền `--project demo-lan-sau`. |
+
+#### Bộ lọc biệt danh (`src/core/filter.ts`, `src/data/blocked-words.json`)
+
+| Vấn đề | Lựa chọn | Lý do |
+|---|---|---|
+| Ký tự cho phép | Chữ cái **Latin** (gồm mọi chữ tiếng Việt sau NFC), số `0-9`, dấu cách, `.` `_` `-`; phải có ít nhất 1 chữ/số; không nhận ký tự ngoài BMP. Khung cũ nhận mọi chữ (`\p{L}\p{M}\p{N}`). | Giống hệt `nicknameOk()` của rules (`[\p{Latin}0-9._-]`, đếm UTF-16) → biệt danh client nhận thì rules cũng nhận (có test). Chặn chữ Kirin/Hy Lạp giống chữ Latin (lách bộ lọc), emoji, ký tự vô hình. |
+| Ba nhóm từ | `words` (so nguyên từ sau khi bỏ dấu), `accented` (so nguyên từ GIỮ dấu), `embedded` (so ở bất kỳ đâu sau khi bỏ dấu + bỏ dấu cách). | Tiếng Việt bỏ dấu trùng rất nhiều: lồn/lồng/lon, cặc/các, buồi/buổi, đéo/đeo, điếm/**điểm**, phò/phở, cứt/cút, đần/đàn. Chặn dạng bỏ dấu sẽ chặn nhầm "Cá Đèn Lồng", "Điểm Cao", "Các Bạn". Chỉ từ không thể ghép tình cờ từ âm tiết Việt mới được so "bất kỳ đâu" ('cunt' không ở đây vì "Cún Tí"; 'phuck' không ở đây vì "Phúc Khang"). |
+| Chống lách | NFKD (chữ toàn khổ ｆｕｃｋ → fuck); số thay chữ 0→o 1→i 3→e 4→a 5→s 7→t **chỉ trong từ có cả chữ lẫn số** ("sh1t", "a55"); lặp chữ (mỗi cụm k chữ giống nhau trong từ cấm khớp ≥ k chữ: "fuuuck" bị chặn, "ass" không bắt "as"); các từ 1 ký tự đứng liền nhau được gộp ("f.u.c.k", "đ m", "đ.ị.t"). | Từ toàn số ("Cá Heo 07", "2024") không đổi thành chữ → không chặn nhầm số thứ tự mà giáo viên hay dùng. |
+| Số điện thoại | ≥ 8 chữ số liền nhau (bỏ qua dấu cách/chấm/gạch) → `blocked`. | Biệt danh không được chứa thông tin định danh; số thứ tự lớp/năm (≤ 7 chữ số) vẫn dùng được. `NicknameReason` không có mã riêng → dùng `blocked` (YEU_CAU_TICH_HOP_G mục 6). |
+| Từ bỏ ra khỏi danh sách để tránh chặn nhầm | 'ngu' đứng riêng (gõ không dấu "Ca Ngu" = cá ngừ; giữ "đồ ngu", "thằng ngu"), 'dick' (cá voi "Moby Dick"), 'óc chó' (quả óc chó), 'xoạc' (xoạc chân), 'hiếp' đứng riêng (ức hiếp; giữ "hiếp dâm"), 'con cac' không dấu ("con các…"), 'lon', 'cac'. | Danh sách lấy an toàn của trẻ làm đầu nhưng chặn nhầm làm học sinh khó chịu; giáo viên vẫn là người giám sát cuối (biệt danh chỉ giáo viên lớp đó đọc được). |
+| Kiểm tra chặn nhầm | Test quét tên 46 loài (tiếng Việt, tiếng Việt không dấu, tiếng Anh, tên khoa học, id) + ~65 biệt danh/từ thường (có cả dạng gõ không dấu). Trong lúc làm đã quét thêm toàn bộ chữ của game (species, ecosystems, missions, câu hỏi, i18n – 17.201 từ, mọi cụm 1–3 từ): chỉ còn "CC" (trong "CC BY" của giấy phép ảnh) bị chặn – chấp nhận. | "cc" là từ viết tắt tục phổ biến; không ai đặt biệt danh "CC BY". |
+| Nội dung danh sách | Nhóm tự soạn những từ tục/xúc phạm phổ biến (tiếng Việt + tiếng Anh), không lấy từ nguồn ngoài; **chưa đầy đủ**. Ghi chú cách thêm từ nằm ngay trong `_ghiChu` của file JSON. | CAN_XAC_MINH_G mục 1: nhờ giáo viên rà lại. |
+
+### Luồng H – Ngân hàng câu hỏi, trình làm bài, trang giáo viên
+
+_(gộp từ `docs/luong/QUYET_DINH_H.md`)_
+
+Người dùng vắng mặt trong lúc làm; chỗ nào hợp đồng chưa nói rõ, luồng H chọn phương án đơn giản, an toàn nhất và ghi lại ở đây.
+
+#### Môi trường
+
+1. **node_modules:** ổ đĩa đầy, `npm ci` trong worktree lỗi "No space left on device" → xóa `node_modules` dở dang của worktree, dùng `node_modules` của thư mục gốc dự án (cùng `package-lock.json`, Node tự tìm lên thư mục cha). Không thêm/bớt gói nào.
+
+#### Ngân hàng câu hỏi (`scripts/questions/`, `src/data/questions.json`)
+
+2. **Chỉ dùng dữ liệu có sẵn**, không viết kiến thức mới: tên, tên khoa học, vùng, tầng, IUCN, mức nguy hiểm (thang của game), hệ sinh thái, `appearance`, `ecoRole`, `funFact`, `description`, `dangerNote`, `conservation`, mô tả hệ sinh thái; chữ an toàn có sẵn (`src/systems/Quiz.ts`, `controls.json → touch.realLife`, `CONSERVATION_FALLBACK`).
+3. **Không dùng:** 10 loài `needsVerification` (cả làm đáp án nhiễu), `redBookVN` (giá trị "dự kiến"), `activeTime` (chưa có), mọi chuỗi `CAN_XAC_MINH`. Test chặn.
+4. **Id ổn định:** `q_<mẫu>_<loài|chủ đề>[_n]`; xáo đáp án bằng seed cố định `BANK_SEED = 20261127` + id câu → sinh lại ra đúng bộ câu (test so khớp nội dung với file; `build-questions` báo "trùng khớp").
+5. **Sinh lại không mất duyệt:** `mergeWithExisting` giữ nguyên câu `reviewed: true` đã có (báo nếu bản sinh mới khác) và câu thêm tay (`origin: 'teacher'` hoặc id `m_…`).
+6. **Đáp án nhiễu** của câu nhận dạng / vai trò / "Bạn có biết?" lấy nguyên văn từ loài **khác nhóm** (cá, rùa, thú biển, giáp xác, thân mềm, da gai, sứa – san hô…) và không nhắc tên loài được hỏi → giảm nguy cơ nhiễu cũng đúng.
+7. **Câu tình huống "mua sản phẩm"**: đáp án đúng từ `CONSERVATION_FALLBACK`; 3 đáp án sai là **hành vi sai rõ ràng do script viết** (không phải kiến thức khoa học) – ghi ở CAN_XAC_MINH_H.
+8. **Câu tình huống "loài nào giúp…"**: mỗi vấn đề có câu trích thật trong dữ liệu loài (test kiểm tra) và biểu thức loại trừ để đáp án nhiễu không có từ khóa của vấn đề.
+9. **Câu an toàn khi đi biển (Đúng/Sai)**: mệnh đề diễn đạt lại từ câu trích có ghi nguồn (`BEHAVIORS`), test kiểm tra câu trích có trong repo.
+10. **Mọi câu sinh tự động `reviewed: false`, `origin: 'auto'`** → nhãn "Câu tự động – chờ giáo viên duyệt" ở trang Tạo đề và khi học sinh xem đáp án.
+11. **Câu chung theo vùng**: topic `vung_<mã vùng>` để lọc theo vùng vẫn chọn được; câu chung khác (an toàn, hệ sinh thái) chỉ có khi không lọc vùng.
+
+#### Chấm và xáo đề (`src/core/quiz/`)
+
+12. **Mỗi câu 1 điểm** (`QUESTION_MAX_POINTS`); điểm tối đa của bài = số câu.
+13. **Đúng/Sai 4 ý**: thang 0 / 0,1 / 0,25 / 0,5 / 1 theo số ý đúng (`docs/QUYET_DINH_KY_THUAT.md`); ý bỏ trống = sai; `correct` chỉ khi đúng cả 4 ý.
+14. **Trả lời ngắn**: chuẩn hóa NFC, chữ thường, gộp khoảng trắng, bỏ ngoặc kép bao ngoài và dấu câu cuối. Học sinh gõ **không dấu** → so với đáp án đã bỏ dấu (được chấp nhận, vì nhiều máy ở trường chưa có bộ gõ). Gõ **có dấu** thì phải đúng dấu. Tối đa 4 cách viết đáp án.
+15. **Xáo**: thứ tự câu theo `hashSeed('quiz', uid, quizId)`; thứ tự đáp án/mệnh đề của từng câu theo `hashSeed('opt', uid, quizId, qid)` → thêm/bớt một câu không làm đổi đáp án các câu khác. Câu trả lời đổi về **thứ tự gốc** trước khi chấm/lưu; `answers[]` theo thứ tự câu của đề.
+
+#### Nhập CSV
+
+16. Tự nhận dấu phân cách `,` / `;` (Excel tiếng Việt) / Tab; tên cột không phân biệt hoa thường, có dấu hay không; chấp nhận vài bí danh (`trac_nghiem`, `dung_sai`, `tra_loi_ngan`, `nb/th/vd`…); `muc_do` trống = nhận biết.
+17. **Số dòng** = dòng vật lý trong file (tiêu đề là dòng 1, dòng trống vẫn đếm, ô có xuống dòng trong ngoặc kép chiếm nhiều dòng; báo ở dòng bắt đầu của bản ghi).
+18. File có ký tự U+FFFD (không phải UTF-8) → lỗi `encoding` hướng dẫn lưu "CSV UTF-8"; không đoán bảng mã.
+19. Id câu CSV = `c_csv_<băm nội dung>` (cùng nội dung → cùng id, không trùng id đã có); `reviewed: false`, `origin: 'csv'`; giải thích không bắt buộc. Giáo viên bấm "Đánh dấu đã duyệt" từng câu.
+20. File > 1 MB (`CSV_MAX_BYTES`) không đọc (tránh treo máy; vượt xa 40 câu).
+
+#### Trang giáo viên
+
+21. **Câu tự soạn qua biểu mẫu**: `reviewed: true` (giáo viên tự viết = đã duyệt), `origin: 'teacher'`, id `c_gv_<12 ký tự ngẫu nhiên>`, topic `giao_vien` nếu không gắn loài.
+22. **Giá trị mặc định** (không phải giới hạn): mục tiêu lớp 1.000 rác; đề mới 10 câu, 15 phút gợi ý; bài về nhà ở `mien_trung` tầng 1 (như chú thích của `QuizSettings`). Phút tối đa của một đề: 240 (= `RESULT_DURATION_MAX` / 60).
+23. **Bảng xếp hạng giữa các lớp mặc định TẮT**; khi bật chỉ hiện tên lớp + tổng Điểm Xanh.
+24. **Xóa lớp**: hộp xác nhận nêu rõ xóa học sinh/kết quả/đề, không hoàn tác, gợi ý xuất CSV trước; nút chỉ bấm được khi gõ lại đúng mã lớp (chuẩn hóa bằng `normalizeJoinCode` → gõ chữ thường / có khoảng trắng vẫn được).
+25. **Câu sai nhiều nhất**: theo tỉ lệ bài "chưa đúng hoàn toàn" (Đúng/Sai đúng 3/4 ý vẫn tính là chưa đúng), chỉ hiện câu có ít nhất 1 lần sai, tối đa 5 câu (`STATS_LIMIT`).
+26. **Loài ít người tìm thấy**: xét mọi loài trong `SPECIES` (loài chưa ai tìm = 0 bạn), hòa thì theo thứ tự Sổ tay; lớp chưa có học sinh → không hiện.
+27. **"Nghi bấm bừa"**: `durationSec / số câu < GUESS_SEC_PER_QUESTION` (số câu = số câu đã chấm trong `answers`, thiếu thì dùng `total`); trang ghi rõ đây chỉ là gợi ý.
+28. **Xuất CSV**: tiêu đề cột cố định trong mã (định dạng file, không phải chữ giao diện – giống luồng E giai đoạn 1); có cột tỉ lệ % số nguyên; xuất một đề thì thêm cột điểm từng câu `Câu n (id)`; tên file không dấu, không có tên học sinh. Chặn công thức bằng `src/core/csv.ts`.
+29. Tên Google của giáo viên chỉ hiện trên máy (lấy từ `AuthUser.displayName`), không ghi đi đâu.
+30. `?mode=teacher`: chỉ xóa tham số `mode` khỏi thanh địa chỉ (giữ `test`, `backend` và các tham số khác).
+31. Ngân hàng câu hỏi tải lười (`import()` → file JS riêng lúc build) – người chỉ chơi một mình không tải.
+
+#### Trình làm bài (`playQuiz`)
+
+32. **Nháp trên máy**: `localStorage` khóa `lan-sau-quiz-draft-v1[_test]:<quizId>:<uid>` (không phải `SaveData`, không đụng `src/core/save.ts`); ghi sau mỗi câu trả lời và mỗi 5 giây; bỏ khi danh sách câu của đề đổi; xóa khi nộp thành công. Bị chặn lưu trữ → vẫn làm bài được.
+33. **Thời gian làm** = thời gian trình làm bài đang mở (đo bằng `performance.now`, cộng dồn qua các lần mở nhờ nháp), **chốt ở lần bấm Nộp đầu tiên** (thử lại gửi không cộng thêm), kẹp `0…RESULT_DURATION_MAX`.
+34. Đã bấm Nộp nhưng chưa gửi được rồi đóng trang → mở lại chỉ còn nút **Thử lại** (không sửa bài nữa, công bằng với bạn nộp được ngay).
+35. **Thời gian gợi ý** (`settings.minutes > 0`): đếm ngược, hết giờ nhắc một lần, **không khóa bài** (bài về nhà / mạng chậm).
+36. Thoát giữa chừng: hộp xác nhận, nháp được giữ. Nộp: hộp xác nhận báo số câu chưa trả lời.
+37. `newSpecies` chỉ ghi khi `kind === 'homework'`; không ghi trường `undefined` (Firestore không nhận).
+38. Giáo viên **Làm thử**: chạy đúng trình làm bài (uid giáo viên làm seed), không lưu nháp, không gửi kết quả, ghi rõ "Làm thử – không lưu".
+
+#### Kiểm thử
+
+39. **"Trang thử tạm"** cho phần học sinh trong e2e (luồng I chưa ghép "Lớp của em"): `window.__lanSauTeacherTest.playAsStudent(mã, biệt danh, quizId, {failTimes})` trong `src/ui/teacher/testHook.ts`, **chỉ có khi `?test=1&backend=fake`**; gọi đúng các lệnh backend của học sinh (`ensureStudent`, `joinClass`, `getQuiz`, `submitResult`) và `playQuiz` thật; `failTimes` giả lỗi mạng để thử nút Thử lại.
+40. Cờ "nghi bấm bừa" trong e2e kiểm tra bằng 2 bài làm ghi thẳng vào "máy chủ" giả (localStorage) với thời gian biết trước (bài của học sinh thật làm bằng Playwright có thời gian không cố định).
+41. Test "chưa kết nối máy chủ" dựa vào `FIREBASE_CONFIG = null` trong bản build (đúng hiện trạng giai đoạn 2).
+
+### Luồng I – Lớp của em, bài về nhà, thách đấu, chứng nhận, trang tin cậy
+
+_(gộp từ `docs/luong/QUYET_DINH_I.md`)_
+
+Nhánh `phase-2-I-class`, tách từ commit hợp đồng `ff0e752`. Người dùng vắng mặt → chỗ nào hợp đồng chưa nói rõ, luồng chọn phương án **đơn giản và an toàn nhất cho quyền riêng tư trẻ em**, ghi lại dưới đây.
+
+#### Môi trường
+
+1. **`node_modules` nằm ở ổ D:** – `npm ci` trên ổ C: báo `ENOSPC` (hết chỗ). Đã cài vào `D:\lan-sau-luong-I` (chép `package.json` + `package-lock.json`) rồi tạo junction `node_modules` → `D:\lan-sau-luong-I\node_modules`. Junction không vào git; không ảnh hưởng mã nguồn. Khi gộp nhánh không cần làm gì.
+
+#### Vào lớp, đồng bộ
+
+2. **Chỉ tạo danh tính ẩn danh khi cần**: `ensureStudent()` chỉ được gọi khi em bấm "Vào lớp" hoặc khi máy đã có `classLink`. Người chơi một mình không bao giờ bị tạo tài khoản ẩn danh / gửi gì lên máy chủ.
+3. **Đổi máy / xóa dữ liệu trình duyệt** (`classLink.uid !== studentUid()`): coi là "chưa nhận ra em" → hiện lại ô mã lớp (điền sẵn) + biệt danh kèm lời giải thích; vào lại tạo bản ghi mới (bản ghi cũ do giáo viên xóa khi xóa lớp). Không cố "gộp" hai bản ghi (không có cách nào an toàn để chứng minh là cùng một em).
+4. **Vào lớp khác khi đang ở một lớp**: được, có dòng báo "vào lớp mới sẽ thay lớp cũ trên máy này". Không tự rời lớp cũ trên máy chủ (để em tự chọn "Rời lớp" nếu muốn xóa bản ghi cũ) – tránh xóa dữ liệu ngoài ý muốn.
+5. **Đồng bộ im lặng**: sau lượt lặn thường (`onDiveEnd`), sau lượt lặn bài về nhà, và lúc mở game (`onAppStart`). Các lệnh đồng bộ gộp lại (đang gửi thì không gửi chồng). Lỗi mạng / quyền → không báo gì, lần sau gửi lại (phần chưa gửi được tính từ `syncedGreen/syncedTrash`). Lượt lặn của **tiết học** không gọi `onDiveEnd` (App trả về màn tổng kết tiết học trước) → phần điểm đó được gửi ở lần đồng bộ sau; không mất vì tính theo tổng.
+6. **Màn "Lớp của em" chờ đồng bộ đang chạy xong rồi mới đọc lớp** (`syncIdle()`), để thanh tiến độ phản ánh lượt lặn vừa xong.
+7. **Lớp không còn** (`not_found` / `permission` khi đọc lớp): báo "Không tìm thấy lớp này…" + nút "Xóa liên kết lớp trên máy này". Lỗi khác (mạng): nút "Thử lại".
+
+#### Rời lớp
+
+8. **Rời lớp** luôn qua hộp xác nhận (nói rõ: bản ghi trong lớp bị xóa; tiến trình trên máy KHÔNG mất; kết quả bài đã nộp do giáo viên quản lý). Máy chủ trả `not_found`/`permission` (lớp đã bị xóa, em đã không còn trong lớp) → coi như đã rời, vẫn xóa liên kết trên máy. Lỗi mạng → báo lỗi, giữ nguyên liên kết (để thử lại – không để em tưởng đã xóa mà máy chủ còn).
+
+#### Mục tiêu chung, cổ vũ, bảng xếp hạng
+
+9. **Cổ vũ: mỗi máy gửi được một lần ở mỗi mốc** (`CLASS_MILESTONES` 25/50/75/100 %). Lưu mốc đã cổ vũ theo lớp trong `localStorage` khóa `lan-sau-cheer-v1` (chế độ kiểm thử: `lan-sau-cheer-v1_test`) – **không thêm trường vào SaveData** (hợp đồng: thêm trường lưu → yêu cầu tích hợp). Giới hạn này chống bấm liên tục (spam) trên máy, không phải chốt bảo mật – máy chủ (rules của G) mới là nơi giới hạn thật.
+10. Chưa đạt mốc đầu → chỉ hiện dòng "Khi lớp đạt 25 % mục tiêu, em sẽ gửi được lời cổ vũ". Không có ô nhập chữ nào trong lớp ngoài mã lớp + biệt danh.
+11. **Bảng xếp hạng** chỉ hiện khi em đã vào lớp (đọc `leaderboard(10)`): tên lớp + Điểm Xanh, cùng điểm → cùng hạng, đánh dấu "(lớp em)". Lớp em chưa được giáo viên bật → dòng "Lớp em chưa hiện trên bảng". Không có bảng cá nhân ở bất cứ đâu.
+12. Mục tiêu kiểu rác dùng `trashTotal`, kiểu Điểm Xanh dùng `greenPointsTotal`; phần trăm làm tròn, kẹp 0–100.
+
+#### Bài về nhà
+
+13. **Vùng/tầng lặn**: theo `settings.region/tier` của đề; trống/sai → Biển miền Trung tầng 1. Bỏ qua khóa vùng (như tiết học – giáo viên đã chọn).
+14. **"Làm bài ngay"** khi nổi lên giữa giờ: được (em không bị ép lặn đủ 10 phút). Hết giờ → tự nổi lên và chuyển sang phần làm bài.
+15. **Tải lại trang giữa chừng**: trạng thái lưu trong `sessionStorage` (`lan-sau-homework-v1`, chỉ thẻ đó); mở lại đúng link → đồng hồ chạy tiếp theo giờ thật (không bắt đầu lại). Quá 6 giờ sau khi hết giờ (`HOMEWORK_KEEP_MS`) → coi là bài mới. Trạng thái bài về nhà không vào SaveData.
+16. `newSpecies` = số loài **lần đầu ghi nhận** trong các lượt lặn của bài về nhà (đếm theo id, không trùng).
+17. Màn kết quả do `playQuiz` (luồng H) hiện; thoát → về "Lớp của em".
+
+#### Loài bí ẩn
+
+18. Hoàn thành nhiệm vụ tiết học → `pickMystery` chọn loài **chưa ghi nhận**, ưu tiên vùng của nhiệm vụ, chỉ chọn nơi em vào được (`!tierLock`). Chọn một lần cho mỗi tiết (lưu vào trạng thái tiết học → tải lại trang không chọn thêm). Màn tổng kết chỉ ghi vùng + tầng, **không tên, không ảnh**.
+19. "Lớp của em" có mục "Loài bí ẩn đang chờ em" (hiện cả khi chưa vào lớp): vùng/tầng + nút "Lặn tới đó" (tôn trọng khóa vùng).
+
+#### Thẻ ảnh, thách đấu
+
+20. **Thẻ ảnh PNG** 1080×1350: ảnh em tự chụp, khung "LẶN SÂU", tên loài (Việt + khoa học), số sao. Không biệt danh, không mã/tên lớp, không ngày giờ. Chỉ tải file về máy (`<a download>`), không chia sẻ lên mạng thay em. Loài chưa có ảnh tự chụp → không có nút.
+21. **"Thách bạn"** chép link `challengeLink(gốc trang, loài, sao cao nhất của em)` (kẹp theo số sao tối đa của loài). Clipboard bị chặn → hộp có ô link để chép tay. Link không mang `test`/`backend` hay bất cứ gì khác.
+22. **Màn thách đấu**: loài chưa ghi nhận → chỉ "?" + manh mối (`speciesView(sp).clue`, trường chưa xác minh → "Đang cập nhật") + vùng/tầng; không tên, không ảnh. Vùng còn khóa → báo lý do, nút "Nhận thách đấu" tắt. Loài không tồn tại → về màn chính + thông báo nhẹ.
+23. Thách đấu đang chạy lưu `sessionStorage` (`lan-sau-challenge-v1`), nghe sự kiện `photo` trên `bus`: đúng loài và ≥ n sao → thông báo + hộp chúc mừng ở màn tổng kết với nút "Thách lại bạn". Không giới hạn thời gian.
+
+#### Chứng nhận
+
+24. **Tiêu chí: ghi nhận ≥ `CERT_MIN_SPECIES` = 15 loài** (`src/core/class/certificate.ts`). Lý do: đủ để phải lặn ở hơn một vùng (miền Trung + Bắc Bộ mở ở 6 loài; miền Nam mở ở 14), vẫn đạt được trong vài buổi. Giáo viên bộ môn có thể đổi hằng số.
+25. Chứng nhận chỉ in **biệt danh** (nhập tại chỗ, kiểm tra bằng `checkNickname`, điền sẵn biệt danh lớp nếu có) + dòng trống "Họ tên: ……" để viết tay sau khi in + số loài + ngày (dd/mm/yyyy). Biệt danh nhập ở đây **không lưu** ở đâu cả (không vào SaveData, không lên máy chủ). Có dòng "Chứng nhận trong game học tập – không phải văn bằng".
+26. In: `window.print()` + `@media print` (`src/ui/trust/print.css`) chỉ giữ tờ `.print-sheet`; "Lưu thành PDF" của trình duyệt thay cho thư viện PDF (không thêm phụ thuộc).
+
+#### Trang tin cậy
+
+27. **Quyền riêng tư** viết cho học sinh đọc, liệt kê đúng các trường `StudentDoc` / `ResultDoc` được gửi. Không khẳng định điều chưa chắc: không nêu thời hạn lưu trữ, vị trí máy chủ hay chứng nhận tuân thủ; nói rõ "game không tự xóa theo lịch". Nêu thật: trang có tải phông Google Fonts, và các máy chủ phục vụ trang có thể ghi nhật ký kỹ thuật (IP).
+28. `openPrivacy(ctx, back?)` / `openParentLetter(ctx, back?)`: thêm tham số **tùy chọn** `back` (tương thích lời gọi sẵn có trong App.ts) để quay về đúng màn đã mở trang.
+29. **Thư phụ huynh**: "15–20 phút mỗi lần" ghi rõ là **gợi ý của nhóm, không phải khuyến nghị y khoa**; số phút bài về nhà lấy từ `HOMEWORK_MINUTES`. Ô trống tên trường/lớp/giáo viên, chữ ký, ngày. Liên hệ qua giáo viên chủ nhiệm (không bịa email/số điện thoại).
+
+#### Kiểm thử
+
+30. `playQuiz` của luồng H trên nhánh này còn là khung rỗng (gọi `onExit` ngay) → e2e bài về nhà kiểm tra tới bước gọi trình làm bài và quay về "Lớp của em"; việc nộp kết quả (`submitResult` với `kind: 'homework'`, `newSpecies`) cần kiểm lại sau khi gộp H.
+31. E2E hoàn thành thách đấu (chụp đúng loài ≥ n sao) không làm (cần ngắm + chụp thật trong Phaser); logic `challengeMet` có unit test; e2e kiểm tra nhận thách đấu → lặn đúng vùng/tầng + lưu trạng thái.
+32. E2E "thanh tiến độ tăng" dùng mục tiêu kiểu rác (đếm chính xác) và dịch thợ lặn tới rác qua `window.__game` (chỉ có ở `?test=1`).
+
+<!-- END CAC_LUONG_GD2 -->
+

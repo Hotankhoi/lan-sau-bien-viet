@@ -7,7 +7,6 @@
  * để lỡ tải lại trang thì vẫn tiếp tục đúng giờ.
  */
 import { bus, type PhotoResult } from '../../game/bus';
-import type { DiveParams } from '../../scenes/DiveScene';
 import { SPECIES_BY_ID } from '../../data/types';
 import { Sound } from '../../systems/Audio';
 import { t } from '../../core/i18n';
@@ -29,13 +28,12 @@ import { artUrl, h, stars } from '../dom';
 import type { UiCtx } from '../ctx';
 import { clearModeFromUrl, goalText, regionName, tierName } from './common';
 import { lessonQuiz } from './quiz';
+import { Ticker, TimedSurface } from './clock';
+import { mysteryNote, unlockLessonMystery } from './mystery';
 
 const STORE_KEY = 'lan-sau-lesson-v1';
 /** Hết giờ chưa quá 2 giờ mà tải lại trang → hiện lại tổng kết thay vì bắt đầu tiết mới. */
 const KEEP_FINAL_MS = 2 * 3600_000;
-const TICK_MS = 250;
-/** Hết giờ mà lượt lặn chưa kết thúc sau chừng này (lỗi cảnh) → vẫn hiện tổng kết. */
-const STUCK_MS = 8000;
 
 interface BestPhoto {
   speciesId: string;
@@ -55,20 +53,18 @@ interface Run {
   ended: boolean;
   tally: LessonTally;
   best: BestPhoto | null;
-  /** đang trong một lượt lặn của tiết học */
-  diving: boolean;
-  /** lượt lặn đã tải xong (thợ lặn đã xuất hiện) */
-  ready: boolean;
-  pendingTimeout: boolean;
-  timer: number | undefined;
-  visOff: (() => void) | null;
-  stuckTimer: number | undefined;
+  /** lượt lặn đang chạy của tiết học (đang lặn/đã tải xong/buộc nổi khi hết giờ) – src/ui/lesson/clock.ts */
+  surf: TimedSurface;
+  /** đồng hồ đếm ngược */
+  ticker: Ticker;
   overlay: HTMLElement | null;
   offs: (() => void)[];
   goalAnnounced: boolean;
   minuteWarned: boolean;
   onTick: ((left: number) => void) | null;
   countedDives: Set<number>;
+  /** giai đoạn 2 (mục 6.4): loài bí ẩn mở khóa khi đạt nhiệm vụ. undefined = chưa xét; null = không mở được loài nào */
+  mystery: string | null | undefined;
 }
 
 let run: Run | null = null;
@@ -86,6 +82,8 @@ interface Stored {
   startedAt: number;
   tally: unknown;
   best: BestPhoto | null;
+  /** loài bí ẩn đã mở ở tiết này (để tải lại trang không mở thêm loài khác) */
+  mystery?: string | null;
 }
 
 function readStore(key: string): Stored | null {
@@ -96,7 +94,8 @@ function readStore(key: string): Stored | null {
     if (!s || s.key !== key || typeof s.startedAt !== 'number' || !Number.isFinite(s.startedAt)) return null;
     const b = s.best;
     const best = b && typeof b.speciesId === 'string' && SPECIES_BY_ID.has(b.speciesId) ? { speciesId: b.speciesId, stars: Number(b.stars) || 0, quality: Number(b.quality) || 0, photo: typeof b.photo === 'string' && b.photo.startsWith('data:image/') ? b.photo : '' } : null;
-    return { key, startedAt: s.startedAt, tally: s.tally, best };
+    const mystery = s.mystery === null ? null : typeof s.mystery === 'string' && SPECIES_BY_ID.has(s.mystery) ? s.mystery : undefined;
+    return { key, startedAt: s.startedAt, tally: s.tally, best, mystery };
   } catch {
     return null;
   }
@@ -104,7 +103,7 @@ function readStore(key: string): Stored | null {
 
 function persist(r: Run) {
   if (r.startedAt === null) return;
-  const s: Stored = { key: r.key, startedAt: r.startedAt, tally: r.tally, best: r.best };
+  const s: Stored = { key: r.key, startedAt: r.startedAt, tally: r.tally, best: r.best, mystery: r.mystery };
   try {
     window.sessionStorage.setItem(STORE_KEY, JSON.stringify(s));
   } catch {
@@ -146,18 +145,20 @@ export function startLesson(ctx: UiCtx, p: LessonParams): void {
     ended: false,
     tally: emptyTally(),
     best: null,
-    diving: false,
-    ready: false,
-    pendingTimeout: false,
-    timer: undefined,
-    visOff: null,
-    stuckTimer: undefined,
+    // phòng khi cảnh lặn không kết thúc được (lỗi tải…): vẫn đưa học sinh tới tổng kết
+    surf: new TimedSurface(() => {
+      if (run !== r) return;
+      r.ctx.title();
+      r.ctx.show('lesson-summary', finalScreen(r));
+    }),
+    ticker: new Ticker(() => tick(r)),
     overlay: null,
     offs: [],
     goalAnnounced: false,
     minuteWarned: false,
     onTick: null,
     countedDives: new Set(),
+    mystery: undefined,
   };
   run = r;
   const stored = readStore(r.key);
@@ -168,13 +169,14 @@ export function startLesson(ctx: UiCtx, p: LessonParams): void {
       r.startedAt = stored.startedAt;
       r.tally = reviveTally(stored.tally);
       r.best = stored.best;
+      r.mystery = stored.mystery;
       r.goalAnnounced = goalProgress(task.goal, r.tally).done;
       if (now >= endAt) {
         r.ended = true;
         ctx.show('lesson-summary', finalScreen(r));
         return;
       }
-      startTicking(r);
+      r.ticker.start();
     } else clearStore();
   }
   ctx.show('lesson-intro', introScreen(r));
@@ -192,8 +194,8 @@ function stopRun() {
   const r = run;
   if (!r) return;
   detach(r);
-  stopTicking(r);
-  window.clearTimeout(r.stuckTimer);
+  r.ticker.stop();
+  r.surf.clearStuck();
   r.overlay?.remove();
   r.overlay = null;
   r.onTick = null;
@@ -206,7 +208,7 @@ function begin(r: Run) {
   if (r.startedAt === null) r.startedAt = Date.now();
   persist(r);
   attach(r);
-  startTicking(r);
+  r.ticker.start();
   if (remainingSeconds(r.startedAt, r.p.minutes, Date.now()) <= 0) {
     timeUp(r);
     return;
@@ -215,9 +217,7 @@ function begin(r: Run) {
 }
 
 function dive(r: Run) {
-  r.diving = true;
-  r.ready = false;
-  r.pendingTimeout = false;
+  r.surf.diveStarted();
   r.onTick = null;
   r.ctx.dive(r.task.region, r.task.tier);
   mountOverlay(r);
@@ -231,30 +231,24 @@ function attach(r: Run) {
     r.offs.push(() => bus.off(ev, fn));
   };
   on<PhotoResult>('photo', (res) => {
-    if (!r.diving || !res || !res.speciesId || !(res.stars > 0)) return;
+    if (!r.surf.diving || !res || !res.speciesId || !(res.stars > 0)) return;
     r.tally.photos.push({ speciesId: res.speciesId, stars: res.stars, isNew: !!res.isNew, region: r.task.region, tier: r.task.tier });
     const b = r.best;
     if (!b || res.stars > b.stars || (res.stars === b.stars && res.quality > b.quality)) r.best = { speciesId: res.speciesId, stars: res.stars, quality: res.quality, photo: res.photo || '' };
     changed(r);
   });
   on('trash:pick', () => {
-    if (!r.diving) return;
+    if (!r.surf.diving) return;
     r.tally.trash++;
     changed(r);
   });
-  on<DiveParams>('dive:ready', (dp) => {
-    if (!r.diving || !dp || dp.mode !== 'dive') return;
-    r.ready = true;
-    if (r.pendingTimeout) {
-      r.pendingTimeout = false;
-      bus.emit('force:surface', 'timeout');
-    }
-  });
+  r.surf.attach();
 }
 
 function detach(r: Run) {
   r.offs.forEach((f) => f());
   r.offs = [];
+  r.surf.detach();
 }
 
 function changed(r: Run) {
@@ -271,21 +265,6 @@ function changed(r: Run) {
 // Đồng hồ
 // ---------------------------------------------------------------------------
 
-function startTicking(r: Run) {
-  if (r.timer !== undefined) return;
-  r.timer = window.setInterval(() => tick(r), TICK_MS);
-  const vis = () => tick(r);
-  document.addEventListener('visibilitychange', vis);
-  r.visOff = () => document.removeEventListener('visibilitychange', vis);
-}
-
-function stopTicking(r: Run) {
-  window.clearInterval(r.timer);
-  r.timer = undefined;
-  r.visOff?.();
-  r.visOff = null;
-}
-
 function left(r: Run): number {
   return r.startedAt === null ? r.p.minutes * 60 : remainingSeconds(r.startedAt, r.p.minutes, Date.now());
 }
@@ -295,7 +274,7 @@ function tick(r: Run) {
   const s = left(r);
   updateOverlay(r, s);
   r.onTick?.(s);
-  if (r.diving && !r.minuteWarned && s > 0 && s <= 60) {
+  if (r.surf.diving && !r.minuteWarned && s > 0 && s <= 60) {
     r.minuteWarned = true;
     r.ctx.toast(t('lesson.timer.oneMinute'), 'info');
   }
@@ -305,22 +284,14 @@ function tick(r: Run) {
 function timeUp(r: Run) {
   if (r.ended) return;
   r.ended = true;
-  stopTicking(r);
+  r.ticker.stop();
   persist(r);
-  if (!r.diving) {
+  if (!r.surf.diving) {
     r.ctx.show('lesson-summary', finalScreen(r));
     return;
   }
   updateOverlay(r, 0);
-  if (r.ready) bus.emit('force:surface', 'timeout');
-  else r.pendingTimeout = true;
-  // phòng khi cảnh lặn không kết thúc được (lỗi tải…): vẫn đưa học sinh tới tổng kết
-  r.stuckTimer = window.setTimeout(() => {
-    if (run !== r || !r.diving) return;
-    r.diving = false;
-    r.ctx.title();
-    r.ctx.show('lesson-summary', finalScreen(r));
-  }, STUCK_MS);
+  r.surf.timeUp();
 }
 
 // ---------------------------------------------------------------------------
@@ -351,7 +322,7 @@ function updateOverlay(r: Run, secs = left(r)) {
   if (!el || !el.isConnected) return;
   const g = goalProgress(r.task.goal, r.tally);
   const clock = el.querySelector('.lt-clock') as HTMLElement;
-  const txt = r.ended && r.diving ? t('lesson.timer.timeUp') : formatClock(secs);
+  const txt = r.ended && r.surf.diving ? t('lesson.timer.timeUp') : formatClock(secs);
   if (clock.textContent !== txt) clock.textContent = txt;
   el.classList.toggle('low', secs <= 60);
   el.classList.toggle('over', r.ended);
@@ -441,10 +412,7 @@ function stat(v: string | number, k: string): HTMLElement {
 }
 
 function accountDive(r: Run, d: DiveSummaryLite) {
-  r.diving = false;
-  r.ready = false;
-  r.pendingTimeout = false;
-  window.clearTimeout(r.stuckTimer);
+  r.surf.diveEnded();
   if (r.countedDives.has(d.startedAt)) return;
   r.countedDives.add(d.startedAt);
   r.tally.dives++;
@@ -467,7 +435,7 @@ export function lessonSummary(ctx: UiCtx, dive: DiveSummaryLite): HTMLElement {
   if (r.ended || left(r) <= 0) {
     if (!r.ended) {
       r.ended = true;
-      stopTicking(r);
+      r.ticker.stop();
     }
     return finalScreen(r);
   }
@@ -513,12 +481,14 @@ function midScreen(r: Run, d: DiveSummaryLite): HTMLElement {
 
 function finalScreen(r: Run): HTMLElement {
   detach(r);
-  stopTicking(r);
-  window.clearTimeout(r.stuckTimer);
+  r.ticker.stop();
+  r.surf.clearStuck();
   r.onTick = null;
   hideOverlay(r);
-  persist(r);
   const g = goalProgress(r.task.goal, r.tally);
+  // giai đoạn 2 (mục 6.4): đạt nhiệm vụ → mở khóa MỘT loài bí ẩn (một lần mỗi tiết, kể cả khi tải lại trang)
+  if (g.done && r.mystery === undefined) r.mystery = unlockLessonMystery(r.task);
+  persist(r);
   const species = lessonSpecies(r.tally);
   const bestStars = new Map<string, number>();
   const isNew = new Set<string>();
@@ -539,6 +509,7 @@ function finalScreen(r: Run): HTMLElement {
       h('h2', { style: 'margin:0;font-size:30px' }, t('lesson.final.title')),
       h('div', { class: 'lesson-task-title', style: 'font-weight:700' }, t(r.task.titleKey)),
       h('div', { class: `lesson-verdict ${g.done ? 'ok' : 'no'}` }, g.done ? t('lesson.final.done') : t('lesson.final.notDone', { value: g.value, target: g.target })),
+      r.mystery ? mysteryNote(r.mystery) : null,
       progressBlock(r),
       h(
         'div',

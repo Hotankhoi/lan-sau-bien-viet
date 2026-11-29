@@ -29,6 +29,7 @@ export function fullSave(prev?: SaveData): SaveData {
     photos: SPECIES.length * 3,
     nightDives: 5,
     threeStarPhotos: SPECIES.length,
+    visitedTiers: REGIONS.flatMap((r) => r.tiers.map((t) => `${r.id}:${t}`)),
   };
   d.greenTotal = 9999;
   d.onboardingDone = true;

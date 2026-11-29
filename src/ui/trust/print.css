@@ -1,0 +1,81 @@
+/* Trang in được của luồng I (chứng nhận, thư gửi phụ huynh): khi in chỉ in tờ .print-sheet, nền trắng chữ đen.
+   Game dùng html/body overflow:hidden + #ui position:fixed → phải gỡ các ràng buộc đó khi in. */
+.print-sheet {
+  background: #fffdf7;
+  color: #1c2b30;
+  border-radius: 14px;
+  padding: 28px 32px;
+  line-height: 1.55;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.print-sheet h1,
+.print-sheet h2,
+.print-sheet h3 {
+  color: #0b3f57;
+}
+.print-blank {
+  display: inline-block;
+  min-width: 14em;
+  border-bottom: 1px dotted #55666b;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  #game,
+  canvas,
+  .toasts,
+  .test-banner,
+  .test-panel,
+  .topbar,
+  .lesson-timer {
+    display: none !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  .print-sheet,
+  .print-sheet * {
+    visibility: visible !important;
+  }
+  #ui,
+  #ui > *,
+  .screen,
+  .prose,
+  .scroll {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation: none !important;
+  }
+  .print-sheet {
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+  .print-sheet h1,
+  .print-sheet h2,
+  .print-sheet h3 {
+    color: #000 !important;
+  }
+}

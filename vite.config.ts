@@ -42,6 +42,8 @@ export default defineConfig({
       workbox: {
         // cache trước: mã, giao diện, ảnh nhỏ (thumbs + thumb ảnh thật). Ảnh thật cỡ lớn chỉ cache khi đã xem.
         globPatterns: ['**/*.{js,css,html,json,svg,png,woff2}', 'thumbs/*.webp', 'species/*-thumb.webp'],
+        // SDK Firebase (~170 kB gzip) chỉ tải khi dùng lớp học (cần mạng) → không bắt mọi người chơi tải trước
+        globIgnores: ['**/assets/firebase-*.js'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,

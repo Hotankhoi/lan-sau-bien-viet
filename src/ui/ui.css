@@ -178,6 +178,12 @@ button {
 }
 
 /* ---------- Tiêu đề ---------- */
+/* màn tiêu đề cao hơn màn hình (vd. 1366×768 sau khi thêm nút giai đoạn 2 + hàng Lặn nhanh) → cuộn dọc được */
+.screen:has(> .title-wrap) {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(160, 240, 255, 0.25) transparent;
+}
 .title-wrap {
   margin: auto;
   display: flex;
@@ -562,6 +568,36 @@ button {
 @keyframes spin {
   to {
     transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+/* loài bí ẩn (luồng F): dấu "?" lấp lánh nhẹ trên đầu sinh vật */
+.marker.new {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: #3a2300;
+  background: radial-gradient(circle, #fff6c8 0 45%, rgba(255, 215, 106, 0.95) 46% 70%, rgba(255, 215, 106, 0) 71%);
+  box-shadow: 0 0 14px 4px rgba(255, 224, 130, 0.55);
+  animation: mystery-twinkle 1.6s ease-in-out infinite;
+}
+@keyframes mystery-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    box-shadow: 0 0 8px 2px rgba(255, 224, 130, 0.35);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 18px 6px rgba(255, 224, 130, 0.7);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker.new {
+    animation: none;
+    opacity: 0.9;
   }
 }
 .surfacing {

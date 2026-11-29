@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Đóng",
+    "retry": "Thử lại",
+    "home": "🏠 Về màn hình chính",
+    "ok": "Được rồi",
+    "fileFail": "Chưa tạo được file. Thử lại sau nhé."
+  },
+  "copy": {
+    "title": "Chép link",
+    "hint": "Trình duyệt không cho tự sao chép. Em bấm giữ (hoặc Ctrl+C) để chép link dưới đây.",
+    "label": "Link để chép"
+  },
+  "hub": {
+    "title": "🧑‍🎓 Lớp của em",
+    "offlineRest": "Chứng nhận và loài bí ẩn bên dưới vẫn dùng được khi chưa có máy chủ.",
+    "gone": "Không tìm thấy lớp này trên máy chủ (có thể giáo viên đã xóa lớp, hoặc em không còn trong lớp).",
+    "forget": "Xóa liên kết lớp trên máy này",
+    "nickname": "Biệt danh: {nick}",
+    "code": "Mã lớp: {code}",
+    "privacyNote": "Game chỉ gửi lên máy chủ biệt danh và số liệu chơi của em khi em vào lớp. Xem chi tiết ở trang Quyền riêng tư.",
+    "privacy": "🔒 Quyền riêng tư"
+  },
+  "stale": {
+    "text": "Máy này chưa nhận ra em trong lớp \"{name}\" (có thể em đã đổi máy hoặc xóa dữ liệu trình duyệt). Nhập lại mã lớp và biệt danh để vào lại – game sẽ tạo bản ghi mới cho em."
+  },
+  "join": {
+    "title": "Vào lớp",
+    "intro": "Nhập mã lớp (6 ký tự giáo viên đưa) và biệt danh của em.",
+    "code": "Mã lớp",
+    "codePlaceholder": "Ví dụ: K7M2QX",
+    "nick": "Biệt danh",
+    "nickPlaceholder": "Theo cách giáo viên dặn",
+    "nickWarn": "⚠️ Không dùng họ tên thật. Hãy đặt biệt danh theo cách giáo viên dặn (ví dụ số thứ tự + tên con vật).",
+    "submit": "Vào lớp",
+    "joining": "Đang vào lớp…",
+    "done": "✅ Đã vào lớp {name}!",
+    "badCode": "Mã lớp gồm {n} ký tự (chữ và số). Kiểm tra lại nhé.",
+    "otherClass": "Em đang ở lớp \"{name}\". Vào lớp mới sẽ thay lớp cũ trên máy này.",
+    "privacy": "Chỉ biệt danh, số loài, số sao, Điểm Xanh, số rác và kết quả bài làm được gửi lên lớp. Không gửi họ tên, ảnh hay vị trí."
+  },
+  "nick": {
+    "tooShort": "Biệt danh cần ít nhất {n} ký tự.",
+    "tooLong": "Biệt danh tối đa {n} ký tự.",
+    "invalidChars": "Biệt danh chỉ gồm chữ cái tiếng Việt (có dấu hoặc không), số, dấu cách và các dấu - _ . – không dùng biểu tượng cảm xúc.",
+    "blocked": "Biệt danh này không dùng được. Em chọn biệt danh khác nhé – đừng dùng tên thật hay số điện thoại."
+  },
+  "goal": {
+    "title": "🎯 Mục tiêu chung của lớp",
+    "trash": "Cả lớp nhặt {n} món rác dưới biển",
+    "green": "Cả lớp đạt {n} Điểm Xanh",
+    "progress": "{value}/{target} · {pct}%",
+    "done": "🎉 Cả lớp đã đạt mục tiêu! Tuyệt vời!",
+    "how": "Điểm Xanh và rác em kiếm được SAU khi vào lớp sẽ được cộng cho lớp sau mỗi lượt lặn."
+  },
+  "cheer": {
+    "clap": "👏 Cả lớp giỏi quá!",
+    "wave": "👋 Chào cả lớp!",
+    "turtle": "🐢 Chậm mà chắc!",
+    "fish": "🐟 Bơi tiếp nào!",
+    "coral": "🪸 Vì rạn san hô!",
+    "star": "⭐ Tuyệt vời!",
+    "heart": "💙 Yêu biển xanh!",
+    "strong": "💪 Cố lên nào!"
+  },
+  "cheerUi": {
+    "title": "🎉 Lớp đã đạt {m}% mục tiêu – gửi lời cổ vũ",
+    "pick": "Chọn một lời cổ vũ (mỗi mốc em gửi được một lần).",
+    "sent": "Em đã cổ vũ ở mốc {m}% – chờ mốc tiếp theo nhé!",
+    "locked": "Khi lớp đạt {m}% mục tiêu, em sẽ gửi được lời cổ vũ cho cả lớp.",
+    "count": "{n} lần"
+  },
+  "board": {
+    "title": "🏆 Bảng xếp hạng giữa các lớp",
+    "note": "Chỉ có tên lớp và tổng Điểm Xanh. Không có bảng xếp hạng từng bạn.",
+    "empty": "Chưa có lớp nào trên bảng xếp hạng.",
+    "mine": "(lớp em)",
+    "points": "{n} Điểm Xanh",
+    "notPublic": "Lớp em chưa hiện trên bảng (giáo viên chưa bật)."
+  },
+  "quiz": {
+    "title": "📝 Bài của lớp",
+    "none": "Giáo viên chưa giao bài nào.",
+    "meta": "{n} câu",
+    "metaHomework": "Bài về nhà · lặn {m} phút + {n} câu",
+    "go": "Làm bài",
+    "goHomework": "Làm bài về nhà"
+  },
+  "mystery": {
+    "title": "🔮 Loài bí ẩn đang chờ em",
+    "intro": "Em đã mở khóa các loài bí ẩn ở tiết học. Chúng chỉ xuất hiện khi em chơi ở chế độ thường.",
+    "item": "Loài bí ẩn #{i}",
+    "where": "Sống ở: {place}",
+    "go": "🤿 Lặn tới đó",
+    "found": "Em đã tìm thấy {n} loài bí ẩn."
+  },
+  "cert": {
+    "title": "🎓 Chứng nhận Nhà nghiên cứu biển nhí",
+    "rule": "Ghi nhận ít nhất {need} loài để nhận chứng nhận",
+    "notYet": "Em đã ghi nhận {n}/{need} loài cần cho chứng nhận (Sổ tay có {total} loài).",
+    "keepGoing": "Còn {left} loài nữa. Cố lên!",
+    "ready": "🎉 Em đã ghi nhận {n} loài – đủ để nhận chứng nhận!",
+    "open": "🎓 Nhận chứng nhận",
+    "view": "Xem tiêu chí",
+    "nickLabel": "Biệt danh in trên chứng nhận",
+    "nickWarn": "Biệt danh chỉ dùng để in, không gửi lên máy chủ. Họ tên thật em tự viết tay sau khi in.",
+    "preview": "Xem trước",
+    "png": "🖼️ Tải ảnh PNG",
+    "print": "🖨️ In / Lưu PDF",
+    "printHint": "Bấm \"In / Lưu PDF\" rồi chọn máy in, hoặc chọn \"Lưu thành PDF\" trong hộp in của trình duyệt.",
+    "saved": "✅ Đã tải chứng nhận về máy.",
+    "brand": "LẶN SÂU: SỔ TAY BIỂN VIỆT",
+    "kicker": "CHỨNG NHẬN",
+    "name": "Nhà nghiên cứu biển nhí",
+    "awardedTo": "Trao cho:",
+    "fullName": "Họ tên: ……………………………………………",
+    "reason": "đã ghi nhận {n}/{total} loài sinh vật biển Việt Nam trong game học tập Lặn Sâu",
+    "date": "Ngày {date}",
+    "footnote": "Chứng nhận trong game học tập – không phải văn bằng."
+  },
+  "leave": {
+    "button": "🚪 Rời lớp",
+    "title": "Rời lớp và xóa bản ghi của em?",
+    "body": "Em sẽ rời lớp \"{name}\". Bản ghi của em trong lớp (biệt danh, số loài, số sao, điểm đã góp) sẽ bị xóa khỏi máy chủ.",
+    "keep": "Tiến trình chơi trên máy em (Sổ tay, điểm, huy hiệu) KHÔNG mất.",
+    "results": "Kết quả các bài đã nộp do giáo viên quản lý; chúng bị xóa khi giáo viên xóa lớp.",
+    "ok": "Rời lớp và xóa",
+    "cancel": "Hủy",
+    "done": "Em đã rời lớp. Bản ghi của em trong lớp đã được xóa."
+  },
+  "card": {
+    "download": "Tải thẻ ảnh PNG (ảnh em chụp + khung Lặn Sâu)",
+    "downloadShort": "🖼️ Thẻ ảnh",
+    "dare": "Thách bạn: sao chép link thách đấu",
+    "dareShort": "🤝 Thách bạn",
+    "dareCopied": "📋 Đã chép link thách đấu ({n}★). Link chỉ có tên loài và số sao.",
+    "saved": "✅ Đã tải thẻ ảnh về máy.",
+    "brand": "LẶN SÂU",
+    "brandSub": "SỔ TAY BIỂN VIỆT",
+    "footer": "Ảnh chụp trong game học tập Lặn Sâu: Sổ tay Biển Việt"
+  },
+  "challenge": {
+    "kicker": "THÁCH ĐẤU",
+    "title": "Bạn em thách chụp loài này đạt {n}★ trở lên!",
+    "need": "Cần {n} sao",
+    "yourBest": "Ảnh đẹp nhất của em: {n}★",
+    "clue": "🔎 Manh mối",
+    "where": "📍 Nơi sống: {place}",
+    "locked": "🔒 Em chưa vào được nơi này: {reason}",
+    "rule": "Bơi chậm, giữ sinh vật ở giữa khung để ảnh được nhiều sao.",
+    "accept": "🤿 Nhận thách đấu",
+    "later": "Để sau",
+    "privacy": "Link thách đấu chỉ có tên loài và số sao – không có tên hay lớp của ai.",
+    "unknown": "Link thách đấu không đúng (không có loài này).",
+    "doneToast": "🏆 Hoàn thành thách đấu!",
+    "doneTitle": "🏆 Em đã hoàn thành thách đấu!",
+    "doneText": "Em đã chụp được {name} đạt đủ số sao. Giỏi lắm!",
+    "dareBack": "🤝 Thách lại bạn"
+  },
+  "hw": {
+    "title": "Bài về nhà",
+    "kicker": "BÀI VỀ NHÀ · {name}",
+    "intro": "Lặn {min} phút để khám phá, rồi làm {n} câu hỏi. Đồng hồ chạy theo thời gian thật từ lúc em bấm Bắt đầu.",
+    "minutes": "⏱️ {n} phút lặn",
+    "rule": "Bơi nhẹ nhàng, không chạm san hô. Hết giờ em sẽ tự nổi lên và làm bài.",
+    "start": "🤿 Bắt đầu lặn",
+    "continue": "🤿 Lặn tiếp",
+    "later": "Để sau",
+    "resume": "Em đang làm dở bài này – còn {time}.",
+    "badLink": "Link bài về nhà chưa đúng. Hỏi lại giáo viên link mới nhé.",
+    "joinFirst": "Vào lớp trước khi làm bài về nhà.",
+    "notFound": "Không tìm thấy bài này (có thể giáo viên đã xóa bài).",
+    "lost": "Bài về nhà đã kết thúc. Mở lại link giáo viên gửi để làm tiếp.",
+    "timerLabel": "Bài về nhà – còn lại",
+    "timeUp": "⏰ Hết giờ! Đang nổi lên…",
+    "newCount": "🆕 Loài mới: {n}",
+    "midText": "Đến giờ em đã ghi nhận {n} loài mới.",
+    "quizNow": "📝 Làm bài ngay",
+    "finalTitle": "🏁 Hết giờ lặn – đến phần làm bài",
+    "newLabel": "Loài mới",
+    "qLabel": "Câu hỏi",
+    "noNew": "Lần này em chưa ghi nhận loài mới – không sao, cứ làm bài nhé!",
+    "finalText": "Kết quả bài làm sẽ gửi cho giáo viên của lớp.",
+    "doQuiz": "📝 Làm bài"
+  }
+}

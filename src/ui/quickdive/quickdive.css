@@ -1,0 +1,63 @@
+/* Lặn nhanh (luồng F): một hàng gọn dưới menu màn tiêu đề */
+.quickdive {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  /* không để hàng dài (nhiều tầng) nới rộng .title-wrap: đóng góp chiều rộng 0, rồi giãn bằng khung cha;
+     danh sách bên trong tự cuộn ngang */
+  width: 0;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: 16px;
+  background: var(--glass-strong, rgba(4, 30, 52, 0.6));
+  animation: rise 0.9s 0.28s ease both;
+}
+.quickdive .qd-title {
+  flex: none;
+  font-weight: 700;
+  color: var(--gold, #ffc75f);
+  white-space: nowrap;
+}
+.quickdive .qd-list {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  touch-action: pan-x;
+}
+.quickdive .qd-group {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.quickdive .qd-reg {
+  font-size: 14px;
+  color: var(--ink-dim, #a9c9d6);
+  white-space: nowrap;
+  margin-right: 2px;
+}
+.quickdive .qd-tier {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 10px;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .quickdive {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 4px 8px;
+  }
+  .quickdive .qd-title {
+    font-size: 14px;
+  }
+  .quickdive .qd-reg {
+    font-size: 13px;
+  }
+}

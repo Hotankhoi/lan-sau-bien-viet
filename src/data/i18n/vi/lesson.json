@@ -153,5 +153,9 @@
     "reload": "Tải lại",
     "later": "Để sau",
     "offlineReady": "✅ Đã sẵn sàng chơi khi mất mạng"
+  },
+  "mystery": {
+    "unlocked": "🔮 Đã mở khóa một loài bí ẩn – tìm nó khi chơi ở nhà!",
+    "hint": "Gợi ý: lặn ở {region} · {tier}. Tên loài sẽ hiện khi em chụp được nó."
   }
 }

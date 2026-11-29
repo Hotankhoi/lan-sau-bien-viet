@@ -11,8 +11,11 @@
     "settings": "⚙️ Cài đặt",
     "classroom": "🏫 Chế độ lớp học",
     "lesson": "⏱️ Tạo tiết học",
+    "myClass": "🧑‍🎓 Lớp của em",
+    "teacher": "👩‍🏫 Trang giáo viên",
     "sources": "🔎 Nguồn và thẩm định",
     "packages": "📦 Các gói",
+    "privacy": "🔒 Quyền riêng tư",
     "credits": "📚 Nguồn dữ liệu & Kê khai AI",
     "research": "📊 Xuất dữ liệu thử nghiệm"
   },

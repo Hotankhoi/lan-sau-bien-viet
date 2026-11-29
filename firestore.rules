@@ -1,0 +1,328 @@
+rules_version = '2';
+
+// =====================================================================================================
+// Lặn Sâu: Sổ tay Biển Việt – Firestore Security Rules (giai đoạn 2, mục 6.2) – LUỒNG G.
+// Mô hình dữ liệu + luật bắt buộc: docs/HOP_DONG_GD2.md mục 4. Cách cập nhật/kiểm thử: docs/luong/HDKT_G.md.
+//
+// Ai là ai – request.auth.token.firebase.sign_in_provider:
+//   'google.com' = giáo viên (app Firebase "lan-sau-gv"),  'anonymous' = học sinh (app "lan-sau-hs").
+// Thời gian (createdAt, firstSeen, lastSeen) là số nguyên mili giây do trình duyệt ghi (Date.now()).
+// Không có trường nào chứa email/tên Google: chỉ có biệt danh đã qua bộ lọc (src/core/filter.ts).
+//
+// HẰNG SỐ: các hàm C_* bên dưới chép ĐÚNG số trong src/core/types.ts (mục "GIAI ĐOẠN 2") và
+// src/services/firebase-limits.ts. src/services/firebase-rules.test.ts đọc file này bằng regex và so với
+// hai file đó – đổi số một bên mà quên bên kia thì `npm test` đỏ.
+//
+// GIỚI HẠN CỦA BỘ MÁY RULES (đo trên emulator ngày 27/11/2026 – docs/luong/QUYET_DINH_G.md):
+//   mỗi yêu cầu chỉ được tính tối đa 1.000 biểu thức, và tham số hàm bị tính lại mỗi lần dùng → kiểm từng phần tử
+//   của mảng các map dài 40 phần tử là vượt ngân sách (đã đo: chỉ kiểm khóa của 40 câu trả lời đã vượt).
+//   results.answers: chỉ kiểm là mảng ≤ QUIZ_MAX_QUESTIONS; quizzes.customQuestions (giáo viên soạn): mảng ≤ QUIZ_MAX_CUSTOM.
+//   Chi tiết từng phần tử do client kiểm trước khi ghi (src/services/firebase-validate.ts); giao diện đọc phải phòng thủ.
+//   Mảng chuỗi (found, questionIds) thì kiểm được rẻ bằng join() + regex (xem onlyStrings()).
+// Mặc định: CHẶN HẾT (đường dẫn nào không có luật cho phép thì bị từ chối).
+// =====================================================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------- hằng số (nguồn: src/core/types.ts trừ khi ghi khác) ----------------
+    function C_JOIN_CODE_LEN() { return 6; }                                        // JOIN_CODE_LEN
+    function C_JOIN_CODE_ALPHABET() { return 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; }   // JOIN_CODE_ALPHABET
+    function C_CLASS_ID_MIN_LEN() { return 20; }                                    // CLASS_ID_MIN_LEN
+    function C_NICKNAME_MIN() { return 2; }                                         // NICKNAME_MIN
+    function C_NICKNAME_MAX() { return 20; }                                        // NICKNAME_MAX
+    function C_CLASS_NAME_MIN() { return 2; }                                       // CLASS_NAME_MIN
+    function C_CLASS_NAME_MAX() { return 40; }                                      // CLASS_NAME_MAX
+    function C_MAX_GREEN_PER_SYNC() { return 300; }                                 // MAX_GREEN_PER_SYNC
+    function C_MAX_TRASH_PER_SYNC() { return 60; }                                  // MAX_TRASH_PER_SYNC
+    function C_CLASS_GOAL_MAX() { return 1000000; }                                 // CLASS_GOAL_MAX
+    function C_QUIZ_TITLE_MAX() { return 60; }                                      // QUIZ_TITLE_MAX
+    function C_QUIZ_MAX_QUESTIONS() { return 40; }                                  // QUIZ_MAX_QUESTIONS
+    function C_QUIZ_MAX_CUSTOM() { return 40; }                                     // QUIZ_MAX_CUSTOM
+    function C_SPECIES_MAX() { return 200; }                                        // SPECIES_MAX
+    function C_RESULT_DURATION_MAX() { return 14400; }                              // RESULT_DURATION_MAX (4 * 3600)
+    function C_CHEER_IDS() { return ['clap', 'wave', 'turtle', 'fish', 'coral', 'star', 'heart', 'strong']; } // CHEER_IDS
+    function C_REGION_IDS() { return ['bac_bo', 'mien_trung', 'mien_nam', 'khoi_xa']; }  // type RegionId
+    function C_TIERS() { return [1, 2, 3]; }                                             // type Tier
+    function C_QUESTION_LEVELS() { return ['nhan_biet', 'thong_hieu', 'van_dung']; }     // type QuestionLevel
+    function C_QUESTION_TYPES() { return ['mcq4', 'true_false_4', 'short_answer']; }    // type QuestionType
+    // nguồn: src/services/firebase-limits.ts (types.ts chưa có – xem docs/luong/YEU_CAU_TICH_HOP_G.md)
+    function C_ID_MAX() { return 40; }               // ID_MAX: id đề / id loài / id câu 1–40 ký tự (giống memory.ts)
+    function C_STARS_PER_SPECIES() { return 3; }     // STARS_PER_SPECIES: tổng sao ≤ SPECIES_MAX * 3 (giống memory.ts)
+    function C_QUIZ_MINUTES_MAX() { return 240; }    // QUIZ_MINUTES_MAX = RESULT_DURATION_MAX / 60
+    function C_LEADERBOARD_MAX() { return 50; }      // LEADERBOARD_MAX: mỗi lần đọc bảng xếp hạng ≤ 50 lớp (giống memory.ts)
+
+    // ---------------- danh tính ----------------
+    function signedIn() { return request.auth != null; }
+    function isTeacher() { return signedIn() && request.auth.token.firebase.sign_in_provider == 'google.com'; }
+    function isStudent() { return signedIn() && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+
+    function classPath(classId) { return /databases/$(database)/documents/classes/$(classId); }
+    function studentPath(classId, uid) { return /databases/$(database)/documents/classes/$(classId)/students/$(uid); }
+    function joinCodePath(code) { return /databases/$(database)/documents/joinCodes/$(code); }
+    function publicPath(classId) { return /databases/$(database)/documents/publicClasses/$(classId); }
+
+    /** giáo viên (Google) là chủ lớp */
+    function isOwner(classId) { return isTeacher() && get(classPath(classId)).data.ownerUid == request.auth.uid; }
+    /** học sinh (ẩn danh) đã vào lớp: có classes/{classId}/students/{uid của mình} */
+    function isMember(classId) { return isStudent() && exists(studentPath(classId, request.auth.uid)); }
+
+    // ---------------- kiểu + độ dài ----------------
+    function intIn(v, lo, hi) { return v is int && v >= lo && v <= hi; }
+    function numIn(v, lo, hi) { return v is number && v >= lo && v <= hi; }
+    function strIn(v, lo, hi) { return v is string && v.size() >= lo && v.size() <= hi; }
+    function timeOk(v) { return v is int && v >= 0; }
+    /** không có ký tự điều khiển (xuống dòng, tab…) */
+    function noControl(s) { return !s.matches('(?s).*[\\x00-\\x1f\\x7f].*'); }
+    function idRe() { return '[A-Za-z0-9_-]{1,' + string(C_ID_MAX()) + '}'; }
+    function idOk(s) { return s is string && s.matches(idRe()); }
+    /**
+     * Mảng chuỗi: join() tự đổi số/bool thành chữ nên phải tách lại và so với mảng gốc (phần tử không phải chuỗi → khác).
+     * Rẻ hơn nhiều so với kiểm từng phần tử (ngân sách 1.000 biểu thức).
+     */
+    function onlyStrings(l) { return l.size() == 0 || l.join(',').split(',') == l; }
+    /** danh sách id (loài): rỗng hoặc id,id,… */
+    function idListOk(l) { return onlyStrings(l) && l.join(',').matches('(' + idRe() + '(,' + idRe() + ')*)?'); }
+    /** id câu hỏi: 1–ID_MAX ký tự, không dấu phẩy/khoảng trắng/ký tự điều khiển */
+    function qidListOk(l) {
+      return onlyStrings(l)
+        && l.join(',').matches('([^,\\s\\x00-\\x1f]{1,' + string(C_ID_MAX()) + '}(,[^,\\s\\x00-\\x1f]{1,' + string(C_ID_MAX()) + '})*)?');
+    }
+    function joinCodeRe() { return '[' + C_JOIN_CODE_ALPHABET() + ']{' + string(C_JOIN_CODE_LEN()) + '}'; }
+    /** biệt danh: NICKNAME_MIN–MAX ký tự, chỉ chữ Latin (có dấu tiếng Việt), số, dấu cách đơn, . _ - (giống src/core/filter.ts) */
+    function nicknameOk(n) {
+      return strIn(n, C_NICKNAME_MIN(), C_NICKNAME_MAX()) && n.matches('[\\p{Latin}0-9._-]+( [\\p{Latin}0-9._-]+)*');
+    }
+    function classNameOk(s) { return strIn(s, C_CLASS_NAME_MIN(), C_CLASS_NAME_MAX()) && noControl(s); }
+    function goalOk(g) {
+      return g is map && g.keys().hasOnly(['kind', 'target']) && g.kind in ['trash', 'green'] && intIn(g.target, 1, C_CLASS_GOAL_MAX());
+    }
+
+    // =========================================================================================
+    // classes/{classId}: ownerUid, joinCode, name, createdAt, greenPointsTotal, trashTotal, goal, public, cheers
+    // =========================================================================================
+    function classCreateOk(classId) {
+      let d = request.resource.data;
+      return classId.size() >= C_CLASS_ID_MIN_LEN() && idOk(classId)
+        && d.keys().hasOnly(['ownerUid', 'joinCode', 'name', 'createdAt', 'greenPointsTotal', 'trashTotal', 'goal', 'public', 'cheers'])
+        && d.ownerUid == request.auth.uid
+        && d.joinCode is string && d.joinCode.matches(joinCodeRe())
+        && classNameOk(d.name)
+        && timeOk(d.createdAt)
+        && d.greenPointsTotal is int && d.greenPointsTotal == 0
+        && d.trashTotal is int && d.trashTotal == 0
+        && goalOk(d.goal)
+        && d.public is bool
+        && d.cheers is map && d.cheers.size() == 0
+        // mã vào lớp được tạo cùng lô và trỏ về đúng lớp này
+        && getAfter(joinCodePath(d.joinCode)).data.classId == classId
+        // lớp công khai ⇔ có mục bảng xếp hạng
+        && existsAfter(publicPath(classId)) == d.public;
+    }
+
+    /** chủ lớp sửa tên / mục tiêu / bật-tắt bảng xếp hạng (mục bảng xếp hạng phải đi cùng lô) */
+    function classTeacherUpdateOk(classId) {
+      let d = request.resource.data;
+      return d.diff(resource.data).affectedKeys().hasOnly(['name', 'goal', 'public'])
+        && classNameOk(d.name) && goalOk(d.goal) && d.public is bool
+        && existsAfter(publicPath(classId)) == d.public
+        && (!d.public || getAfter(publicPath(classId)).data.name == d.name);
+    }
+
+    /** thành viên cộng Điểm Xanh / rác: chỉ tăng, mỗi lần ≤ MAX_*_PER_SYNC, và bằng đúng phần tăng của bản ghi học sinh cùng lô */
+    function classPointsOk(classId) {
+      let d = request.resource.data;
+      let o = resource.data;
+      let s0 = get(studentPath(classId, request.auth.uid)).data;
+      let s1 = getAfter(studentPath(classId, request.auth.uid)).data;
+      return d.diff(o).affectedKeys().hasOnly(['greenPointsTotal', 'trashTotal'])
+        && d.greenPointsTotal is int && d.trashTotal is int
+        && d.greenPointsTotal - o.greenPointsTotal >= 0 && d.greenPointsTotal - o.greenPointsTotal <= C_MAX_GREEN_PER_SYNC()
+        && d.trashTotal - o.trashTotal >= 0 && d.trashTotal - o.trashTotal <= C_MAX_TRASH_PER_SYNC()
+        && s1.greenPoints - s0.greenPoints == d.greenPointsTotal - o.greenPointsTotal
+        && s1.trash - s0.trash == d.trashTotal - o.trashTotal;
+    }
+
+    /** một biểu tượng: giữ nguyên hoặc +1 */
+    function cheerStep(n, o, id) { return n.get(id, 0) == o.get(id, 0) || n.get(id, 0) == o.get(id, 0) + 1; }
+    /** thành viên bấm biểu tượng cảm xúc soạn sẵn: đúng một id trong CHEER_IDS, +1 */
+    function classCheerOk() {
+      let n = request.resource.data.cheers;
+      let o = resource.data.cheers;
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cheers'])
+        && n is map && n.keys().hasOnly(C_CHEER_IDS())
+        && n.diff(o).affectedKeys().size() == 1
+        && cheerStep(n, o, 'clap') && cheerStep(n, o, 'wave') && cheerStep(n, o, 'turtle') && cheerStep(n, o, 'fish')
+        && cheerStep(n, o, 'coral') && cheerStep(n, o, 'star') && cheerStep(n, o, 'heart') && cheerStep(n, o, 'strong');
+    }
+
+    match /classes/{classId} {
+      // get: chủ lớp hoặc thành viên. Lớp không tồn tại → ai đã đăng nhập cũng được biết là "không có" (id ngẫu nhiên 20 ký tự)
+      allow get: if signedIn() && (resource == null
+        || (isTeacher() && resource.data.ownerUid == request.auth.uid)
+        || isMember(classId));
+      // list: giáo viên chỉ liệt kê lớp của mình (truy vấn phải có where ownerUid == uid)
+      allow list: if isTeacher() && resource.data.ownerUid == request.auth.uid;
+      allow create: if isTeacher() && classCreateOk(classId);
+      allow update: if (isTeacher() && resource.data.ownerUid == request.auth.uid && classTeacherUpdateOk(classId))
+        || (isMember(classId) && (classPointsOk(classId) || classCheerOk()));
+      allow delete: if isTeacher() && resource.data.ownerUid == request.auth.uid;
+
+      // -----------------------------------------------------------------------------------
+      // classes/{classId}/students/{uid}: nickname, speciesCount, stars, greenPoints, trash, found[], firstSeen, lastSeen
+      // -----------------------------------------------------------------------------------
+      function progressOk(d) {
+        return intIn(d.speciesCount, 0, C_SPECIES_MAX())
+          && intIn(d.stars, 0, C_SPECIES_MAX() * C_STARS_PER_SPECIES())
+          && d.found is list && d.found.size() <= C_SPECIES_MAX() && idListOk(d.found);
+      }
+      function studentCreateOk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['nickname', 'speciesCount', 'stars', 'greenPoints', 'trash', 'found', 'firstSeen', 'lastSeen'])
+          && nicknameOk(d.nickname) && progressOk(d)
+          && d.greenPoints is int && d.greenPoints == 0
+          && d.trash is int && d.trash == 0
+          && timeOk(d.firstSeen) && timeOk(d.lastSeen);
+      }
+      /** học sinh cập nhật bản ghi của mình; điểm chỉ tăng, mỗi lần ≤ MAX_*_PER_SYNC, bằng đúng phần tăng của lớp cùng lô */
+      function studentUpdateOk() {
+        let d = request.resource.data;
+        let o = resource.data;
+        let c0 = get(classPath(classId)).data;
+        let c1 = getAfter(classPath(classId)).data;
+        return d.diff(o).affectedKeys().hasOnly(['nickname', 'speciesCount', 'stars', 'greenPoints', 'trash', 'found', 'lastSeen'])
+          && nicknameOk(d.nickname) && progressOk(d) && timeOk(d.lastSeen)
+          && d.greenPoints is int && d.trash is int
+          && d.greenPoints - o.greenPoints >= 0 && d.greenPoints - o.greenPoints <= C_MAX_GREEN_PER_SYNC()
+          && d.trash - o.trash >= 0 && d.trash - o.trash <= C_MAX_TRASH_PER_SYNC()
+          && c1.greenPointsTotal - c0.greenPointsTotal == d.greenPoints - o.greenPoints
+          && c1.trashTotal - c0.trashTotal == d.trash - o.trash;
+      }
+      match /students/{uid} {
+        // học sinh đọc được bản ghi của chính mình (để biết đã vào lớp chưa); chủ lớp đọc tất cả
+        allow get: if (isStudent() && uid == request.auth.uid) || isOwner(classId);
+        allow list: if isOwner(classId);
+        allow create: if isStudent() && uid == request.auth.uid && exists(classPath(classId)) && studentCreateOk();
+        allow update: if isStudent() && uid == request.auth.uid && studentUpdateOk();
+        // học sinh rời lớp (xóa bản ghi của mình) hoặc chủ lớp xóa (khi xóa lớp)
+        allow delete: if (isStudent() && uid == request.auth.uid) || isOwner(classId);
+      }
+
+      // -----------------------------------------------------------------------------------
+      // classes/{classId}/results/{auto}: uid, nickname, quizId, score, total, durationSec, answers[], createdAt, kind, newSpecies?
+      // -----------------------------------------------------------------------------------
+      function resultOk(resultId) {
+        let d = request.resource.data;
+        return idOk(resultId)
+          && d.keys().hasOnly(['uid', 'nickname', 'quizId', 'score', 'total', 'durationSec', 'answers', 'createdAt', 'kind', 'newSpecies'])
+          && d.uid == request.auth.uid
+          // biệt danh trên bài làm = biệt danh đang lưu của chính em (không mạo danh bạn khác)
+          && d.nickname == get(studentPath(classId, request.auth.uid)).data.nickname
+          && idOk(d.quizId)
+          && numIn(d.total, 0, C_QUIZ_MAX_QUESTIONS()) && numIn(d.score, 0, d.total)
+          && intIn(d.durationSec, 0, C_RESULT_DURATION_MAX())
+          && timeOk(d.createdAt)
+          && d.kind in ['quiz', 'homework']
+          && (!('newSpecies' in d) || intIn(d.newSpecies, 0, C_SPECIES_MAX()))
+          // từng câu trả lời {qid, points, max, correct}: client kiểm (kiểm ở đây vượt ngân sách 1.000 biểu thức khi đủ 40 câu)
+          && d.answers is list && d.answers.size() <= C_QUIZ_MAX_QUESTIONS();
+      }
+      match /results/{resultId} {
+        // CHỈ chủ lớp đọc kết quả (học sinh không đọc được kết quả của ai, kể cả của mình)
+        allow get, list: if isOwner(classId);
+        // học sinh trong lớp nộp bài của chính mình; không sửa, không xóa
+        allow create: if isStudent() && isMember(classId) && resultOk(resultId);
+        allow update: if false;
+        allow delete: if isOwner(classId);
+      }
+
+      // -----------------------------------------------------------------------------------
+      // classes/{classId}/quizzes/{id}: title, questionIds[], customQuestions[], settings{minutes,homework,region?,tier?,filter?}, createdAt
+      // -----------------------------------------------------------------------------------
+      function filterOk(f) {
+        return f is map && f.keys().hasOnly(['regions', 'levels', 'types', 'count'])
+          && (!('regions' in f) || (f.regions is list && f.regions.hasOnly(C_REGION_IDS())))
+          && (!('levels' in f) || (f.levels is list && f.levels.hasOnly(C_QUESTION_LEVELS())))
+          && (!('types' in f) || (f.types is list && f.types.hasOnly(C_QUESTION_TYPES())))
+          && (!('count' in f) || intIn(f.count, 1, C_QUIZ_MAX_QUESTIONS()));
+      }
+      function settingsOk(s) {
+        return s is map && s.keys().hasOnly(['minutes', 'homework', 'region', 'tier', 'filter'])
+          && intIn(s.minutes, 0, C_QUIZ_MINUTES_MAX())
+          && s.homework is bool
+          && (!('region' in s) || s.region in C_REGION_IDS())
+          && (!('tier' in s) || s.tier in C_TIERS())
+          && (!('filter' in s) || filterOk(s.filter));
+      }
+      function quizOk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['title', 'questionIds', 'customQuestions', 'settings', 'createdAt'])
+          && strIn(d.title, 1, C_QUIZ_TITLE_MAX()) && noControl(d.title)
+          && d.questionIds is list && d.questionIds.size() <= C_QUIZ_MAX_QUESTIONS() && qidListOk(d.questionIds)
+          && d.customQuestions is list && d.customQuestions.size() <= C_QUIZ_MAX_CUSTOM()
+          && d.questionIds.size() + d.customQuestions.size() >= 1
+          && d.questionIds.size() + d.customQuestions.size() <= C_QUIZ_MAX_QUESTIONS()
+          && settingsOk(d.settings)
+          && timeOk(d.createdAt);
+      }
+      match /quizzes/{quizId} {
+        // chủ lớp và học sinh trong lớp đọc được đề (để làm bài)
+        allow get, list: if isOwner(classId) || isMember(classId);
+        allow create: if isOwner(classId) && idOk(quizId) && quizOk();
+        allow update: if isOwner(classId) && quizOk() && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(classId);
+      }
+    }
+
+    // =========================================================================================
+    // joinCodes/{joinCode}: classId – tra từng mã, KHÔNG liệt kê được
+    // =========================================================================================
+    match /joinCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if isTeacher() && code.matches(joinCodeRe())
+        && request.resource.data.keys().hasOnly(['classId'])
+        && request.resource.data.classId is string
+        && getAfter(classPath(request.resource.data.classId)).data.ownerUid == request.auth.uid
+        && getAfter(classPath(request.resource.data.classId)).data.joinCode == code;
+      allow update: if false;
+      allow delete: if isTeacher() && get(classPath(resource.data.classId)).data.ownerUid == request.auth.uid;
+    }
+
+    // =========================================================================================
+    // publicClasses/{classId}: name, greenPointsTotal – chỉ khi giáo viên bật bảng xếp hạng; ai cũng đọc được
+    // =========================================================================================
+    /** chủ lớp tạo/sửa: đúng tên + tổng Điểm Xanh của lớp (sau lô ghi), lớp đang bật public */
+    function publicTeacherOk(classId) {
+      let c = getAfter(classPath(classId)).data;
+      let d = request.resource.data;
+      return c.ownerUid == request.auth.uid && c.public == true
+        && d.keys().hasOnly(['name', 'greenPointsTotal'])
+        && d.name == c.name && d.greenPointsTotal == c.greenPointsTotal;
+    }
+    /** thành viên cộng Điểm Xanh: chỉ tăng, ≤ MAX_GREEN_PER_SYNC, bằng đúng phần tăng của lớp cùng lô */
+    function publicPointsOk(classId) {
+      let d = request.resource.data;
+      let o = resource.data;
+      let c0 = get(classPath(classId)).data;
+      let c1 = getAfter(classPath(classId)).data;
+      return d.diff(o).affectedKeys().hasOnly(['greenPointsTotal'])
+        && d.greenPointsTotal is int
+        && d.greenPointsTotal - o.greenPointsTotal >= 0 && d.greenPointsTotal - o.greenPointsTotal <= C_MAX_GREEN_PER_SYNC()
+        && c1.public == true
+        && c1.greenPointsTotal - c0.greenPointsTotal == d.greenPointsTotal - o.greenPointsTotal;
+    }
+    match /publicClasses/{classId} {
+      allow get: if true;
+      allow list: if request.query.limit <= C_LEADERBOARD_MAX();
+      allow create: if isTeacher() && publicTeacherOk(classId);
+      allow update: if (isTeacher() && publicTeacherOk(classId)) || (isMember(classId) && publicPointsOk(classId));
+      allow delete: if isTeacher() && get(classPath(classId)).data.ownerUid == request.auth.uid;
+    }
+
+    // Mọi đường dẫn khác: chặn (luật Firestore là OR – khối này không làm yếu các luật ở trên).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

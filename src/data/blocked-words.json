@@ -1,0 +1,31 @@
+{
+  "_ghiChu": [
+    "Danh sách từ không phù hợp cho BIỆT DANH học sinh (src/core/filter.ts – luồng G). Nhóm tự soạn từ những từ tục/xúc phạm phổ biến; KHÔNG đầy đủ – giáo viên vẫn là người giám sát cuối (biệt danh chỉ giáo viên của lớp xem được).",
+    "words: so khớp NGUYÊN TỪ hoặc CỤM TỪ (cách nhau 1 dấu cách) sau khi bỏ dấu tiếng Việt, đổi số thành chữ (0→o 1→i 3→e 4→a 5→s 7→t), cho phép lặp chữ (fuuuck) và chèn dấu chấm/gạch/dấu cách giữa các chữ cái (f.u.c.k). Chỉ đặt vào đây từ mà khi BỎ DẤU không trùng từ thường (ví dụ KHÔNG có 'lon' vì trùng 'lợn', 'lon bia'; KHÔNG có 'cac' vì trùng 'các'; KHÔNG có 'con cac' vì trùng 'con các'; KHÔNG có 'dick' vì 'Moby Dick' là tên cá voi).",
+    "accented: so khớp nguyên từ / cụm từ GIỮ NGUYÊN DẤU – cho từ tục tiếng Việt mà bỏ dấu sẽ trùng từ thường (lồn/lồng/lon, cặc/các, buồi/buổi, đéo/đeo, điếm/điểm, phò/phở, hiếp dâm/hiệp…). KHÔNG có 'ngu' đứng riêng vì học sinh gõ không dấu 'Ca Ngu' = cá ngừ. KHÔNG có 'óc chó' (= quả óc chó), 'xoạc' (= xoạc chân), 'hiếp' đứng riêng (= ức hiếp).",
+    "embedded: so khớp ở BẤT KỲ ĐÂU trong biệt danh sau khi bỏ dấu và bỏ mọi dấu cách/chấm/gạch – chỉ dùng cho từ có tổ hợp chữ cái KHÔNG THỂ ghép tình cờ từ các âm tiết tiếng Việt (có f, w, z, sh, ss, rn, mm…). Ví dụ 'cunt' KHÔNG ở đây vì 'Cún Tí' → 'cunti'; 'phuck' KHÔNG ở đây vì 'Phúc Khang' → 'phuckhang'.",
+    "Thêm từ: chọn đúng nhóm, rồi chạy `npx vitest run src/core/filter.test.ts` (test có danh sách tên loài + biệt danh thường không được chặn nhầm)."
+  ],
+  "words": [
+    "dm", "dmm", "dcm", "dcmm", "dkm", "dmcs", "dml", "dmvl", "dit", "ditme", "ditmemay", "ditmay",
+    "ditconme", "duma", "dume", "dumay", "dumame", "vcl", "vkl", "vl", "vcc", "vler", "vlon", "vailon",
+    "vailoz", "loz", "l0n", "clm", "cmm", "cmn", "cc", "cl", "concac", "cailon", "chode", "khonnan",
+    "khon nan", "fuck", "fuk", "fck", "fvck", "phuck", "phuk", "wtf", "stfu", "shit", "bitch", "cunt",
+    "twat", "wank", "wanker", "ass", "asses", "arse", "asshole", "cock", "cocks", "tits", "boob", "boobs",
+    "sex", "sexy", "porn", "porno", "nude", "nudes", "naked", "horny", "milf", "hentai", "xxx", "anal",
+    "anus", "dildo", "penis", "vagina", "rape", "rapist", "pedo", "fag", "fags", "nazi", "hitler", "kys",
+    "retard"
+  ],
+  "accented": [
+    "lồn", "cặc", "buồi", "đéo", "đụ", "đĩ", "điếm", "phò", "cứt",
+    "ỉa", "đái", "nứng", "chịch", "hiếp dâm", "dâm dục", "thủ dâm", "bú cu", "phắc", "đụ má",
+    "đù má", "đụ mẹ", "đù mẹ", "địt mẹ", "vãi lồn", "con cặc", "cái lồn", "mẹ mày", "bố mày", "cha mày",
+    "chó đẻ", "đồ chó", "thằng chó", "chó chết", "đồ ngu", "thằng ngu", "đần", "thiểu năng", "mất dạy", "súc vật",
+    "bê đê"
+  ],
+  "embedded": [
+    "fuck", "fck", "fvck", "shit", "bitch", "biatch", "pussy", "asshole", "bastard", "whore",
+    "slut", "nigger", "nigga", "faggot", "retard", "penis", "dickhead", "blowjob", "handjob", "cumshot", "porn",
+    "ditme", "ditmay", "ditconme", "dmm", "dcm", "dkm", "vcl", "vkl", "clm"
+  ]
+}

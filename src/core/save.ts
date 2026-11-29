@@ -7,8 +7,10 @@
  *    Một số bản lưu rất cũ có thể thiếu "version" hoặc thiếu vài trường → coi là v1.
  *  - v2 (giai đoạn 1): thêm greenTotal, onboardingDone, daily, streak, badges, shop, metrics, prepost,
  *    stats.nightDives, stats.threeStarPhotos, settings.compareAutoShow.
+ *  - v3 (giai đoạn 2): thêm stats.visitedTiers, classLink (lớp đã vào), mystery (loài bí ẩn).
+ *    Bản v2 chưa có các trường này → mặc định rỗng; không mất gì của v2.
  */
-import { SAVE_VERSION, type SaveData, type SpeciesRecord, type Tier } from './types';
+import { CLASS_ID_MIN_LEN, JOIN_CODE_LEN, NICKNAME_MAX, SAVE_VERSION, type ClassLink, type MysteryState, type SaveData, type SpeciesRecord, type Tier } from './types';
 import { defaultMetrics } from './metrics';
 
 export function defaultSave(): SaveData {
@@ -32,6 +34,7 @@ export function defaultSave(): SaveData {
       photos: 0,
       nightDives: 0,
       threeStarPhotos: 0,
+      visitedTiers: [],
     },
     settings: { volume: 0.8, music: 0.6, quality: 'high', tutorial: true, compareAutoShow: true },
     tutorialDone: false,
@@ -42,6 +45,8 @@ export function defaultSave(): SaveData {
     shop: {},
     metrics: defaultMetrics(),
     prepost: {},
+    classLink: null,
+    mystery: [],
   };
 }
 
@@ -61,6 +66,42 @@ export function versionOf(raw: unknown): number {
   if (!isObj(raw)) return 0;
   const v = raw.version;
   return typeof v === 'number' && Number.isFinite(v) ? v : 1;
+}
+
+const TIER_KEY = /^[a-z_]{2,20}:[123]$/;
+
+/** v3: liên kết lớp. Thiếu/sai trường bắt buộc → null (học sinh nhập lại mã lớp, không mất tiến trình chơi). */
+export function migrateClassLink(v: unknown): ClassLink | null {
+  if (!isObj(v)) return null;
+  const s = (x: unknown) => (typeof x === 'string' ? x : '');
+  const link: ClassLink = {
+    classId: s(v.classId),
+    joinCode: s(v.joinCode),
+    className: s(v.className).slice(0, 60),
+    nickname: s(v.nickname).slice(0, NICKNAME_MAX),
+    uid: s(v.uid),
+    joinedAt: Math.max(0, num(v.joinedAt, 0)),
+    syncedGreen: Math.max(0, num(v.syncedGreen, 0)),
+    syncedTrash: Math.max(0, num(v.syncedTrash, 0)),
+  };
+  if (link.classId.length < CLASS_ID_MIN_LEN || link.joinCode.length !== JOIN_CODE_LEN || !link.nickname || !link.uid) return null;
+  return link;
+}
+
+/** v3: danh sách loài bí ẩn (bỏ mục hỏng, mỗi loài một mục). */
+export function migrateMystery(v: unknown): MysteryState[] {
+  if (!Array.isArray(v)) return [];
+  const out: MysteryState[] = [];
+  for (const m of v) {
+    if (!isObj(m) || typeof m.speciesId !== 'string' || !m.speciesId || out.some((x) => x.speciesId === m.speciesId)) continue;
+    out.push({
+      speciesId: m.speciesId,
+      taskId: typeof m.taskId === 'string' ? m.taskId : '',
+      unlockedAt: Math.max(0, num(m.unlockedAt, 0)),
+      foundAt: typeof m.foundAt === 'number' && Number.isFinite(m.foundAt) ? m.foundAt : null,
+    });
+  }
+  return out;
 }
 
 function migrateSpecies(v: unknown): Record<string, SpeciesRecord> {
@@ -110,6 +151,7 @@ export function migrate(raw: unknown): SaveData {
       nightDives: Math.max(0, num(stats.nightDives, 0)),
       // v1 không đếm ảnh 3 sao → ước lượng bằng số loài đã có ảnh 3 sao
       threeStarPhotos: v >= 2 ? Math.max(0, num(stats.threeStarPhotos, 0)) : Object.values(species).filter((s) => s.bestStars >= 3).length,
+      visitedTiers: [...new Set(strArr(stats.visitedTiers).filter((k) => TIER_KEY.test(k)))],
     },
     settings: {
       volume: Math.max(0, Math.min(1, num(settings.volume, base.settings.volume))),
@@ -152,5 +194,9 @@ export function migrate(raw: unknown): SaveData {
     };
   }
   if (isObj(raw.prepost)) out.prepost = raw.prepost as SaveData['prepost'];
+  if (v < 3) return out;
+  // ---- v3 trở lên ----
+  out.classLink = migrateClassLink(raw.classLink);
+  out.mystery = migrateMystery(raw.mystery);
   return out;
 }

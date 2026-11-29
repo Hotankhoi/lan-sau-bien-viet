@@ -12,8 +12,8 @@
 export const CAN_XAC_MINH = 'CAN_XAC_MINH' as const;
 export type Unverified = typeof CAN_XAC_MINH;
 
-/** Phiên bản dữ liệu lưu hiện tại. v1 = định dạng của game trước giai đoạn 1 (khóa "lan-sau-save-v1"). */
-export const SAVE_VERSION = 2 as const;
+/** Phiên bản dữ liệu lưu hiện tại. v1 = trước giai đoạn 1 (khóa "lan-sau-save-v1"), v2 = giai đoạn 1, v3 = giai đoạn 2. */
+export const SAVE_VERSION = 3 as const;
 
 /** Khung giờ đêm theo giờ máy: 18:00 → 05:59 */
 export const NIGHT_START_HOUR = 18;
@@ -300,6 +300,8 @@ export interface SaveStats {
   nightDives: number;
   /** v2: số ảnh 3 sao đã chụp (mọi lượt) */
   threeStarPhotos: number;
+  /** v3: các tầng đã lặn ít nhất một lần, dạng "<vùng>:<tầng>" (ví dụ "mien_trung:2") – cho nút Lặn nhanh (mục 6.1) */
+  visitedTiers: string[];
 }
 
 export interface SaveSettings {
@@ -335,6 +337,10 @@ export interface SaveData {
   shop: Record<string, number>;
   metrics: Metrics;
   prepost: { pre?: TestScore; post?: TestScore };
+  /** v3: lớp học sinh đã vào trên máy này (null = chưa vào lớp) – mục 6.3 */
+  classLink: ClassLink | null;
+  /** v3: loài bí ẩn đã mở khóa qua tiết học – mục 6.4 */
+  mystery: MysteryState[];
 }
 
 /** Mã sao lưu (mục 5.1) */
@@ -402,4 +408,167 @@ export interface LessonTask {
   minutes: number;
 }
 
-export type AppMode = { mode: 'normal' } | LessonParams | { mode: 'projector' } | { mode: 'pretest' } | { mode: 'posttest' };
+export type AppMode =
+  | { mode: 'normal' }
+  | LessonParams
+  | { mode: 'projector' }
+  | { mode: 'pretest' }
+  | { mode: 'posttest' }
+  // giai đoạn 2 (src/core/appMode.ts)
+  /** ?join=<MÃ LỚP> – link/QR vào lớp */
+  | { mode: 'join'; joinCode: string }
+  /** ?mode=homework&join=<MÃ LỚP>&quiz=<quizId> – bài về nhà 10 phút (mục 6.4) */
+  | { mode: 'homework'; joinCode: string; quizId: string }
+  /** ?challenge=<speciesId>&stars=<n> – thách đấu bằng link (mục 6.3) */
+  | { mode: 'challenge'; speciesId: string; stars: number }
+  /** ?mode=teacher – trang giáo viên */
+  | { mode: 'teacher' }
+  /** ?mode=privacy – trang Quyền riêng tư */
+  | { mode: 'privacy' }
+  /** ?mode=parents – Thư gửi phụ huynh (trang in được) */
+  | { mode: 'parents' };
+
+// ===========================================================================
+// GIAI ĐOẠN 2 (mục 6) – hợp đồng chung cho các luồng F, G, H, I. Chỉ agent chính được sửa.
+// ===========================================================================
+
+// ---------------------------------------------------------------------------
+// Lớp học trên máy chủ (mục 6.2, 6.3) – các giới hạn dùng chung cho client VÀ firestore.rules
+// (luồng G chép đúng các số này vào rules; đổi số ở đây thì phải đổi cả rules + test rules)
+// ---------------------------------------------------------------------------
+
+/** Mã vào lớp: 6 ký tự, bỏ ký tự dễ nhầm 0/O, 1/I/L. */
+export const JOIN_CODE_LEN = 6;
+export const JOIN_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+/** classId: chuỗi ngẫu nhiên ≥ 20 ký tự (id tự sinh của Firestore dài đúng 20). */
+export const CLASS_ID_MIN_LEN = 20;
+export const NICKNAME_MIN = 2;
+export const NICKNAME_MAX = 20;
+export const CLASS_NAME_MIN = 2;
+export const CLASS_NAME_MAX = 40;
+/** Mỗi lần đồng bộ, Điểm Xanh / số rác của lớp tăng tối đa chừng này (rules từ chối nếu hơn). */
+export const MAX_GREEN_PER_SYNC = 300;
+export const MAX_TRASH_PER_SYNC = 60;
+/** Mục tiêu lớp tối đa (ví dụ "1.000 rác"). */
+export const CLASS_GOAL_MAX = 1_000_000;
+/** Giới hạn đề kiểm tra */
+export const QUIZ_TITLE_MAX = 60;
+export const QUIZ_MAX_QUESTIONS = 40;
+export const QUIZ_MAX_CUSTOM = 40;
+export const QUESTION_STEM_MAX = 300;
+export const QUESTION_OPTION_MAX = 150;
+export const QUESTION_EXPLANATION_MAX = 400;
+/** Tổng số loài tối đa chấp nhận trên máy chủ (dư cho các loài thêm sau). */
+export const SPECIES_MAX = 200;
+/** Thời gian làm bài tối đa ghi nhận (giây) */
+export const RESULT_DURATION_MAX = 4 * 3600;
+/** id đề / id loài / id câu hỏi / id kết quả: 1–ID_MAX ký tự */
+export const ID_MAX = 40;
+/** số sao tối đa của một loài (tổng sao ≤ SPECIES_MAX * STARS_PER_SPECIES) */
+export const STARS_PER_SPECIES = 3;
+/** thời gian làm bài gợi ý tối đa của một đề (phút) */
+export const QUIZ_MINUTES_MAX = RESULT_DURATION_MAX / 60;
+/** số lớp tối đa mỗi lần đọc bảng xếp hạng */
+export const LEADERBOARD_MAX = 50;
+/** "Nghi bấm bừa" (mục 6.6): thời gian trung bình mỗi câu dưới ngưỡng này (giây). */
+export const GUESS_SEC_PER_QUESTION = 3;
+/** Nhiệm vụ về nhà (mục 6.4): số phút lặn mặc định. */
+export const HOMEWORK_MINUTES = 10;
+
+/** Mục tiêu chung của lớp do giáo viên đặt. */
+export interface ClassGoal {
+  kind: 'trash' | 'green';
+  target: number;
+}
+
+/**
+ * Biểu tượng cảm xúc / câu soạn sẵn khi lớp đạt mốc (mục 6.3). KHÔNG có chat tự do.
+ * Chữ hiển thị: t(`class.cheer.${id}`). Rules chỉ chấp nhận các id này.
+ */
+export const CHEER_IDS = ['clap', 'wave', 'turtle', 'fish', 'coral', 'star', 'heart', 'strong'] as const;
+export type CheerId = (typeof CHEER_IDS)[number];
+/** Mốc tiến độ mục tiêu lớp (phần trăm) – đạt mốc thì hiện ô chọn biểu tượng cảm xúc */
+export const CLASS_MILESTONES = [25, 50, 75, 100] as const;
+
+/**
+ * Liên kết lớp của học sinh trên máy này (lưu trong SaveData v3). Không có thông tin định danh:
+ * chỉ id lớp, mã lớp, tên lớp do giáo viên đặt, biệt danh đã qua bộ lọc.
+ */
+export interface ClassLink {
+  classId: string;
+  joinCode: string;
+  className: string;
+  nickname: string;
+  /** uid ẩn danh lúc vào lớp. Khác uid hiện tại (đổi máy, xóa dữ liệu trình duyệt) → nhập lại mã lớp + biệt danh, tạo bản ghi mới. */
+  uid: string;
+  joinedAt: number;
+  /** greenTotal / stats.trashTotal đã đồng bộ lên lớp. Chỉ điểm kiếm được SAU khi vào lớp mới cộng cho lớp. */
+  syncedGreen: number;
+  syncedTrash: number;
+}
+
+/** Loài bí ẩn (mục 6.4): mở khóa khi hoàn thành nhiệm vụ tiết học, chỉ xuất hiện khi chơi ở chế độ thường. */
+export interface MysteryState {
+  speciesId: string;
+  /** nhiệm vụ tiết học đã mở khóa */
+  taskId: string;
+  unlockedAt: number;
+  /** null = chưa tìm thấy (chụp được) */
+  foundAt: number | null;
+}
+
+// ---------------------------------------------------------------------------
+// Ngân hàng câu hỏi (mục 6.5) – luồng H. src/data/questions.json: { "questions": BankQuestion[] }
+// ---------------------------------------------------------------------------
+
+export type QuestionLevel = 'nhan_biet' | 'thong_hieu' | 'van_dung';
+export type QuestionType = 'mcq4' | 'true_false_4' | 'short_answer';
+
+/**
+ * Một câu trong ngân hàng. Có đúng một trong hai: speciesId (câu về một loài) hoặc topic (câu chung).
+ *  - mcq4: options = 4 đáp án, answer = chỉ số đáp án đúng (0–3)
+ *  - true_false_4: options = 4 mệnh đề, answer = [đúng/sai của từng mệnh đề]
+ *  - short_answer: options = [], answer = các đáp án được chấp nhận (so khớp không phân biệt hoa thường, bỏ khoảng trắng thừa)
+ */
+export interface BankQuestion {
+  id: string;
+  speciesId?: string;
+  topic?: string;
+  level: QuestionLevel;
+  type: QuestionType;
+  stem: string;
+  options: string[];
+  answer: number | boolean[] | string[];
+  explanation: string;
+  /** câu sinh tự động / nhập CSV chưa được giáo viên duyệt */
+  reviewed: boolean;
+  /** nguồn gốc câu (không bắt buộc) */
+  origin?: 'auto' | 'teacher' | 'csv';
+}
+
+/** Câu trả lời của học sinh cho một câu (theo thứ tự GỐC của đáp án, không phải thứ tự đã xáo). */
+export type QuestionResponse = number | boolean[] | string | null;
+
+/** Kết quả chấm một câu – lưu trong results.answers[] */
+export interface AnswerRecord {
+  qid: string;
+  /** điểm đạt được (true_false_4 chấm từng mệnh đề) */
+  points: number;
+  /** điểm tối đa của câu */
+  max: number;
+  /** đúng hoàn toàn */
+  correct: boolean;
+}
+
+/** Cài đặt của một đề (classes/{id}/quizzes/{quizId}.settings) */
+export interface QuizSettings {
+  /** thời gian làm bài gợi ý (phút); 0 = không giới hạn */
+  minutes: number;
+  /** đề giao về nhà (mục 6.4): học sinh lặn HOMEWORK_MINUTES phút rồi làm bài */
+  homework: boolean;
+  /** vùng/tầng cho phần lặn của bài về nhà (bỏ trống → mien_trung tầng 1) */
+  region?: RegionId;
+  tier?: Tier;
+  /** bộ lọc đã dùng khi tạo đề (chỉ để giáo viên xem lại) */
+  filter?: { regions?: RegionId[]; levels?: QuestionLevel[]; types?: QuestionType[]; count?: number };
+}

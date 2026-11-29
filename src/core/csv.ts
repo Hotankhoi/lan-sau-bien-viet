@@ -1,5 +1,6 @@
 /**
- * Tạo CSV (mục 5.8) – LUỒNG E sở hữu file này. Excel cần UTF-8 có BOM để hiển thị đúng tiếng Việt.
+ * Tạo CSV (mục 5.8) – luồng E viết ở giai đoạn 1; giai đoạn 2 luồng H sở hữu (thêm parseCsvRecords/detectDelimiter, giữ nguyên hàm cũ).
+ * Excel cần UTF-8 có BOM để hiển thị đúng tiếng Việt.
  *
  * Quy tắc một ô (RFC 4180 + an toàn khi mở bằng Excel):
  *  - null / undefined / số không hữu hạn (NaN, Infinity) → ô rỗng.
@@ -90,4 +91,107 @@ export function parseCsv(text: string): string[][] {
     rows.push(row);
   }
   return rows;
+}
+
+// ---------------------------------------------------------------------------
+// Giai đoạn 2 (luồng H): đọc CSV giữ SỐ DÒNG TRONG FILE để báo lỗi nhập câu hỏi đúng dòng giáo viên thấy trong Excel/Notepad.
+// ---------------------------------------------------------------------------
+
+export type CsvDelimiter = ',' | ';' | '\t';
+
+/** Một bản ghi CSV và vị trí của nó trong file (dòng vật lý, đếm từ 1; dòng tiêu đề thường là dòng 1). */
+export interface CsvRecord {
+  cells: string[];
+  /** dòng bắt đầu bản ghi */
+  line: number;
+  /** dòng kết thúc (khác `line` khi có ô xuống dòng trong ngoặc kép) */
+  endLine: number;
+  /** ngoặc kép mở mà không đóng tới hết file */
+  unterminated?: boolean;
+}
+
+/**
+ * Đoán dấu phân cách từ dòng đầu có nội dung (ngoài ngoặc kép): ";" (Excel tiếng Việt thường lưu như vậy), "," hay Tab.
+ * Không có dấu nào → ",".
+ */
+export function detectDelimiter(text: string): CsvDelimiter {
+  const src = text.startsWith(CSV_BOM) ? text.slice(1) : text;
+  const counts: Record<CsvDelimiter, number> = { ',': 0, ';': 0, '\t': 0 };
+  let quoted = false;
+  let seen = false;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (c === '"') quoted = !quoted;
+    else if (!quoted && (c === '\r' || c === '\n')) {
+      if (seen) break;
+    } else if (!quoted && (c === ',' || c === ';' || c === '\t')) {
+      counts[c]++;
+      seen = true;
+    } else if (!quoted && c.trim()) seen = true;
+  }
+  const best = (Object.keys(counts) as CsvDelimiter[]).reduce((a, b) => (counts[b] > counts[a] ? b : a), ',');
+  return counts[best] > 0 ? best : ',';
+}
+
+/**
+ * Như parseCsv nhưng: chọn dấu phân cách, giữ số dòng của từng bản ghi, giữ cả dòng trống (cells = [""]) để người gọi
+ * tự bỏ qua mà số dòng vẫn đúng. CRLF, LF hay CR đơn đều tính là một lần xuống dòng; xuống dòng trong ô "…" vẫn tăng số dòng.
+ */
+export function parseCsvRecords(text: string, delimiter: CsvDelimiter = ','): CsvRecord[] {
+  const src = text.startsWith(CSV_BOM) ? text.slice(1) : text;
+  const out: CsvRecord[] = [];
+  let row: string[] = [];
+  let cell = '';
+  let quoted = false;
+  let line = 1;
+  let start = 1;
+  let i = 0;
+  const newline = () => {
+    i += src[i] === '\r' && src[i + 1] === '\n' ? 2 : 1;
+    line++;
+  };
+  while (i < src.length) {
+    const c = src[i];
+    if (quoted) {
+      if (c === '"') {
+        if (src[i + 1] === '"') {
+          cell += '"';
+          i += 2;
+        } else {
+          quoted = false;
+          i++;
+        }
+      } else if (c === '\r' || c === '\n') {
+        cell += c === '\r' && src[i + 1] === '\n' ? '\r\n' : c;
+        newline();
+      } else {
+        cell += c;
+        i++;
+      }
+      continue;
+    }
+    if (c === '"' && cell === '') {
+      quoted = true;
+      i++;
+    } else if (c === delimiter) {
+      row.push(cell);
+      cell = '';
+      i++;
+    } else if (c === '\r' || c === '\n') {
+      row.push(cell);
+      out.push({ cells: row, line: start, endLine: line });
+      row = [];
+      cell = '';
+      newline();
+      start = line;
+    } else {
+      cell += c;
+      i++;
+    }
+  }
+  if (quoted || cell !== '' || row.length) {
+    row.push(cell);
+    out.push(quoted ? { cells: row, line: start, endLine: line, unterminated: true } : { cells: row, line: start, endLine: line });
+  }
+  return out;
 }

@@ -28,8 +28,9 @@ export const Flow = {
     if (sc && sc.scene.isActive()) sc.scene.restart(p);
     else game.scene.start('Dive', p);
   },
-  dive(region: RegionId, tier: Tier) {
-    Flow.run({ region, tier, mode: 'dive' });
+  /** opts.classroom: lượt của "Chế độ lớp học" cũ (không có loài bí ẩn) – App truyền khi tích hợp */
+  dive(region: RegionId, tier: Tier, opts: { classroom?: boolean } = {}) {
+    Flow.run({ region, tier, mode: 'dive', classroom: !!opts.classroom });
   },
   title(region: RegionId = 'mien_trung') {
     Flow.run({ region, tier: 1, mode: 'title' });

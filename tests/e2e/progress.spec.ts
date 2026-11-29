@@ -92,7 +92,7 @@ test('Sao lưu / Khôi phục: mã sai báo lỗi không ghi đè, mã đúng kh
   await expect(page.getByText('không chứa tên hay thông tin cá nhân')).toBeVisible();
   await page.getByTestId('backup-create').click();
   const code = await page.getByTestId('backup-code').inputValue();
-  expect(code).toMatch(/^LSBV2\.[A-Za-z0-9_-]+\.[0-9a-f]{8}$/);
+  expect(code).toMatch(/^LSBV3\.[A-Za-z0-9_-]+\.[0-9a-f]{8}$/); // SaveData v3 (giai đoạn 2); mã LSBV2. cũ vẫn nhập được (backup.test.ts)
   await page.getByRole('button', { name: '📋 Sao chép mã' }).click();
   await expect(page.locator('.toast').last()).toContainText(/sao chép/i);
 
@@ -137,7 +137,7 @@ test('Sao lưu / Khôi phục: mã sai báo lỗi không ghi đè, mã đúng kh
   await expect(page.locator('.title-wrap h1')).toBeVisible();
   await expect(page.locator('.title-foot')).toContainText('123 Điểm Xanh');
   const after = await stored(page);
-  expect(after.version).toBe(2);
+  expect(after.version).toBe(3);
   expect(after.green).toBe(123);
   expect(after.shop).toEqual({});
   expect(Object.keys(after.species).sort()).toEqual(['ca_khoang_co', 'sao_bien_gai']);
@@ -157,7 +157,7 @@ test('Sao lưu ra file .txt (giữ ảnh) và khôi phục từ file', async ({ 
   expect(download.suggestedFilename()).toMatch(/^lan-sau-sao-luu-\d{8}\.txt$/);
   const file = await download.path();
   const text = readFileSync(file, 'utf8').trim();
-  expect(text).toMatch(/^LSBV2\./);
+  expect(text).toMatch(/^LSBV3\./);
   // file giữ ảnh nên dài hơn mã ngắn
   expect(text.length).toBeGreaterThan(shortCode.length);
 

@@ -1,0 +1,293 @@
+/* Trang giáo viên (luồng H). Tiền tố th-. Dùng lại .screen/.glass/.btn/.tabs/.tab của ui.css và tq-* của src/ui/quiz/quiz.css. */
+
+.th-wrap {
+  max-width: 1080px;
+}
+.th-user {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.th-name {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.th-note {
+  border-color: rgba(255, 199, 95, 0.55);
+  background: rgba(255, 199, 95, 0.08);
+}
+.th-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 6px 0;
+  /* dính trên cùng khi cuộn: cần nền đặc, nếu không chữ của bảng bên dưới hiện xuyên qua thanh tab */
+  background: rgba(4, 22, 36, 0.94);
+  backdrop-filter: blur(6px);
+}
+.th-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.th-sub {
+  margin: 14px 0 8px;
+}
+.th-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.th-grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.th-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.th-check input {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: var(--accent);
+}
+.th-check.small input {
+  width: 18px;
+  height: 18px;
+}
+.th-picker {
+  max-width: 420px;
+}
+.th-num {
+  max-width: 140px;
+}
+
+/* mã vào lớp + QR */
+.th-join {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.th-join-text {
+  flex: 1;
+  min-width: 220px;
+}
+.th-code {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.th-code.big {
+  font-size: clamp(48px, 12vw, 120px);
+  text-align: center;
+}
+.th-qr {
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px;
+  image-rendering: pixelated;
+}
+.th-project .panel {
+  max-width: 760px;
+  text-align: center;
+  overflow-y: auto;
+}
+.th-project .th-qr {
+  width: min(420px, 70vw, 50vh);
+  height: auto;
+  aspect-ratio: 1;
+}
+.th-url {
+  overflow-wrap: anywhere;
+}
+.th-linkbox {
+  margin-top: 10px;
+  align-items: flex-end;
+}
+.th-link {
+  font-size: 14px;
+}
+.th-bar {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin: 4px 0 10px;
+}
+.th-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #22b5b0, #5ff0dd);
+}
+.th-danger {
+  border-color: rgba(255, 107, 107, 0.6);
+}
+.th-danger h3 {
+  color: var(--danger);
+}
+
+/* bảng: cuộn ngang riêng, trang không cuộn ngang */
+.th-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.th-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.th-table th,
+.th-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.th-table th {
+  background: rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+}
+.th-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* đề */
+.th-quiz {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.th-flabel {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.th-chips {
+  gap: 6px;
+}
+.th-chip {
+  min-height: 40px;
+  padding: 6px 14px;
+}
+.th-q {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  overflow-wrap: anywhere;
+}
+.th-stem {
+  font-weight: 600;
+  margin: 6px 0;
+}
+.th-opts {
+  margin: 4px 0;
+  padding-left: 22px;
+}
+.th-opts li.right {
+  color: #b6f5c6;
+  font-weight: 700;
+}
+.th-short {
+  margin: 4px 0;
+}
+.th-opt-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.th-opt-row .tq-input {
+  flex: 1;
+  min-width: 0;
+}
+.th-opt-l {
+  width: 22px;
+  flex: none;
+}
+.th-tf-sel {
+  width: auto;
+  flex: none;
+}
+.th-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+.th-file-btn {
+  position: relative;
+  cursor: pointer;
+}
+.th-file-btn:focus-within {
+  outline: 2px solid var(--accent);
+}
+.th-list {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* công cụ */
+.th-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.th-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 14px 16px;
+  min-height: 48px;
+}
+.th-tool:hover {
+  border-color: var(--accent);
+}
+.th-tool-icon {
+  font-size: 26px;
+}
+
+@media (max-width: 600px) {
+  .th-code {
+    font-size: 40px;
+  }
+  .th-qr {
+    width: 180px;
+    height: 180px;
+  }
+  .th-opt-row {
+    flex-wrap: wrap;
+  }
+  .th-name {
+    max-width: 140px;
+  }
+}

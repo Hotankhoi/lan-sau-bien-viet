@@ -63,7 +63,22 @@ Repo đã có sẵn `.github/workflows/deploy.yml`: mỗi lần push lên nhánh
 - Người thẩm định nội dung: `src/data/reviewers.json` (đang trống → mọi loài hiện "Đang chờ thẩm định").
 - Game cài được như ứng dụng (PWA) và chơi tiếp khi mất mạng sau lần tải đầu.
 - **🎯 Mục tiêu**: nhiệm vụ hằng ngày, chuỗi ngày chơi, huy hiệu, cửa hàng Điểm Xanh, "Rạn san hô của tôi". **Cài đặt → Sao lưu / Khôi phục**: mã sao lưu để chuyển tiến trình sang máy khác.
-- Không có tài khoản, không chat, không quảng cáo, không gửi dữ liệu đi đâu.
+- Chơi một mình: không tài khoản, không chat, không quảng cáo, không gửi dữ liệu đi đâu. Chỉ khi học sinh **vào lớp** (giai đoạn 2, bên dưới) game mới gửi biệt danh + tiến trình lên máy chủ của lớp – xem trang **🔒 Quyền riêng tư** trong game.
+
+## Lớp học trực tuyến (giai đoạn 2)
+
+Dùng **Firebase** gói miễn phí Spark (Firestore + Authentication, không Cloud Functions). **Cần nhóm tự tạo dự án Firebase** và dán cấu hình vào `src/services/config.ts` – làm theo `docs/HUONG_DAN_KY_THUAT.md` mục 7.6. Khi chưa có cấu hình, "Lớp của em" và "Trang giáo viên" báo **"Chưa kết nối máy chủ lớp học"**; mọi phần chơi một mình vẫn dùng bình thường.
+
+| Địa chỉ (thêm vào sau `/lan-sau-bien-viet/`) | Dùng để |
+|---|---|
+| `?mode=teacher` (hoặc nút **👩‍🏫 Trang giáo viên**) | Giáo viên đăng nhập Google → tạo lớp (mã 6 ký tự + QR), đặt mục tiêu chung, bật/tắt bảng xếp hạng giữa các lớp; tạo đề từ ngân hàng 278 câu / câu tự soạn / file CSV (`docs/giao-vien/mau-cau-hoi.csv`); xem kết quả, câu sai nhiều nhất, cờ "nghi bấm bừa", xuất CSV; xóa lớp. |
+| `?join=<MÃ>` (hoặc nút **🧑‍🎓 Lớp của em**) | Học sinh vào lớp bằng mã + **biệt danh** (không đăng nhập, không tên thật): thanh tiến độ cả lớp, cổ vũ bằng biểu tượng soạn sẵn, bảng xếp hạng giữa các lớp, bài của lớp, chứng nhận "Nhà nghiên cứu biển nhí", rời lớp. |
+| `?mode=homework&join=<MÃ>&quiz=<id>` | Bài về nhà: lặn 10 phút rồi làm bài, kết quả gửi giáo viên. |
+| `?challenge=<loài>&stars=<1–3>` | Link thách đấu (chỉ có loài + số sao, không thông tin cá nhân). |
+| `?mode=privacy` / `?mode=parents` | Trang Quyền riêng tư / Thư gửi phụ huynh (in được). |
+
+- Lặn cũng có thử thách mới: oxy, loài nhút nhát bỏ chạy khi lao tới, không chạm san hô, tầng 3 tối có đèn, dòng chảy, **Lặn nhanh** tới tầng đã khám phá, loài bí ẩn mở khóa từ tiết học.
+- Thử máy chủ trên máy (không cần dự án Firebase thật; cần Java 11+): `npm run emu` (bật Firebase Emulator Auth + Firestore), rồi ở cửa sổ khác `VITE_FIREBASE_EMULATOR=1 npm run dev`. Kiểm thử: `npm run test:rules` (Security Rules + backend), `npm run e2e:emu` (toàn luồng giáo viên → học sinh → kết quả → CSV).
 
 ## Việc đội dự án cần làm
 
@@ -73,6 +88,8 @@ Repo đã có sẵn `.github/workflows/deploy.yml`: mỗi lần push lên nhánh
 4. **Duyệt câu hỏi** bài kiểm tra trước/sau (`reviewed: false`) và tài liệu giáo viên.
 5. Nếu muốn có nút **Báo lỗi nội dung**: điền email của nhóm/giáo viên (không dùng email học sinh) vào `contentReportEmail` trong `src/data/contact.json`.
 6. **Chơi thử** trên laptop và máy tính bảng, ghi lại góp ý.
+7. **Tạo dự án Firebase** (giai đoạn 2) theo `docs/HUONG_DAN_KY_THUAT.md` mục 7.6 và gửi cấu hình web cho người làm kỹ thuật. Chưa có thì lớp học trực tuyến chưa dùng được.
+8. **Duyệt ngân hàng câu hỏi** `src/data/questions.json` (278 câu `reviewed: false`; 44 câu vận dụng cần duyệt trước), **rà danh sách từ cấm** `src/data/blocked-words.json`, **duyệt thư gửi phụ huynh** và hướng dẫn lớp học trong `docs/giao-vien/`.
 
 ### Chế độ kiểm thử (dành cho đội dự án)
 
@@ -107,6 +124,8 @@ Khi bật, góc trên màn hình có dải cam **CHẾ ĐỘ KIỂM THỬ**. L�
 | `npm test` | Unit test (Vitest) cho phần logic trong `src/core/` |
 | `npm run e2e` | Kiểm thử giao diện tự động (Playwright, dùng trình duyệt Edge có sẵn; tự build và chạy bản production) trên khung máy tính 1366×768 và điện thoại 390×844 |
 | `npm run validate:data` | Kiểm tra dữ liệu sinh vật |
+| `npm run test:rules` / `npm run e2e:emu` | Test Security Rules + backend / toàn luồng lớp học trên Firebase Emulator (cần Java 11+) |
+| `npm run questions` | Sinh lại ngân hàng câu hỏi từ dữ liệu loài (`-- --write` để ghi file) |
 | `npm run art:preview -- <id>` | Vẽ thử một loài → `preview/species/<id>.png` (không tham số: tất cả + `preview/contact-sheet.png`) |
 | `npx tsx tools/env-preview.ts <vùng>` | Xem thử môi trường một vùng → `preview/env/<vùng>.png` |
 | `npx tsx tools/check-art.ts` | Tìm lỗi NaN trong hình SVG |

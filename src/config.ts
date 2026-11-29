@@ -1,4 +1,7 @@
-/** Hằng số cân bằng game (chỉ agent điều phối sửa). */
+/**
+ * Hằng số cân bằng game. Giai đoạn 2: LUỒNG F sở hữu file này (thử thách khi lặn, mục 6.1).
+ * Đây là số cân bằng TRÒ CHƠI (giây, px, px/s), không phải dữ kiện khoa học. Cách chỉnh: docs/luong/HDKT_F.md.
+ */
 export const CONFIG = {
   /** chiều rộng thế giới mỗi lượt lặn (px) */
   worldWidth: 6400,
@@ -19,10 +22,45 @@ export const CONFIG = {
   oxygen: {
     /** giây oxy cơ bản */
     baseSeconds: 200,
+    /** giây cộng thêm cho mỗi cấp "Bình oxy lớn" */
     perTankLevel: 50,
+    /** tăng tốc (Shift / nút 💨) tốn oxy gấp bấy nhiêu lần */
     sprintMul: 2.2,
+    /** mỗi cấp chân vịt carbon giảm phần tốn thêm khi tăng tốc 12 % */
+    finsSprintSave: 0.12,
+    /** bơi nhanh (không tăng tốc) ở tốc độ tối đa tốn thêm 35 % (bơi chậm dưới diver.calmSpeed không tốn thêm) */
+    fastSwimExtra: 0.35,
+    /** hệ số tốn oxy theo tầng (Tầng 3 lặn bằng tàu lặn) */
     tierMul: { 1: 1, 2: 1.25, 3: 1 } as Record<number, number>,
     lowThreshold: 0.25,
+  },
+  /** Loài nhút nhát (behavior "shy"): bỏ chạy khi thợ lặn LẠI GẦN nhanh hơn fleeSpeed trong bán kính radius. */
+  shy: {
+    /** bán kính R (px thế giới) */
+    radius: 320,
+    /**
+     * ngưỡng tốc độ lại gần (px/s, thành phần vận tốc hướng về phía sinh vật).
+     * Bơi thường tối đa 205 px/s (> ngưỡng → bỏ chạy); vừa ngắm vừa bơi chỉ còn ≤ ~155 px/s (< ngưỡng → không chạy).
+     */
+    fleeSpeed: 160,
+  },
+  /** Va chạm san hô: trừ Điểm Xanh (green.coralHit), không xuống dưới 0, chờ cooldownSec giây giữa hai lần trừ. */
+  coral: {
+    cooldownSec: 3,
+  },
+  /** Vùng dòng chảy (mọi tầng): đẩy thợ lặn trôi theo hướng dòng; vị trí theo seed lượt lặn. */
+  current: {
+    /** số vùng mỗi tầng */
+    perTier: { 1: 2, 2: 3, 3: 2 } as Record<number, number>,
+    /** tốc độ đẩy ở tâm vùng (px/s) – nhỏ hơn tốc độ bơi 205 px/s nên luôn bơi ngược dòng được */
+    strength: [55, 95] as [number, number],
+    /** bán trục ngang / dọc của vùng (px) */
+    rx: [380, 620] as [number, number],
+    ry: [130, 200] as [number, number],
+    /** không đặt vùng nào trong bán kính này quanh điểm xuất phát của thợ lặn (x = 700) */
+    safeR: 650,
+    /** khoảng cách tối thiểu từ mép dưới vùng tới đáy (px) – dòng chảy ở giữa nước, ít đẩy vào san hô */
+    groundGap: 180,
   },
   photo: {
     frameW: 300,
@@ -46,6 +84,11 @@ export const CONFIG = {
     cone: 0.5,
     rangeHi: 800,
     coneHi: 0.62,
+    /** bán kính vòng sáng quanh thợ lặn / tàu lặn ở cấp đèn 0 (px) – Tầng 3 tối, chỉ thấy trong vòng sáng + chùm đèn */
+    halo: 170,
+    haloSub: 250,
+    /** mỗi cấp "Đèn lặn công suất cao" mở rộng vòng sáng thêm 30 % */
+    haloPerLevel: 0.3,
   },
   /** Loài sống sát đáy/rạn: chiều cao tối đa trên đáy khi sinh ra và khi lượn (px). Loài không ghi = bơi tự do. */
   habitat: {

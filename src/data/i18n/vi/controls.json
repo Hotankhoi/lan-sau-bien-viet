@@ -52,7 +52,6 @@
   "dive": {
     "green": "{v} Điểm Xanh · {text}",
     "scareRare": "Bạn làm {name} hoảng sợ",
-    "coral": "San hô cần hàng chục năm để phục hồi",
     "trash": "Đã nhặt {name}",
     "scanLockedKeys": "Cần nâng cấp “Máy quét sinh học” để dùng Quét (E).",
     "scanLockedTouch": "Cần nâng cấp “Máy quét sinh học” để dùng nút 📡 Quét.",
@@ -132,5 +131,22 @@
   "rotate": {
     "text": "Xoay ngang điện thoại để chơi thoải mái hơn",
     "close": "Đóng gợi ý xoay ngang"
+  },
+  "coral": {
+    "hit": "🪸 Đừng chạm san hô – san hô cần hàng chục năm để phục hồi"
+  },
+  "current": {
+    "enter": "🌊 Dòng chảy! Nước đang đẩy bạn trôi theo hướng các vệt sáng – bơi ngược dòng sẽ chậm hơn."
+  },
+  "mystery": {
+    "hint": "✨ Có một loài bí ẩn ở quanh đây – hãy tìm dấu ? lấp lánh!",
+    "found": "🎉 Bạn đã tìm thấy loài bí ẩn: {name}!",
+    "marker": "Loài bí ẩn"
+  },
+  "quickdive": {
+    "title": "⚡ Lặn nhanh",
+    "hint": "Lặn thẳng xuống tầng đã khám phá",
+    "tier": "T{n}",
+    "aria": "Lặn nhanh: {region} · {tier}"
   }
 }

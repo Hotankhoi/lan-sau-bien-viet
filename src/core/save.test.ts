@@ -137,3 +137,63 @@ describe('migrate – dữ liệu lỗi, sai kiểu', () => {
     expect((m as unknown as Record<string, unknown>).futureField).toBeUndefined();
   });
 });
+
+describe('migrate – v2 → v3 (giai đoạn 2)', () => {
+  /** Bản lưu v2 đúng như game giai đoạn 1 (đang chạy công khai) ghi ra – chưa có visitedTiers, classLink, mystery. */
+  function v2Save(): Record<string, unknown> {
+    const d = defaultSave() as unknown as Record<string, unknown>;
+    d.version = 2;
+    delete d.classLink;
+    delete d.mystery;
+    const st = { ...(d.stats as Record<string, unknown>) };
+    delete st.visitedTiers;
+    d.stats = { ...st, dives: 9, trashTotal: 40, nightDives: 1 };
+    d.species = { ca_khoang_co: { count: 4, bestStars: 3, firstSeen: 1762700000000, photo: 'data:image/jpeg;base64,AAAA' } };
+    d.green = 35;
+    d.greenTotal = 120;
+    d.streak = { current: 2, best: 4, lastDay: '20261126' };
+    d.shop = { o2_reserve: 1 };
+    d.badges = { first_photo: 1762700000000 };
+    return d;
+  }
+  it('giữ nguyên mọi tiến trình v2, trường mới mặc định rỗng', () => {
+    const raw = v2Save();
+    const m = migrate(structuredClone(raw));
+    expect(m.version).toBe(SAVE_VERSION);
+    expect(m.species).toEqual(raw.species);
+    expect(m.green).toBe(35);
+    expect(m.greenTotal).toBe(120);
+    expect(m.streak).toEqual(raw.streak);
+    expect(m.shop).toEqual(raw.shop);
+    expect(m.badges).toEqual(raw.badges);
+    expect(m.stats.dives).toBe(9);
+    expect(m.stats.visitedTiers).toEqual([]);
+    expect(m.classLink).toBeNull();
+    expect(m.mystery).toEqual([]);
+  });
+  it('v2 có sẵn trường lạ tên classLink/mystery (không thể có thật) vẫn bị bỏ qua', () => {
+    const raw = { ...v2Save(), classLink: { classId: 'x'.repeat(20), joinCode: 'ABCDEF', nickname: 'An', uid: 'u1' }, mystery: [{ speciesId: 'rua_xanh' }] };
+    const m = migrate(raw);
+    expect(m.classLink).toBeNull();
+    expect(m.mystery).toEqual([]);
+  });
+  it('v3 → v3 không đổi (idempotent)', () => {
+    const m = defaultSave();
+    m.stats.visitedTiers = ['mien_trung:1', 'mien_trung:2'];
+    m.classLink = { classId: 'abcdefghijklmnopqrst', joinCode: 'K7M2QX', className: '10A1', nickname: 'Cá Heo 07', uid: 'anon-1', joinedAt: 1762700000000, syncedGreen: 50, syncedTrash: 4 };
+    m.mystery = [{ speciesId: 'rua_xanh', taskId: 'mien_trung_3_loai', unlockedAt: 1762700000000, foundAt: null }];
+    expect(migrate(structuredClone(m))).toEqual(m);
+    expect(migrate(JSON.parse(JSON.stringify(m)))).toEqual(m);
+  });
+  it('v3 hỏng: classLink thiếu trường bắt buộc → null; mystery bỏ mục hỏng và trùng; visitedTiers lọc khóa sai', () => {
+    const m = migrate({
+      ...defaultSave(),
+      classLink: { classId: 'ngan', joinCode: 'K7M2QX', nickname: 'An', uid: 'u' },
+      mystery: [null, { speciesId: '' }, { speciesId: 'rua_xanh', foundAt: 'x' }, { speciesId: 'rua_xanh' }, 'sai'],
+      stats: { ...defaultSave().stats, visitedTiers: ['mien_trung:1', 'mien_trung:1', 'x', 'bac_bo:9', 3] },
+    });
+    expect(m.classLink).toBeNull();
+    expect(m.mystery).toEqual([{ speciesId: 'rua_xanh', taskId: '', unlockedAt: 0, foundAt: null }]);
+    expect(m.stats.visitedTiers).toEqual(['mien_trung:1']);
+  });
+});

@@ -1,10 +1,12 @@
 /**
- * Cảnh lặn: thợ lặn, sinh vật, máy ảnh, oxy, san hô, rác, sinh vật nguy hiểm.
+ * Cảnh lặn: thợ lặn, sinh vật, máy ảnh, oxy, san hô, rác, sinh vật nguy hiểm, dòng chảy, loài bí ẩn.
  * mode 'title' dùng làm nền động cho màn hình tiêu đề (không có thợ lặn, camera tự trôi).
+ * Luật thử thách (oxy, loài nhút nhát, san hô, dòng chảy, seed, ánh sáng) là hàm thuần trong src/core/dive/ (có test);
+ * cảnh này chỉ gọi các hàm đó rồi vẽ. Cấu trúc + cách chỉnh: docs/luong/HDKT_F.md.
  */
 import Phaser from 'phaser';
 import { CONFIG } from '../config';
-import { SPECIES, SPECIES_BY_ID, RARITY_INFO, DANGER_INFO, speciesOf, type RegionId, type Species, type Tier } from '../data/types';
+import { SPECIES, SPECIES_BY_ID, RARITY_INFO, DANGER_INFO, speciesOf, type RegionId, type Tier } from '../data/types';
 import shopData from '../data/shop.json';
 import { getArt } from '../art/species';
 import { displayLengthFor } from '../art/contract';
@@ -25,12 +27,20 @@ import { View } from '../game/view';
 import { rng } from '../art/style-bible';
 import { TEST_MODE, TestOpts } from '../systems/testFlag';
 import { dayKey, diveSeed, isNight } from '../core/date';
-import { hashSeed } from '../core/rng';
 import { isActiveNow, rumorOfDay, RARE_SPAWN_CHANCE, RUMOR_SPAWN_CHANCE } from '../core/daily';
 import { CENTER_ZONE, MIN_FILL, MIN_VISIBLE, scorePhoto, specialFor } from '../core/photoScore';
 import { gearBonus } from '../core/shop';
 import { t } from '../core/i18n';
-import type { PhotoScoreInput, ShopItem, SpecialKind, Stars } from '../core/types';
+import type { GameRarity, PhotoScoreInput, ShopItem, SpecialKind, Stars } from '../core/types';
+import { finishDive, isLowOxygen, mustSurface, oxygenCapacity, oxygenDrainRate, stepOxygen } from '../core/dive/oxygen';
+import { applyGreen, coralHit, newCoralGuard, touchesCoral, type CoralConfig, type CoralGuard } from '../core/dive/coral';
+import { currentAt, planCurrents, zoneFalloff, zoneIndexAt, type CurrentZone } from '../core/dive/current';
+import { pickSpawns, placeCreatures, placeTrash, type CreaturePlacement } from '../core/dive/spawn';
+import { addVisitedTier, hasVisited } from '../core/dive/explored';
+import { lampLight, type LampLight } from '../core/dive/light';
+import { diveModeOf, isMysteryCatch, mysteryForDive } from '../core/dive/mystery';
+import { isLessonActive } from '../ui/lesson';
+import { isHomeworkActive } from '../ui/class';
 import {
   creatureSpeedFactor,
   expandHitArea,
@@ -53,6 +63,8 @@ export interface DiveParams {
   region: RegionId;
   tier: Tier;
   mode: 'dive' | 'title';
+  /** lượt lặn của "Chế độ lớp học" cũ (App.classMode) – như tiết học: không có loài bí ẩn */
+  classroom?: boolean;
 }
 
 /** Gợi ý dưới khung ngắm (sự kiện 'aim:hud' gửi cho HUD). */
@@ -100,6 +112,24 @@ interface Grade {
 
 /** Thiết bị mua bằng Điểm Xanh (luồng A điền src/data/shop.json) */
 const SHOP_ITEMS: readonly ShopItem[] = (shopData as { items?: ShopItem[] }).items ?? [];
+
+/** x điểm xuất phát của thợ lặn (không sinh loài nguy hiểm / dòng chảy sát đây) */
+const DIVER_START_X = 700;
+/** trọng số chọn loài theo độ hiếm */
+const RARITY_WEIGHT = Object.fromEntries(Object.entries(RARITY_INFO).map(([k, v]) => [k, v.weight])) as Record<GameRarity, number>;
+/** san hô: điểm bị trừ mỗi lần + thời gian chờ (src/config.ts) */
+const CORAL: CoralConfig = { penalty: Math.abs(CONFIG.green.coralHit), cooldownSec: CONFIG.coral.cooldownSec };
+
+/** Một vệt nước trôi trong vùng dòng chảy (để người chơi THẤY dòng chảy) */
+interface Streak {
+  img: Phaser.GameObjects.Image;
+  zone: number;
+  /** toạ độ trong vùng: u dọc theo dòng (−1..1), v ngang dòng (−1..1) */
+  u: number;
+  v: number;
+  /** hệ số tốc độ riêng */
+  k: number;
+}
 
 /** Các bước hướng dẫn trong lượt lặn đầu. Bước có hai bản (bàn phím / cảm ứng) đọc theo thiết bị. */
 const TUTORIAL = ['move', 'aim', 'photo', 'calm', 'trash', 'surface'] as const;
@@ -150,6 +180,21 @@ export class DiveScene extends Phaser.Scene {
   rumorId: string | null = null;
   /** thiết bị mua bằng Điểm Xanh */
   gear = { oxygenSec: 0, lampMul: 1, speedMul: 1 };
+  /** đèn + vòng sáng của lượt (theo cấp đèn, core/dive/light.ts) */
+  light: LampLight = lampLight(CONFIG.lamp, 0, 1, false);
+  /** thời gian chờ giữa hai lần bị trừ điểm vì chạm san hô */
+  coralGuard: CoralGuard = newCoralGuard();
+  /** vùng dòng chảy của lượt (theo seed) */
+  currents: CurrentZone[] = [];
+  /** phần trôi theo dòng chảy của thợ lặn ở khung hình này (px/s) */
+  drift = { vx: 0, vy: 0 };
+  private streaks: Streak[] = [];
+  private zoneShown: boolean[] = [];
+  private seenZones = new Set<number>();
+  /** loài bí ẩn phải xuất hiện trong lượt này (chế độ thường) */
+  mysteryId: string | null = null;
+  /** đã chúc mừng vì chụp được loài bí ẩn */
+  mysteryCheered = false;
   ended = false;
   hudT = 0;
   lowO2Beep = 0;
@@ -196,6 +241,14 @@ export class DiveScene extends Phaser.Scene {
     this.night = isNight(new Date(this.startedAt));
     this.surfaceT = 0;
     this.session = { photos: [], newSpecies: [], research: 0, green: 0, trash: 0, coralHits: 0, dangerHits: [] };
+    this.coralGuard = newCoralGuard();
+    this.currents = [];
+    this.drift = { vx: 0, vy: 0 };
+    this.streaks = [];
+    this.zoneShown = [];
+    this.seenZones = new Set();
+    this.mysteryId = null;
+    this.mysteryCheered = false;
     this.lampOn = p.tier >= 2;
     this.slowmo = 1;
     this.tutorialStep = -1;
@@ -237,6 +290,13 @@ export class DiveScene extends Phaser.Scene {
     this.seed = p.mode === 'dive' ? diveSeed(day, Save.data.stats.dives, p.region, p.tier) : (Date.now() & 0xffff) + p.tier * 101;
     this.rumorId = rumorOfDay(day, SPECIES.filter((s) => s.rarity === 'hiem'));
     this.gear = gearBonus(Save.data.shop ?? {}, SHOP_ITEMS);
+    this.light = lampLight(CONFIG.lamp, Save.level('lamp'), this.gear.lampMul, p.tier === 3);
+    if (p.mode === 'dive') {
+      this.markVisited();
+      // loài bí ẩn: chỉ khi chơi thường (không phải tiết học / bài về nhà)
+      const mode = diveModeOf({ lesson: isLessonActive() || !!p.classroom, homework: isHomeworkActive() });
+      this.mysteryId = mysteryForDive(Save.data.mystery, p.region, p.tier, (id) => SPECIES_BY_ID.get(id), mode);
+    }
     this.world = new World(this, p.region, p.tier, this.seed);
     bus.emit('loading', 0.1);
     await this.world.build(quality);
@@ -247,7 +307,10 @@ export class DiveScene extends Phaser.Scene {
     await this.spawnCreatures(this.seed);
     bus.emit('loading', 0.85);
     await this.spawnTrash(this.seed);
-    if (p.mode === 'dive') await this.spawnDiver();
+    if (p.mode === 'dive') {
+      this.makeCurrents();
+      await this.spawnDiver();
+    }
     const cam = this.cameras.main;
     const camTop = p.tier === 1 ? -260 : 0;
     cam.setBounds(0, camTop, this.world.W, this.world.H + 330 - camTop);
@@ -273,6 +336,7 @@ export class DiveScene extends Phaser.Scene {
     bus.on('force:surface', force);
     this.offs.push(() => bus.off('force:surface', force));
     if (p.mode === 'dive' && !Save.data.tutorialDone && Save.data.settings.tutorial && p.region === 'mien_trung' && p.tier === 1) this.setTutorial(0);
+    if (this.mysteryId) this.time.delayedCall(1600, () => !this.ended && bus.emit('toast', { text: t('controls.mystery.hint'), kind: 'info' }));
     this.ready = true;
     bus.emit('loading', 1);
     bus.emit('dive:ready', p);
@@ -396,102 +460,64 @@ export class DiveScene extends Phaser.Scene {
     }
   }
 
-  private pickSpecies(seed: number): { sp: Species; n: number }[] {
+  /**
+   * Sinh vật của lượt theo seed (core/dive/spawn.ts): chọn loài + vị trí từng cá thể là hàm thuần (cùng seed → cùng chỗ);
+   * ở đây chỉ dựng hình và gắn hành vi. Loài bí ẩn (nếu có) luôn có mặt.
+   */
+  private async spawnCreatures(seed: number) {
     const p = this.params;
-    const r = rng(hashSeed(seed, 'species'));
     // loài chỉ hoạt động ban đêm/ban ngày (activeTime) – chưa xác minh = "both" nên luôn có mặt
     const pool = speciesOf(p.region, p.tier).filter((sp) => isActiveNow(sp.activeTime, this.night));
-    if (!pool.length) return [];
-    const total = CONFIG.spawn.creaturesPerDive[p.tier];
-    const picks: { sp: Species; n: number }[] = [];
-    const groupOf = (sp: Species) => {
-      if (sp.id === 'ca_khoang_co') return 2 + Math.floor(r() * 2);
-      if (sp.behavior !== 'school') return 1;
-      return sp.sizeCm >= 100 ? 3 + Math.floor(r() * 2) : 5 + Math.floor(r() * 4);
-    };
-    /** số lần tối đa một loài được chọn (loài to/đàn thì ít hơn để không chật màn hình) */
-    const cap = (sp: Species) => (sp.rarity === 'huyen_thoai' ? 1 : sp.rarity === 'hiem' ? 1 : sp.behavior === 'school' ? (sp.sizeCm >= 100 ? 1 : 2) : sp.sizeCm >= 150 ? 2 : sp.id === 'ca_khoang_co' ? 4 : 3);
-    const used = new Map<string, number>();
-    const add = (sp: Species) => {
-      used.set(sp.id, (used.get(sp.id) ?? 0) + 1);
-      picks.push({ sp, n: groupOf(sp) });
-    };
-    // bảo đảm mỗi loài thường/ít gặp xuất hiện ít nhất 1 lần; loài hiếm 65%, loài "tin đồn hôm nay" cao hơn hẳn
-    for (const sp of pool) {
-      if (sp.rarity === 'thuong_gap' || sp.rarity === 'it_gap') add(sp);
-      else if (sp.rarity === 'hiem' && r() < (sp.id === this.rumorId ? RUMOR_SPAWN_CHANCE : RARE_SPAWN_CHANCE)) add(sp);
-    }
-    const legend = pool.filter((s) => s.rarity === 'huyen_thoai');
+    const mystery = this.mysteryId ? (SPECIES_BY_ID.get(this.mysteryId) ?? null) : null;
     const dives = Save.data.stats.divesByRegion[p.region] ?? 0;
-    const chance = CONFIG.spawn.legendaryChance + Math.min(0.35, dives * 0.06);
-    if (legend.length && (r() < chance || p.mode === 'title')) add(legend[Math.floor(r() * legend.length)]);
-    const count = () => picks.reduce((a, q) => a + q.n, 0);
-    for (let guard = 0; guard < 200 && count() < total; guard++) {
-      const avail = pool.filter((s) => s.rarity !== 'huyen_thoai' && (used.get(s.id) ?? 0) < cap(s));
-      if (!avail.length) break;
-      const wsum = avail.reduce((a, s) => a + RARITY_INFO[s.rarity].weight, 0);
-      let k = r() * wsum;
-      let chosen = avail[0];
-      for (const s of avail) {
-        k -= RARITY_INFO[s.rarity].weight;
-        if (k <= 0) {
-          chosen = s;
-          break;
-        }
-      }
-      add(chosen);
-    }
-    return picks;
-  }
-
-  private async spawnCreatures(seed: number) {
-    const picks = this.pickSpecies(seed);
-    const r = rng(hashSeed(seed, 'creatures'));
-    const W = this.world.W;
-    const anemones = [...this.world.anemones];
-    let ai = 0;
-    for (const { sp, n } of picks) {
+    const picks = pickSpawns(pool, seed, {
+      total: CONFIG.spawn.creaturesPerDive[p.tier],
+      rumorId: this.rumorId,
+      rareChance: RARE_SPAWN_CHANCE,
+      rumorChance: RUMOR_SPAWN_CHANCE,
+      legendChance: CONFIG.spawn.legendaryChance + Math.min(0.35, dives * 0.06),
+      forceLegend: p.mode === 'title',
+      weight: RARITY_WEIGHT,
+      mystery,
+    });
+    const placed = placeCreatures(
+      picks,
+      {
+        W: this.world.W,
+        groundY: (x) => this.world.groundY(x),
+        anemones: this.world.anemones,
+        rocks: this.world.rocks,
+        habitat: CONFIG.habitat,
+        artHeight: (id) => getArt(id).viewBox[1],
+        spawnX: DIVER_START_X,
+      },
+      seed,
+    );
+    const byGroup: CreaturePlacement[][] = picks.map(() => []);
+    for (const pl of placed) byGroup[pl.group].push(pl);
+    for (let gi = 0; gi < picks.length; gi++) {
+      const { sp, n } = picks[gi];
       const art = getArt(sp.id);
       const built = await buildCreature(this, art, displayLengthFor(sp.sizeCm, art));
-      const groupSize = n;
-      let x = 400 + r() * (W - 800);
-      if (sp.id === 'ca_khoang_co' && anemones.length) {
-        const a = anemones[ai++ % anemones.length];
-        x = a.x;
-      }
-      if (sp.behavior === 'camouflage' && this.world.rocks.length) {
-        const rock = this.world.rocks[Math.floor(r() * this.world.rocks.length)];
-        x = rock.x + (r() < 0.5 ? -1 : 1) * (rock.r + 30);
-      }
-      // vùng an toàn quanh điểm xuất phát: không sinh loài nguy hiểm sát thợ lặn
-      if ((sp.danger === 'nguy_hiem' || sp.danger === 'cuc_ky_nguy_hiem') && Math.abs(x - 700) < 480) x += 960;
-      const gy = this.world.groundY(x);
       const hab = CONFIG.habitat[sp.id];
       const group: Creature[] = [];
-      for (let i = 0; i < groupSize; i++) {
-        const gx = x + (r() - 0.5) * (sp.id === 'ca_khoang_co' ? 90 : 160);
-        let y: number;
-        const ground = this.world.groundY(gx);
-        if (sp.behavior === 'static' || sp.behavior === 'camouflage' || sp.behavior === 'buried') y = ground - 10;
-        else if (sp.id === 'ca_khoang_co') y = gy - 70 - r() * 60;
-        else if (hab) y = ground - 45 - art.viewBox[1] * 0.02 - r() * hab;
-        else y = Phaser.Math.Clamp(ground - 130 - r() * Math.min(700, ground * 0.6), 160, ground - 110);
-        const view = new CreatureView(this, gx, y, built);
-        view.setDepth(sp.behavior === 'buried' ? 9 : 15 + r() * 2);
-        const c = new Creature(sp, view, gx, y);
-        c.passCooldown = 6 + r() * 10;
+      for (const pl of byGroup[gi]) {
+        const view = new CreatureView(this, pl.x, pl.y, built);
+        view.setDepth(pl.depth);
+        const c = new Creature(sp, view, pl.x, pl.y);
+        c.passCooldown = pl.passCooldown;
         if (hab) c.roamY = Math.max(30, hab * 0.5);
         if (sp.id === 'ca_khoang_co') {
-          c.homeX = x;
-          c.homeY = gy - 85;
+          c.homeX = pl.anchorX;
+          c.homeY = pl.anchorGround - 85;
           c.roamX = 75;
           c.roamY = 40;
         }
-        if (groupSize > 1 && sp.behavior === 'school') {
+        if (n > 1 && sp.behavior === 'school') {
           c.group = group;
           group.push(c);
         }
-        view.face(r() < 0.5 ? 1 : -1, true);
+        view.face(pl.face, true);
         this.addCreature(c);
       }
     }
@@ -544,20 +570,22 @@ export class DiveScene extends Phaser.Scene {
     return true;
   }
 
+  /** Rác của lượt theo seed (core/dive/spawn.ts – placeTrash). */
   private async spawnTrash(seed: number) {
-    const r = rng(hashSeed(seed, 'trash'));
     const n = this.params.tier === 3 ? 4 : CONFIG.spawn.trashPerDive;
-    for (let i = 0; i < n; i++) {
-      const t = TRASH[Math.floor(r() * TRASH.length)];
+    const plan = placeTrash(
+      seed,
+      n,
+      TRASH.map((t) => t.id),
+      { W: this.world.W, groundY: (x) => this.world.groundY(x) },
+    );
+    for (const pt of plan) {
+      const t = TRASH[pt.kind];
       const key = await buildStatic(this, `trash:${t.id}`, { viewBox: t.viewBox, defs: '', svg: t.svg }, t.sizePx * 2.2, (t.sizePx * 2.2 * t.viewBox[1]) / t.viewBox[0]);
-      const x = 300 + r() * (this.world.W - 600);
-      const gy = this.world.groundY(x);
-      const onBottom = t.id === 'net' || r() < 0.3;
-      const y = onBottom ? gy - 18 : 160 + r() * (gy - 380);
-      const img = this.add.image(x, y, key).setDepth(18);
+      const img = this.add.image(pt.x, pt.y, key).setDepth(18);
       img.setDisplaySize(t.sizePx, (t.sizePx * t.viewBox[1]) / t.viewBox[0]);
       img.setData('name', t.name);
-      this.trash.push({ img, x, y, vx: onBottom ? 0 : (r() - 0.5) * 12, phase: r() * 6, taken: false });
+      this.trash.push({ img, x: pt.x, y: pt.y, vx: pt.vx, phase: pt.phase, taken: false });
     }
   }
 
@@ -566,12 +594,87 @@ export class DiveScene extends Phaser.Scene {
     const built = await buildCreature(this, sub ? subArt : diverArt, sub ? 250 : 190);
     this.diver = new CreatureView(this, 0, 0, built);
     this.diver.setDepth(20);
-    this.dx = 700;
-    this.dy = Math.max(120, this.world.groundY(700) - 520);
+    this.dx = DIVER_START_X;
+    this.dy = Math.max(120, this.world.groundY(DIVER_START_X) - 520);
     this.dvx = 0;
     this.dvy = 40;
-    const tankLv = Save.level('tank');
-    this.oxygenMax = CONFIG.oxygen.baseSeconds + tankLv * CONFIG.oxygen.perTankLevel + Math.max(0, this.gear.oxygenSec);
+    // dung tích bình theo cấp "Bình oxy lớn" + thiết bị Điểm Xanh (core/dive/oxygen.ts)
+    this.oxygenMax = oxygenCapacity(CONFIG.oxygen, Save.level('tank'), this.gear.oxygenSec);
+  }
+
+  /** Ghi tầng này vào stats.visitedTiers khi bắt đầu lượt (cho nút Lặn nhanh). */
+  private markVisited() {
+    const p = this.params;
+    if (hasVisited(Save.data.stats.visitedTiers, p.region, p.tier)) return;
+    Save.update((d) => {
+      d.stats.visitedTiers = addVisitedTier(d.stats.visitedTiers, p.region, p.tier);
+    });
+  }
+
+  // ---------------- Dòng chảy ----------------
+
+  /** Vùng dòng chảy theo seed (core/dive/current.ts) + vệt nước trôi để người chơi nhìn thấy. */
+  private makeCurrents() {
+    const p = this.params;
+    this.currents = planCurrents(
+      this.seed,
+      p.tier,
+      { W: this.world.W, groundY: (x) => this.world.groundY(x), minY: p.tier === 1 ? 140 : 160, spawnX: DIVER_START_X },
+      CONFIG.current,
+    );
+    if (!this.currents.length) return;
+    if (!this.textures.exists('streak')) {
+      const c = this.textures.createCanvas('streak', 128, 16)!;
+      const ctx = c.getContext();
+      const gx = ctx.createLinearGradient(0, 0, 128, 0);
+      gx.addColorStop(0, 'rgba(255,255,255,0)');
+      gx.addColorStop(0.7, 'rgba(255,255,255,0.9)');
+      gx.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = gx;
+      ctx.fillRect(0, 6, 128, 4);
+      ctx.globalAlpha = 0.35;
+      ctx.fillRect(0, 4, 128, 8);
+      c.refresh();
+    }
+    const per = Save.data.settings.quality === 'high' ? 26 : 14;
+    // Tầng 3 tối: vệt màu xanh lam sáng (ít đỏ) để còn thấy được dưới bóng tối của shader
+    const tint = p.tier === 3 ? 0x40e0ff : 0xc8fbff;
+    this.currents.forEach((z, zi) => {
+      const ang = Math.atan2(z.dirY, z.dirX);
+      for (let k = 0; k < per; k++) {
+        const img = this.add.image(0, 0, 'streak').setBlendMode(Phaser.BlendModes.ADD).setDepth(14.5).setTint(tint).setRotation(ang).setVisible(false);
+        img.setDisplaySize(50 + Math.random() * 80, 6);
+        this.streaks.push({ img, zone: zi, u: Math.random() * 2 - 1, v: (Math.random() * 2 - 1) * 0.85, k: 0.75 + Math.random() * 0.6 });
+      }
+      this.zoneShown.push(false);
+    });
+  }
+
+  /** Vệt nước chạy theo dòng; chỉ cập nhật vùng gần camera. */
+  private updateCurrents(dt: number, cam: Phaser.Cameras.Scene2D.Camera) {
+    if (!this.currents.length) return;
+    const v = cam.worldView;
+    const near = this.currents.map((z) => z.x + z.rx > v.x - 200 && z.x - z.rx < v.right + 200 && z.y + z.ry > v.y - 200 && z.y - z.ry < v.bottom + 200);
+    near.forEach((n, zi) => {
+      if (n === this.zoneShown[zi]) return;
+      this.zoneShown[zi] = n;
+      for (const s of this.streaks) if (s.zone === zi) s.img.setVisible(n);
+    });
+    const base = this.params.tier === 3 ? 0.55 : 0.32;
+    for (const s of this.streaks) {
+      if (!near[s.zone]) continue;
+      const z = this.currents[s.zone];
+      s.u += (z.strength * 1.7 * s.k * dt) / z.rx;
+      if (s.u > 1) {
+        s.u -= 2;
+        s.v = (Math.random() * 2 - 1) * 0.85;
+      }
+      // trục dọc dòng = (dirX, dirY), trục ngang dòng = (-dirY, dirX)
+      const x = z.x + z.dirX * s.u * z.rx - z.dirY * s.v * z.ry;
+      const y = z.y + z.dirY * s.u * z.rx + z.dirX * s.v * z.ry;
+      s.img.setPosition(x, y);
+      s.img.setAlpha(base * zoneFalloff(z, x, y));
+    }
   }
 
   // ---------------- Hướng dẫn ----------------
@@ -691,6 +794,7 @@ export class DiveScene extends Phaser.Scene {
     if (this.diver) this.shadowFor('diver', this.dx, this.dy, 85, this.ended ? 0 : 1);
 
     this.updateTrash(dt, time);
+    if (this.params.mode === 'dive') this.updateCurrents(dt, cam);
     this.world.update(cam, time, dt);
     this.updateMotes(dt, cam);
     for (const ray of this.rays) {
@@ -741,11 +845,12 @@ export class DiveScene extends Phaser.Scene {
     img.setDisplaySize(halfW * 1.7 * grow, Math.max(8, halfW * 0.34 * grow));
   }
 
+  /** tầm chùm đèn theo cấp đèn + thiết bị (core/dive/light.ts) */
   lampRange() {
-    return (Save.level('lamp') ? CONFIG.lamp.rangeHi : CONFIG.lamp.range) * Math.max(0.5, this.gear.lampMul);
+    return this.light.range;
   }
   lampCone() {
-    return Save.level('lamp') ? CONFIG.lamp.coneHi : CONFIG.lamp.cone;
+    return this.light.cone;
   }
 
   private updateDiver(dt: number) {
@@ -773,8 +878,12 @@ export class DiveScene extends Phaser.Scene {
     }
     // trôi nhẹ khi đứng yên
     this.dvy += Math.sin(this.elapsed * 0.9) * 2 * dt;
-    this.dx += this.dvx * dt;
-    this.dy += this.dvy * dt;
+    // dòng chảy (core/dive/current.ts): nước đẩy thợ lặn trôi theo – cộng vào vị trí, không tính vào tốc độ bơi
+    // (nên không làm loài nhút nhát hoảng, không tốn thêm oxy; bơi ngược dòng thì đi chậm hơn)
+    this.drift = currentAt(this.currents, this.dx, this.dy);
+    this.dx += (this.dvx + this.drift.vx) * dt;
+    this.dy += (this.dvy + this.drift.vy) * dt;
+    this.currentNotice();
     this.tutorialMoved += sp * dt;
     // ---- va chạm biên, mặt nước, đáy, đá ----
     const W = this.world.W;
@@ -804,19 +913,21 @@ export class DiveScene extends Phaser.Scene {
         }
       }
     }
-    // ---- san hô ----
+    // ---- san hô (core/dive/coral.ts): trừ Điểm Xanh không xuống dưới 0, chờ CORAL.cooldownSec giữa hai lần trừ ----
     for (const c of this.world.corals) {
-      const nx = (this.dx - c.ex) / (c.erx + d.radius * 0.6);
-      const ny = (this.dy - c.ey) / (c.ery + d.radius * 0.6);
-      if (nx * nx + ny * ny < 1 && c.hitT <= 0) {
+      if (!touchesCoral(this.dx, this.dy, d.radius, c)) continue;
+      const hit = coralHit(this.coralGuard, this.elapsed, Save.data.green, CORAL);
+      if (hit.counted) {
+        this.coralGuard = hit.guard;
         c.hitT = 2.5;
         this.session.coralHits++;
-        this.addGreen(CONFIG.green.coralHit, t('controls.dive.coral'));
+        this.addGreen(-CORAL.penalty, t('controls.coral.hit'));
         Sound.coral();
         bus.emit('coral');
         this.dvx *= -0.4;
         this.dvy *= -0.4;
       }
+      break;
     }
     // ---- hướng & tư thế ----
     const speedNow = Math.hypot(this.dvx, this.dvy);
@@ -883,11 +994,11 @@ export class DiveScene extends Phaser.Scene {
     else this.frameW = 0;
     if (Input.shoot && (wasAiming || this.aiming) && this.photoCooldown <= 0) this.takePhoto();
     Input.shoot = false;
-    // ---- oxy ----
-    const mul = (sprint ? CONFIG.oxygen.sprintMul * (1 - finsLv * 0.12) : 1) * CONFIG.oxygen.tierMul[this.params.tier];
-    this.oxygen -= (dt * mul) / this.oxygenMax;
+    // ---- oxy (core/dive/oxygen.ts): theo thời gian, nhanh hơn khi bơi nhanh / tăng tốc, theo tầng ----
+    const rate = oxygenDrainRate(CONFIG.oxygen, { tier: this.params.tier, speed: sp, sprint, finsLevel: finsLv, calmSpeed: d.calmSpeed, maxSpeed: d.maxSpeed });
+    this.oxygen = stepOxygen(this.oxygen, dt, rate, this.oxygenMax);
     if (TEST_MODE && TestOpts.infiniteO2) this.oxygen = 1;
-    if (this.oxygen < CONFIG.oxygen.lowThreshold) {
+    if (isLowOxygen(CONFIG.oxygen, this.oxygen)) {
       this.lowO2Beep -= dt;
       if (this.lowO2Beep <= 0) {
         this.lowO2Beep = 1.6;
@@ -899,10 +1010,20 @@ export class DiveScene extends Phaser.Scene {
     if (Input.surfaceHold) this.surfaceT += dt;
     else this.surfaceT = Math.max(0, this.surfaceT - dt * 2);
     if (this.surfaceT >= 1) this.endDive('surface');
-    else if (this.oxygen <= 0) {
+    else if (mustSurface(this.oxygen)) {
+      // hết oxy: tự nổi lên an toàn – giữ nguyên ảnh, rác, loài mới (không "chết", không mất tiến trình)
       this.oxygen = 0;
       this.endDive('oxygen');
     }
+  }
+
+  /** Lần đầu trôi vào một vùng dòng chảy trong lượt: lời nhắc ngắn. */
+  private currentNotice() {
+    if (!this.currents.length) return;
+    const zi = zoneIndexAt(this.currents, this.dx, this.dy, 0.3);
+    if (zi < 0 || this.seenZones.has(zi)) return;
+    this.seenZones.add(zi);
+    bus.emit('toast', { text: t('controls.current.enter'), kind: 'info' });
   }
 
   /** Bỏ "ngắm nhanh" khi sinh vật không còn nhìn thấy/nhận diện được, ra khỏi màn hình hoặc quá lâu không chụp. */
@@ -1109,6 +1230,10 @@ export class DiveScene extends Phaser.Scene {
       }
       this.session.photos.push(res);
       bus.emit('photo', res);
+      if (isMysteryCatch(this.mysteryId, res.speciesId, res.stars, this.mysteryCheered)) {
+        this.mysteryCheered = true;
+        bus.emit('toast', { text: t('controls.mystery.found', { name: SPECIES_BY_ID.get(res.speciesId!)?.nameVi ?? '' }), kind: 'good' });
+      }
       checkAchievements();
     });
   }
@@ -1184,14 +1309,17 @@ export class DiveScene extends Phaser.Scene {
     }
   }
 
+  /** Cộng/trừ Điểm Xanh – tổng không xuống dưới 0; lượt lặn chỉ ghi phần thật sự thay đổi. */
   private addGreen(v: number, text: string) {
     if (this.params.mode !== 'dive') return;
-    this.session.green += v;
+    const r = applyGreen(Save.data.green, v);
+    this.session.green += r.delta;
     Save.update((d) => {
-      d.green = Math.max(0, d.green + v);
-      if (v > 0) d.greenTotal += v;
+      d.green = r.green;
+      if (r.delta > 0) d.greenTotal += r.delta;
     });
-    bus.emit('toast', { text: t('controls.dive.green', { v: `${v > 0 ? '+' : ''}${v}`, text }), kind: v > 0 ? 'good' : 'bad' });
+    const msg = r.delta !== 0 ? t('controls.dive.green', { v: `${r.delta > 0 ? '+' : ''}${r.delta}`, text }) : text;
+    bus.emit('toast', { text: msg, kind: v > 0 ? 'good' : 'bad' });
   }
 
   private updateMotes(dt: number, cam: Phaser.Cameras.Scene2D.Camera) {
@@ -1231,7 +1359,8 @@ export class DiveScene extends Phaser.Scene {
     p.lampY = (this.dy + (sub ? 24 : 6) - cam.worldView.y) * zoom;
     p.selfX = (this.dx - cam.worldView.x) * zoom;
     p.selfY = (this.dy - cam.worldView.y) * zoom;
-    p.haloR = (sub ? 250 : 170) * zoom;
+    // vòng sáng quanh thân: bán kính theo cấp đèn (Tầng 3 tối – chỉ thấy rõ trong vòng này + chùm đèn)
+    p.haloR = this.light.halo * zoom;
     p.lampAng = this.lampAng;
     p.lampRange = this.lampRange() * zoom;
     p.lampCone = this.lampCone();
@@ -1262,6 +1391,11 @@ export class DiveScene extends Phaser.Scene {
       if (c.sp.behavior === 'camouflage' && c.revealT > 0) {
         const s = toScreen(c.x, c.y);
         markers.push({ x: s.x, y: s.y, kind: 'scan' });
+      }
+      // loài bí ẩn: dấu "?" lấp lánh nhẹ trên đầu cho tới khi chụp được
+      if (this.mysteryId && !this.mysteryCheered && c.sp.id === this.mysteryId) {
+        const s = toScreen(c.x, c.y - c.view.halfH - 8);
+        markers.push({ x: s.x, y: s.y, kind: 'new', label: '?' });
       }
     }
     let frame: HudState['frame'];
@@ -1317,13 +1451,17 @@ export class DiveScene extends Phaser.Scene {
       if (p.tier > d.stats.deepestTier) d.stats.deepestTier = p.tier;
     });
     checkAchievements();
-    const summary: DiveSummary = { region: p.region, tier: p.tier, ...this.session, reason, seconds: Math.round(this.elapsed), startedAt: this.startedAt, night };
+    const seconds = Math.round(this.elapsed);
     // hiệu ứng nổi lên
     this.bubbles.explode(30, this.dx, this.dy);
     this.tweens.add({ targets: this.diver, y: this.dy - 400, alpha: 0, duration: 1400, ease: 'Sine.easeIn' });
     this.cameras.main.fadeOut(1400, 220, 245, 255);
     Sound.stopAmbient();
-    this.time.delayedCall(1450, () => bus.emit('dive:end', summary));
+    // tổng kết dựng lúc phát sự kiện: ảnh chụp ngay trước khi nổi (đang chờ chụp màn hình) vẫn được giữ
+    this.time.delayedCall(1450, () => {
+      const summary: DiveSummary = { region: p.region, tier: p.tier, ...finishDive(this.session, reason), seconds, startedAt: this.startedAt, night };
+      bus.emit('dive:end', summary);
+    });
   }
 }
 

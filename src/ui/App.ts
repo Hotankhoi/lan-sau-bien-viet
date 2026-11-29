@@ -3,6 +3,7 @@ import credits from '../data/credits.json';
 import { REGIONS, REGION_BY_ID, SPECIES, SPECIES_BY_ID, TIER_INFO, type RegionId, type Tier } from '../data/types';
 import { UPGRADES } from '../config';
 import { Save } from '../systems/Save';
+import { clearSideData } from '../systems/sideData';
 import { Sound } from '../systems/Audio';
 import { ACHIEVEMENTS, checkAchievements } from '../systems/Achievement';
 import { regionFound, regionLock, tierLock, totalFound } from '../systems/Progress';
@@ -17,13 +18,18 @@ import { vnMapSvg, SPOTS, MAP_W, MAP_H } from './vnmap';
 import { classroomSetup, classroomQuiz } from './Classroom';
 import type { UiCtx } from './ctx';
 import { t } from '../core/i18n';
-import { parseAppMode } from '../core/lesson';
+import { parseAppModeV2 } from '../core/appMode';
 import { LocalLog } from '../systems/LocalLog';
 import * as Progress from './progress';
 import * as Lesson from './lesson';
 import * as Pages from './pages';
 import { maybeOnboarding, installRotateHint } from './onboarding';
 import { openImageCredits } from './compare';
+// giai đoạn 2 (docs/HOP_DONG_GD2.md)
+import * as Teacher from './teacher';
+import * as ClassUi from './class';
+import * as Trust from './trust';
+import { quickDiveMenu } from './quickdive';
 
 /** ?research=1: hiện nút "Xuất dữ liệu thử nghiệm" (mục 5.8) */
 const RESEARCH = (() => {
@@ -73,6 +79,7 @@ export class App {
     LocalLog.playDay();
     Progress.onAppStart(this.ctx());
     Lesson.registerPwa(this.ctx());
+    ClassUi.onAppStart(this.ctx());
     installRotateHint(this.root);
   }
 
@@ -89,15 +96,16 @@ export class App {
       openJournal: (id) => this.openJournal(id),
       toast: (text, kind = 'info') => toast(this.root, text, kind),
       settings: () => this.settings(),
+      classroom: () => this.classroom(),
     };
     return this._ctx;
   }
 
-  /** Lần đầu vào màn tiêu đề: xử lý ?mode=lesson|projector|pretest|posttest. true = đã chuyển sang chế độ khác. */
+  /** Lần đầu vào màn tiêu đề: xử lý chế độ trong URL (?mode=…, ?join=, ?challenge=). true = đã chuyển sang chế độ khác. */
   private boot(): boolean {
     if (this.bootDone) return false;
     this.bootDone = true;
-    const mode = parseAppMode(window.location.search);
+    const mode = parseAppModeV2(window.location.search);
     if (mode.mode === 'lesson') {
       Lesson.startLesson(this.ctx(), mode);
       return true;
@@ -109,6 +117,27 @@ export class App {
     if (mode.mode === 'pretest' || mode.mode === 'posttest') {
       Pages.startPrePost(this.ctx(), mode.mode);
       return true;
+    }
+    // giai đoạn 2: mỗi hàm tự xóa tham số của mình khỏi thanh địa chỉ sau khi xử lý (V2_URL_KEYS trong core/appMode.ts)
+    switch (mode.mode) {
+      case 'join':
+        ClassUi.startJoin(this.ctx(), mode.joinCode);
+        return true;
+      case 'homework':
+        ClassUi.startHomework(this.ctx(), mode.joinCode, mode.quizId);
+        return true;
+      case 'challenge':
+        ClassUi.startChallenge(this.ctx(), mode.speciesId, mode.stars);
+        return true;
+      case 'teacher':
+        Teacher.startTeacherMode(this.ctx());
+        return true;
+      case 'privacy':
+        Trust.openPrivacy(this.ctx());
+        return true;
+      case 'parents':
+        Trust.openParentLetter(this.ctx());
+        return true;
     }
     return false;
   }
@@ -248,11 +277,15 @@ export class App {
           h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.settings()) }, t('title.menu.settings')),
           h('button', { class: 'btn gold', onclick: () => (Sound.unlock(), Sound.ui(), this.classroom()) }, t('title.menu.classroom')),
           h('button', { class: 'btn gold', onclick: () => (Sound.unlock(), Sound.ui(), Lesson.openLessonBuilder(ctx)) }, t('title.menu.lesson')),
+          h('button', { class: 'btn gold', onclick: () => (Sound.unlock(), Sound.ui(), ClassUi.openClassHub(ctx)) }, t('title.menu.myClass')),
+          h('button', { class: 'btn gold', onclick: () => (Sound.unlock(), Sound.ui(), Teacher.openTeacherHub(ctx)) }, t('title.menu.teacher')),
           h('button', { class: 'btn ghost', onclick: () => (Sound.unlock(), Pages.openSources(ctx)) }, t('title.menu.sources')),
           h('button', { class: 'btn ghost', onclick: () => (Sound.unlock(), Pages.openPackages(ctx)) }, t('title.menu.packages')),
-          h('button', { class: 'btn ghost', style: 'grid-column:1/-1', onclick: () => (Sound.unlock(), this.credits()) }, t('title.menu.credits')),
+          h('button', { class: 'btn ghost', onclick: () => (Sound.unlock(), Trust.openPrivacy(ctx)) }, t('title.menu.privacy')),
+          h('button', { class: 'btn ghost', onclick: () => (Sound.unlock(), this.credits()) }, t('title.menu.credits')),
           RESEARCH ? h('button', { class: 'btn ghost', style: 'grid-column:1/-1', onclick: () => Pages.openResearch(ctx) }, t('title.menu.research')) : null,
         ),
+        quickDiveMenu(ctx),
         Progress.titlePanel(ctx),
         h(
           'div',
@@ -338,7 +371,7 @@ export class App {
     resetControls();
     this.hud?.destroy();
     this.hud = new Hud(this.root, (id) => this.openJournal(id));
-    Flow.dive(region, tier);
+    Flow.dive(region, tier, { classroom: this.classMode });
   }
 
   /** Các thao tác cho bảng công cụ kiểm thử (chỉ dùng khi ?test=1) */
@@ -395,11 +428,16 @@ export class App {
     Flow.title(s.region as RegionId);
     const lite = toLite(s);
     LocalLog.dive(lite);
+    if (ClassUi.isHomeworkActive()) {
+      this.set('homework-summary', ClassUi.homeworkSummary(this.ctx(), lite));
+      return;
+    }
     if (Lesson.isLessonActive()) {
       this.set('lesson-summary', Lesson.lessonSummary(this.ctx(), lite));
       return;
     }
     Progress.onDiveEnd(this.ctx(), lite);
+    ClassUi.onDiveEnd(this.ctx(), lite);
     if (this.classMode) {
       this.set(
         'quiz',
@@ -615,6 +653,7 @@ export class App {
           return;
         }
         Save.reset();
+        clearSideData();
         toast(this.root, t('settings.resetDone'), 'info');
         setTimeout(() => location.reload(), 500);
       },

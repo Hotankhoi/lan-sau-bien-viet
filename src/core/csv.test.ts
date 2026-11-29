@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CSV_BOM, csvCell, looksLikeFormula, parseCsv, toCsv } from './csv';
+import { CSV_BOM, csvCell, detectDelimiter, looksLikeFormula, parseCsv, parseCsvRecords, toCsv } from './csv';
 
 describe('csvCell', () => {
   it('null / undefined / NaN → ô rỗng', () => {
@@ -85,5 +85,61 @@ describe('toCsv', () => {
       ['', ''],
     ];
     expect(parseCsv(toCsv(rows))).toEqual(rows);
+  });
+});
+
+describe('detectDelimiter', () => {
+  it('chọn dấu xuất hiện nhiều nhất ở dòng đầu (ngoài ngoặc kép)', () => {
+    expect(detectDelimiter('a;b;c\n1;2;3')).toBe(';');
+    expect(detectDelimiter('a,b,c\n1;2;3')).toBe(',');
+    expect(detectDelimiter('a\tb\tc')).toBe('\t');
+    expect(detectDelimiter('"x,y";b;c')).toBe(';');
+  });
+  it('bỏ BOM và dòng trống ở đầu; không có dấu nào → ","', () => {
+    expect(detectDelimiter(CSV_BOM + '\n\na;b')).toBe(';');
+    expect(detectDelimiter('chi_mot_cot')).toBe(',');
+    expect(detectDelimiter('')).toBe(',');
+  });
+});
+
+describe('parseCsvRecords – số dòng trong file', () => {
+  it('mỗi bản ghi biết dòng bắt đầu/kết thúc; CRLF, LF, CR đơn đều là một dòng', () => {
+    const r = parseCsvRecords('a,b\r\nc,d\ne,f\rg,h');
+    expect(r.map((x) => [x.line, x.cells])).toEqual([
+      [1, ['a', 'b']],
+      [2, ['c', 'd']],
+      [3, ['e', 'f']],
+      [4, ['g', 'h']],
+    ]);
+  });
+  it('ô có xuống dòng trong ngoặc kép: bản ghi sau vẫn đúng số dòng', () => {
+    const r = parseCsvRecords('h1,h2\r\n"dòng 1\r\ndòng 2\r\ndòng 3",x\r\ny,z\r\n');
+    expect(r).toHaveLength(3);
+    expect(r[1]).toEqual({ cells: ['dòng 1\r\ndòng 2\r\ndòng 3', 'x'], line: 2, endLine: 4 });
+    expect(r[2]).toEqual({ cells: ['y', 'z'], line: 5, endLine: 5 });
+  });
+  it('giữ dòng trống (cells [""]) để người gọi bỏ qua mà không lệch số dòng; không thêm bản ghi sau dòng cuối', () => {
+    const r = parseCsvRecords('a\n\n\nb\n');
+    expect(r.map((x) => [x.line, x.cells])).toEqual([
+      [1, ['a']],
+      [2, ['']],
+      [3, ['']],
+      [4, ['b']],
+    ]);
+  });
+  it('BOM không tính là ký tự của ô; dấu ";" ; ngoặc kép nhân đôi', () => {
+    const r = parseCsvRecords(CSV_BOM + 'Câu;"A ""x"";y"\n', ';');
+    expect(r).toEqual([{ cells: ['Câu', 'A "x";y'], line: 1, endLine: 1 }]);
+  });
+  it('ngoặc kép không đóng → đánh dấu unterminated ở dòng bắt đầu', () => {
+    const r = parseCsvRecords('a,b\n"chưa đóng,c\nd');
+    expect(r[1]).toMatchObject({ line: 2, unterminated: true });
+  });
+  it('đọc lại đúng file do toCsv tạo', () => {
+    const rows = [
+      ['Mã', 'Ghi chú'],
+      ['x', 'có, dấu phẩy\nvà xuống dòng'],
+    ];
+    expect(parseCsvRecords(toCsv(rows)).map((x) => x.cells)).toEqual(rows);
   });
 });

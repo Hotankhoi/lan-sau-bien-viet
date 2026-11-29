@@ -8,6 +8,10 @@ import type { CreatureView } from '../entities/CreatureView';
 import type { World } from './World';
 import { CONFIG } from '../config';
 import type { Rect } from '../core/aim';
+import { shyReaction, type ShyConfig } from '../core/dive/shy';
+
+/** Ngưỡng + bán kính cho loài nhút nhát (src/config.ts) */
+const SHY: ShyConfig = { radius: CONFIG.shy.radius, fleeSpeed: CONFIG.shy.fleeSpeed, calmSpeed: CONFIG.diver.calmSpeed };
 
 export interface DiverInfo {
   x: number;
@@ -120,9 +124,15 @@ export function updateCreature(c: Creature, d: DiverInfo, world: World, dt: numb
 
   // ---- độ hoảng ----
   const fearR = 240 + c.view.displayLength * 0.6;
-  if (c.active && dist < fearR && c.hidden < 0.9) {
+  if (sp.behavior === 'shy') {
+    // loài nhút nhát (core/dive/shy.ts): lại gần nhanh hơn ngưỡng trong bán kính R → bỏ chạy ngay; lại gần chậm → không
+    const react = shyReaction(d, c, SHY);
+    // độ "lo lắng" (≤ 0,9, tự nó không đủ để bỏ chạy) chỉ để hiện thanh hoảng + điều kiện ảnh 3★ "calm"
+    if (react.flee && c.fleeT <= 0) c.alarm = 1.2;
+    else c.alarm = Math.max(c.alarm, react.nervous * 0.9 + dt * 0.22);
+  } else if (c.active && dist < fearR && c.hidden < 0.9) {
     const fast = d.speed > CONFIG.diver.calmSpeed * 1.25;
-    const shyK = sp.behavior === 'shy' ? 1.5 : sp.behavior === 'curious' ? 0.35 : 1;
+    const shyK = sp.behavior === 'curious' ? 0.35 : 1;
     // chỉ hoảng khi người chơi LAO TỚI (hướng bơi chĩa về phía sinh vật)
     const approach = d.speed > 1 ? Math.max(0.2, (d.vx * dx + d.vy * dy) / (d.speed * (dist || 1))) : 0;
     if (fast) c.alarm += dt * (d.speed / CONFIG.diver.calmSpeed) * 0.3 * shyK * approach * (1 - dist / fearR + 0.3);

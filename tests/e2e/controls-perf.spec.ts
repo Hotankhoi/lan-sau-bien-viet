@@ -7,10 +7,12 @@ import { expect, test, type Page } from '@playwright/test';
  *   PERF=1 PW_PORT=4182 npx playwright test tests/e2e/controls-perf.spec.ts
  * Mỗi lượt đo: vào ?test=1, đặt chất lượng Cao/Thấp, lặn Miền Trung tầng 1, bơi qua lại PERF_SEC giây (mặc định 12),
  * đếm khung bằng requestAnimationFrame. Thêm PERF_NOGPU=1 để chạy với --disable-gpu (WebGL qua SwiftShader/phần mềm).
- * Kết quả JSON: test-results/perf/<project>-<quality>.json
+ * Thêm PERF_CURRENT=1 (luồng F) để đặt thợ lặn vào giữa một vùng dòng chảy trước khi đo (vệt nước luôn trên màn hình – trường hợp nặng nhất).
+ * Kết quả JSON: test-results/perf/<project>-<quality>[-nogpu][-current].json
  */
 const SEC = Number(process.env.PERF_SEC ?? 12);
 const NOGPU = !!process.env.PERF_NOGPU;
+const CURRENT = !!process.env.PERF_CURRENT;
 
 test.skip(!process.env.PERF, 'Đặt PERF=1 để đo FPS');
 if (NOGPU) test.use({ launchOptions: { args: ['--disable-gpu'] } });
@@ -58,6 +60,20 @@ for (const quality of ['high', 'low'] as const) {
       { timeout: 90_000 },
     );
     await page.waitForTimeout(1500); // bỏ qua giây đầu (tải ảnh, biên dịch shader)
+    const zone = CURRENT
+      ? await page.evaluate(() => {
+          type Sc = { currents: { x: number; y: number }[]; dx: number; dy: number; dvx: number; dvy: number };
+          const sc = (window as unknown as G).__game.scene.getScene('Dive') as unknown as Sc;
+          const z = sc.currents[0];
+          if (!z) return false;
+          sc.dx = z.x;
+          sc.dy = z.y;
+          sc.dvx = 0;
+          sc.dvy = 0;
+          return true;
+        })
+      : false;
+    if (CURRENT) expect(zone, 'lượt lặn phải có vùng dòng chảy').toBe(true);
 
     // bơi qua lại trong lúc đo để camera, sinh vật, hạt nước đều chạy
     const swim = (async () => {
@@ -154,10 +170,10 @@ for (const quality of ['high', 'low'] as const) {
           requestAnimationFrame(tick);
         }),
     );
-    const out = { project: info.project.name, quality, noGpu: NOGPU, seconds: SEC, ...stats, ...meta };
+    const out = { project: info.project.name, quality, noGpu: NOGPU, inCurrent: CURRENT, seconds: SEC, ...stats, ...meta };
     console.log('PERF', JSON.stringify(out));
     mkdirSync('test-results/perf', { recursive: true });
-    writeFileSync(`test-results/perf/${info.project.name}-${quality}${NOGPU ? '-nogpu' : ''}.json`, JSON.stringify(out, null, 2));
+    writeFileSync(`test-results/perf/${info.project.name}-${quality}${NOGPU ? '-nogpu' : ''}${CURRENT ? '-current' : ''}.json`, JSON.stringify(out, null, 2));
     expect(stats.frames).toBeGreaterThan(SEC * 5);
   });
 }

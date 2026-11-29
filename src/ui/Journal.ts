@@ -41,6 +41,7 @@ import { rarityBadge, dangerBadge, BOOK_ICON } from './Hud';
 import { ecoChip, ecoPopup } from './Ecosystem';
 import { SeaNeeds } from './SeaNeeds';
 import { openCompare, closeAllCompare, closeTopCompare } from './compare';
+import { shareCardButton } from './class';
 import './compare/journal.css';
 
 type Tab = RegionId | 'all' | 'protect' | 'missing';
@@ -337,6 +338,7 @@ export class Journal {
           { class: 'qc-actions' },
           h('button', { class: 'btn primary qc-more', onclick: () => (Sound.ui(), this.readMore(sp)) }, t('journal.quick.readMore')),
           h('button', { class: 'btn qc-compare', onclick: () => (Sound.ui(), openCompare(this.root, sp.id)) }, t('journal.quick.compare')),
+          shareCardButton(sp.id),
           email ? h('a', { class: 'btn ghost qc-report', href: `mailto:${email}?subject=${encodeURIComponent(t('journal.quick.reportSubject', { name: sp.nameVi, id: sp.id }))}` }, t('journal.quick.report')) : null,
         ),
       ),

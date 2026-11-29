@@ -15,18 +15,25 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
+    "emu": "node scripts/firebase/emu.mjs start",
+    "test:rules": "node scripts/firebase/emu.mjs exec \"npx vitest run -c vitest.rules.config.ts\"",
+    "e2e:emu": "node scripts/firebase/emu.mjs exec \"npx playwright test -c playwright.emu.config.ts\"",
     "format": "prettier --write \"src/core/**/*.ts\" \"scripts/**/*.ts\" \"tests/**/*.ts\"",
     "format:check": "prettier --check \"src/core/**/*.ts\" \"scripts/**/*.ts\" \"tests/**/*.ts\"",
-    "check": "npm run typecheck && npm run test && npm run validate:data"
+    "check": "npm run typecheck && npm run test && npm run validate:data",
+    "questions": "tsx scripts/questions/build-questions.ts"
   },
   "dependencies": {
+    "firebase": "^13.4.0",
     "phaser": "^3.90.0",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "@types/qrcode": "^1.5.6",
+    "firebase-tools": "^15.37.0",
     "happy-dom": "^21.0.4",
     "jsqr": "^1.4.0",
     "playwright-core": "^1.65.0",

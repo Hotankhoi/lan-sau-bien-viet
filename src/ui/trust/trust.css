@@ -1,0 +1,41 @@
+/* Trang Quyền riêng tư + Thư gửi phụ huynh (luồng I). Phần chung của màn ở src/ui/class/class.css (.cls-*). */
+.tr-screen .prose ul {
+  margin: 0 0 8px;
+}
+.tr-screen .prose li {
+  margin: 2px 0;
+}
+.tr-leave {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+.tr-leave p {
+  margin: 0 0 8px;
+}
+.tr-letter {
+  margin-bottom: 22px;
+}
+.tr-letter h3 {
+  margin: 14px 0 4px;
+  font-size: 18px;
+}
+.tr-letter-title {
+  text-align: center;
+  margin: 10px 0 14px;
+}
+.tr-letter-head,
+.tr-letter-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.tr-blank-row {
+  margin: 4px 0;
+}
+.tr-letter-sign {
+  margin-top: 16px;
+  font-style: italic;
+}

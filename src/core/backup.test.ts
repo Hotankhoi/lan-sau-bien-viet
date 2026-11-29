@@ -30,6 +30,7 @@ function richSave(): SaveData {
     photos: 40,
     nightDives: 2,
     threeStarPhotos: 6,
+    visitedTiers: ['mien_trung:1', 'mien_trung:2', 'bac_bo:1'],
   };
   d.settings = { volume: 0.4, music: 0.2, quality: 'low', tutorial: false, compareAutoShow: false };
   d.tutorialDone = true;
@@ -190,7 +191,25 @@ describe('encodeBackup / decodeBackup', () => {
   });
   it('tiền tố phiên bản không khớp dữ liệu bên trong → bị từ chối', () => {
     const code = encodeBackup(richSave(), { stripPhotos: true });
-    expect(decodeBackup(code.replace(/^LSBV2/, 'LSBV1'))).toEqual({ ok: false, error: 'format' });
+    expect(decodeBackup(code.replace(new RegExp('^LSBV' + SAVE_VERSION), 'LSBV' + (SAVE_VERSION - 1)))).toEqual({ ok: false, error: 'format' });
+  });
+  it('mã sao lưu v2 (bản giai đoạn 1 đang chạy) vẫn nhập được ở v3: giữ tiến trình, trường mới rỗng', () => {
+    const v2 = { ...richSave(), version: 2 } as Record<string, unknown>;
+    delete v2.classLink;
+    delete v2.mystery;
+    const st = { ...(v2.stats as Record<string, unknown>) };
+    delete st.visitedTiers;
+    v2.stats = st;
+    const p = utf8ToBase64url(JSON.stringify(v2));
+    const r = decodeBackup(`LSBV2.${p}.${crc32Hex(enc(p))}`);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.data.version).toBe(SAVE_VERSION);
+    expect(r.data.species).toEqual(richSave().species);
+    expect(r.data.green).toBe(richSave().green);
+    expect(r.data.classLink).toBeNull();
+    expect(r.data.mystery).toEqual([]);
+    expect(r.data.stats.visitedTiers).toEqual([]);
   });
   it('không bao giờ ném lỗi', () => {
     for (const x of [null, undefined, 42, {}, [], 'LSBV', 'LSBV2.', 'LSBV2.a.b', '.'.repeat(50)]) {

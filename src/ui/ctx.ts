@@ -20,4 +20,6 @@ export interface UiCtx {
   toast(text: string, kind?: 'info' | 'good' | 'bad' | 'ach'): void;
   /** mở cài đặt */
   settings(): void;
+  /** giai đoạn 2: "Chế độ lớp học" cũ (lặn 1 lượt + 5 câu, không cần máy chủ) – trang giáo viên dẫn tới */
+  classroom(): void;
 }
