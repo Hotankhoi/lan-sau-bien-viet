@@ -1,6 +1,7 @@
 /** Điều hướng giữa cảnh nền tiêu đề và lượt lặn. */
 import type Phaser from 'phaser';
 import type { RegionId, Tier } from '../data/types';
+import { THEME_DEFAULT_REGION } from '../theme';
 import type { DiveParams } from '../scenes/DiveScene';
 import { Input } from './input';
 
@@ -32,7 +33,7 @@ export const Flow = {
   dive(region: RegionId, tier: Tier, opts: { classroom?: boolean } = {}) {
     Flow.run({ region, tier, mode: 'dive', classroom: !!opts.classroom });
   },
-  title(region: RegionId = 'mien_trung') {
+  title(region: RegionId = THEME_DEFAULT_REGION) {
     Flow.run({ region, tier: 1, mode: 'title' });
   },
 };

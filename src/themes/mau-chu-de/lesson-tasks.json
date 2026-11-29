@@ -1,0 +1,3 @@
+[
+  { "id": "vung_mau_2_loai", "region": "vung_mau", "tier": 1, "titleKey": "theme.lessonTask.vung_mau_2_loai.title", "descKey": "theme.lessonTask.vung_mau_2_loai.desc", "goal": { "kind": "photo_species", "count": 2 }, "minutes": 10 }
+]

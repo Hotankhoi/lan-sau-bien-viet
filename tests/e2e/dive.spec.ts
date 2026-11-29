@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import species from '../../src/data/species.json' with { type: 'json' };
+import species from '../../src/themes/bien-viet/species.json' with { type: 'json' };
 
 /**
  * Luồng F – thử thách khi lặn (mục 6.1): chạm san hô bị trừ Điểm Xanh đúng MỘT lần trong thời gian chờ;

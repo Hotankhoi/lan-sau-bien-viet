@@ -1,5 +1,5 @@
 /**
- * Sinh MỘT LẦN bộ 10 câu cố định cho bài kiểm tra trước/sau (mục 5.8) → src/data/prepost-questions.json.
+ * Sinh MỘT LẦN bộ 10 câu cố định cho bài kiểm tra trước/sau (mục 5.8) → src/themes/bien-viet/prepost-questions.json.
  *
  *   npx tsx scripts/prepost/build-prepost.ts            # chạy thử: in bộ câu, so với file hiện có, KHÔNG ghi
  *   npx tsx scripts/prepost/build-prepost.ts --write    # ghi file (từ chối nếu file đã có câu giáo viên duyệt)
@@ -16,11 +16,12 @@ import { validateBank } from '../../src/core/prepost';
 import type { Question } from '../../src/core/types';
 import { selectBank } from './select';
 import { bankToMarkdown } from './doc';
+import { hasArtFile } from '../theme/node-art';
 
 const ROOT = process.cwd();
-const OUT = join(ROOT, 'src/data/prepost-questions.json');
-// Mọi loài hiện có hình vẽ riêng ở src/art/species/<id>.ts (hasRealArt dùng import.meta.glob – không chạy được trong tsx)
-const hasArt = (id: string) => existsSync(join(ROOT, 'src/art/species', `${id}.ts`));
+const OUT = join(ROOT, 'src/themes', process.env.VITE_THEME || 'bien-viet', 'prepost-questions.json');
+// Mọi loài hiện có hình vẽ riêng ở src/themes/bien-viet/art/<id>.ts (hasRealArt dùng import.meta.glob – không chạy được trong tsx)
+const hasArt = (id: string) => hasArtFile(ROOT, process.env.VITE_THEME || 'bien-viet', id);
 
 const args = new Set(process.argv.slice(2));
 const DOC = join(ROOT, 'docs/giao-vien/bai-kiem-tra-truoc-sau.md');

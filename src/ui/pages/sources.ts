@@ -1,13 +1,14 @@
 /** Trang "Nguồn và thẩm định" (mục 5.6 – GV4). Không bịa tên người thẩm định: chưa có thì "Đang chờ thẩm định". */
-import reviewersJson from '../../data/reviewers.json';
-import { REGIONS, SPECIES, type Species } from '../../data/types';
+import reviewersJson from '@theme/reviewers.json';
+import { REGIONS, SPECIES, type Species, sciName } from '../../data/types';
 import { PROJECT_SOURCES } from '../../core/species';
 import type { SourceRef } from '../../core/types';
-import { t } from '../../core/i18n';
+import { t, getLang } from '../../core/i18n';
+import { localeOf } from '../../core/lang';
 import { openImageCredits } from '../compare';
 import type { UiCtx } from '../ctx';
 import { h } from '../dom';
-import { groupByRegion, lastVerifiedOf, reviewerFor, safeHref, speciesSources, type Reviewer, type ReviewersFile } from './model';
+import { groupByRegion, lastVerifiedOf, reviewerFor, safeHref, sourceTitle, speciesSources, type Reviewer, type ReviewersFile } from './model';
 
 const REVIEWERS = reviewersJson as ReviewersFile;
 
@@ -19,7 +20,7 @@ function reviewerText(r: Reviewer | null): string {
 
 function sourceLink(s: SourceRef): HTMLElement {
   const href = safeHref(s.url);
-  return href ? h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, s.title) : h('span', {}, s.title);
+  return href ? h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, sourceTitle(s)) : h('span', {}, sourceTitle(s));
 }
 
 function speciesRow(sp: Species): HTMLElement {
@@ -29,7 +30,7 @@ function speciesRow(sp: Species): HTMLElement {
   return h(
     'div',
     { class: 'src-row', 'data-species': sp.id },
-    h('div', { class: 'src-name' }, h('b', {}, sp.nameVi), ' ', h('i', { class: 'src-sci' }, sp.nameSci), sp.needsVerification ? h('span', { class: 'pg-badge warn' }, t('pages.sources.verifyBadge')) : null),
+    h('div', { class: 'src-name' }, h('b', {}, sp.nameVi), ' ', h('i', { class: 'src-sci' }, sciName(sp)), sp.needsVerification ? h('span', { class: 'pg-flag warn' }, t('pages.sources.verifyBadge')) : null),
     h(
       'dl',
       { class: 'src-facts' },
@@ -37,11 +38,11 @@ function speciesRow(sp: Species): HTMLElement {
       h(
         'dd',
         {},
-        sources.map((s, i) => [i ? ' · ' : '', shared ? s.title : sourceLink(s)]),
+        sources.map((s, i) => [i ? ' · ' : '', shared ? sourceTitle(s) : sourceLink(s)]),
         shared ? h('span', { class: 'pg-tag' }, t('pages.sources.sharedTag')) : null,
       ),
       h('dt', {}, t('pages.sources.fieldUpdated')),
-      h('dd', { class: verified ? '' : 'pg-muted' }, verified ? verified.toLocaleDateString('vi-VN') : t('pages.sources.notVerified')),
+      h('dd', { class: verified ? '' : 'pg-muted' }, verified ? verified.toLocaleDateString(localeOf(getLang())) : t('pages.sources.notVerified')),
       h('dt', {}, t('pages.sources.fieldReviewer')),
       h('dd', { class: reviewer ? '' : 'pg-muted pg-pending' }, reviewerText(reviewer)),
     ),
@@ -87,7 +88,7 @@ export function openSources(ctx: UiCtx): void {
               h('p', {}, t('pages.sources.verifyText')),
               h(
                 'div',
-                { class: 'pg-chips' },
+                { class: 'pg-src-chips' },
                 needs.map((s) => h('span', { class: 'pill' }, s.nameVi)),
               ),
             ]

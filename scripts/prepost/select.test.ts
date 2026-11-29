@@ -6,7 +6,7 @@ import { validateBank } from '../../src/core/prepost';
 import { factLeak, nameHeads, PLAN, REGION_MAX, REGION_MIN, selectBank } from './select';
 import type { QuizQuestion } from '../../src/systems/Quiz';
 
-const hasArt = (id: string) => existsSync(join(process.cwd(), 'src/art/species', `${id}.ts`));
+const hasArt = (id: string) => existsSync(join(process.cwd(), 'src/themes', process.env.VITE_THEME || 'bien-viet', 'art', `${id}.ts`));
 
 describe('scripts/prepost/select', () => {
   const { bank } = selectBank(SPECIES, hasArt);

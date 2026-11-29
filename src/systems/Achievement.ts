@@ -1,6 +1,6 @@
 /** Thành tựu: kiểm tra điều kiện sau mỗi sự kiện quan trọng. */
-import achievementsJson from '../data/achievements.json';
-import { SPECIES, PROTECTED_SPECIES, type RegionId } from '../data/types';
+import achievementsJson from '@theme/achievements.json';
+import { SPECIES, PROTECTED_SPECIES, localizeList, type RegionId } from '../data/types';
 import { Save, type SaveData } from './Save';
 import { bus } from '../game/bus';
 
@@ -11,7 +11,8 @@ export interface AchievementDef {
   icon: string;
 }
 
-export const ACHIEVEMENTS: AchievementDef[] = achievementsJson as AchievementDef[];
+/** tên/mô tả gốc tiếng Việt trong JSON của chủ đề; bản dịch: @theme/i18n/<ngôn ngữ>/achievements.json { "<id>": { name, desc } } */
+export const ACHIEVEMENTS: AchievementDef[] = localizeList(achievementsJson as AchievementDef[], 'achievements');
 
 const has = (d: SaveData, id: string) => !!d.species[id];
 const regionDone = (d: SaveData, r: RegionId) => SPECIES.filter((s) => s.region === r).every((s) => has(d, s.id));

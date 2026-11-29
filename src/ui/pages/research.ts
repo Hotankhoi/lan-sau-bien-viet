@@ -2,7 +2,7 @@
  * Màn "Xuất dữ liệu thử nghiệm" (mục 5.8 – TR2), chỉ có nút khi ?research=1.
  * Dữ liệu chỉ nằm trên máy, ẩn danh; file CSV được tạo ngay trong trình duyệt, KHÔNG gửi đi đâu.
  */
-import bankJson from '../../data/prepost-questions.json';
+import bankJson from '@theme/prepost-questions.json';
 import { SPECIES } from '../../data/types';
 import { dayKey } from '../../core/date';
 import { toCsv } from '../../core/csv';

@@ -1,6 +1,6 @@
 /**
  * Nhiệm vụ hằng ngày (mục 5.3) – LUỒNG A sở hữu file này.
- * Mỗi ngày 3 nhiệm vụ sinh từ src/data/missions.json bằng seed theo ngày: cùng ngày → cùng nhiệm vụ.
+ * Mỗi ngày 3 nhiệm vụ sinh từ src/themes/bien-viet/missions.json bằng seed theo ngày: cùng ngày → cùng nhiệm vụ.
  * Hàm thuần: không sửa dữ liệu đầu vào, luôn trả về bản mới.
  */
 import type { DailyState, DayKey, DiveSummaryLite, MissionDef, MissionGoal, MissionProgress } from './types';

@@ -405,7 +405,7 @@ Mỗi dòng: vấn đề → lựa chọn → lý do. Ngày 26–27/11/2026.
 
 | Vấn đề | Lựa chọn | Lý do |
 |---|---|---|
-| Lấy 10 câu bằng cách nào | Script `scripts/prepost/build-prepost.ts` gọi `makeQuiz` (mẫu câu của Chế độ lớp học) **một lần** với seed cố định `20261126` → **đóng băng** vào `src/data/prepost-questions.json` (`Question[]`, `reviewed: false`, giải thích lấy nguyên từ dữ liệu). Không gọi `makeQuiz` lúc chạy game. | Pretest và posttest phải dùng **cùng một bộ câu** suốt đợt thử nghiệm; nếu sinh lúc chạy, sửa `species.json` về sau sẽ đổi câu hỏi và làm hỏng so sánh. File JSON cũng là chỗ giáo viên sửa/duyệt. |
+| Lấy 10 câu bằng cách nào | Script `scripts/prepost/build-prepost.ts` gọi `makeQuiz` (mẫu câu của Chế độ lớp học) **một lần** với seed cố định `20261126` → **đóng băng** vào `src/themes/bien-viet/prepost-questions.json` (`Question[]`, `reviewed: false`, giải thích lấy nguyên từ dữ liệu). Không gọi `makeQuiz` lúc chạy game. | Pretest và posttest phải dùng **cùng một bộ câu** suốt đợt thử nghiệm; nếu sinh lúc chạy, sửa `species.json` về sau sẽ đổi câu hỏi và làm hỏng so sánh. File JSON cũng là chỗ giáo viên sửa/duyệt. |
 | Ghi đè file câu đã duyệt | Script mặc định chỉ chạy thử; `--write` từ chối ghi nếu file có câu `reviewed: true` (trừ khi thêm `--force`). | Không xóa mất công duyệt của giáo viên. |
 | Phân bổ 10 câu | 9 câu gắn loài + 1 câu an toàn. Dạng câu: tên loài qua hình ×2, mức nguy hiểm ×2, IUCN ×2, "Bạn có biết?" ×1, cách tìm ×1, vùng sống ×1, an toàn ×1. Mỗi loài tối đa 1 câu; mỗi vùng 2–3 câu (kết quả: Bắc Bộ 2, miền Trung 3, miền Nam 2, khơi xa 2). | Đủ 7 dạng câu có sẵn, trộn đủ 4 vùng, không chỉ loài học sinh đã gặp. |
 | Loài dùng để hỏi | **Bỏ 10 loài `needsVerification: true`**. Câu nguy hiểm chỉ hỏi loài không "An toàn"; câu IUCN chỉ hỏi loài VU/EN/CR. | Không đo kiến thức bằng dữ liệu chưa kiểm chứng; câu nguy hiểm/bảo tồn mang thông điệp giáo dục. |
@@ -437,7 +437,7 @@ Mỗi dòng: vấn đề → lựa chọn → lý do. Ngày 26–27/11/2026.
 
 | Vấn đề | Lựa chọn | Lý do |
 |---|---|---|
-| Định dạng `src/data/reviewers.json` | `{ "global": null, "species": {} }`; mỗi mục là chuỗi tên hoặc `{ "name", "role"?, "date"? }`. Loài riêng ưu tiên hơn `global`. Rỗng/sai kiểu → **"Đang chờ thẩm định"** (`t('common.pendingReview')`). | Không bịa tên người thẩm định; nhóm điền khi người thẩm định thật đồng ý. |
+| Định dạng `src/themes/bien-viet/reviewers.json` | `{ "global": null, "species": {} }`; mỗi mục là chuỗi tên hoặc `{ "name", "role"?, "date"? }`. Loài riêng ưu tiên hơn `global`. Rỗng/sai kiểu → **"Đang chờ thẩm định"** (`t('common.pendingReview')`). | Không bịa tên người thẩm định; nhóm điền khi người thẩm định thật đồng ý. |
 | Nguồn từng loài | `sources` riêng nếu có (liên kết chỉ nhận http/https), không thì `PROJECT_SOURCES` kèm nhãn "nguồn chung" (liệt kê tên, liên kết đầy đủ ở mục "Nguồn chung của dự án" phía trên). Ngày cập nhật = `lastVerified` hoặc "Chưa thẩm định". | Đúng yêu cầu; tránh lặp 4 liên kết × 46 loài. |
 | Hiển thị | Thẻ theo từng vùng (không dùng bảng rộng) → không cuộn ngang trên 390 px. | Điện thoại. |
 
@@ -685,7 +685,7 @@ Người dùng vắng mặt trong lúc làm; chỗ nào hợp đồng chưa nói
 
 1. **node_modules:** ổ đĩa đầy, `npm ci` trong worktree lỗi "No space left on device" → xóa `node_modules` dở dang của worktree, dùng `node_modules` của thư mục gốc dự án (cùng `package-lock.json`, Node tự tìm lên thư mục cha). Không thêm/bớt gói nào.
 
-#### Ngân hàng câu hỏi (`scripts/questions/`, `src/data/questions.json`)
+#### Ngân hàng câu hỏi (`scripts/questions/`, `src/themes/bien-viet/questions.json`)
 
 2. **Chỉ dùng dữ liệu có sẵn**, không viết kiến thức mới: tên, tên khoa học, vùng, tầng, IUCN, mức nguy hiểm (thang của game), hệ sinh thái, `appearance`, `ecoRole`, `funFact`, `description`, `dangerNote`, `conservation`, mô tả hệ sinh thái; chữ an toàn có sẵn (`src/systems/Quiz.ts`, `controls.json → touch.realLife`, `CONSERVATION_FALLBACK`).
 3. **Không dùng:** 10 loài `needsVerification` (cả làm đáp án nhiễu), `redBookVN` (giá trị "dự kiến"), `activeTime` (chưa có), mọi chuỗi `CAN_XAC_MINH`. Test chặn.
@@ -813,3 +813,226 @@ Nhánh `phase-2-I-class`, tách từ commit hợp đồng `ff0e752`. Người d�
 
 <!-- END CAC_LUONG_GD2 -->
 
+## Giai đoạn 3 – các luồng
+
+<!-- BEGIN CAC_LUONG_GD3 -->
+
+### Luồng J – Cốt truyện theo chương, sự kiện theo lịch
+
+_(gộp từ `docs/luong/QUYET_DINH_J.md`)_
+
+Người dùng vắng mặt; luồng tự quyết theo phương án đơn giản, an toàn. Mỗi mục: vấn đề → lựa chọn → lý do.
+
+#### Dữ liệu
+
+1. **Chương nằm trong `story/chapters/*.json`** (không phải `story/ch*.json` như gợi ý). Mẫu glob `ch*.json` sẽ bắt nhầm `characters.json`. Thư mục riêng → mọi file trong đó là một chương, thêm chương = thêm file.
+2. **Thêm chương 2 "Đồng cỏ dưới nước"** (4 bước, `requires` = chương 1). Đề bài chỉ yêu cầu chương 1, nhưng cần ít nhất 2 chương để thấy được "phần mở khóa" (chương khóa → mở sau khi xong chương 1). Chương 2 chỉ dùng câu đã có trong species.json / ecosystems.json, một câu suy luận được đánh dấu CAN_XAC_MINH.
+3. **Chương 1 chơi được ngay từ đầu:** cả 6 bước ở miền Trung (vùng mở sẵn), tầng 1–2. Không dùng `khoi_xa` (cần 24 loài + bình oxy cấp 2) dù cá bướm chỉ ("loài chỉ thị" của rạn) rất hợp chủ đề – học sinh mới không làm được.
+4. **Bước "hành vi tốt"**: "Lặn nhẹ nhàng" (`no_coral_dive` ×2 ở miền Trung) và "Dọn rác cho rạn" (`trash` ×5 ở miền Trung). Lượt dưới 20 giây không tính (dùng lại `MIN_DIVE_SECONDS` của nhiệm vụ hằng ngày).
+5. **Mỗi câu thoại có thể có `status: "CAN_XAC_MINH"` và `from` (lấy từ dữ liệu nào)** – người duyệt biết câu nào cần nguồn, câu nào chỉ nhắc lại dữ liệu sẵn có. Giao diện hiện 🔎 sau câu chưa có nguồn và một dòng chú thích cho cả chương.
+6. **Nhân vật hư cấu bắt buộc** (`fictional: true`, validator từ chối nhân vật không hư cấu). Avatar là emoji. Chân trang Nhật ký ghi "Nhân vật và tình tiết trong truyện là hư cấu".
+7. **Biểu tượng sự kiện 🏝️ thay cho cờ 🇻🇳**: Windows không vẽ emoji cờ (hiện thành chữ "VN").
+8. **Phần thưởng:** chương 1 = 60, chương 2 = 50 Điểm Xanh; sự kiện 30 / 25 (nhiệm vụ hằng ngày 10–20). Cộng vào `green` và `greenTotal` như nhiệm vụ hằng ngày. Danh hiệu chữ ("Thám tử rạn san hô", "Người giữ đồng cỏ biển") suy từ `claimed` của chương – không cần trường lưu mới.
+9. **Nhiệm vụ sự kiện:** Tuần lễ Biển và Hải đảo – nhặt 10 rác ở vùng nào cũng được; Ngày Đại dương – chụp 5 loài khác nhau trong ngày. Cả hai làm được ở vùng mở sẵn.
+
+#### Luật chấm
+
+10. **Mục tiêu bước = `MissionGoal` + bộ lọc vùng/tầng cho mọi loại + 2 loại mới** (`photo_list`: chụp các loài trong danh sách, `photo_ecosystem`: chụp N loài thuộc hệ sinh thái). Các loại cũ chấm bằng `diveContribution` của nhiệm vụ hằng ngày (giống hệt), loại chụp loài chấm riêng để không đếm trùng loài qua nhiều lượt (`counted`).
+11. **Mỗi lượt lặn xong tối đa MỘT bước của mỗi chương.** Bước sau bắt đầu từ 0 sau lượt đó. Lý do: người chơi đọc lời giao nhiệm vụ mới của nhà khoa học trước khi làm (truyện có nhịp), và không "lướt" hết chương trong một lượt. Bù lại: bước nào cũng làm được ở vùng mở sẵn, lời giao bước sau hiện cùng "Kết quả bước trước".
+12. **Idempotent bằng dấu lượt lặn `#<startedAt>` trong `counted`.** Gọi lại cùng lượt → không đổi; chỉ giữ dấu của lượt gần nhất (`counted` không phình; save.ts cắt ở 200 mục). Id loài không bắt đầu bằng `#`.
+13. **Mọi chương đã bắt đầu mà chưa xong đều nhận tiến độ** (không chỉ chương `active`). `active` = chương mở gần nhất. Hiện tại chuỗi `requires` khiến thường chỉ có một chương đang làm.
+14. **Phải bấm "Bắt đầu chương"** thì lượt lặn mới được tính (lượt lặn trước đó không tính) – để người chơi đọc lời mở đầu.
+15. **Mở chương sau khi chương trước xong mọi bước** (không bắt buộc đã nhận thưởng).
+16. **File JSON bị bớt bước** (step ≥ số bước) → coi chương đã xong; chương bị xóa khỏi JSON → bỏ qua khi hiển thị, tiến độ trong bộ lưu giữ nguyên.
+
+#### Sự kiện
+
+17. **Khoảng ngày "MM-DD" bao gồm hai đầu, lặp mỗi năm; hỗ trợ khoảng vắt qua năm mới** (khóa theo năm bắt đầu đợt). "02-29" chỉ bật năm nhuận. So sánh chuỗi "MM-DD" nên năm nhuận tự đúng.
+18. **"Hôm nay" của sự kiện = giờ máy lúc kết thúc lượt lặn** (không dùng `startedAt`): lượt lặn qua nửa đêm tính cho ngày nổi lên; đồng nhất với ngày giả của chế độ kiểm thử.
+19. **Ngày giả `?today=YYYYMMDD` chỉ khi `?test=1`**, đọc một lần lúc nạp trang (các màn khác có thể xóa tham số URL của mình sau đó). Ngày không có thật → bỏ qua.
+20. **Nhận thưởng sự kiện bằng nút trên thẻ sự kiện** khi đợt đang diễn ra; xong mà quên nhận → lần mở game đầu tiên sau khi đợt kết thúc **tự trả thưởng** + toast (không mất thưởng).
+21. **Báo sự kiện một lần mỗi đợt** (`events.seen["<id>:<năm>"]`), bằng toast khi màn tiêu đề đã hiện (chờ màn tiêu đề thay vì hẹn giờ cố định – game còn tải cảnh Phaser lúc `onAppStart` chạy, hẹn giờ 2 giây thường báo khi người chơi chưa thấy gì).
+22. **Thẻ sự kiện là một màn riêng** (nút quay lại về màn tiêu đề hoặc Nhật ký), không phải hộp nổi – giống các màn khác, không chặn menu, vừa 390×844.
+23. **Dải sự kiện đặt ngay dưới "Lặn nhanh"** (chỗ App đã chừa), mỗi sự kiện một nút ≥ 48 px, ngày 8/6 có 2 nút. `width:0; min-width:100%` để không nới rộng cột menu (cách của luồng F).
+
+#### Kỹ thuật
+
+24. **`validateChapters(chs, refs)` nhận một đối tượng `StoryRefs`** (loài kèm vùng/tầng/hệ sinh thái, vùng kèm tầng, hệ sinh thái, nhân vật) thay vì `(speciesIds, regionIds)`: bắt được bước không chơi được (ví dụ loài không sống ở vùng ghi trong bước, tầng 3 ở vùng không có tầng 3, không đủ loài cho `photo_ecosystem`).
+25. **Lúc nạp, chương/sự kiện/nhân vật hỏng bị bỏ qua** (game vẫn chạy); chương phụ thuộc chương hỏng cũng bị bỏ; bản dev in cảnh báo console. Dữ liệu thật được Vitest kiểm (`src/core/story.test.ts`, `events.test.ts`). Chủ đề không có `story/` hoặc `events.json` → danh sách rỗng (dùng `import.meta.glob` nên không lỗi build).
+26. **Một namespace i18n `story`** cho cả cốt truyện lẫn sự kiện (không tách `events.json`) – ít file, khóa `story.event.*`.
+27. **Ngày hiển thị bằng `Intl` (`toLocaleDateString` vi-VN / en-GB)** → "1 tháng 6" / "1 June", không viết cứng tên tháng.
+28. **Khóa vùng/tầng dùng lại `regionLock` / `tierLock`** (systems/Progress.ts). Chuỗi lý do khóa còn viết cứng tiếng Việt trong file đó – thuộc luồng K.
+29. **"Lặn ngay"** qua `maybeOnboarding` rồi `ctx.dive(vùng, tầng)` như Lặn nhanh; vùng/tầng suy từ mục tiêu (`goalTarget`); bị khóa → hiện lý do + nút "Mở bản đồ".
+30. **Toast sau lượt lặn:** xong chương (ach), xong bước (good), tiến độ bước (info), tiến độ/xong nhiệm vụ sự kiện. Có thể xếp chồng với toast nhiệm vụ hằng ngày – chấp nhận vì mỗi loại chỉ một dòng.
+
+### Luồng K – Chuỗi giao diện, nút đổi ngôn ngữ
+
+_(gộp từ `docs/luong/QUYET_DINH_K.md`)_
+
+| # | Vấn đề | Lựa chọn | Lý do |
+|---|---|---|---|
+| 1 | Chuỗi chuyển ra khỏi code đặt ở đâu | 6 namespace MỚI: `app` (App.ts, bản đồ SVG), `meta` (tiêu đề tab, mô tả, nút ngôn ngữ), `classroom` (Classroom.ts + câu hỏi Quiz.ts), `tools` (bảng 🧰 kiểm thử), `info` (bảng chữ trong `src/data/types.ts` + tên rác), `gear` (thiết bị nâng cấp trong `config.ts` + lý do khóa vùng/tầng trong `Progress.ts`) – mỗi cái có `vi/` và `en/` | Hợp đồng GĐ 3: K không thêm khóa vào `vi/<namespace cũ>.json`, không sửa `en/` của namespace cũ (của M). Tên không trùng mảng của chủ đề (`theme`, `species`, `ecosystems`, `achievements`) hay của J (`story`, `events`) – test `namespaceClashes()` kiểm |
+| 2 | Chữ đã có sẵn ở namespace cũ (ví dụ "📖 Sổ tay", "Quay lại", "Điểm Nghiên cứu", "Điểm Xanh", "🏆 Thành tựu", "🛠️ Nâng cấp", "🏫 Chế độ lớp học", "Đóng", "LẶN SÂU") | DÙNG LẠI khóa cũ (`title.menu.*`, `common.back/close/researchPoints/greenPoints`, `title.name`) thay vì tạo khóa trùng | Không thêm khóa vào file cũ (chỉ đọc), và khi M dịch xong `en/title.json`, `en/common.json` thì các chỗ này tự sang tiếng Anh, một nguồn chữ duy nhất |
+| 3 | Bảng chữ nạp lúc nạp module (`RARITY_INFO`, `DANGER_INFO`, `IUCN_INFO`, `BEHAVIOR_HINT`, `REDBOOK_INFO`, `CONSERVATION_FALLBACK`, `UPGRADES`, `TRASH`, `TIPS`) | Gọi `t()` ngay lúc nạp module, giữ nguyên kiểu/khóa của bảng | Ngôn ngữ cố định trong một lần tải trang (`i18n.ts` đọc trước mọi module); đổi ngôn ngữ = tải lại trang. Không phải đổi chữ ký – Hud/Journal/DiveScene/script câu hỏi dùng như cũ. Thứ tự khóa `BEHAVIOR_HINT` giữ đúng như cũ (Quiz dùng `Object.entries`) |
+| 4 | Ghép câu có danh sách ("Cần A và B", "Cần A + B") | Khóa có mẫu riêng `gear.lock.needOne / needAnd / needPlus` thay vì nối bằng chuỗi " và " / " + " | Dịch được sang tiếng Anh tự nhiên ("Requires A and B"); không phụ thuộc khoảng trắng đầu/cuối trong JSON |
+| 5 | Chuỗi gốc có khoảng trắng cuối ("✅ Chính xác! ", "Đáp án đúng: ", "…vừa lặn. ") | Khóa không có khoảng trắng; code thêm nút chữ `' '` giữa hai phần | Người dịch hay xóa khoảng trắng cuối; `textContent` hiển thị giữ y nguyên như trước (e2e cũ vẫn qua) |
+| 6 | Chú thích HTML tiếng Việt bên trong chuỗi SVG của bản đồ (`<!-- đường đẳng sâu -->`…) | Đổi thành chú thích không dấu (`<!-- isobaths -->`…) | Nằm trong chuỗi nên bị quét như chữ giao diện; không hiển thị cho người chơi |
+| 7 | Nhãn bản đồ (tên đảo, biển, thành phố) bằng tiếng Anh | "Hoang Sa Archipelago", "Truong Sa Archipelago" + "(Viet Nam)", "EAST SEA", "Gulf of Tonkin", "VIET NAM", "Ha Noi", "Da Nang", "Ho Chi Minh City", "Phu Quoc", "Con Dao", la bàn "N" | Giữ cách gọi chính thức của Việt Nam (Biển Đông = East Sea, giữ nhãn "(Viet Nam)" dưới hai quần đảo). Nhãn được thoát ký tự XML vì chèn thẳng vào SVG. Ghi vào danh sách bản dịch cần duyệt |
+| 7b | Thuật ngữ tiếng Anh | Theo bảng thuật ngữ của luồng M (đã gộp vào phase-3): Tầng = "Zone" (tên tầng của chủ đề "Zone 1 – Sunlight / Zone 2 – Twilight / Zone 3 – Abyss"), "Field Journal", "Research Points", "Green Points", tên bậc IUCN chính thức, "Vietnam Red Data Book", mức nguy hiểm "Extremely dangerous"; chính tả Anh-Anh | Một game, một bộ thuật ngữ – chữ của K và của M nằm cạnh nhau trên cùng màn |
+| 8 | Tên tàu "Hải Âu" trong tiếng Anh | Giữ nguyên "Hải Âu" (tên riêng, cũng là chữ vẽ trên thân tàu `src/art/submarine.ts`) | Không đổi tên riêng; "Mini submarine “Hải Âu”" |
+| 9 | Định dạng ngày/số khi tiếng Anh | `localeOf()` (`src/core/lang.ts`): `vi` → `vi-VN`, `en` → `en-GB` | en-GB viết ngày/tháng/năm như Việt Nam, học sinh/giáo viên đọc không nhầm (15/01/2026). Áp dụng trong file của K (App.ts thành tựu, Journal.ts kích thước m); `fmt()` của `dom.ts` (không thuộc K) ghi yêu cầu tích hợp |
+| 10 | Đổi ngôn ngữ khi URL có `?lang=` | Bấm nút → `saveLang(l)`; lưu được thì BỎ `?lang=` khỏi địa chỉ (nếu không, `?lang=` cũ thắng localStorage) rồi `location.replace`, không có thì `location.reload()`; trình duyệt chặn localStorage → đặt `?lang=<mới>` để vẫn đổi được. Mọi tham số khác (`?test=1`, `?research=1`, `#…`) giữ nguyên | Đúng cơ chế "đọc ngôn ngữ một lần lúc mở trang" của agent chính. Logic thuần trong `src/core/lang.ts` (`langSwitchUrl`, có Vitest). URL không có `?lang=` thì trả lại y nguyên từng ký tự (URLSearchParams ghi lại có thể đổi cách mã hóa) |
+| 11 | Bấm lại đúng ngôn ngữ đang dùng | Không làm gì, trừ khi URL có `?lang=` (khi đó lưu + bỏ tham số) | Tránh tải lại vô ích |
+| 12 | Nhãn hàng ngôn ngữ trong Cài đặt | Song ngữ: "🌐 Ngôn ngữ (Language)" / "🌐 Language (Ngôn ngữ)"; tên ngôn ngữ luôn viết bằng chính ngôn ngữ đó ("Tiếng Việt", "English") ở cả hai bản | Người không đọc được ngôn ngữ hiện tại vẫn tìm ra nút đổi |
+| 13 | Nút trên màn tiêu đề | Nhóm nhỏ "🌐 VI / EN" đặt ngay dưới logo, trên menu (nút cao 44 px, `aria-pressed`, `lang` cho trình đọc màn hình) | Dễ thấy, không che menu, vừa 390×844 (e2e kiểm vị trí giữa logo và menu, không tràn ngang). Không đặt góc trên phải vì đè dải cam "CHẾ ĐỘ KIỂM THỬ" và chữ "GAME GIÁO DỤC" trên điện thoại. Hàng Cài đặt xuống dòng (nhãn một dòng, hai nút dòng dưới) khi màn ≤ 600 px |
+| 14 | `index.html` | Giữ bản tiếng Việt tĩnh (`<html lang="vi">`, `<title>`, mô tả) làm mặc định trước khi JS chạy; `src/main.ts` đặt lại `lang`, `document.title`, mô tả theo `getLang()` ngay khi nạp | HTML tĩnh không đọc được ngôn ngữ; tiếng Việt là mặc định. Mô tả dùng `{n}` = số loài của chủ đề (bản tiếng Việt vẫn ra "46 loài") |
+| 15 | Chữ chỉ dành cho dev | Để nguyên: lỗi nội bộ/console (`src/art/rasterize.ts`, `src/art/species/index.ts`, `src/core/backup.ts`, `src/ui/lesson/pwa.ts`, `src/ui/teacher/testHook.ts`), CSV nghiên cứu `src/core/metrics.ts`, kiểm tra dữ liệu `src/core/prepost.ts` | Đề bài cho phép; không thuộc file của K. Liệt kê trong YEU_CAU_TICH_HOP_K.md để agent chính quyết |
+| 16 | Bảng công cụ kiểm thử (`?test=1`) có cần dịch không | Có dịch (namespace `tools`) | Là giao diện hiện ra (giáo viên/nhóm dùng thử, e2e dùng); rẻ, và quét "không còn chuỗi tiếng Việt" áp cho mọi file của K |
+| 17 | Test `scripts/questions/generate.test.ts` (luồng H, không thuộc K) đọc thẳng `src/systems/Quiz.ts` để đối chiếu nguyên văn câu an toàn | Chép 4 câu an toàn vào một CHÚ THÍCH trong Quiz.ts (có ghi chú lý do) để test đó vẫn qua; yêu cầu agent chính đổi test sang đọc `src/data/i18n/vi/classroom.json` rồi xóa chú thích | Không được sửa file của luồng khác; `npx vitest run` phải qua hết. Quét chuỗi của K bỏ qua chú thích nên không vi phạm |
+| 18 | File của K có dòng CRLF (`App.ts`, `Classroom.ts`, `vnmap.ts`) | Giữ CRLF như cũ | Diff nhỏ, gộp nhánh không xung đột cả file |
+| 19 | Không định dạng lại (prettier) các file `src/ui`, `src/systems`, `src/data` vốn chưa theo prettier | Chỉ chạy `prettier --write` cho file của K trong `src/core` và `tests` | Đúng lệnh kiểm tra bắt buộc (`src/core scripts tests`); tránh diff lớn, khó gộp với luồng khác |
+
+### Luồng L – Khung chủ đề dùng lại, thêm loài bằng JSON + ảnh
+
+_(gộp từ `docs/luong/QUYET_DINH_L.md`)_
+
+Người dùng vắng mặt (AFK). Các quyết định dưới đây L tự đưa ra; mỗi mục ghi lý do và cách đổi nếu cần.
+
+#### Q1. Hình từ file: SVG làm một lớp "thân"; PNG/WebP nhúng data URL
+
+**Quyết định.** File `art/<id>.svg` / `.webp` / `.png` được dựng thành `CreatureArt` có **đúng một lớp `body`**. Ảnh raster được nhúng vào bundle bằng `import.meta.glob(..., { query: '?inline' })` (data URL).
+
+**Lý do.**
+- Thẻ Sổ tay dùng `<img src="data:image/svg+xml…">`, mà ảnh trong data URL SVG **không được tải file ngoài**. Rasterize trong cảnh lặn cũng cần ảnh có sẵn đồng bộ (`composeSvg` → canvas).
+- Data URL chạy đúng ở cả hai chỗ, không cần sửa engine (`CreatureView`, `rasterize`, `Journal`).
+- Một lớp thân đủ để Rope uốn lượn cả hình (`fish`/`eel`/`mammal`). Lớp vây/mắt riêng chỉ có ở hình vẽ bằng code (`.ts`), không suy được từ một file phẳng.
+
+**Hệ quả.**
+- Ảnh PNG/WebP làm bundle nặng thêm đúng bằng cỡ file. Validator vì vậy cảnh báo khi > 300 KB, báo lỗi khi > 1 MB, và khuyên cạnh dài ≤ 1024 px.
+- JPG/GIF bị từ chối vì không có nền trong suốt (GIF chỉ có 1 bit trong suốt và hay có viền).
+
+#### Q2. Thứ tự ưu tiên `.ts → .svg → .webp → .png → hình tạm`
+
+- Hình vẽ bằng code luôn thắng, nên 46 loài Biển Việt không đổi gì.
+- SVG đứng trước ảnh raster vì nét hơn và nhẹ hơn.
+- Có **hai** file cùng id (ví dụ `.svg` và `.png`): `pickArtFiles` chọn theo thứ tự trên và validator cảnh báo "trùng", không báo lỗi.
+
+#### Q3. Làm sạch SVG thay vì chỉ từ chối
+
+Engine **tự bỏ** `<script>`, `<foreignObject>`, thuộc tính `on…`, `href`/`url()` trỏ ra ngoài (chỉ giữ `#id` và `data:image/…`). Validator báo **lỗi** cho đúng những thứ đó.
+
+**Lý do.** SVG được chèn vào DOM khi đo `getBBox` (rasterize), nên phải an toàn ngay cả khi người thêm loài chưa chạy `check:theme`. Lỗi trong `check:theme` giúp họ biết hình đã bị cắt bớt.
+
+**Không** bỏ `<style>`, mà chỉ cảnh báo (`@import` trong `<style>` thì là lỗi). CSS trong SVG chạy được, và `#id` trong CSS cũng được thêm tiền tố (Q4). Tuy vậy, selector theo thẻ/lớp (`path { … }`, `.a { … }`) có thể "rò" sang hình khác khi nhiều hình cùng nằm trong SVG đo chung.
+
+#### Q4. Thêm tiền tố `<id loài>__` cho mọi id trong SVG
+
+Rasterize đo nhiều loài trong **một** SVG ẩn dùng chung. Hai file cùng có `id="grad"` sẽ khiến `url(#grad)` của loài sau trỏ nhầm gradient của loài trước. `prefixSvgIds` đổi `id`, `url(#…)`, `href="#…"`. Người vẽ không cần biết quy tắc đặt id.
+
+#### Q5. Thông số `"art"` trong species.json là tùy chọn; trường sai bị bỏ qua
+
+- Loài không có `"art"` vẫn chạy. Kiểu chuyển động mặc định suy từ `behavior`: `static`/`buried`/`camouflage` → `static`, còn lại → `fish`.
+- Trường sai kiểu thì engine dùng mặc định (không làm hỏng game) và validator báo **lỗi**, để CI bắt được.
+- `facing: "left"` lật bằng `<g transform="translate(w 0) scale(-1 1)">`. Không đổi engine; mọi hình vẫn theo quy ước "đầu quay phải".
+- `lengthUnits` mặc định = chiều rộng khung (con vật kín ngang khung).
+
+#### Q6. Kiểu `species.json` không đổi; `art` đọc qua ép kiểu
+
+L không được sửa `src/core/types.ts` (Species), nên registry đọc `(sp as { art?: unknown }).art` rồi kiểm bằng `parseArtSpec`.
+
+**Đề xuất cho agent chính:** thêm `art?: SpeciesArtSpec` vào `Species` khi tích hợp. Kiểu này đã có sẵn trong `src/theme/art-file.ts`.
+
+#### Q7. Validator thuần + bộ đọc Node riêng
+
+- `src/core/theme.ts` chỉ nhận dữ liệu (`ThemeFiles`) và trả danh sách lỗi, nên test được trong Vitest bằng object giả.
+- Phần đọc đĩa nằm trong `scripts/theme/load.ts`.
+- Validator dùng lại các hàm kiểm có sẵn: `validateQuestion` (bảng mã lỗi lấy từ chữ `teacher.err` của engine), `validateBank` (bài kiểm tra trước/sau), `normalizeLicense` (giấy phép ảnh thật). Như vậy luật giữa game và `check:theme` không lệch nhau.
+
+**Ba mức thông báo.**
+- **Lỗi:** game hỏng hoặc hiện sai, hoặc ảnh thật không rõ giấy phép.
+- **Cảnh báo:** chạy được nhưng nên xem lại, ví dụ trường `CAN_XAC_MINH`, ảnh nặng, thành tựu không có luật.
+- **Ghi chú:** thông tin thêm.
+
+Kết quả hiện tại: `bien-viet` có 0 lỗi, 5 cảnh báo; `mau-chu-de` có 0 lỗi, 5 cảnh báo.
+
+**Hai điểm nới.**
+- Validator **không** bắt buộc 46 loài hay 4 vùng; đó là ràng buộc riêng của Biển Việt và vẫn nằm trong `tools/validate-data.ts`.
+- Kiểm tra trước/sau "ít nhất N câu" được hạ từ lỗi xuống **cảnh báo**, để chủ đề mới (ngân hàng rỗng) vẫn hợp lệ. Màn kiểm tra trước/sau chỉ ẩn đi.
+
+#### Q8. Validator đối chiếu với code engine bằng cách đọc file nguồn
+
+- id thành tựu có luật: đọc `src/systems/Achievement.ts`.
+- id nâng cấp: đọc `src/config.ts`.
+- `C_REGION_IDS`: đọc `firestore.rules`.
+
+Cả ba đọc bằng biểu thức chính quy trong `scripts/theme/load.ts`, không import, vì `Achievement.ts` kéo theo Save/Phaser.
+
+**Rủi ro:** định dạng nguồn đổi thì parser trả rỗng. Khi đó validator chỉ bỏ qua bước đối chiếu (không báo lỗi giả). `check-theme.test.ts` có test đảm bảo parser đọc được nguồn hiện tại.
+
+#### Q9. Màu nước/đáy, vị trí bản đồ, luật mở khóa nằm trong `theme.json`
+
+- Mọi trường đều tùy chọn và có mặc định. Mặc định là nước miền Trung; vùng `defaultRegion` luôn mở, vùng khác không có luật thì mở luôn.
+- `bien-viet/theme.json` chép **đúng** các giá trị đang cứng trong `style-bible.ts`, `vnmap.ts`, `Progress.ts`, nên khi tích hợp, hành vi Biển Việt giữ nguyên.
+- Luật mở khóa chỉ hai dạng: số loài đã ghi nhận + cấp nâng cấp. Đủ diễn đạt luật hiện tại; dạng phức tạp hơn (mở theo loài cụ thể, theo nhiệm vụ) để sau.
+- L chỉ được sửa môi trường dự phòng (`src/art/environment/index.ts`), nên chỉ phần đó dùng màu của chủ đề ngay. Bản đồ, màu nước cảnh lặn và luật mở khóa đã có dữ liệu + hàm, còn chờ tích hợp (`YEU_CAU_TICH_HOP_L.md` mục 1–3).
+
+#### Q10. Chủ đề mẫu `mau-chu-de` không chứa kiến thức khoa học
+
+- 3 loài "Loài mẫu A/B/C", mọi trường khoa học để `CAN_XAC_MINH`, `needsVerification: true`, ngân hàng câu hỏi/ảnh thật/kiểm tra trước-sau rỗng.
+- Hình là hình khối đơn giản tự vẽ, không mô phỏng loài thật.
+- Màu nước, đáy và tọa độ bản đồ là giá trị **minh họa**. Tọa độ đặt gần TP.HCM chỉ để chấm nằm trong khung bản đồ.
+
+**Lý do.** Đây là khuôn để chép. Nội dung giả mà trông như thật dễ bị giữ lại nhầm.
+
+#### Q11. PNG mẫu sinh một lần, không có script sinh
+
+`loai_mau_c.png` (384×192, RGBA) được vẽ từ một SVG nháp bằng `sharp` (đã có trong node_modules), rồi commit thẳng. Mục đích là có một ảnh raster thật để test đường PNG. Không thêm script vì ảnh không cần sinh lại.
+
+#### Q12. E2E chủ đề mẫu dùng config Playwright riêng; build vào `dist/_theme-<id>`
+
+- `playwright.theme.config.ts` build bằng `VITE_THEME` vào thư mục riêng (`dist/` đã bị gitignore). Bản build mặc định và các e2e khác vì thế không bị ghi đè.
+- Config đặt biến `LAN_SAU_THEME_E2E`. `tests/e2e/theme.spec.ts` tự **bỏ qua** khi chạy bằng config mặc định, vì config mặc định đang build bien-viet.
+- Cổng mặc định là 4313, theo yêu cầu.
+- Thời gian chờ webServer là 600 s (config mặc định dùng 240 s). Khi nhiều nhánh chạy e2e song song, bước PWA `closeBundle` từng mất 185 s, khiến config mặc định hết giờ chờ.
+
+`playwright.theme.config.ts` là **file mới** ở gốc. Nó không có tên trong bảng sở hữu, nhưng nhiệm vụ 3 ("chủ đề mẫu… có lượt Playwright cổng 4313") cần đến nó, và nó không đụng file của ai. Agent chính chỉ cần thêm tên file vào `include` của tsconfig (`YEU_CAU_TICH_HOP_L.md` mục 13).
+
+E2E chủ đề mẫu chỉ phủ phần L làm: màn tiêu đề, Sổ tay hiện hình từ file, cảnh lặn dựng texture SVG/PNG đúng kiểu uốn. **Không** phủ bản đồ / lớp học / tiết học vì các màn đó còn lỗi tới khi tích hợp mục 1, 4, 5. Phép thử lặn đi thẳng bằng công cụ test (`[data-jump]`), không qua bản đồ.
+
+#### Q13. `with-theme.ts`: tsconfig tạm thay vì sửa tsconfig gốc
+
+Ngoài Vite, `@theme` lấy từ `paths` của `tsconfig.json`, luôn trỏ `bien-viet`. Chỉ đặt `VITE_THEME` là chưa đủ: script đọc loài của bien-viet nhưng lại ghi vào thư mục chủ đề kia.
+
+`with-theme.ts` tạo một tsconfig tạm (`extends` gốc, đổi `@theme/*`) rồi gọi `tsx --tsconfig`, nên không phải sửa `tsconfig.json` (không thuộc L) và mỗi lần chạy độc lập. Đã kiểm: `SPECIES` đọc từ `mau-chu-de`.
+
+#### Q14. Không sửa `species.json` của bien-viet
+
+Đúng yêu cầu. Validator cảnh báo các trường `CAN_XAC_MINH` của bien-viet (chỉ cảnh báo), nhưng L không đụng nội dung.
+
+### Luồng M – Bản dịch tiếng Anh
+
+_(gộp từ `docs/luong/QUYET_DINH_M.md`)_
+
+Người dùng vắng mặt (AFK) – các quyết định dưới đây do agent luồng M tự đưa ra, ghi lại để nhóm xem và đổi nếu muốn. Bảng thuật ngữ đầy đủ: `docs/BAN_DICH_CAN_DUYET.md` mục 5.
+
+| # | Quyết định | Lý do | Đổi lại thế nào |
+|---|---|---|---|
+| 1 | **Giữ tên game "Lặn Sâu"** (cả "LẶN SÂU"), chỉ dịch phụ đề: "VIETNAM SEA FIELD JOURNAL" / "Lặn Sâu: Vietnam Sea Field Journal". | Tên thương hiệu; nhóm chưa có tên tiếng Anh chính thức. | Sửa `title.name`, `class.cert.brand`, `class.card.*`, `trust.parents.title/intro`… |
+| 2 | **Sổ tay → Field Journal**. Tiêu đề màn Sổ tay rút từ "Vietnam Sea Field Journal" thành **"📖 Field Journal"** (bản tiếng Việt: "📖 Sổ tay Biển Việt"). | Xem thử trên điện thoại 390 px: tiêu đề dài bị bẻ 4 dòng, đè nút "The East Sea needs them". | `journal.title` |
+| 3 | **Tầng → Zone**: Zone 1 – Sunlight, Zone 2 – Twilight, Zone 3 – Abyss; chip lặn nhanh "T1" → "Z1". | Cách gọi các tầng nước quen thuộc trong tiếng Anh (sunlight/twilight zone); "Abyss" sát nghĩa "Vực thẳm". | `theme.tier.*`, `controls.quickdive.tier`, mọi chuỗi có "Zone" |
+| 4 | **Vịnh Bắc Bộ → Gulf of Tonkin**, **Biển Đông → East Sea**; địa danh nhỏ giữ tiếng Việt có dấu (Hạ Long, Côn Đảo, Phú Quốc, Hoàng Sa – Trường Sa, Quan Lạn, Vân Đồn, Quảng Ninh, Bạch Long Vĩ, Cô Tô, Kiên Giang). | Hai vùng nước lớn có tên tiếng Anh thông dụng; "East Sea" là cách gọi Biển Đông trong văn bản tiếng Anh của Việt Nam. Địa danh nhỏ giữ đúng yêu cầu. | `theme.region.bac_bo.*`, `lesson.task(Desc).bac_bo_3_loai`, `achievements.explorer_bac_bo`; "East Sea" trong `journal.*`, ecosystems, species |
+| 5 | Tên vùng: Central Vietnam Sea / Southern Vietnam Sea / Offshore Waters; **nhãn ngắn** North / Central / South / Offshore. | Nhãn ngắn hiện trên bản đồ và tab Sổ tay – cần ngắn. | `theme.region.*` |
+| 6 | **Đại từ**: "em", "bạn" (học sinh) và "thầy cô" (trang giáo viên) → "you"; "giáo viên" trong trang học sinh → "your teacher". Giọng thân thiện cho học sinh; trang giáo viên, phụ huynh, quyền riêng tư trang trọng. | Tiếng Anh không phân biệt vai như tiếng Việt. | – |
+| 7 | **Số ít/số nhiều**: i18n chưa hỗ trợ dạng số nhiều → viết câu không phụ thuộc số khi số có thể là 1 ("Times photographed: {n}", "×{n}", "{n}-day streak", "{n} min", "Questions: {n}", "Errors: {n}"…). Riêng nhiệm vụ có khóa đuôi `_1` (`stars3_1`, `dives_t2_1`, `no_coral_1`, `night_1`) viết số ít vì số lượng cố định là 1 trong `missions.json`. | Xem thử thấy "Photographed 1 times", "Dive 1 times". | Nếu sau này i18n có số nhiều (ví dụ `Intl.PluralRules`), viết lại các chuỗi này tự nhiên hơn. |
+| 8 | **Quyền riêng tư / thư phụ huynh**: thêm một câu ghi chú bản tiếng Anh là **bản tham khảo, bản tiếng Việt là chính** vào `trust.privacy.lead2`, `trust.parents.howTo` (giáo viên đọc trước khi in). Không thêm/bớt cam kết nào khác. | Theo yêu cầu "không đổi nghĩa pháp lý… ghi chú nếu hợp lý"; không được thêm khóa mới nên ghép vào chuỗi sẵn có. | Bỏ câu cuối của hai chuỗi đó. |
+| 9 | `controls.danger.realLife`: "call emergency services (115 in Vietnam)". | Người đọc nước ngoài không biết 115 là số cấp cứu – vẫn đúng ý gốc. | Sửa chuỗi. |
+| 10 | Lỗi CSV `teacher.csvErr.answer_tf`: ví dụ "T,F,T,F" thay cho "Đ,S,Đ,S"; giữ nguyên tên cột `ma_loai`, `cau_hoi` và mã `mcq4`, `nhan_biet`… | Bộ đọc CSV (`src/core/quiz/csvImport.ts`) chấp nhận `t/true/f/false`; tên cột và mã là giá trị máy đọc, không được dịch. | – |
+| 11 | Ví dụ trong chuỗi đổi cho hợp tiếng Anh: biệt danh "So 07" → "No 07"; tên file "may-01.csv" → "device-01.csv"; đáp án mẫu "cá hề \| cá khoang cổ" → "clownfish \| clown anemonefish"; "1,7 m" → "1.7 m". | Ví dụ, không phải dữ liệu. | – |
+| 12 | Loài: **không thêm `nameVi`** vào bản dịch – tên tiếng Anh hiển thị lấy từ `nameEn` có sẵn (cả 46 loài đều có, không thấy tên nào sai rõ ràng). Dịch cả trường `visual` (mô tả cho người vẽ, kể cả chỉ dẫn vẽ của cá nhám voi). | Theo yêu cầu đề bài. | Thêm `"nameVi": "…"` vào mục loài trong `i18n/en/species.json`. |
+| 13 | Câu gốc có thể chưa chuẩn (ví dụ cá đèn lồng "mang carbon xuống đáy biển") vẫn **dịch sát gốc**, đưa vào danh sách cần duyệt – không tự sửa nghĩa. | Nguyên tắc "không thêm kiến thức"; sửa khoa học là việc của người duyệt, sửa cả hai bản. | `docs/BAN_DICH_CAN_DUYET.md` mục 4 |
+| 14 | Chính tả **Anh-Anh** (colour, licence, recognise, rumour, metres, tonnes…). | Phổ biến trong giáo trình tiếng Anh ở Việt Nam; thống nhất một kiểu. | Đổi đồng loạt nếu nhóm thích Anh-Mỹ. |
+| 15 | Chuỗi `pages.sources.reviewNote` giữ đường dẫn `src/data/reviewers.json` như bản tiếng Việt (dù file nay ở `src/themes/bien-viet/reviewers.json`). | Dịch trung thành; sửa đường dẫn phải sửa cả hai bản – ghi yêu cầu tích hợp. | `docs/luong/YEU_CAU_TICH_HOP_M.md` |
+| 16 | Test kiểm tra **chặt hơn yêu cầu**: ngoài khóa/tham số/chữ có dấu còn so **emoji**, **mọi con số** và khoảng trắng đầu/cuối giữa hai bản. | Bảo đảm bản dịch không thêm/bớt/đổi số liệu khoa học. | `src/data/i18n/i18n-en.test.ts` |
+| 17 | Danh sách namespace trong test **khai báo cứng** (14 mảng); namespace mới của luồng K/J không bị test này kiểm. | Tránh đụng việc song song của luồng K. | Thêm tên mảng vào `UI_NAMESPACES` khi muốn test luôn mảng mới. |
+
+<!-- END CAC_LUONG_GD3 -->

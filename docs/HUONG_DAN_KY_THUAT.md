@@ -23,7 +23,7 @@ Tài liệu cho người tiếp quản mã nguồn "Lặn Sâu: Sổ tay Biển 
 | `npm run e2e` | Kiểm thử giao diện (Playwright, trình duyệt Edge có sẵn) trên 1366×768 và 390×844 |
 | `npm run check` | typecheck + unit test + kiểm tra dữ liệu loài |
 | `npm run format` / `format:check` | Định dạng Prettier cho `src/core`, `scripts`, `tests` |
-| `npm run validate:data` | Kiểm tra `src/data/species.json` |
+| `npm run validate:data` | Kiểm tra `src/themes/bien-viet/species.json` |
 
 Chạy nhiều bộ Playwright cùng lúc: đặt cổng khác nhau, ví dụ `PW_PORT=4191 npx playwright test tests/e2e/dive.spec.ts`. Không có Edge: `PW_CHANNEL=chrome`.
 
@@ -44,24 +44,28 @@ Chạy nhiều bộ Playwright cùng lúc: đặt cổng khác nhau, ví dụ `P
 | `src/scenes/DiveScene.ts` | Cảnh lặn Phaser (một cảnh duy nhất) |
 | `src/systems/` | Thế giới, hành vi sinh vật, lưu trữ (`Save.ts`), âm thanh, thành tựu |
 | `src/ui/` | Giao diện DOM đè lên canvas: `App.ts` điều phối màn hình; mỗi mảng một thư mục (`progress`, `compare`, `lesson`, `pages`, `onboarding`, `teacher`, `quiz`, `class`, `trust`, `quickdive`) |
-| `src/art/` | Hình vẽ bằng mã (SVG) của sinh vật, môi trường |
-| `src/data/` | Dữ liệu: `species.json`, `questions.json`, `lesson-tasks.json`, `missions.json`, `badges.json`, `shop.json`, `image-credits.json`, `reviewers.json`, `i18n/vi/<mảng>.json` |
+| `src/art/` | Engine vẽ: hợp đồng hình (`contract.ts`), bộ màu/công cụ vẽ (`style-bible.ts`), registry hình loài (`species/index.ts`) và môi trường (`environment/index.ts`, có hình dự phòng) |
+| `src/themes/<chủ đề>/` | **Nội dung chủ đề** (giai đoạn 3, mục 12): `theme.json` (vùng, tầng), `species.json`, `ecosystems.json`, `questions.json`, `image-credits.json`, `prepost-questions.json`, `lesson-tasks.json`, `reviewers.json`, `missions.json`, `badges.json`, `achievements.json`, `story/` + `events.json` (cốt truyện, sự kiện – mục 10), `art/<id>.ts` (hình loài), `environment/<vùng>/` (hình môi trường), `i18n/<ngôn ngữ>/` (chữ + bản dịch nội dung của chủ đề). Chủ đề mặc định: `bien-viet`; engine đọc qua bí danh `@theme` (`theme.config.ts`, `VITE_THEME=<id>`) và `src/theme/index.ts` |
+| `src/data/` | Dữ liệu của engine: `shop.json`, `blocked-words.json`, `credits.json`, `contact.json`, `types.ts` (kiểu + bảng dựng từ chủ đề), `i18n/<vi|en>/<mảng>.json` (chữ giao diện) |
 | `scripts/` | Script sinh dữ liệu (ảnh thật, câu hỏi, bài kiểm tra trước/sau, emulator) |
 | `tests/e2e/` | Playwright; `tests/rules/` test Security Rules |
 | `docs/` | Tài liệu: quyết định kỹ thuật, nội dung cần xác minh, khai báo AI, tài liệu giáo viên (`docs/giao-vien/`) |
 
 Nguyên tắc khi sửa:
-- Mọi chữ hiển thị qua `t('<mảng>.<khóa>')` (`src/core/i18n.ts`); thêm khóa vào `src/data/i18n/vi/<mảng>.json`. Test `src/core/i18n.test.ts` báo khóa thiếu.
-- Dữ liệu lưu của người chơi: khóa `lan-sau-save-v1` trong localStorage, bên trong ghi `version` (hiện là 3). Thêm trường → tăng `SAVE_VERSION`, viết nhánh chuyển đổi trong `migrate()` và test (`src/core/save.test.ts`). **Không bao giờ** đổi khóa hay xóa trường cũ.
+- Mọi chữ hiển thị qua `t('<mảng>.<khóa>')` (`src/core/i18n.ts`); thêm khóa vào `src/data/i18n/vi/<mảng>.json` **và** bản tiếng Anh `src/data/i18n/en/<mảng>.json` (mục 11). Chữ riêng của chủ đề nằm ở `src/themes/<chủ đề>/i18n/`. Test `src/core/i18n.test.ts` báo khóa thiếu.
+- Dữ liệu lưu của người chơi: khóa `lan-sau-save-v1` trong localStorage, bên trong ghi `version` (hiện là 4). Thêm trường → tăng `SAVE_VERSION`, viết nhánh chuyển đổi trong `migrate()` và test (`src/core/save.test.ts`). **Không bao giờ** đổi khóa hay xóa trường cũ.
 - Không bịa kiến thức khoa học: trường chưa xác minh để `"CAN_XAC_MINH"` và ghi vào `docs/NOI_DUNG_CAN_XAC_MINH.md`.
 - Không thu dữ liệu định danh của học sinh, không chat tự do, không quảng cáo/analytics bên thứ ba.
 
 ## 5. Thêm một loài mới
 
-1. Thêm một mục vào `src/data/species.json` (các trường: `id` chữ thường không dấu, `nameVi`, `nameSci`, `nameEn`, `region`, `tier`, `rarity`, `danger`, `iucn`, `sizeCm`, `behavior`, `ecosystem`, `redBookVN`, `visual`, `appearance`, `description`, `funFact`, `ecoRole`; tùy chọn `activeTime`, `sources`, `lastVerified`, `needsVerification`). Mọi thông tin khoa học phải có nguồn; chưa chắc → `"needsVerification": true`.
+Cách nhanh nhất (không sửa code, chỉ JSON + ảnh): xem **mục 12**. Các bước đầy đủ (kể cả vẽ hình bằng mã):
+
+
+1. Thêm một mục vào `src/themes/bien-viet/species.json` (các trường: `id` chữ thường không dấu, `nameVi`, `nameSci`, `nameEn`, `region`, `tier`, `rarity`, `danger`, `iucn`, `sizeCm`, `behavior`, `ecosystem`, `redBookVN`, `visual`, `appearance`, `description`, `funFact`, `ecoRole`; tùy chọn `activeTime`, `sources`, `lastVerified`, `needsVerification`). Mọi thông tin khoa học phải có nguồn; chưa chắc → `"needsVerification": true`.
 2. Chạy `npm run validate:data`.
-3. Vẽ hình: tạo `src/art/species/<id>.ts` (xem `docs/ART_AGENT_GUIDE.md` và các file loài có sẵn); registry tự nạp. Chưa có hình thì game dùng hình tạm. Xem thử: `npm run art:preview -- <id>`; ảnh nhỏ: `npm run art:thumbs -- <id>`.
-4. Ảnh thật (không bắt buộc): `npx tsx scripts/images/fetch-species-images.ts --only <id>` rồi một người duyệt đúng loài ở `docs/DUYET_ANH.html` và đặt `verifiedByHuman: true` trong `src/data/image-credits.json`.
+3. Vẽ hình: tạo `src/themes/bien-viet/art/<id>.ts` (xem `docs/ART_AGENT_GUIDE.md` và các file loài có sẵn); registry tự nạp. Chưa có hình thì game dùng hình tạm. Xem thử: `npm run art:preview -- <id>`; ảnh nhỏ: `npm run art:thumbs -- <id>`.
+4. Ảnh thật (không bắt buộc): `npx tsx scripts/images/fetch-species-images.ts --only <id>` rồi một người duyệt đúng loài ở `docs/DUYET_ANH.html` và đặt `verifiedByHuman: true` trong `src/themes/bien-viet/image-credits.json`.
 5. Câu hỏi về loài mới: sinh lại ngân hàng câu hỏi (mục 6).
 6. Chạy `npm run check` và `npm run e2e`.
 
@@ -100,7 +104,7 @@ Phần này gộp vào `docs/HUONG_DAN_KY_THUAT.md`.
 
 - `index.ts`: `PlayQuizOptions` + `playQuiz(ctx, opts)` (chữ ký khung).
 - `player.ts`: `runQuiz(ctx, opts, {preview})` – tải câu, xáo theo uid + quizId, 3 dạng câu, đồng hồ gợi ý, nháp `localStorage` (`lan-sau-quiz-draft-v1[_test]:<quizId>:<uid>`), nộp → `opts.onSubmit` (lỗi → Thử lại), xem đáp án + giải thích.
-- `bank.ts`: `loadBank()` tải lười `src/data/questions.json` (file JS riêng lúc build), `bankById`, `quizQuestions(quiz)`.
+- `bank.ts`: `loadBank()` tải lười `src/themes/bien-viet/questions.json` (file JS riêng lúc build), `bankById`, `quizQuestions(quiz)`.
 - `ui.ts`: `confirmBox` (có chế độ bắt gõ lại chuỗi), `downloadText`, `reviewLabel`, `mmss`, `fmtScore`. `quiz.css`: lớp `tq-*` dùng chung với trang giáo viên.
 
 #### `src/ui/teacher/` – trang giáo viên
@@ -118,7 +122,7 @@ Phần này gộp vào `docs/HUONG_DAN_KY_THUAT.md`.
 
 ```bash
 npx tsx scripts/questions/build-questions.ts            # chạy thử: số câu theo mức × dạng, có khác file không
-npx tsx scripts/questions/build-questions.ts --write    # ghi src/data/questions.json + docs/giao-vien/mau-cau-hoi.csv
+npx tsx scripts/questions/build-questions.ts --write    # ghi src/themes/bien-viet/questions.json + docs/giao-vien/mau-cau-hoi.csv
 npx tsx scripts/questions/build-questions.ts --list-vd  # bảng câu vận dụng → dán vào docs/luong/CAN_XAC_MINH_H.md
 npm test                                                # generate.test.ts phải qua
 ```
@@ -130,7 +134,7 @@ npm test                                                # generate.test.ts phả
 
 #### Thêm câu bằng tay vào ngân hàng
 
-Thêm vào mảng `questions` của `src/data/questions.json` một câu theo kiểu `BankQuestion` với id bắt đầu bằng `m_` (hoặc `origin: "teacher"`), ví dụ:
+Thêm vào mảng `questions` của `src/themes/bien-viet/questions.json` một câu theo kiểu `BankQuestion` với id bắt đầu bằng `m_` (hoặc `origin: "teacher"`), ví dụ:
 
 ```json
 { "id": "m_an_toan_1", "topic": "an_toan", "level": "thong_hieu", "type": "mcq4",
@@ -141,7 +145,7 @@ Giới hạn: câu dẫn ≤ `QUESTION_STEM_MAX`, mỗi đáp án ≤ `QUESTION_
 
 #### Duyệt câu
 
-Giáo viên bộ môn đọc danh sách trong `docs/luong/CAN_XAC_MINH_H.md`; câu đạt → đổi `"reviewed": true` trong `src/data/questions.json` (nhãn "chờ giáo viên duyệt" biến mất). Câu sai → sửa nội dung và đặt `reviewed: true` (sinh lại vẫn giữ bản sửa), hoặc xóa khỏi mẫu trong `generate.ts`.
+Giáo viên bộ môn đọc danh sách trong `docs/luong/CAN_XAC_MINH_H.md`; câu đạt → đổi `"reviewed": true` trong `src/themes/bien-viet/questions.json` (nhãn "chờ giáo viên duyệt" biến mất). Câu sai → sửa nội dung và đặt `reviewed: true` (sinh lại vẫn giữ bản sửa), hoặc xóa khỏi mẫu trong `generate.ts`.
 
 Giáo viên dùng game không sửa ngân hàng chung: câu tự soạn / nhập CSV chỉ nằm trong đề của lớp (`QuizDoc.customQuestions`, id `c_…`).
 
@@ -570,3 +574,420 @@ src/ui/lesson/mystery.ts   unlockLessonMystery (hoàn thành nhiệm vụ tiết
 - Thử tay: `npm run dev`, mở `/?test=1&backend=fake`. Tạo lớp bằng Trang giáo viên (luồng H) ở một thẻ, vào lớp bằng mã ở thẻ khác cùng trình duyệt (danh tính giả riêng từng thẻ trong `sessionStorage`).
 
 <!-- END HDKT_I -->
+
+## 10. Cốt truyện theo chương và sự kiện theo lịch (giai đoạn 3)
+
+<!-- BEGIN HDKT_J -->
+
+_(gộp từ `docs/luong/HDKT_J.md`)_
+
+Agent chính gộp vào `docs/HUONG_DAN_KY_THUAT.md`. Thêm chương hoặc sự kiện **chỉ cần sửa JSON**, không sửa code.
+
+### 10.1. Bản đồ file
+
+| File | Vai trò |
+|---|---|
+| `src/themes/<chủ đề>/story/chapters/*.json` | Mỗi file một chương (tên file tùy ý, ví dụ `ch3-bien-sau.json`) |
+| `src/themes/<chủ đề>/story/characters.json` | Danh sách nhân vật (hư cấu) |
+| `src/themes/<chủ đề>/events.json` | Danh sách sự kiện theo lịch |
+| `src/core/story.ts` (+ test) | Kiểu dữ liệu, chấm mục tiêu, mở khóa, nhận thưởng, kiểm tra lược đồ |
+| `src/core/events.ts` (+ test) | Lịch "MM-DD", khóa `<id>:<năm>`, nhiệm vụ sự kiện, kiểm tra lược đồ |
+| `src/ui/story/` | `data.ts` (nạp JSON qua `@theme`), `state.ts` (nối với `Save`), `screen.ts` (Nhật ký), `event.ts` (dải + thẻ sự kiện), `index.ts` (App gọi), `story.css` |
+| `src/data/i18n/{vi,en}/story.json` | Chữ giao diện (khóa `story.*`) |
+| Bộ lưu (SaveData v4) | `story.chapters[<id chương>]` = `ChapterProgress`, `story.active`; `events.{seen,progress,counted,claimed}["<id sự kiện>:<năm>"]` |
+
+Chữ **nội dung** (thoại, nhiệm vụ, tên chương…) viết thẳng trong JSON dạng `LocalText` `{ "vi": "…", "en": "…" }`; thiếu `en` → hiện tiếng Việt.
+
+### 10.2. Thêm một chương
+
+Tạo `src/themes/bien-viet/story/chapters/ch3-<tên>.json`:
+
+```json
+{
+  "id": "ch3_bien_sau",
+  "order": 3,
+  "icon": "🌑",
+  "character": "ts_lam",
+  "requires": "ch2_dong_co_bien",
+  "title": { "vi": "…", "en": "…" },
+  "summary": { "vi": "…", "en": "…" },
+  "reviewed": false,
+  "scienceStatus": "CAN_XAC_MINH",
+  "sources": [],
+  "steps": [
+    {
+      "id": "buoc_1",
+      "title": { "vi": "…", "en": "…" },
+      "dialog": [
+        { "speaker": "ts_lam", "text": { "vi": "…", "en": "…" }, "from": "species.json: ca_den_long.funFact" },
+        { "speaker": "ts_lam", "text": { "vi": "…", "en": "…" }, "status": "CAN_XAC_MINH" }
+      ],
+      "task": { "vi": "Chụp ảnh cá đèn lồng ở tầng 3 Khơi xa.", "en": "…" },
+      "goal": { "kind": "photo_list", "species": ["ca_den_long"], "region": "khoi_xa", "tier": 3 },
+      "doneDialog": [{ "speaker": "ts_lam", "text": { "vi": "…", "en": "…" } }]
+    }
+  ],
+  "reward": { "green": 50, "icon": "🏅", "title": { "vi": "…", "en": "…" }, "unlockText": { "vi": "…", "en": "…" } }
+}
+```
+
+Luật:
+- `id` (chương, bước, nhân vật, sự kiện): chữ thường, số, `_`, `-`, ≤ 50 ký tự. **Không đổi id đã phát hành** – tiến độ người chơi lưu theo id.
+- `order` không trùng (thứ tự hiển thị). `requires`: id chương phải xong trước, `null` = mở sẵn. Không được tạo vòng lặp.
+- 1–12 bước, id bước không trùng trong chương. Mỗi bước cần `dialog` (≥ 1 câu), `task`, `goal`; `doneDialog` tùy chọn (hiện trước lời giao bước sau, và ở cuối chương cho bước cuối).
+- `speaker` phải có trong `characters.json`.
+- Câu khoa học chưa có nguồn trong repo → `"status": "CAN_XAC_MINH"` (giao diện hiện 🔎) và liệt kê cho người duyệt. Không ghi số liệu không có nguồn. `"from"` ghi câu lấy từ dữ liệu nào (chỉ để người duyệt đọc).
+- Khi đã được chuyên gia duyệt: `"reviewed": true`, `"scienceStatus": "DA_XAC_MINH"` (bất kỳ chuỗi nào khác `CAN_XAC_MINH`), điền `"sources": [{ "title": "…", "url": "…" }]` → dòng chú thích "đang chờ kiểm tra" biến mất.
+- `reward.green`: số nguyên 0–500. Thưởng nhận **một lần** bằng nút "Nhận thưởng".
+
+#### Các loại mục tiêu (`goal`)
+
+Mọi loại đều nhận thêm `"region"` / `"tier"` (chỉ tính lượt lặn ở vùng/tầng đó).
+
+| `kind` | Trường | Tính gì |
+|---|---|---|
+| `photo_list` | `species: [id…]`, `count?` (mặc định cả danh sách), `minStars?` (1–3) | chụp các loài trong danh sách (mỗi loài một lần) |
+| `photo_ecosystem` | `ecosystem`, `count` | chụp `count` loài **khác nhau** thuộc hệ sinh thái (ecosystems.json) |
+| `photo_species` | `count`, `newOnly?` | chụp `count` loài khác nhau (bất kỳ) |
+| `photo_stars` | `count`, `minStars` (2/3) | số ảnh đạt ≥ `minStars` sao |
+| `trash` | `count` | số rác nhặt |
+| `dives` | `count` | số lượt lặn ≥ 20 giây |
+| `no_coral_dive` | `count` | số lượt lặn ≥ 20 giây không chạm san hô |
+| `night_dive` | `count` | số lượt lặn đêm ≥ 20 giây |
+
+Nguyên tắc chấm: loài không đếm trùng trong một bước (kể cả qua nhiều lượt); mỗi lượt lặn hoàn thành tối đa một bước của một chương; chỉ chương đã bấm "Bắt đầu" mới nhận tiến độ. Gợi ý nơi lặn và nút "Lặn ngay" lấy từ `region`/`tier`, hoặc suy ra từ loài còn phải chụp.
+
+**Kiểm tra trước khi phát hành** (bắt lỗi loài/vùng/tầng/hệ sinh thái không có, loài không sống ở vùng của bước, thiếu tiếng Việt, id trùng, vòng lặp `requires`…):
+
+```bash
+npx vitest run src/core/story.test.ts src/core/events.test.ts
+```
+
+Lúc chạy, chương hỏng bị bỏ qua (không làm hỏng game); `npm run dev` in cảnh báo `[story]` ở console.
+
+### 10.3. Thêm nhân vật
+
+Thêm vào `story/characters.json`: `{ "id", "avatar": "<emoji>", "name": LocalText, "role": LocalText, "fictional": true }`. **Chỉ nhân vật hư cấu** – không dùng tên/ảnh người thật (validator từ chối `fictional` khác `true`).
+
+### 10.4. Thêm sự kiện theo lịch
+
+Thêm vào `src/themes/bien-viet/events.json`:
+
+```json
+{
+  "id": "ngay_moi_truong",
+  "icon": "🌏",
+  "start": "06-05",
+  "end": "06-05",
+  "title": { "vi": "…", "en": "…" },
+  "summary": { "vi": "…", "en": "…" },
+  "body": [{ "vi": "…", "en": "…" }],
+  "mission": { "goal": { "kind": "trash", "count": 5 }, "reward": 20, "text": { "vi": "…", "en": "…" } },
+  "reviewed": false,
+  "scienceStatus": "CAN_XAC_MINH",
+  "sources": []
+}
+```
+
+- `start`/`end` dạng `"MM-DD"` theo giờ máy, **bao gồm cả hai đầu**, lặp lại mỗi năm. Khoảng vắt qua năm mới được (`"12-28"` → `"01-03"`). `"02-29"` chỉ bật năm nhuận.
+- Sự kiện đang bật → dải trên màn tiêu đề (mỗi sự kiện một nút) + mục "Sự kiện theo mùa" trong Nhật ký; mở game lần đầu trong đợt → toast một lần.
+- `mission` tùy chọn, `goal` như bảng trên. Tiến độ và thưởng tính riêng cho từng năm (khóa `"<id>:<năm>"`); quên bấm nhận → tự trả thưởng lần mở game sau khi đợt kết thúc.
+
+### 10.5. Thử nhanh
+
+- Nhật ký: màn tiêu đề → "📜 Nhật ký thám hiểm".
+- Giả ngày (chỉ chế độ kiểm thử, bộ lưu kiểm thử riêng): `…/lan-sau-bien-viet/?test=1&today=20270603` (Tuần lễ Biển và Hải đảo), `?test=1&today=20270608` (cả hai sự kiện), `?test=1&today=20270115` (không có sự kiện).
+- Tiếng Anh: thêm `&lang=en`.
+- E2E: `PW_PORT=4311 npx playwright test tests/e2e/story.spec.ts`.
+
+### 10.6. API (dùng lại)
+
+`src/core/story.ts`: `localText`, `sortChapters`, `goalNeed`, `stepContribution`, `applyGoal`, `chapterUnlocked`, `chapterStatus`, `currentStep`, `nextChapters`, `startChapter`, `applyStoryDive(state, chapters, dive, { now?, ecosystemOf? })` → `{ state, stepsDone, chaptersDone, progressed }`, `claimChapter`, `earnedTitles`, `goalTarget`, `validateChapters(chs, refs)`, `validateCharacters`, `usableChapters`, `checkGoal`, `checkLocalText`.
+
+`src/core/events.ts`: `isMonthDay`, `monthDayOf`, `isActiveOn`, `occurrenceYear`, `eventKey`, `parseEventKey`, `activeEvents`, `nextStart`, `endOf`, `upcomingEvents`, `eventProgress`, `applyEventDive(state, events, dive, day, ecosystemOf?)`, `claimEvent`, `claimEventKey`, `unclaimedPastRewards`, `unseenActive`, `markSeen`, `parseTodayParam(search, testMode)`, `validateEvents(events, refs)`.
+
+<!-- END HDKT_J -->
+
+## 11. Ngôn ngữ (tiếng Việt / tiếng Anh)
+
+<!-- BEGIN HDKT_K -->
+
+_(gộp từ `docs/luong/HDKT_K.md`)_
+
+### 11.1. Chữ nằm ở đâu
+
+- **Chữ của engine**: `src/data/i18n/<ngôn ngữ>/<mảng>.json` (`vi/` là gốc, `en/` là bản dịch). Khóa `t('<mảng>.<khóa con>')`, ví dụ `t('app.summary.title')`. Tham số: `t('app.points', { n: 12 })` thay `{n}`.
+- **Chữ của chủ đề** (tên vùng, tầng, bản dịch loài…): `src/themes/<chủ đề>/i18n/<ngôn ngữ>/<mảng>.json`. Engine và chủ đề không được trùng tên mảng (`namespaceClashes()` có test).
+- Thiếu khóa ở tiếng Anh → tự dùng tiếng Việt; thiếu cả hai → hiện chính khóa (dễ thấy khi thử).
+
+Namespace luồng K tạo (đều có `vi/` + `en/`):
+
+| Mảng | Dùng cho |
+|---|---|
+| `app` | `src/ui/App.ts`: mẹo khi tải, tạm dừng, bản đồ, tổng kết lượt lặn, nâng cấp, thành tựu, lỗi/thông báo; `app.vnmap.*` = nhãn bản đồ SVG (`src/ui/vnmap.ts`) |
+| `meta` | tiêu đề tab, mô tả trang (`src/main.ts`), nút đổi ngôn ngữ (`meta.lang.*`) |
+| `classroom` | Chế độ lớp học (`src/ui/Classroom.ts`) + câu hỏi sinh tự động (`src/systems/Quiz.ts`, `classroom.q.*`) |
+| `tools` | bảng công cụ kiểm thử `?test=1` (`src/ui/TestTools.ts`) |
+| `info` | bảng chữ trong `src/data/types.ts` (`RARITY_INFO`, `DANGER_INFO`, `IUCN_INFO`, `BEHAVIOR_HINT`, `REDBOOK_INFO`, `CONSERVATION_FALLBACK`) + tên rác `info.trash.<id>` (`src/art/trash.ts`) |
+| `gear` | thiết bị nâng cấp `gear.<id>.{name,desc,science}` (`src/config.ts` → `UPGRADES`) + lý do khóa vùng/tầng `gear.lock.*` (`src/systems/Progress.ts`) |
+
+### 11.2. Thêm một chuỗi mới
+
+1. Thêm khóa vào `src/data/i18n/vi/<mảng>.json` **và** `src/data/i18n/en/<mảng>.json` (cùng tên khóa, cùng tham số `{x}`).
+2. Trong code: `t('<mảng>.<khóa>', { … })`. Không viết chữ tiếng Việt trong chuỗi của code (chú thích thì được).
+3. Câu có ghép danh sách / số lượng: làm mẫu riêng cho từng trường hợp (ví dụ `gear.lock.needOne`, `needAnd`) thay vì nối chuỗi trong code – tiếng Anh đặt từ khác vị trí.
+4. Không để khoảng trắng đầu/cuối trong giá trị JSON; cần khoảng cách giữa hai phần thì thêm `' '` trong code.
+5. Chuỗi cố định lúc nạp module (bảng hằng số) gọi `t()` ngay lúc nạp được: ngôn ngữ cố định trong một lần tải trang.
+
+Quy tắc namespace (hợp đồng GĐ 3): luồng nào tạo mảng thì luồng đó sở hữu cả `vi/` lẫn `en/` của mảng ấy; không thêm khóa vào mảng của luồng khác – dùng lại khóa sẵn có (đọc) hoặc tạo mảng mới.
+
+**Test tự động** (`src/core/i18n.test.ts`): mọi `t('…')` trong `src/` có khóa tiếng Việt; mọi khóa `vi` của mảng luồng K có bản `en` không rỗng, cùng tham số, không khóa thừa; các file luồng K sở hữu (danh sách `K_FILES`, `K_DIRS`) không còn chuỗi tiếng Việt trong mã. Thêm file mới vào phạm vi quét: thêm vào `K_FILES`/`K_DIRS`; thêm mảng mới của K: thêm vào `K_NAMESPACES`.
+
+### 11.3. Đổi ngôn ngữ
+
+- Ngôn ngữ đọc **một lần** khi mở trang (`src/core/i18n.ts`): `?lang=en|vi` trên URL → localStorage `lan-sau-lang-v1` → mặc định `vi`. Không nằm trong SaveData.
+- Nút: Cài đặt → hàng "🌐 Ngôn ngữ (Language)" (`langButtons()`), và "🌐 VI / EN" dưới logo màn tiêu đề (`titleLangSwitch()`), cả hai trong `src/ui/lang/index.ts`. Bấm → `switchLang(l)`: `saveLang(l)`; lưu được → bỏ `?lang=` khỏi URL (giữ tham số khác) rồi tải lại; trình duyệt chặn localStorage → đặt `?lang=<l>`. Logic URL thuần: `langSwitchUrl()` trong `src/core/lang.ts` (có test).
+- `src/main.ts` đặt `<html lang>`, `document.title` (`meta.title`), mô tả (`meta.description`) theo `getLang()`. `index.html` giữ bản tiếng Việt làm mặc định trước khi JS chạy.
+- Ngày/số: dùng `localeOf(getLang())` (`vi-VN` / `en-GB`) thay vì viết cứng `'vi-VN'`.
+
+### 11.4. Thêm một ngôn ngữ mới (ví dụ `ko`)
+
+1. `src/core/i18n.ts` (agent chính): thêm vào `Lang`, `LANGS`, `initialLang()` (nhận `?lang=ko` và giá trị lưu `ko`), thêm `import.meta.glob('../data/i18n/ko/*.json')` + `@theme/i18n/ko/*.json` vào `DICTS`.
+2. Tạo `src/data/i18n/ko/*.json` (chép cấu trúc `vi/`), `src/themes/<chủ đề>/i18n/ko/*.json` nếu dịch nội dung chủ đề.
+3. Thêm `meta.lang.name.ko` + `meta.lang.short.ko` vào **mọi** `meta.json` (tên ngôn ngữ viết bằng chính ngôn ngữ đó). Nút tự hiện thêm vì lặp theo `LANGS`.
+4. `src/core/lang.ts`: thêm mã vùng trong `localeOf()`.
+5. Test: mở rộng test "en không rỗng" của `i18n.test.ts` cho ngôn ngữ mới nếu cần đủ 100%.
+
+### 11.5. Thử nhanh
+
+- `npm run build && npx vite preview` → mở `/lan-sau-bien-viet/?lang=en` (không ghi nhớ) hoặc bấm EN trên màn tiêu đề (ghi nhớ).
+- `PW_PORT=4312 npx playwright test tests/e2e/lang.spec.ts` (desktop 1366×768 + mobile 390×844).
+
+<!-- END HDKT_K -->
+
+## 12. Khung chủ đề dùng lại, thêm loài chỉ bằng JSON + ảnh (giai đoạn 3)
+
+<!-- BEGIN HDKT_L -->
+
+_(gộp từ `docs/luong/HDKT_L.md`)_
+
+_Agent chính gộp vào `docs/HUONG_DAN_KY_THUAT.md` (thay mục 5 "Thêm một loài mới" và thêm mục "Tạo chủ đề mới")._
+
+Nội dung của game (loài, vùng, hệ sinh thái, câu hỏi, nhiệm vụ, huy hiệu, thành tựu, hình vẽ, chữ của chủ đề) nằm trong **một thư mục chủ đề** `src/themes/<id>/`. Engine đọc qua bí danh `@theme` (`theme.config.ts`); chủ đề mặc định là `bien-viet`, đổi khi build bằng `VITE_THEME=<id>`.
+
+Lệnh dùng trong hai mục dưới đây:
+
+| Lệnh | Việc |
+|---|---|
+| `npx tsx scripts/theme/check-theme.ts` | Kiểm tra chủ đề đang chọn (mặc định `bien-viet`). Sau tích hợp: `npm run check:theme` |
+| `npx tsx scripts/theme/check-theme.ts <id>` / `--all` | Kiểm tra một chủ đề / mọi chủ đề. `--quiet` bỏ dòng ghi chú ℹ |
+| `npx tsx scripts/theme/with-theme.ts <id> <script.ts> [tham số]` | Chạy một script tsx (sinh câu hỏi, sinh bài kiểm tra…) với chủ đề `<id>` |
+| `npx playwright test -c playwright.theme.config.ts` | Build chủ đề mẫu vào `dist/_theme-mau-chu-de/` và chạy `tests/e2e/theme.spec.ts` (cổng 4313; chủ đề khác: `PW_THEME=<id>`) |
+
+Kết quả kiểm tra: `✗` lỗi (phải sửa – game hỏng/hiện sai, hoặc ảnh không rõ giấy phép), `⚠` cảnh báo (chạy được nhưng nên xem lại), `ℹ` ghi chú. Mã thoát 1 khi có lỗi → dùng được trong CI.
+
+---
+
+### A. Thêm một loài chỉ bằng JSON + ảnh (không sửa code)
+
+#### A1. Thêm mục vào `species.json`
+
+Mở `src/themes/<chủ đề>/species.json` (chủ đề mặc định: `src/themes/bien-viet/species.json`) và thêm một object vào mảng.
+
+**Trường bắt buộc**
+
+| Trường | Kiểu / giá trị | Ghi chú |
+|---|---|---|
+| `id` | chữ thường không dấu `a-z 0-9 _`, ≤ 40 ký tự, không trùng | trùng tên file hình (`art/<id>.svg`…) |
+| `nameVi` | chuỗi | tên hiển thị – **không** để `CAN_XAC_MINH` |
+| `nameSci`, `nameEn` | chuỗi | chưa chắc → `"CAN_XAC_MINH"` |
+| `region` | id vùng trong `theme.json` | ví dụ `mien_trung` |
+| `tier` | `1` \| `2` \| `3` | vùng phải có tầng này (`theme.json` → `regions[].tiers`) |
+| `rarity` | `thuong_gap` \| `it_gap` \| `hiem` \| `huyen_thoai` | tỉ lệ xuất hiện + điểm |
+| `danger` | `an_toan` \| `can_than` \| `nguy_hiem` \| `cuc_ky_nguy_hiem` | `nguy_hiem`/`cuc_ky_nguy_hiem` **bắt buộc** có `dangerNote` |
+| `iucn` | `LC` \| `NT` \| `VU` \| `EN` \| `CR` \| `NE` | chưa rõ → `NE` |
+| `sizeCm` | số > 0 | kích thước hiển thị trong game tính theo số này |
+| `behavior` | `static` `buried` `drift` `shy` `school` `wander` `fast_pass` `camouflage` `curious` `deep_glow` | tầng 3 nên dùng `deep_glow` |
+| `ecosystem` | id trong `ecosystems.json` | |
+| `redBookVN` | `true` \| `false` | |
+| `visual` | chuỗi | mô tả để vẽ hình (không hiện cho người chơi) |
+| `appearance`, `description`, `funFact`, `ecoRole` | chuỗi | nội dung khoa học: chưa có nguồn → `"CAN_XAC_MINH"` (giao diện hiện "Đang cập nhật") |
+
+**Trường tùy chọn:** `dangerNote`, `conservation` (nên có với loài VU/EN/CR hoặc Sách Đỏ), `needsVerification: true` (loài bị loại khỏi câu hỏi tự sinh), `activeTime` (`day` \| `night` \| `both`), `sources` (`[{ "title": "…", "url": "https://…" }]`), `lastVerified` (`"YYYY-MM-DD"` hoặc `null`), và **`art`** (mục A3).
+
+Không bịa kiến thức khoa học: mọi trường chưa có nguồn đã kiểm chứng để `"CAN_XAC_MINH"`, đặt `"needsVerification": true` và ghi loài vào `docs/NOI_DUNG_CAN_XAC_MINH.md`.
+
+#### A2. Thêm hình vẽ: `art/<id>.svg` hoặc `art/<id>.webp` / `art/<id>.png`
+
+Đặt **một** file vào `src/themes/<chủ đề>/art/`, tên đúng bằng `id` của loài. Engine chọn theo thứ tự: `<id>.ts` (hình vẽ bằng code nhiều lớp – `docs/ART_AGENT_GUIDE.md`) → `<id>.svg` → `<id>.webp` → `<id>.png` → hình tạm. Không có file nào thì game vẫn chạy với hình tạm (cá xám).
+
+Quy ước chung:
+- **Đầu con vật quay sang PHẢI** (engine tự lật khi bơi sang trái). Hình quay trái → thêm `"art": { "facing": "left" }`.
+- Con vật **kín chiều ngang khung** (đầu chạm mép phải, đuôi chạm mép trái, chừa lề nhỏ). Nếu không, đặt `"art": { "lengthUnits": <chiều dài con vật theo đơn vị của khung> }` để so sánh kích thước trong Sổ tay và kích thước trong game đúng.
+- Nền **trong suốt**. Không chữ (game không nhúng phông).
+
+**SVG** (khuyên dùng – nét, nhẹ):
+- Cần `viewBox` (hoặc `width` + `height` bằng số). Khung gợi ý 512×256 với cá, tối đa ~6:1.
+- Chỉ dùng hình (`path`, `rect`, `circle`, `ellipse`, `polygon`, gradient, `clipPath`…). **Không** `<script>`, thuộc tính `on…`, `<foreignObject>`, link tới file/ảnh ngoài (`href="anh.png"`, `url(http…)`) – engine tự bỏ đi và `check:theme` báo lỗi. Ảnh nhúng dạng `data:image/png;base64,…` thì được.
+- Nên xuất SVG dùng thuộc tính (`fill="…"`), không dùng `<style>`/CSS (Illustrator: *Styling: Presentation Attributes*; Inkscape: *Plain SVG*). Nên ≤ 300 KB.
+- id bên trong file (`<linearGradient id="than">`) được engine tự thêm tiền tố `<id loài>__` nên không trùng giữa các loài.
+- Cả file thành **một lớp thân**: kiểu chuyển động uốn được (`fish`, `eel`, `mammal`) thì engine uốn lượn cả hình như thân cá; kiểu khác hiện hình cứng (vẫn bơi/trôi theo `behavior`). Cần vây quẫy, xúc tu, đèn nhấp nháy riêng → vẽ bằng code (`art/<id>.ts`).
+
+**WebP / PNG** (ảnh vẽ tay hoặc ảnh đã tách nền):
+- Nền trong suốt (PNG RGBA hoặc WebP có alpha). Không nhận `.jpg/.jpeg/.gif` (không có nền trong suốt).
+- Cạnh dài ≤ 1024 px, file nên ≤ 300 KB (tối đa 1 MB): ảnh được **nhúng vào mã game** (data URL) để thẻ Sổ tay và texture trong cảnh lặn vẽ được ngay, không tải thêm.
+- Kích thước khung = kích thước ảnh (px).
+
+Ảnh **hình vẽ** ở đây là hình minh họa của game – khác **ảnh thật** ngoài đời (mục A4).
+
+#### A3. Thông số hình tùy chọn: trường `"art"` trong species.json
+
+```json
+"art": { "animation": "eel", "lengthUnits": 460, "spineY": 120, "cycleHz": 1.2, "bendAmp": 18, "displayLengthPx": 140, "facing": "left" }
+```
+
+| Trường | Mặc định | Ý nghĩa |
+|---|---|---|
+| `animation` | `static` nếu `behavior` là `static`/`buried`/`camouflage`, còn lại `fish` | `fish`, `eel`, `mammal` uốn thân; `jelly`, `ray`, `cephalopod`, `turtle`, `static`, `seahorse` hình cứng |
+| `lengthUnits` | chiều rộng khung | chiều dài con vật (đầu → đuôi) theo đơn vị của khung |
+| `spineY` | giữa khung | đường sống lưng (toạ độ y) để uốn thân |
+| `cycleHz`, `bendAmp` | theo `animation` | nhịp và biên độ uốn (`bendAmp: 0` = không uốn) |
+| `displayLengthPx` | tính theo `sizeCm` | ép chiều dài hiển thị trong game (px) |
+| `facing` | `right` | `left` = hình trong file quay đầu sang trái, engine lật lại |
+
+Trường sai kiểu bị bỏ qua (game dùng mặc định) và `check:theme` báo lỗi.
+
+#### A4. Ảnh thật (không bắt buộc) + giấy phép
+
+Màn "So sánh: Trong game – Ngoài đời" và trang Nguồn ảnh dùng `image-credits.json` + file trong `public/species/`.
+1. Chỉ nhận **CC0, Public Domain, CC BY, CC BY-SA** (không NC, không ND, không "All rights reserved"). Script có sẵn: `npx tsx scripts/images/fetch-species-images.ts --only <id>` (tự lọc giấy phép, thu nhỏ, ghi nguồn).
+2. Ảnh tự thêm tay: đặt `public/species/<id>.webp` và `public/species/<id>-thumb.webp`, thêm vào `src/themes/<chủ đề>/image-credits.json`:
+   ```json
+   { "speciesId": "<id>", "file": "species/<id>.webp", "thumb": "species/<id>-thumb.webp",
+     "author": "<tác giả>", "license": "CC BY 4.0", "licenseCode": "cc-by",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "sourceUrl": "https://…",
+     "source": "wikimedia", "changes": "Đã thu nhỏ và chuyển sang WebP",
+     "retrievedAt": "2026-11-28T00:00:00Z", "verifiedByHuman": false }
+   ```
+   `license` phải khớp `licenseCode`; CC BY/CC BY-SA bắt buộc ghi `author`; link phải `https://`.
+3. Một người duyệt đúng loài ở `docs/DUYET_ANH.html` rồi đổi `"verifiedByHuman": true` (trước đó giao diện ghi "đang chờ duyệt").
+
+#### A5. Kiểm tra, sinh lại câu hỏi, chạy thử
+
+```bash
+npx tsx scripts/theme/check-theme.ts                 # (sau tích hợp: npm run check:theme) – phải không còn ✗
+npm run questions                                    # chạy thử sinh lại ngân hàng câu hỏi (chủ đề mặc định)
+npm run questions -- --write                         # ghi questions.json (giữ câu đã duyệt, câu thêm tay)
+npm run art:thumbs -- <id>                           # ảnh nhỏ public/thumbs/<id>.webp (sau tích hợp mới đọc được .svg/.png – xem YEU_CAU_TICH_HOP_L)
+npm test && npm run build
+```
+- Loài có `needsVerification: true` không được sinh câu hỏi. Câu sinh tự động luôn `reviewed: false` cho tới khi giáo viên duyệt.
+- Trường `CAN_XAC_MINH` và loài cần xác minh: ghi vào `docs/NOI_DUNG_CAN_XAC_MINH.md`.
+- Loài thuộc chủ đề khác chủ đề mặc định: thay `npm run questions` bằng `npx tsx scripts/theme/with-theme.ts <id> scripts/questions/build-questions.ts` (xem lưu ý ở B4).
+- Nhiều loài hơn `SPECIES_MAX` (200) thì máy chủ lớp học từ chối – `check:theme` báo lỗi.
+
+---
+
+### B. Tạo một chủ đề mới (ví dụ "Rừng ngập mặn")
+
+#### B1. Chép khuôn
+
+```bash
+cp -r src/themes/mau-chu-de src/themes/rung-ngap-man      # id: a-z, 0-9, dấu gạch nối
+```
+Đổi `"id"` trong `theme.json` thành tên thư mục. Khuôn `mau-chu-de` có đủ mọi file engine cần (1 vùng, 2 tầng, 3 loài mẫu – A, B chỉ có JSON + SVG, C chỉ có JSON + PNG; mọi trường khoa học `CAN_XAC_MINH`). Xóa 3 loài mẫu và hình của chúng khi có loài thật.
+
+#### B2. Các file của một chủ đề
+
+| File | Bắt buộc | Nội dung |
+|---|---|---|
+| `theme.json` | ✓ | `id`, `schema: 1`, `defaultRegion`, `regions[]`, `tiers` (đủ "1","2","3"), `ecosystemIcons` – chi tiết B3 |
+| `species.json` | ✓ (≥ 1 loài) | mục A1 |
+| `ecosystems.json` | ✓ (≥ 1) | `[{ "id", "name", "summary", "threats" }]` |
+| `art/` | | hình loài: `<id>.ts` / `.svg` / `.webp` / `.png` (mục A2) |
+| `environment/<vùng>/index.ts` | | hình môi trường vẽ bằng code (`src/art/environment/contract-env.ts`). Không có → môi trường dự phòng tô theo `water`/`seabed` |
+| `questions.json` | ✓ | `{ "questions": [] }` – sinh bằng `with-theme.ts … build-questions.ts` |
+| `prepost-questions.json` | ✓ | `[]` hoặc 10 câu (`scripts/prepost/build-prepost.ts`) |
+| `image-credits.json` | ✓ | `[]` hoặc ảnh thật (mục A4) |
+| `lesson-tasks.json` | ✓ (≥ 1) | nhiệm vụ tiết học `{ id, region, tier, titleKey, descKey, goal, minutes }` |
+| `missions.json` | ✓ | nhiệm vụ hằng ngày `{ id, titleKey, goal, reward, weight? }` |
+| `badges.json` | ✓ | huy hiệu `{ id, icon, nameKey, descKey, rule }` |
+| `achievements.json` | ✓ | thành tựu `{ id, name, desc, icon }` – chỉ id có luật trong `src/systems/Achievement.ts` mới đạt được (`check:theme` cảnh báo id lạ) |
+| `reviewers.json` | ✓ | `{ "global": null, "species": {} }` |
+| `i18n/vi/theme.json` | ✓ | chữ của chủ đề (B5) |
+| `i18n/en/theme.json` | | bản tiếng Anh; thiếu thì dùng tiếng Việt |
+| `i18n/<ngôn ngữ>/{species,ecosystems,achievements}.json` | | bản dịch nội dung `{ "<id>": { "<trường>": "…" } }` |
+
+#### B3. `theme.json`
+
+```json
+{
+  "id": "rung-ngap-man", "schema": 1, "defaultRegion": "can_gio",
+  "regions": [
+    { "id": "can_gio", "tiers": [1, 2],
+      "water":  { "shallow": "#5E9C8A", "deep": "#24483F", "haze": "#cfe8d8" },
+      "seabed": { "sandTop": "#8d7f5c", "sandBot": "#4a4636", "rock": "#6b6a5a", "plant": "#4f7d3a", "coral": ["#8aa06a"] },
+      "map": { "lon": 106.9, "lat": 10.4, "label": "above" },
+      "unlock": { "species": 6, "upgrades": { "tank": 2 } } }
+  ],
+  "tiers": { "1": { "depthTop": 0, "depthBottom": 30 }, "2": { "depthTop": 30, "depthBottom": 200 },
+             "3": { "depthTop": 200, "depthBottom": 900, "unlock": { "upgrades": { "sub": 1, "lamp": 1 } } } },
+  "ecosystemIcons": { "rung_ngap_man": "🌳" }
+}
+```
+_(Giá trị trên chỉ minh họa cú pháp, không phải số liệu khoa học.)_
+
+| Trường của vùng | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `id` | ✓ | `a-z 0-9 _` |
+| `tiers` | ✓ | tầng có trong vùng (1–3) |
+| `water` | | màu nước (hex): `shallow`, `deep`, `haze`, `abyss?`. Mặc định nước trong xanh |
+| `seabed` | | màu đáy + vật thể của môi trường dự phòng: `sandTop`, `sandBot`, `rock`, `plant`, `coral` (1–6 màu) |
+| `map` | | vị trí chấm vùng trên bản đồ (kinh độ, vĩ độ); `label`: nhãn tên vùng `above` (mặc định) / `below` |
+| `unlock` | | điều kiện mở vùng: `species` (số loài đã ghi nhận), `upgrades` (`{ "<id nâng cấp>": cấp }`, id trong `src/config.ts` UPGRADES). Vùng `defaultRegion` luôn mở |
+
+`tiers."<n>".unlock`: điều kiện mở tầng đó ở mọi vùng (chủ đề mặc định: tầng 3 cần tàu lặn + đèn).
+`water`, `map`, `unlock` hiện **đã có trong dữ liệu**, engine chỉ dùng hết sau khi agent chính tích hợp (`YEU_CAU_TICH_HOP_L.md` mục 1–3); hiện môi trường dự phòng đã dùng `water` + `seabed`.
+
+#### B4. Chữ, hình, câu hỏi
+
+- **Chữ của chủ đề** (`i18n/vi/theme.json`, mảng `theme`): bắt buộc `region.<id>.{name, short, label, mood, blurb}` và `tier.<1|2|3>.{name, range}`. Chữ của nhiệm vụ/huy hiệu/tiết học của chủ đề cũng đặt ở đây và trỏ bằng khóa đầy đủ, ví dụ `"titleKey": "theme.mission.photo_any_2"`, `"nameKey": "theme.badge.trash_25.name"`, `"descKey": "theme.lessonTask.<id>.desc"` (khuôn mẫu làm sẵn). Tên file i18n của chủ đề không được trùng mảng chữ của engine (`src/data/i18n/vi/*.json`).
+- **Câu hỏi:** `npx tsx scripts/theme/with-theme.ts <id> scripts/questions/build-questions.ts --write`. **Lưu ý (trước tích hợp):** lệnh `--write` còn ghi đè `docs/giao-vien/mau-cau-hoi.csv` của chủ đề mặc định → chạy `git checkout docs/giao-vien/mau-cau-hoi.csv` sau đó.
+- **Bài kiểm tra trước/sau:** `npx tsx scripts/theme/with-theme.ts <id> scripts/prepost/build-prepost.ts` (cần ≥ 10 câu; trước tích hợp script chỉ coi loài có `art/<id>.ts` là có hình).
+- **Ảnh thật:** file nằm trong `public/species/` (dùng chung cho mọi chủ đề, chưa tách theo chủ đề).
+
+#### B5. Build, chạy thử, kiểm tra
+
+```bash
+npx tsx scripts/theme/check-theme.ts rung-ngap-man                  # không còn ✗
+VITE_THEME=rung-ngap-man npm run build                              # PowerShell: $env:VITE_THEME='rung-ngap-man'; npm run build
+PW_THEME=rung-ngap-man npx playwright test -c playwright.theme.config.ts
+```
+Kiểu TypeScript (`tsconfig.json` → `paths`) luôn trỏ chủ đề mặc định; chủ đề khác đúng lược đồ là đủ (`check:theme` kiểm tra). Unit test (`npm test`) chạy với chủ đề mặc định.
+
+#### B6. Những chỗ còn phụ thuộc chủ đề Biển Việt
+
+**Đã chuyển sang đọc `theme.json` khi gộp giai đoạn 3** (chủ đề mặc định không đổi hành vi):
+
+| Chỗ | Nay đọc từ |
+|---|---|
+| Bản đồ (`src/ui/vnmap.ts` SPOTS, nhãn trên/dưới chấm trong `App.ts`) | `regions[].map` (`lon`, `lat`, `label`); vùng chưa có `map` → giữa bản đồ + cảnh báo console. Bản đồ nền vẫn là Việt Nam |
+| Mở khóa vùng/tầng (`src/systems/Progress.ts`) | `regions[].unlock`, `tiers.<n>.unlock` qua `unlockGap()`; vùng `defaultRegion` luôn mở. Chữ: `gear.lock.species`, `gear.lock.speciesPart`, `gear.lock.level`, tên nâng cấp `gear.<id>.name` |
+| Màu nước (`World.ts`, `TestData.ts`, `tools/art-preview.ts`, `tools/env-preview.ts`; `REGION_WATER` trong `style-bible.ts` giờ là bí danh của `THEME_WATER`) | `regions[].water` qua `regionWater(id)` |
+| Vùng mặc định (`App.ts`, `Classroom.ts`, `flow.ts`, `homework.ts`, `quizBuilder.ts`, hướng dẫn lượt đầu `DiveScene.ts`) | `THEME_DEFAULT_REGION` |
+| Mô tả nhiệm vụ tiết học (`lesson.ts`), danh sách vùng (`quiz/select.ts`, `scripts/questions/generate.ts`, `scripts/prepost/*`, `tools/validate-data.ts`) | `descKey`, `THEME_REGION_IDS`, `REGION_LABEL` |
+| Tên khoa học `CAN_XAC_MINH` trên thẻ (Sổ tay, HUD, so sánh, thách đấu, thẻ chia sẻ, tiết học, trang nguồn) | hàm `sciName(sp)` (`src/data/types.ts`) → "Đang cập nhật" |
+
+**Vẫn còn (sửa tay khi làm chủ đề khác):**
+
+| Chỗ | Hiện trạng | Cách làm |
+|---|---|---|
+| `firestore.rules` → `C_REGION_IDS` | chỉ 4 vùng Biển Việt | thêm id vùng mới + test rules (`npm run test:rules`), deploy rules (cần người dùng đồng ý) |
+| Khóa chữ trong mảng của engine: `lesson.task.*`, `lesson.taskDesc.*`, `progress.mission.*`, `progress.badge.*` | chữ của Biển Việt nằm trong file chữ engine | chủ đề mới dùng khóa riêng `theme.*` (như khuôn) |
+| Luật thành tựu (`src/systems/Achievement.ts` CHECKS) | luật cứng theo id thành tựu/loài | chủ đề mới chỉ dùng id chung (`first_dive`, `photo_3star`, `reef_keeper`, `clean_sea`, `abyss`, `notebook`…); `check:theme` cảnh báo |
+| Địa hình riêng vùng `khoi_xa` (`World.ts`: thềm dốc ở tầng 2) | theo id vùng | vô hại với chủ đề khác (không có id này) |
+| Tên game / thương hiệu ("Lặn Sâu: Sổ tay Biển Việt", "Biển Đông cần chúng") | `index.html`, `vite.config.ts` (PWA), `src/data/i18n/*/{journal,class,meta}.json` | sửa tay khi làm sản phẩm chủ đề khác |
+| Ảnh thật `public/species/`, ảnh nhỏ `public/thumbs/` | dùng chung mọi chủ đề | đặt ảnh của chủ đề mới vào đó (không trùng tên) |
+| Ngân hàng câu hỏi, bài kiểm tra trước/sau | chỉ tiếng Việt | chủ đề mới sinh lại bằng `npm run theme:run -- <id> scripts/questions/build-questions.ts --write` |
+
+<!-- END HDKT_L -->

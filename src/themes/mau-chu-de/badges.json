@@ -1,0 +1,4 @@
+[
+  { "id": "eco_he_mau", "icon": "🧪", "nameKey": "theme.badge.eco_he_mau.name", "descKey": "theme.badge.eco_he_mau.desc", "rule": { "kind": "species_group", "group": "ecosystem", "value": "he_mau" } },
+  { "id": "trash_25", "icon": "♻️", "nameKey": "theme.badge.trash_25.name", "descKey": "theme.badge.trash_25.desc", "rule": { "kind": "trash_total", "count": 25 } }
+]

@@ -1,0 +1,45 @@
+/* Nút đổi ngôn ngữ (luồng K, giai đoạn 3). Dùng lại .tab / .tab.on của ui.css. */
+.lang-switch {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lang-switch .tab {
+  cursor: pointer;
+}
+.lang-quick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 12px;
+  border-radius: 999px;
+  background: rgba(4, 24, 43, 0.55);
+  border: 1px solid var(--line);
+  animation: rise 0.9s 0.1s ease both;
+}
+.lang-quick .lang-globe {
+  font-size: 18px;
+  line-height: 1;
+}
+.lang-quick .lang-switch {
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.lang-quick .lang-switch .tab {
+  min-height: 44px;
+  min-width: 52px;
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+/* điện thoại dọc: nhãn một dòng riêng, hai nút xuống dòng dưới (nhãn hai thứ tiếng dài, không bị bóp thành 3 dòng) */
+@media (max-width: 600px) {
+  .setting-row.lang-row {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+  .setting-row.lang-row label {
+    flex: 1 1 100%;
+  }
+}

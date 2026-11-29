@@ -185,10 +185,10 @@ export function decodeBackup(code: string): BackupResult {
   }
 }
 
-/** Tên file sao lưu theo ngày giờ máy: "lan-sau-sao-luu-YYYYMMDD.txt". */
-export function backupFileName(d: Date = new Date()): string {
+/** Tên file sao lưu theo ngày giờ máy: "lan-sau-sao-luu-YYYYMMDD.txt" (tiếng Anh: "deep-dive-backup-YYYYMMDD.txt"). */
+export function backupFileName(d: Date = new Date(), lang: 'vi' | 'en' = 'vi'): string {
   const pad = (n: number) => String(n).padStart(2, '0');
-  return `lan-sau-sao-luu-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.txt`;
+  return `${lang === 'en' ? 'deep-dive-backup' : 'lan-sau-sao-luu'}-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.txt`;
 }
 
 /** Tóm tắt một bộ lưu để hiện trước khi khôi phục. */

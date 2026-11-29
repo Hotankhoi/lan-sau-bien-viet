@@ -9,8 +9,23 @@
  *    stats.nightDives, stats.threeStarPhotos, settings.compareAutoShow.
  *  - v3 (giai đoạn 2): thêm stats.visitedTiers, classLink (lớp đã vào), mystery (loài bí ẩn).
  *    Bản v2 chưa có các trường này → mặc định rỗng; không mất gì của v2.
+ *  - v4 (giai đoạn 3): thêm story (tiến độ cốt truyện theo chương), events (sự kiện theo lịch).
+ *    Bản v3 chưa có → mặc định rỗng; không mất gì của v3. Ngôn ngữ KHÔNG nằm trong bộ lưu (src/core/i18n.ts).
  */
-import { CLASS_ID_MIN_LEN, JOIN_CODE_LEN, NICKNAME_MAX, SAVE_VERSION, type ClassLink, type MysteryState, type SaveData, type SpeciesRecord, type Tier } from './types';
+import {
+  CLASS_ID_MIN_LEN,
+  JOIN_CODE_LEN,
+  NICKNAME_MAX,
+  SAVE_VERSION,
+  type ChapterProgress,
+  type ClassLink,
+  type EventState,
+  type MysteryState,
+  type SaveData,
+  type SpeciesRecord,
+  type StoryState,
+  type Tier,
+} from './types';
 import { defaultMetrics } from './metrics';
 
 export function defaultSave(): SaveData {
@@ -47,8 +62,13 @@ export function defaultSave(): SaveData {
     prepost: {},
     classLink: null,
     mystery: [],
+    story: defaultStory(),
+    events: defaultEvents(),
   };
 }
+
+export const defaultStory = (): StoryState => ({ chapters: {}, active: null });
+export const defaultEvents = (): EventState => ({ seen: {}, progress: {}, counted: {}, claimed: {} });
 
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -101,6 +121,42 @@ export function migrateMystery(v: unknown): MysteryState[] {
       foundAt: typeof m.foundAt === 'number' && Number.isFinite(m.foundAt) ? m.foundAt : null,
     });
   }
+  return out;
+}
+
+/** id chương/sự kiện hợp lệ: chữ thường, số, gạch dưới/gạch ngang, ":" (khóa "<id>:<năm>"), tối đa 60 ký tự */
+const STATE_KEY = /^[a-z0-9_:-]{1,60}$/;
+
+/** v4: tiến độ cốt truyện (bỏ chương hỏng; không kiểm tra chương có trong JSON – chương bị xóa khỏi chủ đề thì bị bỏ qua khi hiển thị). */
+export function migrateStory(v: unknown): StoryState {
+  const out = defaultStory();
+  if (!isObj(v)) return out;
+  if (isObj(v.chapters))
+    for (const [id, c] of Object.entries(v.chapters)) {
+      if (!STATE_KEY.test(id) || !isObj(c)) continue;
+      const p: ChapterProgress = {
+        step: Math.max(0, Math.floor(num(c.step, 0))),
+        progress: Math.max(0, Math.floor(num(c.progress, 0))),
+        counted: [...new Set(strArr(c.counted))].slice(0, 200),
+        startedAt: Math.max(0, num(c.startedAt, 0)),
+        doneAt: typeof c.doneAt === 'number' && Number.isFinite(c.doneAt) ? c.doneAt : null,
+        claimed: bool(c.claimed, false),
+      };
+      out.chapters[id] = p;
+    }
+  out.active = typeof v.active === 'string' && v.active in out.chapters ? v.active : null;
+  return out;
+}
+
+/** v4: sự kiện theo lịch (chỉ giữ khóa hợp lệ, số hữu hạn). */
+export function migrateEvents(v: unknown): EventState {
+  const out = defaultEvents();
+  if (!isObj(v)) return out;
+  const keyed = (m: Record<string, number>) => Object.fromEntries(Object.entries(m).filter(([k]) => STATE_KEY.test(k)));
+  out.seen = keyed(numMap(v.seen));
+  out.progress = keyed(numMap(v.progress));
+  out.claimed = keyed(numMap(v.claimed));
+  if (isObj(v.counted)) for (const [k, arr] of Object.entries(v.counted)) if (STATE_KEY.test(k)) out.counted[k] = [...new Set(strArr(arr))].slice(0, 200);
   return out;
 }
 
@@ -198,5 +254,9 @@ export function migrate(raw: unknown): SaveData {
   // ---- v3 trở lên ----
   out.classLink = migrateClassLink(raw.classLink);
   out.mystery = migrateMystery(raw.mystery);
+  if (v < 4) return out;
+  // ---- v4 trở lên ----
+  out.story = migrateStory(raw.story);
+  out.events = migrateEvents(raw.events);
   return out;
 }

@@ -1,0 +1,67 @@
+{
+  "error": "Error: {e}",
+  "achievementNew": "{icon} New achievement: {name}",
+  "points": "🔬 {n} points",
+  "loading": {
+    "dive": "Diving down…"
+  },
+  "tip": {
+    "1": "Water absorbs red light first – the deeper you go, the bluer everything looks.",
+    "2": "Every 10 m deeper, water pressure rises by about 1 atm.",
+    "3": "Swim slowly and gently so creatures do not panic and flee.",
+    "4": "Don't touch the coral – many reefs need decades to recover.",
+    "5": "Plastic trash can last for hundreds of years in the sea. Pick it up when you see it!"
+  },
+  "pause": {
+    "title": "Paused",
+    "resume": "Keep diving",
+    "surface": "⬆️ Surface now",
+    "keys": "WASD: swim · Shift: sprint · Space/right mouse: aim · Release Space/click: take photo · F: dive light · E: bio-scan · Q (hold): surface · Tab: Field Journal",
+    "touch": "Joystick: swim · 💨 Sprint: swim faster · Tap a creature: aim, tap again: take photo · 🔦 Light · 📡 Scan · ⬆️ Surface (hold for 1 second) · 📖 Journal"
+  },
+  "map": {
+    "title": "🗺️ Map of Vietnam's seas",
+    "found": "Recorded {found}/{total} species",
+    "tierSub": "{range} · {found}/{total} species",
+    "subNote": "Submarine “Hải Âu” (Seagull)"
+  },
+  "vnmap": {
+    "hoangSa": "Hoang Sa Archipelago",
+    "truongSa": "Truong Sa Archipelago",
+    "ofVietnam": "(Viet Nam)",
+    "eastSea": "EAST SEA",
+    "gulf": "Gulf of Tonkin",
+    "country": "VIET NAM",
+    "hanoi": "Ha Noi",
+    "danang": "Da Nang",
+    "hcm": "Ho Chi Minh City",
+    "phuQuoc": "Phu Quoc",
+    "conDao": "Con Dao",
+    "north": "N"
+  },
+  "summary": {
+    "title": "🌊 Dive summary",
+    "line": "{region} · {tier} · {m} min {s} s. {reason}",
+    "oxygen": "Out of oxygen – you surfaced safely and automatically. The photos you took have been kept.",
+    "surfaced": "You surfaced safely.",
+    "newSpecies": "New species",
+    "trash": "Trash collected",
+    "coralHits": "🪸 You bumped into coral {n} time(s). Coral needs decades to recover – swim more carefully next time!",
+    "coralNone": "🪸 Great job! You did not bump into any coral.",
+    "newTag": "NEW",
+    "noPhotos": "You did not photograph any creatures this dive. Hold Space to aim and bring a creature into the middle of the frame!",
+    "noPhotosTouch": "You did not photograph any creatures this dive. Tap a creature to aim, then tap it again to take the photo!",
+    "map": "🗺️ Map",
+    "again": "🤿 Dive again"
+  },
+  "upgrades": {
+    "title": "🛠️ Equipment upgrades",
+    "locked": "Unlock to read the science explanation.",
+    "max": "✓ Maxed out",
+    "done": "{icon} Upgraded: {name}",
+    "buy": "Upgrade · {n} points"
+  },
+  "achievements": {
+    "earned": "Earned on {date}"
+  }
+}

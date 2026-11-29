@@ -4,10 +4,10 @@
  *    KHÔNG có biệt danh, mã lớp; không đăng lên mạng xã hội thay em.
  *  - Thách bạn: sao chép link ?challenge=<loài>&stars=<sao cao nhất> (chỉ loài + số sao).
  */
-import { t } from '../../core/i18n';
+import { getLang, t } from '../../core/i18n';
 import { challengeLink } from '../../core/appMode';
 import { maxStarsFor } from '../../core/photoScore';
-import { SPECIES_BY_ID, type Species } from '../../data/types';
+import { SPECIES_BY_ID, type Species, sciName } from '../../data/types';
 import { Save } from '../../systems/Save';
 import { Sound } from '../../systems/Audio';
 import { toast } from '../Hud';
@@ -53,7 +53,7 @@ export async function downloadShareCard(sp: Species): Promise<void> {
   const rec = Save.data.species[sp.id];
   try {
     const canvas = await drawShareCard(sp, rec?.photo ?? '', Math.min(maxStarsFor(sp.behavior), rec?.bestStars ?? 0), maxStarsFor(sp.behavior));
-    await downloadCanvas(canvas, `lan-sau-${sp.id}.png`);
+    await downloadCanvas(canvas, `${getLang() === 'en' ? 'deep-dive' : 'lan-sau'}-${sp.id}.png`);
     toast(uiRoot(), t('class.card.saved'), 'good');
   } catch {
     toast(uiRoot(), t('class.common.fileFail'), 'bad');
@@ -127,7 +127,7 @@ export async function drawShareCard(sp: Species, photo: string, stars: number, m
   const y = wrapText(g, sp.nameVi, W / 2, 1035, W - 160, 72, 2);
   g.fillStyle = '#a9c9d6';
   g.font = `italic 500 36px ${CARD_FONT}`;
-  g.fillText(sp.nameSci, W / 2, y + 56);
+  g.fillText(sciName(sp), W / 2, y + 56);
   // sao: ★ đã đạt màu vàng, ★ chưa đạt mờ
   g.font = `800 76px ${CARD_FONT}`;
   const starW = 86;

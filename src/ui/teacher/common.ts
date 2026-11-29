@@ -1,6 +1,8 @@
 /** Tiện ích dùng chung của trang giáo viên (luồng H): trạng thái trang, chữ hiển thị, bảng, mã QR, sao chép. */
-import { t } from '../../core/i18n';
+import { t, getLang } from '../../core/i18n';
+import { localeOf } from '../../core/lang';
 import type { BankQuestion, QuestionLevel, QuestionType } from '../../core/types';
+import { shownAnswers } from '../../core/quiz/overlay';
 import { REGION_BY_ID, SPECIES_BY_ID, TIER_INFO, type RegionId, type Tier } from '../../data/types';
 import { backendErrorKey } from '../../services/errors';
 import type { AuthUser, ClassBackend, ClassDoc } from '../../services/types';
@@ -43,7 +45,7 @@ export const typeName = (x: QuestionType): string => t(`teacher.type.${x}`);
 export function dateText(ms: number): string {
   const d = new Date(ms);
   if (!Number.isFinite(d.getTime())) return '';
-  return d.toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleString(localeOf(getLang()), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
 export function errorText(e: unknown): string {
@@ -168,7 +170,7 @@ export function questionView(q: BankQuestion, n: number | null, ...actions: (HTM
       { class: 'th-opts' },
       q.options.map((o, i) => h('li', {}, `${TF_LETTERS[i]}) ${o} — `, h('b', {}, a[i] ? t('teacher.play.true') : t('teacher.play.false')))),
     );
-  } else detail = h('p', { class: 'th-short' }, h('b', {}, t('teacher.play.rightAnswer')), ` ${(q.answer as string[]).join(' | ')}`);
+  } else detail = h('p', { class: 'th-short' }, h('b', {}, t('teacher.play.rightAnswer')), ` ${shownAnswers(q).join(' | ')}`);
   return h(
     'div',
     { class: 'th-q', 'data-qid': q.id },

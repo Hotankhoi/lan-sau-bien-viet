@@ -7,7 +7,7 @@
  */
 import { Save } from '../../systems/Save';
 import { Sound } from '../../systems/Audio';
-import { t } from '../../core/i18n';
+import { getLang, t } from '../../core/i18n';
 import { backupFileName, decodeBackup, encodeBackup, summarize } from '../../core/backup';
 import type { BackupError, SaveData } from '../../core/types';
 import type { UiCtx } from '../ctx';
@@ -96,7 +96,7 @@ export function openBackup(ctx: UiCtx): void {
             class: 'btn',
             onclick: () => {
               Sound.ui();
-              const name = backupFileName();
+              const name = backupFileName(new Date(), getLang());
               downloadText(encodeBackup(Save.data) + '\n', name);
               ctx.toast(t('progress.backup.downloaded', { name }), 'good');
             },

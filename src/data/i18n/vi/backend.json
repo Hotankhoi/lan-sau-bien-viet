@@ -2,6 +2,7 @@
   "notConfigured": "Chưa kết nối máy chủ lớp học. Phần chơi một mình vẫn dùng bình thường.",
   "notConfiguredHint": "Nhóm phát triển cần tạo dự án Firebase và dán cấu hình (xem docs/HUONG_DAN_KY_THUAT.md).",
   "loading": "Đang kết nối máy chủ lớp học…",
+  "demoTeacher": "Giáo viên (thử)",
   "error": {
     "not_configured": "Chưa kết nối máy chủ lớp học.",
     "offline": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import species from '../data/species.json';
+import species from '@theme/species.json';
 import { hasKey } from './i18n';
 import {
   LESSON_MINUTES_DEFAULT,

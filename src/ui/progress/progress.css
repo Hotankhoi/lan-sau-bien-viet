@@ -173,7 +173,7 @@
 /* ---------- huy hiệu ---------- */
 .pg-badges {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 12px;
 }
 .pg-badge {
@@ -224,7 +224,7 @@
 /* ---------- cửa hàng ---------- */
 .pg-shop {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
   gap: 12px;
 }
 .pg-shop-card {
@@ -481,6 +481,21 @@
 }
 
 /* ---------- màn hẹp (điện thoại) ---------- */
+/* điện thoại hẹp (≤ 380 px): khối nhiệm vụ và nhãn dài xuống dòng, không đẩy màn rộng ra */
+@media (max-width: 380px) {
+  .pg-panel,
+  .pg-chips {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 24px;
+  }
+  .pg-panel {
+    width: 100%;
+  }
+}
+.pg-reef-facts .pill {
+  white-space: normal;
+}
 @media (max-width: 860px) {
   .pg-tabs {
     display: grid;

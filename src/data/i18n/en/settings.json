@@ -1,0 +1,20 @@
+{
+  "title": "⚙️ Settings",
+  "volume": "🔊 Master volume",
+  "music": "🎵 Background sound",
+  "quality": "🖥️ Graphics quality",
+  "qualityLow": "Low",
+  "qualityHigh": "High",
+  "qualityHint": "Low mode turns off heavy effects (caustics, water ripples, high resolution) for slower devices.",
+  "qualityChanged": "Graphics quality changed – reloading the scene…",
+  "compareAuto": "📷 Show real photos automatically when you meet a new species",
+  "on": "On",
+  "off": "Off",
+  "tutorial": "🎓 Tutorial on the first dive",
+  "tutorialBtn": "Show the tutorial again",
+  "tutorialDone": "✓ It will show again",
+  "data": "Saved data",
+  "resetBtn": "🗑️ Delete saved data",
+  "resetConfirm": "Press again to delete permanently",
+  "resetDone": "All saved data has been deleted."
+}

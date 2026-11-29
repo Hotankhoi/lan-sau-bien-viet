@@ -1,0 +1,17 @@
+{
+  "title": "Deep Dive: Vietnam Sea Field Journal",
+  "description": "Educational game: dive, explore, photograph and record {n} species of Vietnam's marine life.",
+  "lang": {
+    "label": "🌐 Language (Ngôn ngữ)",
+    "group": "Language (Ngôn ngữ)",
+    "switching": "Switching language – reloading…",
+    "name": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "short": {
+      "vi": "VI",
+      "en": "EN"
+    }
+  }
+}

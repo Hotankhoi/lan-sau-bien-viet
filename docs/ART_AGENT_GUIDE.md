@@ -3,7 +3,7 @@
 Bạn vẽ **một loài** cho game "Lặn Sâu: Sổ tay Biển Việt" (Vite + TS + Phaser 3). Hình vẽ hoàn toàn bằng SVG viết tay trong code. Ưu tiên số 1 là **thẩm mỹ**: đẹp, chi tiết, nhận ra loài ngay. Phong cách "tranh minh họa sinh học hiện đại": bán tả thực, vector mềm, gradient phong phú – không hoạt hình mắt to, không pixel art.
 
 ## File được phép sửa
-- `src/art/species/<id>.ts` (của loài bạn, tạo mới hoặc ghi đè)
+- `src/themes/bien-viet/art/<id>.ts` (của loài bạn, tạo mới hoặc ghi đè)
 - `references/<id>/` (ảnh tham khảo + `notes.md` + `credits.md`)
 
 KHÔNG sửa file nào khác (đặc biệt `src/art/contract.ts`, `src/art/style-bible.ts`, `src/art/species/index.ts`, `package.json`). Cần đổi gì ở file dùng chung → ghi đề xuất trong báo cáo cuối.
@@ -12,8 +12,8 @@ KHÔNG chạy `npm run build`, `npm install`, `git`. Thư mục làm việc: `C:
 ## Đọc trước
 1. `src/art/contract.ts` – interface `CreatureArt`, vai trò lớp, quy tắc uốn thân, `layerPose`.
 2. `src/art/style-bible.ts` – hàm tiện ích: `makeIds`, `standardBody`, `counterShade`, `eye`, `finRays`, `finMembrane`, `rimLight`, `scalePattern`, `dotPattern`, `gridPattern`, `organicTexture`, `glowFilter`, `smoothPath`, `scatterSpots`, `rng`, `mix`, `shade`...
-3. Hai loài mẫu chuẩn: `src/art/species/ca_khoang_co.ts` và `src/art/species/ca_mao_tien.ts`. Đây là **thước đo chất lượng và phong cách** – hình của bạn phải đạt mức chi tiết tương đương, cùng ngôn ngữ (đổ bóng ngược, rim light, mắt có phản chiếu, vây bán trong suốt có tia...). Xem ảnh `preview/species/ca_khoang_co.png`, `preview/species/ca_mao_tien.png`.
-4. Dữ liệu loài trong `src/data/species.json` (trường `visual` mô tả đặc điểm bắt buộc, `sizeCm`, `behavior`).
+3. Hai loài mẫu chuẩn: `src/themes/bien-viet/art/ca_khoang_co.ts` và `src/themes/bien-viet/art/ca_mao_tien.ts`. Đây là **thước đo chất lượng và phong cách** – hình của bạn phải đạt mức chi tiết tương đương, cùng ngôn ngữ (đổ bóng ngược, rim light, mắt có phản chiếu, vây bán trong suốt có tia...). Xem ảnh `preview/species/ca_khoang_co.png`, `preview/species/ca_mao_tien.png`.
+4. Dữ liệu loài trong `src/themes/bien-viet/species.json` (trường `visual` mô tả đặc điểm bắt buộc, `sizeCm`, `behavior`).
 
 ## Bước 1 – Ảnh tham khảo (Wikimedia Commons, CHỈ ĐỂ NHÌN)
 ```bash

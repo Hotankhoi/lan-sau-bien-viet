@@ -1,7 +1,7 @@
 /**
  * HỢP ĐỒNG HÌNH SINH VẬT (chỉ agent điều phối được sửa file này)
  * ----------------------------------------------------------------
- * Mỗi loài là một file `src/art/species/<id>.ts` export default một `CreatureArt`.
+ * Mỗi loài là một file `src/themes/<chủ đề>/art/<id>.ts` export default một `CreatureArt`.
  *
  * Quy ước bắt buộc:
  *  - Sinh vật luôn vẽ QUAY ĐẦU SANG PHẢI (engine tự lật khi bơi sang trái).

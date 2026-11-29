@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Close",
+    "retry": "Try again",
+    "home": "🏠 Back to the main screen",
+    "ok": "OK",
+    "fileFail": "Couldn't create the file. Please try again later."
+  },
+  "copy": {
+    "title": "Copy link",
+    "hint": "Your browser doesn't allow automatic copying. Press and hold (or use Ctrl+C) to copy the link below.",
+    "label": "Link to copy"
+  },
+  "hub": {
+    "title": "🧑‍🎓 My class",
+    "offlineRest": "The certificate and mystery species below still work without a server.",
+    "gone": "This class couldn't be found on the server (your teacher may have deleted it, or you are no longer in the class).",
+    "forget": "Remove the class link from this device",
+    "nickname": "Nickname: {nick}",
+    "code": "Class code: {code}",
+    "privacyNote": "The game only sends your nickname and play statistics to the server when you join a class. See the Privacy page for details.",
+    "privacy": "🔒 Privacy"
+  },
+  "stale": {
+    "text": "This device doesn't recognise you in the class \"{name}\" yet (you may have switched devices or cleared your browser data). Enter the class code and your nickname again to rejoin – the game will create a new record for you."
+  },
+  "join": {
+    "title": "Join a class",
+    "intro": "Enter the class code (the 6 characters your teacher gave you) and your nickname.",
+    "code": "Class code",
+    "codePlaceholder": "e.g. K7M2QX",
+    "nick": "Nickname",
+    "nickPlaceholder": "As your teacher told you",
+    "nickWarn": "⚠️ Don't use your real full name. Make a nickname the way your teacher told you (for example, your class number + an animal name).",
+    "submit": "Join class",
+    "joining": "Joining the class…",
+    "done": "✅ You joined {name}!",
+    "badCode": "A class code has {n} characters (letters and numbers). Please check it again.",
+    "otherClass": "You are in the class \"{name}\". Joining a new class will replace the old one on this device.",
+    "privacy": "Only your nickname, number of species, stars, Green Points, trash collected and quiz results are sent to the class. No full names, photos or locations are sent."
+  },
+  "nick": {
+    "tooShort": "A nickname needs at least {n} characters.",
+    "tooLong": "A nickname can have at most {n} characters.",
+    "invalidChars": "A nickname can only contain letters (Vietnamese letters with or without accents are fine), numbers, spaces and the marks - _ . – no emoji.",
+    "blocked": "This nickname can't be used. Please choose another one – don't use your real name or a phone number."
+  },
+  "goal": {
+    "title": "🎯 Class goal",
+    "trash": "The whole class collects {n} pieces of trash under the sea",
+    "green": "The whole class earns {n} Green Points",
+    "progress": "{value}/{target} · {pct}%",
+    "done": "🎉 The whole class reached the goal! Amazing!",
+    "how": "Green Points and trash you collect AFTER joining the class are added to the class total after each dive."
+  },
+  "cheer": {
+    "clap": "👏 Great job, everyone!",
+    "wave": "👋 Hi, everyone!",
+    "turtle": "🐢 Slow and steady!",
+    "fish": "🐟 Keep swimming!",
+    "coral": "🪸 For the coral reefs!",
+    "star": "⭐ Awesome!",
+    "heart": "💙 Love the blue sea!",
+    "strong": "💪 You can do it!"
+  },
+  "cheerUi": {
+    "title": "🎉 The class has reached {m}% of the goal – send a cheer",
+    "pick": "Choose a cheer (you can send one at each milestone).",
+    "sent": "You cheered at the {m}% milestone – wait for the next one!",
+    "locked": "When the class reaches {m}% of the goal, you can send a cheer to everyone.",
+    "count": "×{n}"
+  },
+  "board": {
+    "title": "🏆 Class leaderboard",
+    "note": "Only class names and total Green Points are shown. There is no leaderboard of individual students.",
+    "empty": "No classes on the leaderboard yet.",
+    "mine": "(your class)",
+    "points": "{n} Green Points",
+    "notPublic": "Your class isn't on the leaderboard (your teacher hasn't turned it on)."
+  },
+  "quiz": {
+    "title": "📝 Class quizzes",
+    "none": "Your teacher hasn't assigned any quizzes yet.",
+    "meta": "Questions: {n}",
+    "metaHomework": "Homework · {m}-minute dive · questions: {n}",
+    "go": "Take the quiz",
+    "goHomework": "Do the homework"
+  },
+  "mystery": {
+    "title": "🔮 Mystery species waiting for you",
+    "intro": "You unlocked these mystery species during a lesson. They only appear when you play in normal mode.",
+    "item": "Mystery species #{i}",
+    "where": "Lives in: {place}",
+    "go": "🤿 Dive there",
+    "found": "You have found {n} mystery species."
+  },
+  "cert": {
+    "title": "🎓 Junior Marine Researcher Certificate",
+    "rule": "Record at least {need} species to get the certificate",
+    "notYet": "You have recorded {n}/{need} species needed for the certificate (the Field Journal has {total} species).",
+    "keepGoing": "{left} more species to go. Keep it up!",
+    "ready": "🎉 You have recorded {n} species – enough to get the certificate!",
+    "open": "🎓 Get the certificate",
+    "view": "See the requirements",
+    "nickLabel": "Nickname printed on the certificate",
+    "nickWarn": "The nickname is only used for printing and is not sent to the server. Write your real full name by hand after printing.",
+    "preview": "Preview",
+    "png": "🖼️ Download PNG image",
+    "print": "🖨️ Print / Save as PDF",
+    "printHint": "Press \"Print / Save as PDF\" and choose a printer, or choose \"Save as PDF\" in your browser's print dialog.",
+    "saved": "✅ The certificate has been downloaded to your device.",
+    "brand": "DEEP DIVE: VIETNAM SEA FIELD JOURNAL",
+    "kicker": "CERTIFICATE",
+    "name": "Junior Marine Researcher",
+    "awardedTo": "Awarded to:",
+    "fullName": "Full name: ……………………………………………",
+    "reason": "for recording {n}/{total} Vietnamese marine species in the learning game Deep Dive",
+    "date": "Date: {date}",
+    "footnote": "An in-game learning certificate – not an official qualification."
+  },
+  "leave": {
+    "button": "🚪 Leave class",
+    "title": "Leave the class and delete your record?",
+    "body": "You will leave the class \"{name}\". Your record in the class (nickname, number of species, stars, points contributed) will be deleted from the server.",
+    "keep": "Your progress on this device (Field Journal, points, badges) will NOT be lost.",
+    "results": "Results of quizzes you have already submitted are managed by your teacher; they are deleted when your teacher deletes the class.",
+    "ok": "Leave and delete",
+    "cancel": "Cancel",
+    "done": "You have left the class. Your record in the class has been deleted."
+  },
+  "card": {
+    "download": "Download a PNG photo card (your photo + a Deep Dive frame)",
+    "downloadShort": "🖼️ Photo card",
+    "dare": "Dare a friend: copy a challenge link",
+    "dareShort": "🤝 Dare a friend",
+    "dareCopied": "📋 Challenge link copied ({n}★). The link only contains the species name and number of stars.",
+    "saved": "✅ The photo card has been downloaded to your device.",
+    "brand": "DEEP DIVE",
+    "brandSub": "VIETNAM SEA FIELD JOURNAL",
+    "footer": "Photo taken in the learning game Deep Dive: Vietnam Sea Field Journal"
+  },
+  "challenge": {
+    "kicker": "CHALLENGE",
+    "title": "Your friend dares you to photograph this species with {n}★ or more!",
+    "need": "{n}★ needed",
+    "yourBest": "Your best photo: {n}★",
+    "clue": "🔎 Clue",
+    "where": "📍 Habitat: {place}",
+    "locked": "🔒 You can't go there yet: {reason}",
+    "rule": "Swim slowly and keep the creature in the middle of the frame to earn more stars.",
+    "accept": "🤿 Accept the challenge",
+    "later": "Later",
+    "privacy": "A challenge link only contains the species name and number of stars – nobody's name or class.",
+    "unknown": "This challenge link is not valid (the species doesn't exist).",
+    "doneToast": "🏆 Challenge complete!",
+    "doneTitle": "🏆 You completed the challenge!",
+    "doneText": "You photographed the {name} with enough stars. Well done!",
+    "dareBack": "🤝 Dare your friend back"
+  },
+  "hw": {
+    "title": "Homework",
+    "kicker": "HOMEWORK · {name}",
+    "intro": "Dive for {min} minutes to explore, then answer {n} questions. The timer runs in real time from the moment you press Start.",
+    "minutes": "⏱️ {n}-minute dive",
+    "rule": "Swim gently and don't touch the coral. When time is up, you will surface automatically and take the quiz.",
+    "start": "🤿 Start diving",
+    "continue": "🤿 Keep diving",
+    "later": "Later",
+    "resume": "You haven't finished this homework yet – {time} left.",
+    "badLink": "This homework link isn't right. Ask your teacher for a new link.",
+    "joinFirst": "Join the class before doing the homework.",
+    "notFound": "This homework couldn't be found (your teacher may have deleted it).",
+    "lost": "The homework session has ended. Open the link your teacher sent again to continue.",
+    "timerLabel": "Homework – time left",
+    "timeUp": "⏰ Time's up! Surfacing…",
+    "newCount": "🆕 New species: {n}",
+    "midText": "So far you have recorded {n} new species.",
+    "quizNow": "📝 Take the quiz now",
+    "finalTitle": "🏁 Dive time is over – quiz time",
+    "newLabel": "New species",
+    "qLabel": "Questions",
+    "noNew": "You didn't record any new species this time – that's OK, go ahead and take the quiz!",
+    "finalText": "Your quiz results will be sent to your class teacher.",
+    "doQuiz": "📝 Take the quiz"
+  }
+}

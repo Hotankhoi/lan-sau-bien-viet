@@ -13,7 +13,7 @@ export function openPackages(ctx: UiCtx): void {
       'div',
       { class: 'scroll pg-body pg-wide' },
       h('p', { class: 'pg-lead' }, t('pages.packages.intro')),
-      h('div', { class: 'pg-legend' }, h('span', {}, h('i', { class: 'pg-ok' }, '✓'), ' ', t('pages.packages.legendAvailable')), h('span', {}, h('i', { class: 'pg-plan' }, '🕒'), ' ', t('pages.packages.legendPlanned'))),
+      h('div', { class: 'pg-legend' }, h('span', {}, h('i', { class: 'pg-avail' }, '✓'), ' ', t('pages.packages.legendAvailable')), h('span', {}, h('i', { class: 'pg-plan' }, '🕒'), ' ', t('pages.packages.legendPlanned'))),
       h(
         'div',
         { class: 'pg-cards' },
@@ -31,7 +31,7 @@ export function openPackages(ctx: UiCtx): void {
                 h(
                   'li',
                   { class: f.status === 'planned' ? 'planned' : 'available' },
-                  h('i', { class: f.status === 'planned' ? 'pg-plan' : 'pg-ok', 'aria-hidden': 'true' }, f.status === 'planned' ? '🕒' : '✓'),
+                  h('i', { class: f.status === 'planned' ? 'pg-plan' : 'pg-avail', 'aria-hidden': 'true' }, f.status === 'planned' ? '🕒' : '✓'),
                   h('span', {}, t(f.key), f.status === 'planned' ? h('span', { class: 'pg-tag' }, t('pages.packages.planned')) : null),
                 ),
               ),

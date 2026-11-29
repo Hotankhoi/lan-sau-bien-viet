@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import reviewersJson from '../../data/reviewers.json';
+import reviewersJson from '@theme/reviewers.json';
 import { PROJECT_SOURCES } from '../../core/species';
 import { hasKey, t } from '../../core/i18n';
 import { REGIONS, SPECIES } from '../../data/types';

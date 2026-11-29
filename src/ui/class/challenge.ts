@@ -10,7 +10,7 @@ import { challengeLink } from '../../core/appMode';
 import { challengeMet, challengeTarget, parseChallenge, type ActiveChallenge } from '../../core/class/challenge';
 import { isUnverified } from '../../core/species';
 import { maxStarsFor } from '../../core/photoScore';
-import { SPECIES_BY_ID, TIER_INFO, REGION_BY_ID, type Species } from '../../data/types';
+import { SPECIES_BY_ID, TIER_INFO, REGION_BY_ID, type Species, sciName } from '../../data/types';
 import { bus, type PhotoResult } from '../../game/bus';
 import { Save } from '../../systems/Save';
 import { Sound } from '../../systems/Audio';
@@ -132,7 +132,7 @@ function challengeScreen(ctx: UiCtx, sp: Species, need: 1 | 2 | 3): HTMLElement 
               'div',
               {},
               h('div', { style: 'font-weight:800;font-size:20px' }, sp.nameVi),
-              h('div', { class: 'sci' }, sp.nameSci),
+              h('div', { class: 'sci' }, sciName(sp)),
               h('div', { class: 'cls-muted' }, t('class.challenge.yourBest', { n: rec?.bestStars ?? 0 })),
             ),
           )

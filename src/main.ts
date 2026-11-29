@@ -7,6 +7,16 @@ import { Flow } from './game/flow';
 import { App } from './ui/App';
 import { bus } from './game/bus';
 import { TEST_MODE } from './systems/testFlag';
+import { getLang, t } from './core/i18n';
+import { SPECIES } from './data/types';
+
+/** Ngôn ngữ của trang (mục 7, TR5): <html lang>, tiêu đề tab, mô tả – index.html để sẵn bản tiếng Việt mặc định. */
+function applyDocumentLang() {
+  document.documentElement.lang = getLang();
+  document.title = t('meta.title');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description', { n: SPECIES.length }));
+}
+applyDocumentLang();
 
 function boot() {
   const dpr = View.dpr;

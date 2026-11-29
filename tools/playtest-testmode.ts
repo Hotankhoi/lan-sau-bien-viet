@@ -18,7 +18,7 @@ const ok = (cond: boolean, msg: string) => {
   console.log(`${cond ? '✓' : '✗'} ${msg}`);
   if (!cond) problems.push(msg);
 };
-const species = JSON.parse(readFileSync(join(process.cwd(), 'src/data/species.json'), 'utf8')) as { id: string; region: string; tier: number; nameVi: string }[];
+const species = JSON.parse(readFileSync(join(process.cwd(), 'src/themes/bien-viet/species.json'), 'utf8')) as { id: string; region: string; tier: number; nameVi: string }[];
 
 async function launch(): Promise<Browser> {
   for (const channel of ['msedge', 'chrome']) {

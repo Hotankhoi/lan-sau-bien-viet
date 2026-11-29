@@ -1,0 +1,5 @@
+[
+  { "id": "first_dive", "name": "Cú lặn đầu tiên", "desc": "Hoàn thành lượt lặn đầu tiên", "icon": "🤿" },
+  { "id": "photo_3star", "name": "Nhiếp ảnh gia nhập môn", "desc": "Chụp một bức ảnh 3★", "icon": "📸" },
+  { "id": "notebook", "name": "Sổ tay đầy đủ", "desc": "Hoàn thành 100% Sổ tay của chủ đề mẫu", "icon": "📖" }
+]

@@ -1,0 +1,405 @@
+{
+  "sa_sung": {
+    "_reviewed": false,
+    "visual": "A long cylindrical body like a sausage, pale pink to ivory white, its surface covered with a very fine raised grid of squares like woven cloth; the narrower head end can stretch out and pull back in. When buried, only a short section of the head shows above the sand.",
+    "appearance": "A long cylindrical body like a sausage, pale pink to ivory white. The skin has a grid of tiny squares like woven cloth. The head is small and can stretch out and pull back in.",
+    "description": "A marine worm that lives buried in the muddy sand of the intertidal zone; a famous specialty of Quan Lan, Van Don (Quang Ninh).",
+    "funFact": "Dried peanut worms are used to make a sweet, delicate broth and sell for a very high price.",
+    "ecoRole": "It digs burrows and eats organic matter in the sand, helping the seabed stay airy and cleaner. It is also a food source for fish and seabirds."
+  },
+  "sua_ro": {
+    "_reviewed": false,
+    "visual": "A thick, dome-shaped bell, reddish-brown to translucent orange, with small lobes around the rim. Below are 8 thick oral arms, branched and frilly like cauliflower, with many long extra filaments.",
+    "appearance": "A thick, round bell, reddish-brown to orange, with small lobes around the rim. Below are 8 thick oral arms, frilly like cauliflower.",
+    "description": "A large jellyfish that appears seasonally along the northern coast and is harvested by fishers as food.",
+    "funFact": "Jellyfish have no brain and no heart, and their bodies are about 95% water.",
+    "ecoRole": "It eats plankton and is in turn eaten by sea turtles. Young fish often hide under the jellyfish's bell to escape predators.",
+    "dangerNote": "The stinging cells on its oral arms can make the skin itch and burn."
+  },
+  "ca_ngua_den": {
+    "_reviewed": false,
+    "visual": "An upright posture, with a horse-like head, a long tube-shaped snout and a low crown. The body is made of bony rings, dark brown to yellowish-brown with tiny pale speckles. The tail curls up and often wraps around seagrass. Small, transparent dorsal fin.",
+    "appearance": "An upright posture, a horse-like head with a long tube-shaped snout, and a body of bony rings. Dark brown to yellowish-brown, speckled with pale dots. The tail curls up to hold onto seagrass.",
+    "description": "Seahorses live in seagrass meadows and on rocky reefs near the shore, swimming very slowly with their small dorsal fin.",
+    "funFact": "In seahorses, it's the male that gets pregnant: the female lays her eggs into the male's belly pouch.",
+    "ecoRole": "It eats shrimp and small crustaceans, helping to keep the balance of life in the seagrass meadow. Seahorses are also an 'indicator species': where there are still seahorses, the seagrass meadow is still healthy.",
+    "conservation": "Overharvested for medicine and the aquarium trade. Seagrass meadows, the seahorse's home, are shrinking."
+  },
+  "sam_bien": {
+    "_reviewed": false,
+    "visual": "A large horseshoe-shaped shell, glossy olive-brown; the rear part is a hexagonal abdominal shell with spines along its edge, and the tail is a long, straight, rigid spine. Two small compound eyes on the shell. Crawls slowly over the muddy-sandy seabed.",
+    "appearance": "A large horseshoe-shaped shell, glossy olive-brown; the rear shell is hexagonal with spines along the edge, and the tail is a long, rigid spine. Crawls slowly over muddy sand.",
+    "description": "A 'living fossil' that lives on muddy-sandy coasts and in mangrove forests. Often found in pairs.",
+    "funFact": "Horseshoe crabs have existed for more than 400 million years. Their blue blood is used in medicine to test the safety of injectable drugs.",
+    "ecoRole": "Horseshoe crab eggs are an important food source for migratory birds and fish. When digging through the seabed for food, horseshoe crabs help mix and aerate the mud.",
+    "conservation": "Caught for food and losing their breeding beaches. Their numbers have dropped sharply across Asia."
+  },
+  "bao_ngu_chin_lo": {
+    "_reviewed": false,
+    "visual": "A flat, oval, ear-shaped shell; the outside is mottled moss-green and reddish-brown with wavy ridges, and a row of small breathing holes runs along the edge of the shell. The lower edge shows a cream-coloured muscular foot and a fringed edge. Clings tightly to rock.",
+    "appearance": "A flat, oval shell like an ear, mottled moss-green and reddish-brown on the outside, with a row of small breathing holes along the edge. Clings tightly to rock.",
+    "description": "Lives clinging to rocks in clear water; common around the islands of Bach Long Vi and Co To.",
+    "funFact": "The inside of an abalone shell is a shimmering, rainbow-coloured layer of mother-of-pearl, once used for inlay work.",
+    "ecoRole": "It grazes on algae growing on rocks, keeping rocky reefs from being covered over by algae, so coral larvae and other creatures have places to settle."
+  },
+  "ca_heo_trang": {
+    "_reviewed": false,
+    "visual": "A sturdy-bodied dolphin with a long, slender beak. Adults are pinkish-white (clearly pink on the belly and fins), mottled with grey. A small triangular dorsal fin sits on top of a raised hump on the back.",
+    "appearance": "A sturdy-bodied dolphin with a long, slender beak. Adults are pinkish-white, mottled with grey. A small dorsal fin sits on a raised hump on the back.",
+    "description": "A dolphin that lives near the coast and in river mouths. Very rarely seen in the northern sea.",
+    "funFact": "Calves are born grey and gradually turn pinkish-white as they grow; the pink colour comes from blood vessels close to the skin.",
+    "ecoRole": "An apex predator of coastal waters and river mouths, keeping fish numbers in balance. Their presence shows that the water is still clean and full of fish.",
+    "conservation": "Threatened by pollution, boat traffic and getting caught in fishing nets."
+  },
+  "muc_ong": {
+    "_reviewed": false,
+    "visual": "A long, slender, translucent tube-shaped body, densely covered with reddish-brown pigment dots that can expand and shrink to change colour. Two diamond-shaped fins at the tail end. The head has large iridescent eyes and 10 arms (2 of them long tentacles).",
+    "appearance": "A long, slender, translucent tube-shaped body, covered with reddish-brown pigment dots that can change colour. Two diamond-shaped fins at the tail, large eyes, 10 arms.",
+    "description": "Lives in schools and is attracted to light at night; an important seafood catch for fishers.",
+    "funFact": "Squid change colour in the blink of an eye thanks to thousands of pigment cells in their skin, and squirt ink to escape predators.",
+    "ecoRole": "A middle link in the food chain: it eats small fish and shrimp, then becomes food for tuna, dolphins and sharks."
+  },
+  "ca_duoi_bong": {
+    "_reviewed": false,
+    "visual": "A flat, almost round disc-shaped body; the back is brown to reddish-brown, with an orange tinge at the edge of the disc. Two bulging eyes on top. The tail is long like a whip, with a sharp, serrated spine near its base.",
+    "appearance": "A flat, almost round disc-shaped body, reddish-brown on the back with an orange tinge at the edge. Bulging eyes on top, and a long whip-like tail with a sharp spine.",
+    "description": "Lies buried in the muddy-sandy seabed with only its eyes showing, hunting crustaceans and small fish.",
+    "funFact": "Rays are relatives of sharks: their skeleton is made of cartilage, not hard bone.",
+    "ecoRole": "It digs through the sandy seabed for crustaceans and shellfish, helping to mix the seabed and keep the numbers of bottom-dwelling creatures in check.",
+    "dangerNote": "The tail spine is venomous and causes severe pain if stepped on. Stingrays only use their spine in self-defence."
+  },
+  "ca_song_cham_nau": {
+    "_reviewed": false,
+    "visual": "A large, stocky body with a wide mouth and a protruding lower jaw. Pale olive-brown background densely covered with small orange-brown spots; 5 faint dark bars run across the body. Rounded fins, rounded tail.",
+    "appearance": "A large, stocky body with a wide mouth. Pale olive-brown, densely covered with small orange-brown spots, with 5 faint dark bars across the body. Rounded tail.",
+    "description": "Lives around rocky reefs and in caves and crevices, lying in wait for prey and then snapping it up quickly.",
+    "funFact": "Groupers are all born female; as they grow, some of them change sex and become male.",
+    "ecoRole": "A large predator of the reef, keeping the numbers of small fish and crustaceans in check so that no single species takes over the reef."
+  },
+  "ca_khoang_co": {
+    "_reviewed": false,
+    "visual": "A small, rounded, bright orange body with three white bands (behind the eye, mid-body and at the base of the tail) thinly edged in black. Orange fins edged in black. Round orange-brown eyes. Always swims around a clump of sea anemone with swaying pinkish-purple tentacles.",
+    "appearance": "A small, bright orange fish with three white bands thinly edged in black: behind the eye, mid-body and at the base of the tail. Always swims around a sea anemone.",
+    "description": "Lives in symbiosis with sea anemones: the anemone protects the fish, and the fish keeps the anemone clean and chases away its enemies.",
+    "funFact": "A layer of mucus on its skin keeps the clownfish from being stung by the anemone's tentacles. The largest fish in the group becomes the female.",
+    "ecoRole": "Symbiosis with the sea anemone: the fish chases away enemies and releases nutrients that feed the anemone, while the anemone shelters the fish. If one partner is lost, the other struggles to survive."
+  },
+  "sao_bien_gai": {
+    "_reviewed": false,
+    "visual": "A large sea star with 13–20 arms, its whole body covered with long, sharp spines. Purple-grey, reddish-purple to moss-green; the spine tips are reddish-orange. Crawls slowly over coral, leaving trails of white coral behind.",
+    "appearance": "A large sea star with 13–20 arms, its whole body covered with long, sharp spines. Purple-grey to reddish-purple.",
+    "description": "Eats coral polyps. When its numbers explode, it can destroy an entire coral reef.",
+    "funFact": "One crown-of-thorns starfish can eat about 6 m² of coral a year.",
+    "ecoRole": "It eats coral. In small numbers it gives slow-growing coral species room to grow, but during an outbreak it can strip a whole reef bare. It is an example of how dangerous an unbalanced ecosystem can be.",
+    "dangerNote": "The spines are venomous; if they pierce the skin they cause pain, swelling and nausea."
+  },
+  "ca_mao_tien": {
+    "_reviewed": false,
+    "visual": "A body with vertical reddish-brown stripes alternating with creamy white. Huge pectoral fins spread out like feather fans; the dorsal fin is made of long, separate spines, all striped red and white. Small skin tassels above the eyes. Swims slowly and majestically.",
+    "appearance": "A body striped reddish-brown and creamy white. The pectoral fins spread wide like feather fans, and the dorsal fin is a row of long, separate spines. Small skin tassels above the eyes.",
+    "description": "A coral reef hunter that uses its spread-out fins to corner small fish and then snaps them up.",
+    "funFact": "The lionfish's colourful look is actually a warning: 'Don't touch me!'",
+    "ecoRole": "A hunter of small reef fish. In the East Sea, their native home, large predators keep lionfish numbers stable.",
+    "dangerNote": "The spines of the dorsal, pelvic and anal fins carry venom that causes severe pain."
+  },
+  "ca_mat_quy": {
+    "_reviewed": false,
+    "visual": "A clumsy, lumpy body covered with warts and bumps, like a moss-covered rock. Mottled brownish-grey with patches of orange, brick red and mossy yellow. A wide mouth facing upwards and small, deep-set eyes. When camouflaged, it is almost impossible to tell apart from rock.",
+    "appearance": "A clumsy, lumpy body covered with warts and bumps like a moss-covered rock, brownish-grey mottled with orange. A wide mouth facing upwards and small, deep-set eyes.",
+    "description": "A master of camouflage: it lies motionless among rocks, waiting for small fish to swim past, then snaps them up in the blink of an eye.",
+    "funFact": "It is one of the most venomous fish in the world.",
+    "ecoRole": "An ambush hunter: it lies still waiting for small fish to swim by, helping to keep the numbers of small fish on the reef in check.",
+    "dangerNote": "Its 13 dorsal fin spines carry extremely powerful venom; stepping on one can be life-threatening. Always wear shoes when walking on a reef."
+  },
+  "oc_coi_dia_ly": {
+    "_reviewed": false,
+    "visual": "A slender cone-shaped shell, pinkish-white with a network of reddish-brown patterns like a topographic map, and bands of dark brown. A wide shell opening. A siphon tube sticks out at the front.",
+    "appearance": "A slender cone-shaped shell, pinkish-white with reddish-brown patterns like a topographic map. A wide shell opening.",
+    "description": "A fish-hunting snail: it stalks prey at night and fires a venomous tooth to paralyse its victim.",
+    "funFact": "Cone snail venom is being researched to make powerful painkillers.",
+    "ecoRole": "It hunts small fish at night. Cone snail venom is a natural 'medicine chest' that scientists are studying, showing that conserving a species also means conserving future discoveries.",
+    "dangerNote": "Its needle-like teeth carry venom, and human deaths have been recorded. Never pick up a cone-shaped shell that is still alive."
+  },
+  "trai_tai_tuong": {
+    "_reviewed": false,
+    "visual": "Two ivory-white shell halves with large wavy ridges carrying flared scales like a frilled collar. Between the shell edges is a thick, brilliant mantle with mottled patterns of shimmering blue, green and golden brown. Closes its shell slowly when approached.",
+    "appearance": "Two ivory-white shell halves with large wavy ridges, edged with flared scales like a frilled collar. Between the shell edges is a brilliant mantle mottled with blue, green and golden brown.",
+    "description": "Lives on shallow, sunny coral reefs and can live for decades.",
+    "funFact": "Symbiotic algae in its mantle photosynthesise and 'feed' the clam with sugars, so the clam needs sunlight just like a green plant.",
+    "ecoRole": "It filters seawater and makes it clearer. Its shell is a place for coral and many small creatures to attach, and its eggs and larvae are food for reef fish.",
+    "conservation": "Harvested for its meat and shell. The status shown here needs to be checked again against the Vietnam Red Data Book."
+  },
+  "bach_tuoc_dom_xanh": {
+    "_reviewed": false,
+    "visual": "A small octopus about the size of a hand, with a yellowish-brown background. Normally the rings are faint; when threatened, dozens of shining metallic-blue rings edged in black light up and flash all over its body.",
+    "appearance": "A small octopus about the size of a hand, yellowish-brown. When threatened, bright blue rings edged in black appear all over its body.",
+    "description": "Hides in rock crevices and empty shells, hunting small crabs and shrimp.",
+    "funFact": "The flashing blue rings are a warning signal. This octopus is small, but its venom is enough to paralyse an adult human.",
+    "ecoRole": "It hunts small crabs and shrimp in rock crevices, keeping the numbers of crustaceans on the reef in balance.",
+    "dangerNote": "Its venom contains tetrodotoxin, which paralyses the muscles and stops breathing. The bite is often painless, which makes it even more dangerous."
+  },
+  "ca_map_vay_den": {
+    "_reviewed": false,
+    "visual": "A slender shark with a pale greyish-brown back and a white belly. Short, rounded snout. Every fin tip (especially the first dorsal fin) has a sharp, dark black tip, with a contrasting white band just below it. A pale streak runs along the flank.",
+    "appearance": "A slender shark with a greyish-brown back, a white belly and a short, rounded snout. Every fin tip is dark black, with a white band just below.",
+    "description": "A coral reef shark that often swims in very shallow water. Shy, and rarely dangerous.",
+    "funFact": "Sharks have to keep swimming so that water flows over their gills and supplies oxygen.",
+    "ecoRole": "The apex predator of the reef: it eats sick and weak animals, keeping fish populations healthy. Reefs that lose their sharks often decline faster.",
+    "dangerNote": "Gentle, but still a wild animal: keep your distance and don't feed it.",
+    "conservation": "Caught for its fins. Every healthy coral reef needs sharks to keep its ecological balance."
+  },
+  "rua_doi_moi": {
+    "_reviewed": false,
+    "visual": "An oval shell with overlapping scutes like roof tiles. The typical tortoiseshell pattern: amber, reddish-brown and yellow, mottled and radiating. A narrow head with a sharp, curved beak like a hawk's. Flippers with pale-edged scales.",
+    "appearance": "An oval shell with scutes overlapping like roof tiles, patterned in amber mottled with reddish-brown and yellow. A sharp, curved beak like a hawk's.",
+    "description": "Lives around coral reefs and eats sea sponges, giving corals room to grow.",
+    "funFact": "Female sea turtles return to the very beach where they were born to lay their eggs.",
+    "ecoRole": "It eats sea sponges, which compete with coral for space. Thanks to hawksbill turtles, coral has room to grow. Without hawksbills, sponges could cover the whole reef.",
+    "conservation": "Critically Endangered. Once hunted for its shell to make handicrafts. Buying or selling hawksbill products is against the law."
+  },
+  "muc_nang": {
+    "_reviewed": false,
+    "visual": "A flat, oval body with a thin fin running all the way around it, constantly rippling. Horizontal zebra-like stripes of purplish-brown and cream; it can change colour quickly, with waves of colour running along its body. W-shaped pupils. 8 short arms and 2 feeding tentacles.",
+    "appearance": "A flat, oval body with a thin fin around its edge that ripples constantly. Purplish-brown and cream zebra stripes, changes colour very fast. W-shaped pupils.",
+    "description": "Lives near the seabed and hunts shrimp and fish by shooting out its two feeding tentacles.",
+    "funFact": "The cuttlebones that wash up on the shore are the internal bones of cuttlefish, which help them float up or sink down.",
+    "ecoRole": "It eats shrimp and small fish and is food for larger fish and dolphins. Cuttlefish are a link connecting small creatures with large predators."
+  },
+  "ca_vet_dau_gu": {
+    "_reviewed": false,
+    "visual": "A large, sturdy fish, olive-green to greyish-blue, with a tall bulging forehead like an upright hump; the face is pale pink or pale green. Its teeth are fused into a parrot-like beak that shows on the outside.",
+    "appearance": "A large, sturdy, olive-green fish with a tall bulging forehead like a hump. Its teeth are fused into a parrot-like beak.",
+    "description": "Travels in schools, ramming with its head and biting off coral pieces with its beak to eat the algae.",
+    "funFact": "Each fish can grind up coral and produce tonnes of white sand every year. Many white sandy beaches owe something to parrotfish.",
+    "ecoRole": "It grazes on algae and dead coral, keeping living coral from being smothered by algae, and then releases fine white sand. Each fish is a 'gardener' of the reef.",
+    "conservation": "It grows slowly and sleeps in groups in fixed places, so it is very easy to hunt with spearguns at night."
+  },
+  "duoi_o_dom": {
+    "_reviewed": false,
+    "visual": "A broad diamond-shaped body like a pair of wings; the back is bluish-black to dark brown, covered with small white spots (some with dark rims). A clearly protruding head with a rounded snout like a duck's bill. White belly. A very long, whip-like tail.",
+    "appearance": "A broad diamond-shaped body like a pair of wings, with a bluish-black back covered in small white spots. A rounded snout like a duck's bill and a very long, whip-like tail.",
+    "description": "It 'flies' through the water with its large pectoral fins and uses its snout to dig in the sand for shellfish.",
+    "funFact": "Eagle rays can leap right out of the water.",
+    "ecoRole": "It digs in the sand to eat shellfish, helping to mix the seabed and keep the numbers of molluscs in check.",
+    "dangerNote": "It has a venomous spine at the base of its tail. Keep your distance.",
+    "conservation": "Heavily fished, and it reproduces slowly (only a few pups at a time)."
+  },
+  "sao_bien_goi": {
+    "_reviewed": false,
+    "visual": "Five thick, chunky arms and a puffed-up body like a cushion. Orange-red, yellowish-brown or cream, covered with pointed dark-brown knobs like chocolate chips, lined up in rows on its back.",
+    "appearance": "Five thick arms puffed up like a cushion, orange-red or yellowish-brown, with rows of dark knobs like chocolate chips on its back.",
+    "description": "Lives on seagrass meadows and shallow sand; famous in Phu Quoc.",
+    "funFact": "Sea stars have no blood. They use seawater to carry nutrients around their bodies.",
+    "ecoRole": "It eats organic debris and microbial films on sand and seagrass, helping to clean the seabed. It is also a shelter for tiny creatures.",
+    "conservation": "Many sea stars die because tourists lift them out of the water to take photos. Look, but don't lift them up!"
+  },
+  "hai_sam_den": {
+    "_reviewed": false,
+    "visual": "A soft, cylindrical, jet-black body, often patchily dusted with a thin layer of white sand on the back, forming round spots. Its head has a ring of small petal-shaped tentacles that scoop up sand.",
+    "appearance": "A soft, cylindrical, jet-black body, often patchily covered with white sand. Its head has a ring of small petal-like tentacles.",
+    "description": "Crawls slowly over the sandy seabed, swallowing sand to eat the organic matter in it and then releasing clean sand.",
+    "funFact": "Sea cucumbers are the ocean's 'sand filters', helping to keep the seabed clean and healthy.",
+    "ecoRole": "A 'sand filter': it swallows sand, digests the organic matter and releases clean sand, returning nutrients to seagrass and coral."
+  },
+  "ca_dia": {
+    "_reviewed": false,
+    "visual": "A flat, oval body, silvery-grey with a greenish sheen, covered all over with round yellow-orange spots. A large yellow spot at the rear base of the dorsal fin. A small mouth like a rabbit's. The dorsal fin has sharp spines.",
+    "appearance": "A flat, oval body, silvery-grey with a greenish sheen, covered with yellow-orange spots, and a large yellow spot near the tail. A small mouth like a rabbit's.",
+    "description": "Swims in schools in seagrass meadows and mangrove forests and feeds mainly on seaweed and algae.",
+    "funFact": "By eating seaweed and algae, rabbitfish help keep coral from being covered over by algae.",
+    "ecoRole": "It grazes on seaweed and algae in schools, helping coral and seagrass not to be overgrown by algae.",
+    "dangerNote": "Its fin spines carry a mild venom; a sting causes sharp pain."
+  },
+  "ran_bien_khoanh": {
+    "_reviewed": false,
+    "visual": "A long snake body with black or bluish-black bands alternating with a pale yellowish-grey background. The tail is flat like a paddle. A small head. Swims in S-shaped curves and comes up to the surface from time to time to breathe.",
+    "appearance": "A long snake body with black or bluish-black bands alternating with pale yellowish-grey. The tail is flat like a paddle.",
+    "description": "Lives along the coast and in river mouths, hunting fish in caves and crevices.",
+    "funFact": "Sea snakes breathe with lungs, so they must come up for air, but they can hold their breath for quite a long time.",
+    "ecoRole": "It hunts fish and eels in caves and crevices, and is food for sharks and sea eagles. Sea snakes are a link in the coastal food chain.",
+    "dangerNote": "Its venom is very strong, but sea snakes rarely bite unless they are caught or cornered."
+  },
+  "sua_hop": {
+    "_reviewed": false,
+    "visual": "A cube-shaped bell that is almost completely transparent; only a faint, pale blue outline shows when sunlight shines on it. Clusters of long tentacles, thin as threads, spread from the four corners of the bell. Swims actively, faster than ordinary jellyfish.",
+    "appearance": "A cube-shaped, almost transparent bell, with clusters of long, thread-thin tentacles spreading from its four corners.",
+    "description": "Almost invisible in the water; appears seasonally in shallow seas.",
+    "funFact": "Box jellyfish have real eyes: 24 eyes in total around the bell.",
+    "ecoRole": "It hunts shrimp and small fish in shallow water, helping to keep small creatures in check. Sea turtles are among the few animals that can eat jellyfish.",
+    "dangerNote": "One of the most venomous sea creatures in the world. Its tentacles touching the skin cause severe pain and can stop the heart."
+  },
+  "rua_xanh": {
+    "_reviewed": false,
+    "visual": "A smooth, heart-shaped shell, olive-brown with radiating yellowish-brown patterns on each scute. A small, round head and a short, blunt beak. The head scales are edged in pale cream. Large flippers.",
+    "appearance": "A smooth, heart-shaped shell, olive-brown with radiating yellowish-brown patterns. A small, round head and a short beak.",
+    "description": "Eats seagrass and seaweed. Con Dao is the most important nesting site for green turtles in Vietnam.",
+    "funFact": "The name 'green turtle' comes from the green-coloured fat inside its body, caused by eating lots of seagrass.",
+    "ecoRole": "It grazes on seagrass like a 'lawn mower', helping the meadow grow healthily and not rot. Turtle eggs on the sandy beach also nourish coastal plants.",
+    "conservation": "Plastic trash (plastic bags look like jellyfish), fishing nets and egg poaching are the biggest threats."
+  },
+  "ca_heo_irrawaddy": {
+    "_reviewed": false,
+    "visual": "A round head with a high, bulging forehead and no long beak like ordinary dolphins. Pale bluish-grey body with a lighter belly. A small dorsal fin with a rounded tip, set far back. A gentle face that seems to be smiling.",
+    "appearance": "A round head with a high, bulging forehead and no long beak. Pale bluish-grey body and a small dorsal fin with a rounded tip. A gentle face that seems to be smiling.",
+    "description": "Lives in brackish coastal waters and river mouths. It has been recorded in the waters of Kien Giang.",
+    "funFact": "Irrawaddy dolphins can spit jets of water from their mouths, perhaps to herd fish.",
+    "ecoRole": "An apex predator of brackish waters and river mouths. They can only survive where the water is still clean and full of fish.",
+    "conservation": "Entanglement in fishing nets, pollution and habitat loss have left very few of this species."
+  },
+  "bo_bien": {
+    "_reviewed": false,
+    "visual": "A large, round body like a big seal, with smooth greyish-brown skin and pale scars. A flat, two-lobed tail like a whale's tail. A large snout that points downwards, with stiff bristles. Small, gentle eyes. Two front flippers like short paddles.",
+    "appearance": "A large, round body with smooth greyish-brown skin and a flat, two-lobed tail like a whale's. A large snout pointing downwards and two front flippers like short paddles.",
+    "description": "The only plant-eating marine mammal, grazing on seagrass on the seabed. In Vietnam, only a very small number remain around Phu Quoc and Con Dao.",
+    "funFact": "The dugong's closest relative is… the elephant! Sailors long ago may have mistaken dugongs for mermaids.",
+    "ecoRole": "The 'gardener' of the seagrass meadow: as it grazes, it also turns over the seabed, encouraging young seagrass to grow. Without dugongs, seagrass meadows change too.",
+    "conservation": "The destruction of seagrass meadows and fishing nets are pushing the dugong to the brink of disappearing from Vietnam."
+  },
+  "muc_la": {
+    "_reviewed": false,
+    "visual": "A body as transparent as glass with a greenish sheen; wide fins run along almost the whole length of the body, rippling softly. Speckled with brown pigment and glittering metallic blue-green dots. Large, bluish, shining eyes.",
+    "appearance": "A body clear as glass with a greenish sheen, with wide fins running along almost the whole body and rippling softly, speckled with metallic dots.",
+    "description": "Swims in small groups around reefs and seagrass meadows.",
+    "funFact": "Bigfin reef squid grow very fast, and their whole life cycle is often less than a year.",
+    "ecoRole": "A middle link in the food chain: it eats young fish and shrimp, then becomes prey for larger fish. Its short life cycle helps it recover quickly if it is harvested sustainably."
+  },
+  "ca_thu_vach": {
+    "_reviewed": false,
+    "visual": "A long, slender body like an arrow, with a shining metallic blue back and bright silver flanks marked with many thin, wavy, dark grey vertical bars. A deeply forked, crescent-shaped tail with a row of small finlets behind. A mouth full of sharp teeth.",
+    "appearance": "A long, slender body like an arrow, a metallic blue back and silver flanks with many thin, wavy vertical bars. A deeply forked, crescent-shaped tail.",
+    "description": "A speedy hunter of open coastal waters, chasing anchovies and herring.",
+    "funFact": "Spanish mackerel is one of the most eaten fish in Vietnam.",
+    "ecoRole": "A speedy hunter that keeps schools of anchovies and herring in check. It is also a livelihood for a great many Vietnamese fishers.",
+    "conservation": "Overfished. Catches need to be limited and young fish protected."
+  },
+  "ca_buom_chi": {
+    "_reviewed": false,
+    "visual": "A flat, round body like a butterfly's wing; the front half is white with grey diagonal lines forming V shapes slanting two ways, and the back half is bright yellow. A vertical black band covers the eye. A small black spot on the dorsal fin and a long, thin fin thread trailing behind.",
+    "appearance": "A flat, round body like a butterfly's wing, the front half white with grey V-shaped diagonal lines and the back half bright yellow. A black band covers the eye, and a long fin thread trails behind.",
+    "description": "Usually goes around in pairs, using its small snout to pick food out of coral crevices.",
+    "funFact": "The black band over its eye and the fake black eyespot on its fin make predators confuse its head with its tail.",
+    "ecoRole": "An 'indicator species' of the reef: lots of butterflyfish means the coral is still healthy. When coral dies, butterflyfish are the first to disappear."
+  },
+  "ca_napoleon": {
+    "_reviewed": false,
+    "visual": "A giant fish with a big bump on its forehead and thick lips. Blue to green body; each scale has a dark line, forming a net-like pattern. The face has wavy blue-yellow lines radiating from the eyes like a tattoo. Rounded tail fin.",
+    "appearance": "A giant fish with a big bump on its forehead, thick lips and a blue to green body. Its face has wavy lines radiating from the eyes like a tattoo.",
+    "description": "Curious, and often swims up close to divers. It can live for about 30 years.",
+    "funFact": "The humphead wrasse is one of the few species that dare to eat crown-of-thorns starfish and poisonous pufferfish, helping to protect coral reefs.",
+    "ecoRole": "One of the few species that eat crown-of-thorns starfish and poisonous pufferfish, helping to protect coral from being eaten bare.",
+    "conservation": "Hunted to be sold as an expensive dish and as an aquarium fish. It reproduces slowly, so it recovers with great difficulty."
+  },
+  "ca_ngu_vay_vang": {
+    "_reviewed": false,
+    "visual": "A streamlined, spindle-shaped body. A dark metallic blue back, a silver belly, and a shining yellow band running along the flank. The second dorsal fin and the anal fin are very long and curved like sickles, bright yellow. A row of small yellow finlets edged in black near the tail. A crescent-moon-shaped forked tail.",
+    "appearance": "A streamlined, spindle-shaped body with a dark blue back, a silver belly and a yellow band along the flank. The second dorsal fin and the anal fin are long, curved and bright yellow.",
+    "description": "Swims in large schools in the open ocean and migrates very long distances.",
+    "funFact": "Tuna must keep swimming their whole lives to breathe. Their body temperature is warmer than the surrounding water.",
+    "ecoRole": "A large predator of the open ocean, keeping schools of fish and squid in check. It is also one of the most valuable fisheries for the fishers of central Vietnam."
+  },
+  "ca_co": {
+    "_reviewed": false,
+    "visual": "A long, slender body with a long, pointed bill like a sword. A huge, sail-like dorsal fin, deep blue with black dots, raised when hunting. A bluish-black back and silver flanks with vertical stripes of pale blue dots.",
+    "appearance": "A long, slender body with a long, pointed bill like a sword. A huge, sail-like dorsal fin, blue with black dots.",
+    "description": "An ocean hunter that raises its sail fin to herd schools of bait fish.",
+    "funFact": "The sailfish is one of the fastest-swimming fish in the ocean.",
+    "ecoRole": "A high-speed predator that uses its sail fin to herd schools of bait fish, keeping the numbers of small fish in the open ocean stable.",
+    "dangerNote": "Its pointed bill can cause injuries when the fish darts forward fast. Keep your distance."
+  },
+  "duoi_manta": {
+    "_reviewed": false,
+    "visual": "A giant ray with a broad diamond shape. A glossy black back with two white T-shaped patches on the shoulders. A white belly with a few grey spots. Two head fins curl forward like horns. A wide mouth at the front of the head. Glides slowly and gracefully, as if flying.",
+    "appearance": "A giant ray with a broad diamond shape, a glossy black back with two white patches on the shoulders, and a white belly. Two head fins curl forward like horns.",
+    "description": "It eats plankton, is gentle, and has no venomous spine like other rays.",
+    "funFact": "Mantas have the largest brain relative to body size of all fish.",
+    "ecoRole": "It filters plankton, then releases nutrients that help plankton grow again. Mantas are a sign of nutrient-rich waters.",
+    "conservation": "Hunted for its gill plates. Each female gives birth to only one pup every few years."
+  },
+  "ca_map_dau_bua": {
+    "_reviewed": false,
+    "visual": "A flat head that spreads sideways like a hammer; its front edge has a notch in the middle, giving it a scalloped shape, with the two eyes at the ends of the hammer. A bronze-grey body with a brownish sheen and a white belly. A tall, pointed, sickle-shaped dorsal fin. Often swims in schools.",
+    "appearance": "A flat head spread sideways like a hammer, with a scalloped front edge and the two eyes at the ends of the hammer. A bronze-grey body and a tall, pointed dorsal fin.",
+    "description": "Often gathers in large schools around offshore seamounts.",
+    "funFact": "The hammer-shaped head holds a great many electrical sensing organs, helping it find prey buried in the sand.",
+    "ecoRole": "An apex predator: it hunts rays and sick fish, keeping the whole food chain in balance. Without sharks, the species below them shoot up in number and then collapse.",
+    "dangerNote": "It rarely attacks people, but it is a big hunter: always keep your distance.",
+    "conservation": "Critically Endangered because of finning. Its numbers have fallen by more than 80% in a few decades."
+  },
+  "ca_nham_voi": {
+    "_reviewed": false,
+    "visual": "Gigantic, with a flat, wide head and a huge horizontal mouth at the tip of the snout. A dark bluish-grey back covered with white spots and white horizontal stripes forming a checkerboard-like pattern. Ridges run along the back. A crescent-shaped tail. Swims very slowly. Should be drawn bigger than the screen, with a school of small fish swimming along under its belly.",
+    "appearance": "Gigantic, with a flat, wide head and a huge horizontal mouth. A bluish-grey back covered with white spots and white stripes like a checkerboard, with ridges along the back.",
+    "description": "The largest fish in the world, yet it only eats plankton and small fish and is very gentle.",
+    "funFact": "The spot pattern on each whale shark's back is unique, like a fingerprint.",
+    "ecoRole": "It filters plankton and small fish. Many young fish swim along with whale sharks for shelter. They migrate very long distances, linking different seas together.",
+    "conservation": "Threatened by ship strikes, fishing nets and hunting. It needs protection in every sea."
+  },
+  "ca_den_long": {
+    "_reviewed": false,
+    "visual": "A small, slender fish with very large eyes. A shiny silvery-black body. Rows of glowing blue dots (light-producing organs) run along the belly and flanks, twinkling in the dark. Swims in large schools like a band of stars.",
+    "appearance": "A small, slender fish with very large eyes, a shiny silvery-black body and rows of glowing blue dots along the belly.",
+    "description": "The most numerous group of fish in the deep sea, and food for a great many other species.",
+    "funFact": "Every night, lanternfish swim up from the depths to near the surface to feed, then dive back down at dawn.",
+    "ecoRole": "Every night it swims up near the surface to eat plankton and then dives back down deep, carrying carbon down to the seabed. It is the main food of tuna, squid and dolphins."
+  },
+  "ca_riu_bien": {
+    "_reviewed": false,
+    "visual": "An extremely flat body shaped like the blade of a hatchet, silver like a mirror reflecting the light. Large tube-shaped eyes looking straight up. A row of glowing blue organs along the edge of the belly. An upward-facing mouth.",
+    "appearance": "An extremely flat body shaped like a hatchet blade, silver like a mirror. Large tube-shaped eyes looking straight up, and a row of glowing spots on the belly.",
+    "description": "Lives in the ocean's twilight zone, looking upwards to spot the shadows of its prey.",
+    "funFact": "Its belly glows to erase its own shadow, so predators below can't see it.",
+    "ecoRole": "It eats small plankton and is prey for larger deep-sea fish, linking the bright water layers with the dark ones."
+  },
+  "ca_can_cau": {
+    "_reviewed": false,
+    "visual": "A round body like a ball, velvety black. A huge, half-open mouth with rows of long, sharp, transparent teeth. Very small eyes. On its head is a thin 'fishing rod', tipped with a swaying, pale green glowing lure. This is the most striking moment of Zone 3.",
+    "appearance": "A round body like a velvety black ball, with a huge mouth of sharp, transparent teeth. On its head is a 'fishing rod' with a glowing lure.",
+    "description": "It hangs motionless in the dark, luring prey closer with light.",
+    "funFact": "The light at the tip of its fishing rod is made by symbiotic glowing bacteria. Anglerfish can swallow prey almost as big as themselves.",
+    "ecoRole": "A predator of the dark zone, keeping the numbers of deep-sea fish and shrimp in check. Its partnership with glowing bacteria is a fascinating scientific mystery."
+  },
+  "bo_bien_khong_lo": {
+    "_reviewed": false,
+    "visual": "Looks like a giant woodlouse: a flat body with many overlapping armour segments, ivory white with a purplish-grey sheen. A pair of large, glossy black compound eyes that reflect the light. Many pairs of walking legs under the belly and two long antennae. Crawls slowly over the muddy seabed.",
+    "appearance": "Looks like a giant woodlouse: a flat body with many ivory-white, purple-tinged armour segments, large glossy black compound eyes and many pairs of legs.",
+    "description": "A clean-up creature of the deep seabed that eats the remains of animals sinking from above.",
+    "funFact": "Giant isopods can go without food for a very long time; one in an aquarium did not eat for several years.",
+    "ecoRole": "The 'clean-up crew' of the deep seabed: it eats the remains of animals that sink down, returning nutrients to the seabed."
+  },
+  "ca_map_sau_mang": {
+    "_reviewed": false,
+    "visual": "A large, thick-bodied shark, dark brownish-grey, with a flat head and a blunt, rounded snout. Six clear gill slits on the side of the head. Only one dorsal fin, set far back near the tail. Its eyes glow fluorescent green when the light hits them. Swims slowly, slowly rising up out of the darkness.",
+    "appearance": "A large, thick-bodied, dark brownish-grey shark with a flat head, a blunt snout, six gill slits and only one dorsal fin near the tail. Its eyes glow green.",
+    "description": "An ancient shark that lives in the deep sea and may come up to shallower water at night.",
+    "funFact": "Most sharks have 5 gill slits. The sixgill shark family has existed since the time of the dinosaurs.",
+    "ecoRole": "The largest predator of the deep sea; it even eats the carcasses of whales that sink down, keeping the deep-sea food chain in balance.",
+    "dangerNote": "It is not aggressive towards people, but it is large: always keep your distance."
+  },
+  "rua_da": {
+    "_reviewed": false,
+    "visual": "The largest sea turtle in the world. It has no hard shell: its back is covered with thick, bluish-black skin speckled with white spots, with 7 ridges running along it like the skin of a fruit. Extremely long front flippers. A large head, and a beak with two sharp points.",
+    "appearance": "The largest sea turtle in the world. Its back has no hard shell but a thick layer of bluish-black skin speckled with white spots, with 7 ridges running along it like the skin of a fruit. Very long front flippers.",
+    "description": "The turtle that travels farthest across the ocean; it can dive hundreds of metres deep to hunt jellyfish. In Vietnam, records of it are now very rare.",
+    "funFact": "Leatherback turtles have existed since the time of the dinosaurs and can travel thousands of kilometres each year.",
+    "ecoRole": "It specialises in eating jellyfish, helping to stop jellyfish outbreaks. When there are too many jellyfish, they eat up young fish and fish eggs, harming fisheries.",
+    "conservation": "Leatherbacks swallow plastic bags by mistake, thinking they are jellyfish. Every plastic bag thrown into the sea could mean one dead turtle."
+  },
+  "oc_anh_vu": {
+    "_reviewed": false,
+    "visual": "A round, smooth, glossy spiral shell, creamy white with orange-brown flame stripes radiating from the centre to the edge; the area around the shell opening has a silvery layer of mother-of-pearl. A few dozen short tentacles and a pair of simple eyes stick out of the shell opening. Swims by jet propulsion, bobbing up and down slowly.",
+    "appearance": "A round, smooth, glossy spiral shell, creamy white with orange-brown flame stripes radiating from the centre. A few dozen short tentacles stick out of the shell opening.",
+    "description": "A relative of squid and octopuses that still keeps an outer shell. By day it lives in deep water; at night it swims higher up to feed.",
+    "funFact": "The nautilus is called a 'living fossil': its shape has hardly changed for hundreds of millions of years. Inside, its shell is divided into many gas-filled chambers that help it float up or sink down.",
+    "ecoRole": "It eats dead animals and crustaceans on the slopes of deep reefs, helping to clean up the seabed.",
+    "conservation": "Collected for its shell to make decorations. It grows slowly and has few young, so it could easily disappear if too many are caught."
+  },
+  "hai_sam_vu": {
+    "_reviewed": false,
+    "visual": "A big sea cucumber with a firm, cylindrical, slightly flattened body, jet black, sometimes mottled white on the belly. Along both sides are large bumps like teats. The surface is smooth as velvet and often dusted with a little white sand.",
+    "appearance": "A big, jet-black sea cucumber with distinctive large bumps along both sides. The surface is smooth as velvet.",
+    "description": "Lives on sandy patches between shallow coral reefs. It used to be very common but is now rare because of harvesting.",
+    "funFact": "A single sea cucumber can filter dozens of kilograms of sand every year.",
+    "ecoRole": "The reef's 'sand filter': it cleans the seabed, returns nutrients and reduces the acidity of the water around corals.",
+    "conservation": "Overharvested as an expensive food. When a reef loses its sea cucumbers, the sandy seabed is easily polluted and the coral grows weaker."
+  }
+}

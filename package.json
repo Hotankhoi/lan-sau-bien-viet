@@ -20,8 +20,12 @@
     "e2e:emu": "node scripts/firebase/emu.mjs exec \"npx playwright test -c playwright.emu.config.ts\"",
     "format": "prettier --write \"src/core/**/*.ts\" \"scripts/**/*.ts\" \"tests/**/*.ts\"",
     "format:check": "prettier --check \"src/core/**/*.ts\" \"scripts/**/*.ts\" \"tests/**/*.ts\"",
-    "check": "npm run typecheck && npm run test && npm run validate:data",
-    "questions": "tsx scripts/questions/build-questions.ts"
+    "check": "npm run typecheck && npm run test && npm run validate:data && npm run check:theme",
+    "questions": "tsx scripts/questions/build-questions.ts",
+    "questions:en": "tsx scripts/questions/build-en.ts",
+    "check:theme": "tsx scripts/theme/check-theme.ts",
+    "e2e:theme": "playwright test -c playwright.theme.config.ts",
+    "theme:run": "tsx scripts/theme/with-theme.ts"
   },
   "dependencies": {
     "firebase": "^13.4.0",

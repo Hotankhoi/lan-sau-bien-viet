@@ -1,0 +1,61 @@
+{
+  "redbook": "The Vietnam Red Data Book is a list of rare and threatened animal and plant species in Vietnam, compiled by Vietnamese scientists (the most recent edition was published in 2007). Species listed in the Red Data Book should be given priority protection; hunting and trading many of them is prohibited.",
+  "conservationFallback": "This species is threatened. Say no to products made from it and protect the places where it lives.",
+  "rarity": {
+    "thuong_gap": "Common",
+    "it_gap": "Uncommon",
+    "hiem": "Rare",
+    "huyen_thoai": "Legendary"
+  },
+  "danger": {
+    "an_toan": "Safe",
+    "can_than": "Caution",
+    "nguy_hiem": "Dangerous",
+    "cuc_ky_nguy_hiem": "Extremely dangerous"
+  },
+  "iucn": {
+    "LC": {
+      "name": "Least Concern (LC)",
+      "text": "The species is still widespread and not significantly threatened. Even so, it must be harvested responsibly to keep it that way."
+    },
+    "NT": {
+      "name": "Near Threatened (NT)",
+      "text": "The species is close to the threatened threshold. If the threats (fishing, habitat loss) continue, it may become Vulnerable."
+    },
+    "VU": {
+      "name": "Vulnerable (VU)",
+      "text": "The species faces a high risk of extinction in the wild. Its numbers are falling or its range is shrinking."
+    },
+    "EN": {
+      "name": "Endangered (EN)",
+      "text": "The species faces a very high risk of extinction in the wild. Urgent conservation action is needed."
+    },
+    "CR": {
+      "name": "Critically Endangered (CR)",
+      "text": "The most threatened category before extinction in the wild. Extremely few individuals remain."
+    },
+    "NE": {
+      "name": "Not Evaluated (NE)",
+      "text": "The species has not yet been fully assessed by the IUCN. \"Not Evaluated\" does not mean safe – more research is needed."
+    }
+  },
+  "behavior": {
+    "static": "Usually rests still on the seabed or clings to rocks – look carefully below you.",
+    "buried": "Lives buried in the sand on the seabed – approach slowly so it pops out.",
+    "drift": "Drifts lazily with the current in open water.",
+    "shy": "Very shy – you must swim very slowly to get close.",
+    "school": "Swims in schools – look for groups of fish moving together.",
+    "wander": "Cruises around the reef – watch patiently.",
+    "fast_pass": "Darts past very fast and disappears – have your camera ready.",
+    "camouflage": "A master of camouflage among the rocks – you need the bio-scanner to spot it.",
+    "curious": "Curious – stay still for a while and it may swim up to you.",
+    "deep_glow": "Lives in the deep darkness – you need a powerful lamp and a submarine."
+  },
+  "trash": {
+    "bag": "Plastic bag",
+    "bottle": "Plastic bottle",
+    "net": "Ghost net",
+    "straw": "Plastic straw",
+    "cup": "Plastic cup"
+  }
+}

@@ -1,8 +1,9 @@
 /**
- * Chế độ lớp học: sinh 5 câu trắc nghiệm tiếng Việt từ dữ liệu các loài học sinh vừa ghi nhận.
+ * Chế độ lớp học: sinh 5 câu trắc nghiệm (chữ: mảng i18n classroom.q.*) từ dữ liệu các loài học sinh vừa ghi nhận.
  * Không có nội dung viết tay cho từng loài – mọi câu hỏi lấy từ species.json nên luôn khớp dữ liệu.
  */
 import { SPECIES, SPECIES_BY_ID, DANGER_INFO, IUCN_INFO, BEHAVIOR_HINT, REGION_LABEL, TIER_INFO, type Species, type RegionId, type Danger, type Iucn } from '../data/types';
+import { t } from '../core/i18n';
 
 export interface QuizQuestion {
   kind: 'name' | 'danger' | 'iucn' | 'fact' | 'behavior' | 'safety' | 'habitat';
@@ -32,7 +33,6 @@ function build(q: Omit<QuizQuestion, 'options' | 'correct'>, right: string, wron
 }
 
 const DANGER_ORDER: Danger[] = ['an_toan', 'can_than', 'nguy_hiem', 'cuc_ky_nguy_hiem'];
-const SAFETY = 'Lên bờ ngay, báo người lớn và gọi cấp cứu 115';
 
 /**
  * @param seenIds các loài vừa ghi nhận trong lượt lặn (ưu tiên hỏi về chúng)
@@ -52,7 +52,7 @@ export function makeQuiz(seenIds: string[], region: RegionId, count = 5, r: () =
       !hasArt(sp.id)
         ? null
         : build(
-        { kind: 'name', speciesId: sp.id, showArt: true, text: 'Đây là loài sinh vật nào?', explain: `Đây là ${sp.nameVi} (${sp.nameSci}). ${sp.description}` },
+        { kind: 'name', speciesId: sp.id, showArt: true, text: t('classroom.q.name'), explain: t('classroom.q.nameExplain', { name: sp.nameVi, sci: sp.nameSci, desc: sp.description }) },
         sp.nameVi,
         near(sp).map((s) => s.nameVi),
         r,
@@ -63,8 +63,8 @@ export function makeQuiz(seenIds: string[], region: RegionId, count = 5, r: () =
           kind: 'danger',
           speciesId: sp.id,
           showArt: true,
-          text: `Khi gặp ${sp.nameVi} dưới biển, mức độ nguy hiểm với con người là gì?`,
-          explain: `${sp.nameVi}: ${DANGER_INFO[sp.danger].name}. ${sp.dangerNote ?? 'Loài này không gây hại nếu ta chỉ quan sát và không chạm vào.'}`,
+          text: t('classroom.q.danger', { name: sp.nameVi }),
+          explain: t('classroom.q.dangerExplain', { name: sp.nameVi, level: DANGER_INFO[sp.danger].name, note: sp.dangerNote ?? t('classroom.q.dangerNone') }),
         },
         DANGER_INFO[sp.danger].name,
         DANGER_ORDER.filter((d) => d !== sp.danger).map((d) => DANGER_INFO[d].name),
@@ -78,7 +78,7 @@ export function makeQuiz(seenIds: string[], region: RegionId, count = 5, r: () =
           kind: 'iucn',
           speciesId: sp.id,
           showArt: true,
-          text: `Theo Danh sách Đỏ IUCN, tình trạng bảo tồn của ${sp.nameVi} là gì?`,
+          text: t('classroom.q.iucn', { name: sp.nameVi }),
           explain: `${IUCN_INFO[sp.iucn].name}: ${IUCN_INFO[sp.iucn].text}${sp.conservation ? ' ' + sp.conservation : ''}`,
         },
         IUCN_INFO[sp.iucn].name,
@@ -88,14 +88,14 @@ export function makeQuiz(seenIds: string[], region: RegionId, count = 5, r: () =
     },
     fact: (sp) =>
       build(
-        { kind: 'fact', speciesId: sp.id, showArt: true, text: `Điều nào sau đây đúng về ${sp.nameVi}?`, explain: `Bạn có biết? ${sp.funFact}` },
+        { kind: 'fact', speciesId: sp.id, showArt: true, text: t('classroom.q.fact', { name: sp.nameVi }), explain: t('classroom.q.factExplain', { fact: sp.funFact }) },
         sp.funFact,
         near(sp).map((s) => s.funFact),
         r,
       ),
     behavior: (sp) =>
       build(
-        { kind: 'behavior', speciesId: sp.id, showArt: true, text: `Muốn tìm và chụp được ${sp.nameVi}, cách nào phù hợp nhất?`, explain: `${sp.nameVi}: ${BEHAVIOR_HINT[sp.behavior]}` },
+        { kind: 'behavior', speciesId: sp.id, showArt: true, text: t('classroom.q.behavior', { name: sp.nameVi }), explain: `${sp.nameVi}: ${BEHAVIOR_HINT[sp.behavior]}` },
         BEHAVIOR_HINT[sp.behavior],
         shuffle(Object.entries(BEHAVIOR_HINT).filter(([k]) => k !== sp.behavior).map(([, v]) => v), r),
         r,
@@ -106,8 +106,8 @@ export function makeQuiz(seenIds: string[], region: RegionId, count = 5, r: () =
           kind: 'habitat',
           speciesId: sp.id,
           showArt: true,
-          text: `Trong game, ${sp.nameVi} sống ở vùng biển nào?`,
-          explain: `${sp.nameVi} được ghi nhận ở ${REGION_LABEL[sp.region]}, ${TIER_INFO[sp.tier].name} (${TIER_INFO[sp.tier].range}).`,
+          text: t('classroom.q.habitat', { name: sp.nameVi }),
+          explain: t('classroom.q.habitatExplain', { name: sp.nameVi, region: REGION_LABEL[sp.region], tier: TIER_INFO[sp.tier].name, range: TIER_INFO[sp.tier].range }),
         },
         REGION_LABEL[sp.region],
         (Object.keys(REGION_LABEL) as RegionId[]).filter((k) => k !== sp.region).map((k) => REGION_LABEL[k]),
@@ -145,11 +145,11 @@ export function makeQuiz(seenIds: string[], region: RegionId, count = 5, r: () =
         kind: 'safety',
         speciesId: null,
         showArt: false,
-        text: 'Ngoài đời thật, nếu bị sinh vật biển chích hoặc đốt, em nên làm gì?',
-        explain: 'Ngoài đời thật: tuyệt đối không chạm vào sinh vật biển. Nếu bị chích/đốt, lên bờ ngay, báo người lớn và gọi cấp cứu 115.',
+        text: t('classroom.q.safety'),
+        explain: t('classroom.q.safetyExplain'),
       },
-      SAFETY,
-      ['Tiếp tục bơi cho quen rồi sẽ hết đau', 'Tự nặn vết thương rồi giấu không cho ai biết', 'Bắt con vật đó mang về để mọi người xem'],
+      t('classroom.q.safetyAnswer'),
+      [t('classroom.q.safetyWrong1'), t('classroom.q.safetyWrong2'), t('classroom.q.safetyWrong3')],
       r,
     ),
   );

@@ -1,0 +1,62 @@
+{
+  "setup": {
+    "found": "{mood} · recorded {found}/{total} species",
+    "forTeacher": "For teachers",
+    "step1": "Choose an unlocked sea region and a depth zone.",
+    "step2": "Students make one dive (about 3–5 minutes): observe, photograph creatures, pick up trash, and avoid touching coral.",
+    "step3": "After surfacing, students answer 5 multiple-choice questions about the very species they just recorded.",
+    "step4": "At the end, the score and answers with explanations are shown so the whole class can discuss them.",
+    "region": "1. Choose a sea region",
+    "tier": "2. Choose a depth zone",
+    "start": "🤿 Start the class dive"
+  },
+  "quiz": {
+    "kicker": "CLASSROOM MODE",
+    "title": "📝 Post-dive quiz",
+    "seen": "On the dive you just made, you recorded: {names}.",
+    "noneSeen": "You did not photograph any species this dive – the questions will be about species living in the sea region you just explored.",
+    "answer": "Answer the {n} questions below!",
+    "newSpecies": "New species",
+    "photos": "Photos taken",
+    "trash": "Trash collected",
+    "coral": "Coral touches",
+    "start": "Start the quiz ▶",
+    "next": "Next question ▶",
+    "result": "See results ▶",
+    "right": "✅ Correct!",
+    "wrong": "❌ Not quite.",
+    "counter": "Question {i}/{n}",
+    "artAlt": "Illustration of the species in the question"
+  },
+  "result": {
+    "kicker": "RESULTS",
+    "perfect": "Excellent! You are a true young marine biologist.",
+    "good": "Very good! You observed quite carefully.",
+    "tryAgain": "Keep going! Dive once more, observe carefully, then try again.",
+    "review": "Answers and explanations",
+    "item": "{mark} Question {i}. {text}",
+    "correct": "Correct answer:",
+    "chosen": "You chose:",
+    "home": "Back to the main screen",
+    "again": "🤿 New dive"
+  },
+  "q": {
+    "name": "Which creature is this?",
+    "nameExplain": "This is the {name} ({sci}). {desc}",
+    "danger": "If you meet the {name} in the sea, how dangerous is it to people?",
+    "dangerExplain": "{name}: {level}. {note}",
+    "dangerNone": "This species is harmless as long as we only watch it and do not touch it.",
+    "iucn": "According to the IUCN Red List, what is the conservation status of the {name}?",
+    "fact": "Which of the following is true about the {name}?",
+    "factExplain": "Did you know? {fact}",
+    "behavior": "What is the best way to find and photograph the {name}?",
+    "habitat": "In the game, which sea region does the {name} live in?",
+    "habitatExplain": "The {name} is recorded in {region}, {tier} ({range}).",
+    "safety": "In real life, if a sea creature stings or burns you, what should you do?",
+    "safetyExplain": "In real life: never touch sea creatures. If you are stung or burned, get out of the water right away, tell an adult and call emergency number 115.",
+    "safetyAnswer": "Get out of the water right away, tell an adult and call emergency number 115",
+    "safetyWrong1": "Keep swimming to get used to it and the pain will go away",
+    "safetyWrong2": "Squeeze the wound yourself and hide it from everyone",
+    "safetyWrong3": "Catch the animal and bring it back to show everyone"
+  }
+}

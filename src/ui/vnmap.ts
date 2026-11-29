@@ -4,6 +4,11 @@
  * Toạ độ: kinh độ/vĩ độ gần đúng → px bằng phép chiếu phẳng đơn giản.
  */
 import type { RegionId } from '../data/types';
+import { THEME, regionMapPoint } from '../theme';
+import { t } from '../core/i18n';
+
+/** Chữ của bản đồ (mảng i18n app.vnmap.*), thoát ký tự XML vì được chèn thẳng vào SVG. */
+const label = (key: string) => t(`app.vnmap.${key}`).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const K = 58;
 const LON0 = 101.8;
@@ -78,13 +83,16 @@ function islands(list: [number, number, number][], fill: string): string {
     .join('');
 }
 
-/** Toạ độ các điểm lặn trên bản đồ. */
-export const SPOTS: Record<RegionId, [number, number]> = {
-  bac_bo: P(107.55, 20.35),
-  mien_trung: P(109.95, 13.2),
-  mien_nam: P(107.45, 8.75),
-  khoi_xa: P(113.4, 12.6),
-};
+/** Toạ độ các điểm lặn trên bản đồ – từ regions[].map trong theme.json (vùng chưa có map → giữa khung). */
+export const SPOTS: Record<RegionId, [number, number]> = Object.fromEntries(
+  THEME.regions.map((r) => {
+    const m = regionMapPoint(r.id);
+    if (!m) console.warn(`[theme] region "${r.id}" has no "map" in theme.json – placed at the map centre`);
+    return [r.id, m ? P(m.lon, m.lat) : P(109, 14)];
+  }),
+);
+/** Nhãn tên vùng nằm dưới chấm (map.label = "below") hay trên. */
+export const spotLabelBelow = (id: RegionId): boolean => regionMapPoint(id)?.label === 'below';
 
 // Quần đảo Hoàng Sa (một số đảo chính, vị trí gần đúng)
 const HOANG_SA: [number, number, number][] = [
@@ -131,7 +139,7 @@ export function vnMapSvg(): string {
 <rect x="-1200" y="-600" width="${MAP_W + 2400}" height="${MAP_H + 1200}" fill="#062a4a"/>
 <rect x="-1200" y="-600" width="${MAP_W + 2400}" height="${MAP_H + 1200}" fill="url(#mp_sea)"/>
 <g stroke="#bfefff" stroke-opacity="0.1" stroke-width="1">${grid}</g>
-<!-- đường đẳng sâu -->
+<!-- isobaths -->
 <g fill="none" stroke-linejoin="round">
   <path d="${land}" stroke="#2a9cc4" stroke-opacity="0.35" stroke-width="120"/>
   <path d="${land}" stroke="#3fb4d6" stroke-opacity="0.35" stroke-width="64"/>
@@ -143,7 +151,7 @@ export function vnMapSvg(): string {
 <path d="${land}" fill="url(#mp_land)" stroke="#7a5a2e" stroke-width="2"/>
 <path d="${land}" fill="url(#mp_hatch)"/>
 ${isle(pqX, pqY, 7, 13, 10)}${isle(cdX, cdY, 4, 3)}
-<!-- Hoàng Sa & Trường Sa -->
+<!-- Hoang Sa, Truong Sa -->
 <g>
   <ellipse cx="${hsX}" cy="${hsY}" rx="70" ry="44" fill="#ffc75f" fill-opacity="0.08" stroke="#ffc75f" stroke-opacity="0.6" stroke-dasharray="5 5"/>
   ${islands(HOANG_SA, '#f6e6bf')}
@@ -151,29 +159,29 @@ ${isle(pqX, pqY, 7, 13, 10)}${isle(cdX, cdY, 4, 3)}
   ${islands(TRUONG_SA, '#f6e6bf')}
 </g>
 <g font-family="Be Vietnam Pro, sans-serif" font-weight="700" text-anchor="middle">
-  <text x="${hsX}" y="${hsY - 56}" font-size="17" fill="#fff4d6">Quần đảo Hoàng Sa</text>
-  <text x="${hsX}" y="${hsY - 37}" font-size="14" fill="#ffc75f">(Việt Nam)</text>
-  <text x="${tsX + 10}" y="${tsY + 106}" font-size="17" fill="#fff4d6">Quần đảo Trường Sa</text>
-  <text x="${tsX + 10}" y="${tsY + 125}" font-size="14" fill="#ffc75f">(Việt Nam)</text>
-  <text x="${P(112.4, 14)[0]}" y="${P(112.4, 14)[1]}" font-size="34" font-style="italic" font-weight="600" fill="#bff3ff" fill-opacity="0.55" letter-spacing="8">BIỂN ĐÔNG</text>
-  <text x="${P(107.1, 19.6)[0]}" y="${P(107.1, 19.6)[1]}" font-size="15" font-style="italic" font-weight="600" fill="#d6f8ff" fill-opacity="0.8">Vịnh Bắc Bộ</text>
-  <text x="${P(104.55, 21.75)[0]}" y="${P(104.55, 21.75)[1]}" font-size="21" font-weight="800" fill="#7a5a2e" fill-opacity="0.8" letter-spacing="4">VIỆT NAM</text>
+  <text x="${hsX}" y="${hsY - 56}" font-size="17" fill="#fff4d6">${label('hoangSa')}</text>
+  <text x="${hsX}" y="${hsY - 37}" font-size="14" fill="#ffc75f">${label('ofVietnam')}</text>
+  <text x="${tsX + 10}" y="${tsY + 106}" font-size="17" fill="#fff4d6">${label('truongSa')}</text>
+  <text x="${tsX + 10}" y="${tsY + 125}" font-size="14" fill="#ffc75f">${label('ofVietnam')}</text>
+  <text x="${P(112.4, 14)[0]}" y="${P(112.4, 14)[1]}" font-size="34" font-style="italic" font-weight="600" fill="#bff3ff" fill-opacity="0.55" letter-spacing="8">${label('eastSea')}</text>
+  <text x="${P(107.1, 19.6)[0]}" y="${P(107.1, 19.6)[1]}" font-size="15" font-style="italic" font-weight="600" fill="#d6f8ff" fill-opacity="0.8">${label('gulf')}</text>
+  <text x="${P(104.55, 21.75)[0]}" y="${P(104.55, 21.75)[1]}" font-size="21" font-weight="800" fill="#7a5a2e" fill-opacity="0.8" letter-spacing="4">${label('country')}</text>
 </g>
 <g font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="600" fill="#4a3518">
-  <circle cx="${hnX}" cy="${hnY}" r="5" fill="#e5484d" stroke="#fff" stroke-width="1.5"/><text x="${hnX - 10}" y="${hnY - 8}" text-anchor="end">Hà Nội</text>
-  <circle cx="${dnX}" cy="${dnY}" r="3.5" fill="#4a3518"/><text x="${dnX - 8}" y="${dnY + 4}" text-anchor="end">Đà Nẵng</text>
-  <circle cx="${hcmX}" cy="${hcmY}" r="3.5" fill="#4a3518"/><text x="${hcmX - 8}" y="${hcmY - 6}" text-anchor="end">TP. Hồ Chí Minh</text>
-  <text x="${pqX}" y="${pqY + 30}" text-anchor="middle" fill="#d6f8ff" font-size="12">Phú Quốc</text>
-  <text x="${cdX}" y="${cdY + 20}" text-anchor="middle" fill="#d6f8ff" font-size="12">Côn Đảo</text>
+  <circle cx="${hnX}" cy="${hnY}" r="5" fill="#e5484d" stroke="#fff" stroke-width="1.5"/><text x="${hnX - 10}" y="${hnY - 8}" text-anchor="end">${label('hanoi')}</text>
+  <circle cx="${dnX}" cy="${dnY}" r="3.5" fill="#4a3518"/><text x="${dnX - 8}" y="${dnY + 4}" text-anchor="end">${label('danang')}</text>
+  <circle cx="${hcmX}" cy="${hcmY}" r="3.5" fill="#4a3518"/><text x="${hcmX - 8}" y="${hcmY - 6}" text-anchor="end">${label('hcm')}</text>
+  <text x="${pqX}" y="${pqY + 30}" text-anchor="middle" fill="#d6f8ff" font-size="12">${label('phuQuoc')}</text>
+  <text x="${cdX}" y="${cdY + 20}" text-anchor="middle" fill="#d6f8ff" font-size="12">${label('conDao')}</text>
 </g>
-<!-- la bàn -->
+<!-- compass -->
 <g transform="translate(${MAP_W - 70} 80)" opacity="0.85">
   <circle r="40" fill="none" stroke="#fff4d6" stroke-opacity="0.5"/>
   <circle r="30" fill="none" stroke="#fff4d6" stroke-opacity="0.3" stroke-dasharray="2 4"/>
   <path d="M0 -44L8 0L0 44L-8 0Z" fill="#fff4d6" fill-opacity="0.85"/>
   <path d="M-44 0L0 -6L44 0L0 6Z" fill="#fff4d6" fill-opacity="0.45"/>
   <path d="M0 -44L8 0L-8 0Z" fill="#ffc75f"/>
-  <text y="-50" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="15" fill="#ffc75f">B</text>
+  <text y="-50" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="15" fill="#ffc75f">${label('north')}</text>
 </g>
 </svg>`;
 }

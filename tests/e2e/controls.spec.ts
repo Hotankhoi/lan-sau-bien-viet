@@ -139,7 +139,7 @@ function hudReport(page: Page) {
       .filter((x) => x.r.width < 48 || x.r.height < 48)
       .map((x) => `${x.cls} ${Math.round(x.r.width)}×${Math.round(x.r.height)}`);
     const boxes: Record<string, DOMRect> = {};
-    for (const sel of ['.hud-tl', '.hud-tr', '.hud-tools', '.joy', '.tbtns']) {
+    for (const sel of ['.hud-tl', '.hud-tr', '.hud-pause', '.hud-tools', '.joy', '.tbtns']) {
       const el = document.querySelector(`#ui .hud ${sel}`);
       if (el && visible(el)) boxes[sel] = el.getBoundingClientRect();
     }
@@ -203,7 +203,21 @@ test.describe('Điều khiển & cảnh lặn (luồng B)', () => {
     // nút "Lặn ngay" vẫn bấm được trong lúc dải đang hiện (dải không phủ lên)
     const dive = (await page.locator('.menu .btn.primary').boundingBox())!;
     expect(dive.y >= box.y + box.height || dive.y + dive.height <= box.y).toBe(true);
+    // không che tên trò chơi; sang trang khác (vd. Quyền riêng tư, bài kiểm tra) thì ẩn
+    const logo = (await page.locator('.logo').boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(logo.y + logo.height);
     await page.locator('.rotate-hint .rh-close').tap();
+    await expect(hint).toBeHidden();
+    await page.goto('./?mode=pretest', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.pp-start')).toBeVisible({ timeout: 60_000 });
+    await expect(hint).not.toHaveAttribute('hidden', /.*/); // đang trong 12 giây nhắc – chỉ bị ẩn vì không phải màn tiêu đề/lặn
+    await expect(hint).toBeHidden();
+    // Sổ tay mở đè lên màn tiêu đề cũng vậy
+    await page.goto('./', { waitUntil: 'domcontentloaded' });
+    await expect(hint).toBeVisible({ timeout: 60_000 });
+    await expect(page.locator('.loading')).toHaveCount(0, { timeout: 60_000 });
+    await page.locator('.menu > .btn').nth(1).tap();
+    await expect(page.locator('.journal-screen')).toBeVisible();
     await expect(hint).toBeHidden();
     expect(errors).toEqual([]);
   });
@@ -218,7 +232,7 @@ test.describe('Điều khiển & cảnh lặn (luồng B)', () => {
     await test.step('HUD: mọi nút ≥ 48×48 CSS px, không tràn, không chồng nhau', async () => {
       const r = await hudReport(page);
       expect(r.buttons).toBeGreaterThan(0);
-      if (mobile) expect(r.boxes).toEqual(expect.arrayContaining(['.joy', '.tbtns']));
+      if (mobile) expect(r.boxes).toEqual(expect.arrayContaining(['.hud-pause', '.joy', '.tbtns']));
       expect(r.small).toEqual([]);
       expect(r.outside).toEqual([]);
       expect(r.overlaps).toEqual([]);
@@ -274,15 +288,32 @@ test.describe('Điều khiển & cảnh lặn (luồng B)', () => {
     await test.step(mobile ? 'chạm lần nữa = chụp' : 'bấm chuột trái = chụp', async () => {
       await page.waitForTimeout(400);
       pos = await lastCreatureOnScreen(page);
-      if (mobile) await page.touchscreen.tap(pos.x, pos.y);
-      else {
+      const pop = page.locator('.photo-pop');
+      if (mobile) {
+        await page.touchscreen.tap(pos.x, pos.y);
+        // máy bận (cả bộ e2e chạy cùng lúc) → sinh vật đã bơi khỏi chỗ chạm = chạm nước trống (thôi ngắm).
+        // Ngắm lại + chụp, tối đa 3 lần (như dive.spec); điều cần kiểm giữ nguyên.
+        for (let attempt = 1; attempt < 3; attempt++) {
+          if (
+            await pop.waitFor({ timeout: 5000 }).then(
+              () => true,
+              () => false,
+            )
+          )
+            break;
+          pos = await lastCreatureOnScreen(page);
+          await page.touchscreen.tap(pos.x, pos.y);
+          await page.waitForTimeout(500);
+          pos = await lastCreatureOnScreen(page);
+          await page.touchscreen.tap(pos.x, pos.y);
+        }
+      } else {
         await page.mouse.move(pos.x, pos.y);
         await page.waitForTimeout(150);
         await page.mouse.down({ button: 'left' });
         await page.mouse.up({ button: 'left' });
         await page.mouse.up({ button: 'right' });
       }
-      const pop = page.locator('.photo-pop');
       await expect(pop).toBeVisible();
       // ảnh có tên loài (không phải "chưa thấy sinh vật nào"); thường là con vừa gọi, nhưng nếu con khác
       // trong khung được nhiều sao hơn thì ảnh ghi tên con đó – vẫn là một lần chụp đúng
@@ -308,6 +339,49 @@ test.describe('Điều khiển & cảnh lặn (luồng B)', () => {
       });
     }
 
+    expect(errors).toEqual([]);
+  });
+
+  test('Tạm dừng + tổng kết không ảnh: điện thoại mở bằng nút ⏸ và hướng dẫn chạm; máy tính mở bằng Esc và hướng dẫn phím', async ({ page }, info) => {
+    test.setTimeout(300_000);
+    const errors = watchErrors(page);
+    const mobile = info.project.name === 'mobile';
+    await testDive(page);
+    const rotate = page.locator('.rotate-hint:not([hidden]) .rh-close');
+    if (await rotate.isVisible().catch(() => false)) await rotate.tap();
+    const pause = page.locator('.pause-menu');
+    const paused = () => page.evaluate(() => (window as unknown as W).__game.scene.getScene('Dive')!.dx);
+
+    if (mobile) await page.locator('.hud-pause').tap();
+    else {
+      await expect(page.locator('.hud-pause')).toHaveCount(0);
+      await page.keyboard.press('Escape');
+    }
+    await expect(pause).toBeVisible();
+    await expect(pause).toContainText(mobile ? 'Chạm sinh vật: ngắm' : 'WASD');
+    await expect(pause).not.toContainText(mobile ? 'WASD' : 'Joystick');
+    // đang tạm dừng: thợ lặn đứng yên
+    const x0 = await paused();
+    await page.waitForTimeout(800);
+    expect(await paused()).toBe(x0);
+    await pause.locator('.btn.primary').click();
+    await expect(pause).toHaveCount(0);
+
+    if (mobile) {
+      // giữ nút Nổi lên 1 giây bằng ngón tay thật (CDP) → hết lượt lặn
+      const b = (await page.locator('.t-surface').boundingBox())!;
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: b.x + b.width / 2, y: b.y + b.height / 2, id: 1 }] });
+      await page.locator('.summary').waitFor({ timeout: 60_000 });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await cdp.detach();
+    } else {
+      await page.keyboard.down('KeyQ');
+      await page.locator('.summary').waitFor({ timeout: 60_000 });
+      await page.keyboard.up('KeyQ');
+    }
+    await expect(page.locator('.summary')).toContainText(mobile ? 'chạm vào một sinh vật' : 'giữ Space');
+    await expect(page.locator('.summary')).not.toContainText(mobile ? 'Space' : 'chạm vào một sinh vật');
     expect(errors).toEqual([]);
   });
 });

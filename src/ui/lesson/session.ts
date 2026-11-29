@@ -7,7 +7,7 @@
  * để lỡ tải lại trang thì vẫn tiếp tục đúng giờ.
  */
 import { bus, type PhotoResult } from '../../game/bus';
-import { SPECIES_BY_ID } from '../../data/types';
+import { SPECIES_BY_ID, sciName } from '../../data/types';
 import { Sound } from '../../systems/Audio';
 import { t } from '../../core/i18n';
 import {
@@ -526,7 +526,7 @@ function finalScreen(r: Run): HTMLElement {
             'div',
             { class: 'best-photo lesson-best' },
             h('img', { src: b.photo || artUrl(b.speciesId), alt: bestSp.nameVi }),
-            h('div', {}, h('div', { style: 'font-weight:800;font-size:20px' }, bestSp.nameVi), stars(b.stars), h('div', { class: 'sci' }, bestSp.nameSci)),
+            h('div', {}, h('div', { style: 'font-weight:800;font-size:20px' }, bestSp.nameVi), stars(b.stars), h('div', { class: 'sci' }, sciName(bestSp))),
           )
         : h('div', { style: 'color:#a9c9d6' }, t('lesson.final.noPhoto')),
       species.length

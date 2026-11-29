@@ -1,0 +1,87 @@
+{
+  "title": "📜 Expedition Log",
+  "green": "♻️ {n} Green Points",
+  "intro": "Join the scientists to investigate the mysteries of Vietnam's seas. Each chapter is a chain of missions you complete while diving; finishing a chapter unlocks the next one.",
+  "fiction": "The characters and events in the story are fictional. Science facts come from the game's Journal; sentences without a source yet are marked 🔎 and are waiting for an expert to check them.",
+  "empty": "No chapters yet.",
+  "chapterN": "Chapter {n}",
+  "unverified": "🔎 The science in this chapter is waiting for an expert to check it.",
+  "unverifiedEvent": "🔎 The science in this event is waiting for an expert to check it.",
+  "unverifiedLine": "This sentence is waiting for an expert to check it",
+  "status": {
+    "locked": "🔒 Finish “{name}” to unlock",
+    "lockedGeneric": "🔒 Locked",
+    "available": "Not started",
+    "active": "In progress · step {n}/{total}",
+    "done": "🎁 Finished – reward waiting",
+    "claimed": "✓ Completed"
+  },
+  "btn": {
+    "start": "▶️ Start chapter",
+    "continue": "Continue ▶",
+    "view": "Read again",
+    "claim": "🎁 Claim reward",
+    "dive": "🤿 Dive now",
+    "map": "🗺️ Open map",
+    "next": "Next chapter ▶",
+    "list": "📜 Chapter list"
+  },
+  "step": {
+    "label": "Step {n}/{total}",
+    "current": "Step {n}/{total}: {title}",
+    "task": "🎯 Mission",
+    "count": "{have}/{need}",
+    "prevReport": "Results of the last step",
+    "future": "Step {n}",
+    "doneItem": "✓ Step {n}: {title}",
+    "log": "📖 Completed steps",
+    "where": "📍 Hint: {where}",
+    "whereTier": "{region} · {tier} ({range})",
+    "anywhere": "📍 Any sea area will do.",
+    "eco": "Ecosystem: {icon} {name}",
+    "minDive": "A dive must last at least {n} seconds to count.",
+    "locked": "🔒 This dive site is still locked: {why}",
+    "speciesGot": "Photographed",
+    "speciesTodo": "Not yet",
+    "steps": "Chapter steps"
+  },
+  "done": {
+    "heading": "🎉 Chapter complete!",
+    "reward": "Reward",
+    "green": "+{n} Green Points",
+    "titleLine": "Title: {icon} {title}",
+    "claimed": "✓ Reward claimed",
+    "claimedToast": "🎁 You got {n} Green Points and the title “{title}”!",
+    "coming": "The next chapter is coming soon.",
+    "unlocked": "🔓 Unlocked: Chapter {n} – {title}",
+    "titles": "🏅 Your titles: {list}"
+  },
+  "toast": {
+    "started": "📜 Chapter started: “{title}”",
+    "progress": "📜 {title}: {have}/{need}",
+    "step": "📜 Step “{title}” done! Open the Expedition Log for your next mission.",
+    "chapter": "📜 Chapter “{title}” complete! Open the Expedition Log to claim your reward."
+  },
+  "events": {
+    "heading": "🗓️ Seasonal events",
+    "now": "Happening now",
+    "none": "There are no events today.",
+    "upcoming": "Coming up",
+    "upcomingItem": "{icon} {title} · {dates}"
+  },
+  "event": {
+    "on": "Happening now",
+    "dates": "{start} – {end}",
+    "bannerAria": "Open event card: {title}",
+    "mission": "🎯 Event mission",
+    "reward": "+{n} Green Points",
+    "claim": "🎁 Claim reward",
+    "claimed": "✓ Reward claimed this time",
+    "claimedToast": "🎁 +{n} Green Points from “{title}”!",
+    "ended": "This event has ended.",
+    "toastStart": "🗓️ Event on now: {icon} {title}. See the home screen!",
+    "toastProgress": "🗓️ {title}: {have}/{need}",
+    "toastDone": "🗓️ Event mission “{title}” done! Open the event card to claim your reward.",
+    "toastAuto": "🗓️ You got {n} Green Points from the finished event “{title}”."
+  }
+}

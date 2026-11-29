@@ -2,6 +2,8 @@
  * Hằng số cân bằng game. Giai đoạn 2: LUỒNG F sở hữu file này (thử thách khi lặn, mục 6.1).
  * Đây là số cân bằng TRÒ CHƠI (giây, px, px/s), không phải dữ kiện khoa học. Cách chỉnh: docs/luong/HDKT_F.md.
  */
+import { t } from './core/i18n';
+
 export const CONFIG = {
   /** chiều rộng thế giới mỗi lượt lặn (px) */
   worldWidth: 6400,
@@ -120,19 +122,21 @@ export interface UpgradeDef {
   science?: string;
 }
 
+/** Chữ của thiết bị: mảng i18n gear.<id>.{name,desc,science} (đọc lúc nạp module). */
+const gear = (id: string, icon: string, costs: number[], science = false): UpgradeDef => ({
+  id,
+  name: t(`gear.${id}.name`),
+  desc: t(`gear.${id}.desc`),
+  icon,
+  costs,
+  ...(science ? { science: t(`gear.${id}.science`) } : {}),
+});
+
 export const UPGRADES: UpgradeDef[] = [
-  { id: 'tank', name: 'Bình oxy lớn', desc: 'Mỗi cấp tăng thời gian lặn thêm 50 giây.', icon: '🫧', costs: [80, 200, 420] },
-  { id: 'fins', name: 'Chân vịt carbon', desc: 'Bơi nhanh hơn, tốn ít oxy hơn khi tăng tốc.', icon: '🦶', costs: [120, 320] },
-  { id: 'macro', name: 'Ống kính macro', desc: 'Chụp sinh vật nhỏ (cá ngựa, bạch tuộc, ốc cối...) dễ đạt 3★ hơn.', icon: '🔬', costs: [150] },
-  { id: 'scanner', name: 'Máy quét sinh học', desc: 'Mở khả năng Quét (E): làm lộ sinh vật ngụy trang và vùi trong cát.', icon: '📡', costs: [60] },
-  { id: 'lamp', name: 'Đèn lặn công suất cao', desc: 'Chùm sáng xa và rộng hơn. Bắt buộc để thấy rõ Tầng 3.', icon: '🔦', costs: [220] },
-  {
-    id: 'sub',
-    name: 'Tàu lặn mini “Hải Âu”',
-    desc: 'Bắt buộc cho Tầng 3 (> 200 m).',
-    icon: '🚤',
-    costs: [600],
-    science:
-      'Ở độ sâu 200 m, áp suất nước khoảng 21 atm – gấp 21 lần trên mặt đất. Thợ lặn bình khí giải trí thường chỉ được lặn tới khoảng 30–40 m; xuống sâu hơn cần huấn luyện và thiết bị chuyên dụng. Vì vậy các nhà khoa học dùng tàu lặn có vỏ chịu áp lực để thám hiểm biển sâu.',
-  },
+  gear('tank', '🫧', [80, 200, 420]),
+  gear('fins', '🦶', [120, 320]),
+  gear('macro', '🔬', [150]),
+  gear('scanner', '📡', [60]),
+  gear('lamp', '🔦', [220]),
+  gear('sub', '🚤', [600], true),
 ];

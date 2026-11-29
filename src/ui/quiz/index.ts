@@ -2,7 +2,7 @@
  * TRÌNH LÀM BÀI cho học sinh (mục 6.5) – LUỒNG H sở hữu thư mục src/ui/quiz/.
  * Luồng I gọi playQuiz cho bài của lớp và bài về nhà. Chữ ký giữ nguyên theo hợp đồng (docs/HOP_DONG_GD2.md).
  *
- *  - lấy câu: quiz.questionIds (src/data/questions.json) + quiz.customQuestions
+ *  - lấy câu: quiz.questionIds (src/themes/bien-viet/questions.json) + quiz.customQuestions
  *  - xáo câu + xáo đáp án theo seed uid + quizId (tải lại trang → cùng đề; hai học sinh → thứ tự khác)
  *  - chấm: mcq4, true_false_4 (chấm từng mệnh đề), short_answer
  *  - nộp: opts.onSubmit(kết quả) – I ghi vào results qua backend.submitResult; lỗi mạng → cho thử lại, không mất bài làm

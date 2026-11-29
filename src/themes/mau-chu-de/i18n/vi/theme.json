@@ -1,0 +1,23 @@
+{
+  "region": {
+    "vung_mau": { "name": "Vùng mẫu", "short": "Vùng mẫu", "label": "Vùng mẫu", "mood": "Khuôn chủ đề", "blurb": "Vùng thử của chủ đề mẫu – thay bằng nội dung thật của chủ đề mới." }
+  },
+  "tier": {
+    "1": { "name": "Tầng 1 – Nông", "range": "0–30 m" },
+    "2": { "name": "Tầng 2 – Sâu", "range": "30–200 m" },
+    "3": { "name": "Tầng 3 – Rất sâu", "range": "> 200 m" }
+  },
+  "mission": {
+    "photo_any_2": "Chụp ảnh {n} loài sinh vật",
+    "stars2_2": "Chụp {n} ảnh đạt từ 2★ trở lên",
+    "trash_5": "Nhặt {n} món rác",
+    "dives_2": "Hoàn thành {n} lượt lặn"
+  },
+  "badge": {
+    "eco_he_mau": { "name": "Bạn của hệ sinh thái mẫu", "desc": "Ghi nhận cả {n} loài của hệ sinh thái mẫu" },
+    "trash_25": { "name": "Tay nhặt rác", "desc": "Nhặt tổng cộng {n} món rác" }
+  },
+  "lessonTask": {
+    "vung_mau_2_loai": { "title": "Khám phá vùng mẫu", "desc": "Lặn Tầng 1 ở vùng mẫu và chụp ảnh 2 loài sinh vật khác nhau." }
+  }
+}

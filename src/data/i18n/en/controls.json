@@ -1,0 +1,153 @@
+{
+  "hud": {
+    "o2": "O₂",
+    "pct": "{n}%",
+    "greenTitle": "Green Points",
+    "researchTitle": "Research Points this dive",
+    "newTitle": "New species this dive",
+    "green": "♻️ {n}",
+    "research": "🔬 +{n}",
+    "newCount": "🆕 {n} new species",
+    "depthUnit": " m",
+    "pressure": "Pressure {n} atm",
+    "surfacing": "⬆️ Surfacing… {n}%",
+    "lamp": "Dive light (F)",
+    "scan": "Bio-scan (E)",
+    "journal": "Field Journal (Tab)",
+    "newSpecies": "??? New species!",
+    "tapAgain": "👆 Tap again to take the photo",
+    "achievement": "{icon} New achievement: {name}"
+  },
+  "touch": {
+    "lamp": "Light",
+    "scan": "Scan",
+    "sprint": "Sprint",
+    "surface": "Surface",
+    "journal": "Journal",
+    "shoot": "Shoot",
+    "joystick": "Joystick: drag to swim",
+    "pause": "Pause"
+  },
+  "hint": {
+    "calm": "✨ 3★: approach really slowly, don't scare it",
+    "group": "✨ 3★: get at least 3 of them in the frame",
+    "side": "✨ 3★: wait for it to swim sideways",
+    "approach": "✨ 3★: stay still and wait for it to come closer",
+    "steady": "✨ 3★: hold still, don't swim while shooting",
+    "closeup": "✨ 3★: get closer for a close-up shot",
+    "emerged": "✨ 3★: hold still and wait for it to come out of the sand",
+    "lit": "✨ 3★: shine your light right up close",
+    "ready": "✨ Perfect timing – shoot now!",
+    "center": "🎯 Get it into the middle of the frame",
+    "small": "🔍 Too small – a macro lens helps you take sharper shots",
+    "partial": "↔️ Fit its whole body into the frame"
+  },
+  "photo": {
+    "alt": "The photo you just took",
+    "points": "+{n} points",
+    "new": "NEW",
+    "none": "No creatures in the frame",
+    "camoKeys": "Something odd is hiding among the rocks… try the scanner (E)",
+    "camoTouch": "Something odd is hiding among the rocks… try the 📡 Scan button"
+  },
+  "dive": {
+    "green": "{v} Green Points · {text}",
+    "scareRare": "You scared the {name}",
+    "trash": "Picked up: {name}",
+    "scanLockedKeys": "You need the “Bio-scanner” upgrade to use Scan (E).",
+    "scanLockedTouch": "You need the “Bio-scanner” upgrade to use the 📡 Scan button.",
+    "scanFound": "Hidden creatures detected: {n}!",
+    "scanNone": "No hidden creatures detected nearby."
+  },
+  "tutorial": {
+    "step": "Tutorial {n}/{total}",
+    "skip": "Skip",
+    "keys": {
+      "move": "Use W A S D (or the arrow keys) to swim. Hold Shift to swim faster – but it uses more oxygen and scares the fish!",
+      "aim": "Hold Space or the right mouse button to AIM your camera. A viewfinder appears in front of you.",
+      "photo": "Get a creature into the middle of the frame, hold steady, then release Space (or click the left mouse button) to TAKE A PHOTO. Try photographing the clownfish around the sea anemone!",
+      "surface": "Watch the OXYGEN bar. Hold Q for one second to surface when you want to end the dive."
+    },
+    "touch": {
+      "move": "Drag the joystick on the left to swim. Hold the 💨 Sprint button to swim faster – but it uses more oxygen and scares the fish!",
+      "aim": "Tap a creature to AIM – the viewfinder will follow it (or hold the 📷 Shoot button).",
+      "photo": "Tap the creature again (or release the 📷 button) to TAKE A PHOTO. Try photographing the clownfish around the sea anemone!",
+      "surface": "Watch the OXYGEN bar. Hold the ⬆️ Surface button for one second when you want to end the dive."
+    },
+    "calm": "Swim SLOWLY when you get close to creatures – if you rush at them, they'll panic and flee. And don't touch the coral!",
+    "trash": "See plastic trash floating by? Swim into it to pick it up and earn Green Points ♻️"
+  },
+  "card": {
+    "legend": "★ LEGENDARY SPECIES ★",
+    "new": "NEW SPECIES RECORDED",
+    "continue": "Keep diving",
+    "openJournal": "📖 See it in the Field Journal",
+    "protectTag": "SPECIES IN NEED OF PROTECTION",
+    "photoAlt": "The photo you just took of the {name}",
+    "ecoRole": "🌏 Role in the ecosystem",
+    "conservation": "🛡️ Conservation message",
+    "pledge": "🤝 I will protect this species",
+    "redBook": "Vietnam Red Data Book",
+    "redBookInfo": "Tap to learn what the Vietnam Red Data Book is",
+    "safe": "✓ ",
+    "warn": "⚠ "
+  },
+  "danger": {
+    "title": "⚠ You touched the {name}!",
+    "loss": "Lost {n}% oxygen · {level}",
+    "why": "Why is it dangerous? ",
+    "realLife": "In real life: never touch it. If you get stung, get out of the water right away, tell an adult and call emergency services (115 in Vietnam).",
+    "ok": "Got it",
+    "marker": "⚠ {label}"
+  },
+  "onboarding": {
+    "title": "Quick guide",
+    "page": "Page {n}/{total}",
+    "next": "Next",
+    "start": "Start diving",
+    "skip": "Skip",
+    "swim": {
+      "title": "Swim",
+      "keys": "Use W A S D or the arrow keys to swim. Hold Shift to swim faster – but it uses more oxygen.",
+      "touch": "Drag the joystick in the bottom-left corner to swim. Hold the 💨 Sprint button to swim faster – but it uses more oxygen."
+    },
+    "photo": {
+      "title": "Aim and shoot",
+      "keys": "Hold Space or the right mouse button to aim. Release Space or click the left mouse button to shoot. A creature in the middle of the frame, with its whole body clearly visible, earns more stars.",
+      "touch": "Tap a creature to aim – the viewfinder will follow it. Tap again (or hold and release the 📷 Shoot button) to take a photo."
+    },
+    "slow": {
+      "title": "Swim slowly",
+      "text": "Swim slowly when you get close to creatures: if you rush at them, they'll panic and flee. While you're aiming, creatures in the frame slow down so they're easier to photograph."
+    },
+    "trash": {
+      "title": "Pick up trash",
+      "text": "See plastic trash floating by? Swim into it to pick it up and earn Green Points ♻️."
+    },
+    "coral": {
+      "title": "Don't touch the coral",
+      "text": "Don't bump into the coral – many reefs need decades to recover. Also, don't touch creatures with a warning sign ⚠."
+    }
+  },
+  "rotate": {
+    "text": "Turn your phone sideways for a more comfortable game",
+    "close": "Close the rotate-your-phone tip"
+  },
+  "coral": {
+    "hit": "🪸 Don't touch the coral – coral needs decades to recover"
+  },
+  "current": {
+    "enter": "🌊 Current! The water is pushing you along in the direction of the light streaks – swimming against it is slower."
+  },
+  "mystery": {
+    "hint": "✨ There's a mystery species somewhere around here – look for a sparkling ? mark!",
+    "found": "🎉 You found the mystery species: {name}!",
+    "marker": "Mystery species"
+  },
+  "quickdive": {
+    "title": "⚡ Quick dive",
+    "hint": "Dive straight down to a zone you've already explored",
+    "tier": "Z{n}",
+    "aria": "Quick dive: {region} · {tier}"
+  }
+}

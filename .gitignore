@@ -9,3 +9,4 @@ playwright-report/
 scripts/images/.cache/
 dev-dist/
 dist-emu/
+en-audit-out*/

@@ -1,0 +1,18 @@
+{
+  "notConfigured": "The classroom server is not connected yet. Single-player mode still works as usual.",
+  "notConfiguredHint": "The development team needs to create a Firebase project and paste in its configuration (see docs/HUONG_DAN_KY_THUAT.md).",
+  "loading": "Connecting to the classroom server…",
+  "demoTeacher": "Teacher (demo)",
+  "error": {
+    "not_configured": "The classroom server is not connected yet.",
+    "offline": "Could not reach the server. Check your connection and try again.",
+    "permission": "You do not have permission to view or change this item.",
+    "not_found": "No data found (the class may have been deleted).",
+    "invalid": "Some data is not valid yet. Check the fields and try again.",
+    "join_code_not_found": "There is no class with this code. Check the class code again (6 characters).",
+    "nickname_rejected": "This nickname can't be used. Please choose another one (2–20 characters, no real names or phone numbers).",
+    "not_signed_in": "You need to sign in first.",
+    "popup_closed": "The sign-in window was closed before it finished. Please try again.",
+    "unknown": "Something went wrong. Please try again in a few minutes."
+  }
+}

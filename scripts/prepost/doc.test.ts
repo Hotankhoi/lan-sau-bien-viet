@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SPECIES } from '../../src/data/types';
 import type { Question } from '../../src/core/types';
-import lessonTasks from '../../src/data/lesson-tasks.json';
+import lessonTasks from '../../src/themes/bien-viet/lesson-tasks.json';
 import { bankToMarkdown, DRAFT_LINE } from './doc';
 
 const DIR = join(process.cwd(), 'docs/giao-vien');
@@ -40,8 +40,8 @@ describe('tài liệu giáo viên docs/giao-vien', () => {
     const quick = read('huong-dan-nhanh.md');
     for (const t of lessonTasks) expect(quick).toContain('`' + t.id + '`');
   });
-  it('bai-kiem-tra-truoc-sau.md khớp với src/data/prepost-questions.json (chạy lại build-prepost --doc nếu lệch)', () => {
-    const bank = JSON.parse(readFileSync(join(process.cwd(), 'src/data/prepost-questions.json'), 'utf8')) as Question[];
+  it('bai-kiem-tra-truoc-sau.md khớp với src/themes/bien-viet/prepost-questions.json (chạy lại build-prepost --doc nếu lệch)', () => {
+    const bank = JSON.parse(readFileSync(join(process.cwd(), 'src/themes/bien-viet/prepost-questions.json'), 'utf8')) as Question[];
     expect(read('bai-kiem-tra-truoc-sau.md')).toBe(bankToMarkdown(bank, new Map(SPECIES.map((s) => [s.id, s]))));
   });
 });

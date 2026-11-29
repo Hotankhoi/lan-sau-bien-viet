@@ -1,0 +1,20 @@
+{
+  "first_dive": { "_reviewed": false, "name": "First Dive", "desc": "Complete your first dive" },
+  "photo_3star": { "_reviewed": false, "name": "Beginner Photographer", "desc": "Take a 3★ photo" },
+  "anemone_friend": { "_reviewed": false, "name": "Friend of the Anemone", "desc": "Record the clown anemonefish" },
+  "shadow_hunter": { "_reviewed": false, "name": "Shadow Hunter", "desc": "Detect the reef stonefish with the scanner" },
+  "wise_fear": { "_reviewed": false, "name": "Fear Is Wisdom", "desc": "Record all 5 “extremely dangerous” species without touching any of them" },
+  "reef_keeper": { "_reviewed": false, "name": "Reef Keeper", "desc": "10 dives in a row without bumping into coral" },
+  "clean_sea": { "_reviewed": false, "name": "Clean Sea", "desc": "Pick up 50 pieces of trash in total" },
+  "living_fossil": { "_reviewed": false, "name": "Living Fossil", "desc": "Record the tri-spine horseshoe crab" },
+  "mermaid": { "_reviewed": false, "name": "Meet the Mermaid", "desc": "Record the dugong" },
+  "gentle_giant": { "_reviewed": false, "name": "Gentle Giant", "desc": "Record the whale shark" },
+  "abyss": { "_reviewed": false, "name": "Reaching the Abyss", "desc": "Go down to Zone 3 for the first time" },
+  "light_in_dark": { "_reviewed": false, "name": "Light in the Dark", "desc": "Record every creature in Zone 3" },
+  "protector": { "_reviewed": false, "name": "Protector", "desc": "Record every species in the “Needs protection” tab (IUCN VU/EN/CR or Vietnam Red Data Book)" },
+  "explorer_bac_bo": { "_reviewed": false, "name": "Gulf of Tonkin Explorer", "desc": "Complete 100% of the Gulf of Tonkin region" },
+  "explorer_mien_trung": { "_reviewed": false, "name": "Central Vietnam Sea Explorer", "desc": "Complete 100% of the Central Vietnam Sea region" },
+  "explorer_mien_nam": { "_reviewed": false, "name": "Southern Vietnam Sea Explorer", "desc": "Complete 100% of the Southern Vietnam Sea region" },
+  "explorer_khoi_xa": { "_reviewed": false, "name": "Offshore Waters Explorer", "desc": "Complete 100% of the Offshore Waters" },
+  "notebook": { "_reviewed": false, "name": "Vietnam Sea Field Journal", "desc": "Complete 100% of the Field Journal" }
+}

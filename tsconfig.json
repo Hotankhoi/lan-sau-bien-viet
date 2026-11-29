@@ -19,7 +19,12 @@
     "noEmit": true,
     "types": [
       "node"
-    ]
+    ],
+    "paths": {
+      "@theme/*": [
+        "./src/themes/bien-viet/*"
+      ]
+    }
   },
   "include": [
     "src",
@@ -29,6 +34,8 @@
     "vite.config.ts",
     "vitest.config.ts",
     "playwright.config.ts",
-    "playwright.emu.config.ts"
+    "playwright.emu.config.ts",
+    "playwright.theme.config.ts",
+    "theme.config.ts"
   ]
 }

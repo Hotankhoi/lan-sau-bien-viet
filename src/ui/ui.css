@@ -137,6 +137,13 @@ button {
     transform: translateY(18px);
   }
 }
+/* như rise, cho khối canh giữa bằng left: 50% + translateX(-50%) (rise ghi đè transform → khối trượt chéo từ bên phải vào) */
+@keyframes riseCenter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 18px);
+  }
+}
 .topbar {
   display: flex;
   align-items: center;
@@ -151,6 +158,23 @@ button {
 }
 .topbar .spacer {
   flex: 1;
+}
+/* tiêu đề dài xuống 2–3 dòng trên điện thoại → nút ← vẫn tròn, không bị kéo dài theo chiều cao hàng */
+.topbar > .btn.icon {
+  flex: none;
+  align-self: center;
+  height: 48px;
+}
+@media (max-width: 600px) {
+  .topbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .topbar h2 {
+    font-size: 21px;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
 }
 .pill {
   display: inline-flex;
@@ -204,6 +228,18 @@ button {
   text-transform: uppercase;
   text-shadow: 0 0 18px rgba(79, 227, 211, 0.5);
 }
+/* bản tiếng Anh: dòng nhỏ "Lặn Sâu · Educational game" dài hơn bản Việt → trên điện thoại thu cỡ/khoảng chữ để nằm gọn một dòng (không để dấu "·" treo cuối dòng) */
+@media (max-width: 600px) {
+  html[lang='en'] .logo .kicker {
+    font-size: 13px;
+    letter-spacing: 0.22em;
+  }
+  /* "VIETNAM SEA FIELD JOURNAL" dài hơn "SỔ TAY BIỂN VIỆT": thu theo bề ngang để không tràn màn 320–380 px */
+  html[lang='en'] .logo .sub {
+    font-size: min(22px, 5.4vw);
+    letter-spacing: 0.06em;
+  }
+}
 .logo h1 {
   margin: 4px 0 0;
   font-size: clamp(54px, 9vw, 112px);
@@ -229,6 +265,12 @@ button {
   grid-template-columns: repeat(2, minmax(220px, 1fr));
   gap: 12px;
   animation: rise 0.9s 0.2s ease both;
+}
+/* nút phụ (Nguồn, Các gói, Quyền riêng tư…) thường nằm trên nền cát sáng → nền tối mờ để chữ trắng luôn đọc được */
+.menu .btn.ghost {
+  background: rgba(4, 24, 43, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .menu .btn.primary {
   grid-column: 1 / -1;
@@ -408,6 +450,31 @@ button {
   display: flex;
   gap: 12px;
   align-items: flex-start;
+}
+/* nút ⏸ (chỉ có trên máy cảm ứng), ngay dưới ô độ sâu */
+.hud-pause {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: rgba(4, 30, 50, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+/* hai vạch vẽ bằng viền (không phụ thuộc phông có ký hiệu ⏸ hay không) */
+.hud-pause i {
+  width: 16px;
+  height: 18px;
+  border: solid #fff;
+  border-width: 0 5px;
+}
+.hud-pause:active {
+  background: rgba(79, 227, 211, 0.5);
 }
 .depth {
   padding: 12px 16px;
@@ -872,13 +939,14 @@ button.badge {
   left: 50%;
   bottom: 22px;
   transform: translateX(-50%);
+  width: max-content;
   max-width: min(640px, 92vw);
   padding: 14px 18px;
   display: flex;
   gap: 14px;
   align-items: center;
   z-index: 30;
-  animation: rise 0.4s ease;
+  animation: riseCenter 0.4s ease;
 }
 .tutorial .step {
   font-weight: 800;
@@ -1247,7 +1315,7 @@ select {
 /* nâng cấp, thành tựu */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 14px;
   padding: 0 22px 22px;
 }
@@ -1357,6 +1425,21 @@ input[type='range'] {
   text-align: center;
   padding: 0 20px;
 }
+/* dựng lại cảnh nền phía sau bảng tổng kết: không che màn đang hiện, chỉ thanh tiến độ nhỏ dưới đáy (vẫn chặn bấm) */
+.loading.loading-bg {
+  background: transparent;
+  justify-content: flex-end;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  cursor: progress;
+}
+.loading.loading-bg > :not(.bar) {
+  display: none;
+}
+.loading.loading-bg .bar {
+  width: min(220px, 50vw);
+  height: 5px;
+  opacity: 0.85;
+}
 .pause-menu {
   display: flex;
   flex-direction: column;
@@ -1413,6 +1496,7 @@ input[type='range'] {
   pointer-events: none;
 }
 #ui > .hud .hud-tools,
+#ui > .hud .hud-pause,
 #ui > .hud .touch .joy,
 #ui > .hud .touch .tbtns {
   pointer-events: auto;
@@ -2261,7 +2345,23 @@ input[type='range'] {
 }
 .tutorial.on-touch {
   bottom: auto;
-  top: 108px;
+  top: 126px;
+}
+/* tiết học/bài về nhà: đồng hồ nhiệm vụ nằm bên trái phía trên → khung hướng dẫn tránh sang phải (màn rộng) hoặc xuống trên cụm nút (máy tính bảng dọc) */
+@media (min-width: 1001px) and (min-height: 501px) {
+  #ui:has(> .lesson-timer) > .tutorial.on-touch {
+    left: 350px;
+    right: 190px;
+    width: auto;
+    transform: none;
+    animation-name: rise;
+  }
+}
+@media (min-width: 601px) and (max-width: 1000px) and (min-height: 501px) {
+  #ui:has(> .lesson-timer) > .tutorial.on-touch {
+    top: auto;
+    bottom: 316px;
+  }
 }
 .hud.has-touch .photo-pop {
   right: 50%;
@@ -2318,9 +2418,31 @@ input[type='range'] {
     width: 80px;
     height: 80px;
   }
-  .hud.has-touch .photo-pop,
-  .tutorial.on-touch {
+  .hud.has-touch .photo-pop {
     top: 76px;
+  }
+  /* giữa joystick và cụm nút, sát đáy: không che thợ lặn, đồng hồ tiết học */
+  #ui > .tutorial.on-touch {
+    top: auto;
+    bottom: 10px;
+    left: 156px;
+    right: 170px;
+    width: auto;
+    max-width: none;
+    transform: none;
+    animation-name: rise;
+    padding: 8px 12px;
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .tutorial.on-touch .tut-text {
+    flex: 1 1 100%;
+    order: 2;
+  }
+  .tutorial.on-touch .btn {
+    order: 1;
+    margin-left: auto;
   }
   .hud.has-touch .photo-pop {
     width: min(220px, 40vw);

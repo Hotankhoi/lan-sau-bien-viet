@@ -449,7 +449,7 @@ details{font-size:13px;color:#a9c9d6;margin-top:6px}
 <header>
 <h1>Duyệt ảnh thật của loài (${have}/${report.entries.length} loài có ảnh)</h1>
 <p class="note">Sinh tự động bởi <code>scripts/images/fetch-species-images.ts</code> lúc ${esc(report.generatedAt)}. Chỉ nhận giấy phép CC0, Public Domain, CC BY, CC BY-SA.</p>
-<p class="note">Người duyệt: kiểm tra ảnh đúng loài, tác giả và giấy phép trên trang nguồn; đúng thì đặt <code>"verifiedByHuman": true</code> cho loài đó trong <code>src/data/image-credits.json</code> (chạy lại script sẽ không tải lại loài đã duyệt). Ảnh ứng viên khác chỉ xem được trên máy đã chạy script (thư mục <code>scripts/images/.cache/</code> không đưa vào git) – luôn có link tới trang gốc.</p>
+<p class="note">Người duyệt: kiểm tra ảnh đúng loài, tác giả và giấy phép trên trang nguồn; đúng thì đặt <code>"verifiedByHuman": true</code> cho loài đó trong <code>src/themes/bien-viet/image-credits.json</code> (chạy lại script sẽ không tải lại loài đã duyệt). Ảnh ứng viên khác chỉ xem được trên máy đã chạy script (thư mục <code>scripts/images/.cache/</code> không đưa vào git) – luôn có link tới trang gốc.</p>
 </header>
 <main class="grid">
 ${cards}

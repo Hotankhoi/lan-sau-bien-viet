@@ -1,0 +1,60 @@
+[
+  {
+    "id": "tuan_le_bien_dao",
+    "icon": "🏝️",
+    "start": "06-01",
+    "end": "06-08",
+    "title": { "vi": "Tuần lễ Biển và Hải đảo Việt Nam", "en": "Vietnam Sea and Islands Week" },
+    "summary": {
+      "vi": "Từ ngày 1 đến ngày 8 tháng 6 là Tuần lễ Biển và Hải đảo Việt Nam.",
+      "en": "From 1 to 8 June is Vietnam Sea and Islands Week."
+    },
+    "body": [
+      {
+        "vi": "Đây là dịp để mọi người cùng tìm hiểu về biển, đảo quê hương và chung tay giữ gìn biển sạch.",
+        "en": "It is a time for everyone to learn about Vietnam's seas and islands and to work together to keep the sea clean."
+      },
+      {
+        "vi": "Trong tuần lễ, mỗi món rác em nhặt khi lặn đều được tính vào nhiệm vụ sự kiện.",
+        "en": "During the week, every piece of litter you pick up while diving counts towards the event mission."
+      }
+    ],
+    "mission": {
+      "goal": { "kind": "trash", "count": 10 },
+      "reward": 30,
+      "text": { "vi": "Nhặt 10 món rác ở bất kỳ vùng biển nào trong tuần lễ.", "en": "Pick up 10 pieces of litter in any sea area during the week." }
+    },
+    "reviewed": false,
+    "scienceStatus": "CAN_XAC_MINH",
+    "sources": []
+  },
+  {
+    "id": "ngay_dai_duong",
+    "icon": "🌊",
+    "start": "06-08",
+    "end": "06-08",
+    "title": { "vi": "Ngày Đại dương Thế giới", "en": "World Oceans Day" },
+    "summary": {
+      "vi": "Ngày 8 tháng 6 là Ngày Đại dương Thế giới.",
+      "en": "8 June is World Oceans Day."
+    },
+    "body": [
+      {
+        "vi": "Một ngày để mọi người trên thế giới cùng nghĩ về đại dương và cách bảo vệ đại dương.",
+        "en": "A day for people all around the world to think about the ocean and how to protect it."
+      },
+      {
+        "vi": "Hôm nay, hãy làm quen với thật nhiều cư dân của biển Việt: mỗi loài khác nhau em chụp được đều được tính.",
+        "en": "Today, get to know as many residents of Vietnam's seas as you can: every different species you photograph counts."
+      }
+    ],
+    "mission": {
+      "goal": { "kind": "photo_species", "count": 5 },
+      "reward": 25,
+      "text": { "vi": "Chụp ảnh 5 loài khác nhau trong ngày.", "en": "Photograph 5 different species today." }
+    },
+    "reviewed": false,
+    "scienceStatus": "CAN_XAC_MINH",
+    "sources": []
+  }
+]

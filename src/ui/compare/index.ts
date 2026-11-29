@@ -2,10 +2,10 @@
  * Màn "So sánh: Trong game – Ngoài đời" và trang "Nguồn ảnh" (mục 5.9) – LUỒNG C sở hữu thư mục src/ui/compare/.
  *
  * Ảnh thật nằm ở public/species/ (script scripts/images/fetch-species-images.ts), ghi nguồn trong
- * src/data/image-credits.json. Ảnh chỉ được tải khi mở màn (thẻ <img loading="lazy"> tạo lúc mở).
+ * src/themes/bien-viet/image-credits.json. Ảnh chỉ được tải khi mở màn (thẻ <img loading="lazy"> tạo lúc mở).
  */
-import creditsJson from '../../data/image-credits.json';
-import { SPECIES_BY_ID, SPECIES } from '../../data/types';
+import creditsJson from '@theme/image-credits.json';
+import { SPECIES_BY_ID, SPECIES, sciName } from '../../data/types';
 import type { ImageCredit } from '../../core/types';
 import { isUnverified, toSpeciesView } from '../../core/species';
 import { maxStarsFor } from '../../core/photoScore';
@@ -180,7 +180,7 @@ export function openCompare(root: HTMLElement, speciesId: string, opts: OpenOpts
       h(
         'div',
         { class: 'cmp-info' },
-        h('div', { class: 'cmp-names' }, h('b', { class: 'cmp-name' }, name), ' ', h('i', { class: 'sci cmp-sci' }, sp.nameSci)),
+        h('div', { class: 'cmp-names' }, h('b', { class: 'cmp-name' }, name), ' ', h('i', { class: 'sci cmp-sci' }, sciName(sp))),
         h('p', { class: 'cmp-fact' }, h('b', {}, t('compare.quickFact'), ' '), fact),
         creditLine,
       ),
@@ -224,7 +224,7 @@ function creditsBody(): HTMLElement {
         'dl',
         { class: 'ic-meta' },
         h('dt', {}, t('compare.credits.species')),
-        h('dd', {}, h('b', {}, sp.nameVi), ' ', h('i', { class: 'sci' }, sp.nameSci)),
+        h('dd', {}, h('b', {}, sp.nameVi), ' ', h('i', { class: 'sci' }, sciName(sp))),
         h('dt', {}, t('compare.credits.author')),
         h('dd', {}, c!.author),
         h('dt', {}, t('compare.credits.license')),
@@ -245,7 +245,7 @@ function creditsBody(): HTMLElement {
     h('p', { class: 'pill ic-count' }, t('compare.credits.count', { n: have.length, missing: missing.length })),
     have.length ? h('ul', { class: 'ic-list' }, list) : h('p', {}, t('compare.credits.empty')),
     missing.length
-      ? h('section', { class: 'ic-missing glass' }, h('h3', {}, t('compare.credits.missingTitle')), h('p', {}, t('compare.credits.missingNote')), h('ul', {}, missing.map(({ sp }) => h('li', {}, sp.nameVi, ' ', h('i', { class: 'sci' }, sp.nameSci)))))
+      ? h('section', { class: 'ic-missing glass' }, h('h3', {}, t('compare.credits.missingTitle')), h('p', {}, t('compare.credits.missingNote')), h('ul', {}, missing.map(({ sp }) => h('li', {}, sp.nameVi, ' ', h('i', { class: 'sci' }, sciName(sp))))))
       : null,
   );
 }

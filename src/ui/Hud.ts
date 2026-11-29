@@ -1,13 +1,14 @@
 /** HUD khi lặn: oxy, độ sâu, áp suất, điểm, minimap, khung ngắm, cảnh báo, kết quả ảnh. */
 import { bus, type HudState, type PhotoResult } from '../game/bus';
 import { Input } from '../game/input';
-import { SPECIES_BY_ID, RARITY_INFO, DANGER_INFO, REDBOOK_COLOR, CONSERVATION_FALLBACK, isProtected, type Species } from '../data/types';
+import { SPECIES_BY_ID, RARITY_INFO, DANGER_INFO, REDBOOK_COLOR, CONSERVATION_FALLBACK, isProtected, type Species, sciName } from '../data/types';
 import { Save } from '../systems/Save';
-import { h, artUrl, stars, fmt } from './dom';
-import { touchLayer } from './controls';
+import { h, artUrl, stars, fmt, fmt1 } from './dom';
+import { touchLayer, touchPauseButton } from './controls';
 import type { AchievementDef } from '../systems/Achievement';
 import type { AimHud } from '../scenes/DiveScene';
 import { t } from '../core/i18n';
+import { shiftInside } from '../core/shiftInside';
 import { maybeAutoCompare } from './compare';
 
 export function toast(root: HTMLElement, text: string, kind = 'info') {
@@ -76,6 +77,7 @@ export class Hud {
   constructor(
     private root: HTMLElement,
     private openJournal: (id?: string) => void,
+    openPause: () => void,
   ) {
     this.o2Bar = h('i');
     this.o2Txt = h('span', { class: 'o2-txt' }, t('controls.hud.pct', { n: 100 }));
@@ -84,7 +86,7 @@ export class Hud {
     this.research = h('span', { class: 'pill', title: t('controls.hud.researchTitle') }, t('controls.hud.research', { n: 0 }));
     this.newc = h('span', { class: 'pill', title: t('controls.hud.newTitle') }, t('controls.hud.newCount', { n: 0 }));
     this.depthM = h('div', { class: 'm' }, '0');
-    this.atm = h('div', { class: 'atm' }, t('controls.hud.pressure', { n: '1.0' }));
+    this.atm = h('div', { class: 'atm' }, t('controls.hud.pressure', { n: fmt1(1) }));
     this.mini = h('canvas', { width: 420, height: 184 });
     this.vfName = h('span', { class: 'vf-name' });
     this.vfStars = h('span', { class: 'vf-stars' });
@@ -105,13 +107,14 @@ export class Hud {
       this.scanBtn,
       h('button', { class: 'tool', title: t('controls.hud.journal'), 'aria-label': t('controls.hud.journal'), onclick: () => this.openJournal() }, '📖', h('span', { class: 'key' }, 'Tab')),
     );
+    const tr = h('div', { class: 'hud-tr' }, h('div', { class: 'minimap glass' }, this.mini), h('div', { class: 'depth glass' }, this.depthM, this.atm));
     this.el = h(
       'div',
       { class: 'hud' },
       this.markers,
       this.vf,
       h('div', { class: 'hud-tl glass' }, this.o2, h('div', { class: 'hud-stats' }, this.green, this.research, this.newc)),
-      h('div', { class: 'hud-tr' }, h('div', { class: 'minimap glass' }, this.mini), h('div', { class: 'depth glass' }, this.depthM, this.atm)),
+      tr,
       tools,
       this.surf,
       this.flash,
@@ -119,6 +122,7 @@ export class Hud {
     const touch = touchLayer(() => this.openJournal());
     if (touch) {
       this.el.appendChild(touch);
+      tr.appendChild(touchPauseButton(openPause));
       this.el.classList.add('has-touch');
     }
     root.appendChild(this.el);
@@ -167,7 +171,7 @@ export class Hud {
     this.o2.classList.toggle('low', s.oxygen < 0.25);
     this.depthM.textContent = s.depth.toFixed(0);
     this.depthM.appendChild(h('small', {}, t('controls.hud.depthUnit')));
-    this.atm.textContent = t('controls.hud.pressure', { n: s.pressure.toFixed(1) });
+    this.atm.textContent = t('controls.hud.pressure', { n: fmt1(s.pressure) });
     this.green.textContent = t('controls.hud.green', { n: fmt(s.green) });
     this.research.textContent = t('controls.hud.research', { n: fmt(s.research) });
     this.newc.textContent = t('controls.hud.newCount', { n: s.newCount });
@@ -180,6 +184,12 @@ export class Hud {
       this.vfName.textContent = f.label;
       this.vfFocus.style.width = `${f.focus * 100}%`;
       this.vf.classList.toggle('small', f.w < 140);
+      // sinh vật sát mép: nhãn và gợi ý của khung ngắm dịch vào trong, không bị cắt
+      const vw = this.el.clientWidth;
+      const cx = f.x + f.w / 2;
+      const label = this.vfName.offsetWidth + this.vfStars.offsetWidth + 8;
+      this.vfLabel.style.transform = `translateX(${shiftInside(cx, label, vw)}px)`;
+      this.vfHint.style.transform = `translateX(calc(-50% + ${shiftInside(cx, this.vfHint.offsetWidth, vw)}px))`;
     } else {
       this.vf.style.opacity = '0';
       this.aimHud(null);
@@ -306,7 +316,7 @@ export class Hud {
           h('div', { class: 'new-tag' }, legend ? t('controls.card.legend') : t('controls.card.new')),
           h('div', { class: 'art' }, h('img', { src: artUrl(sp.id), alt: sp.nameVi })),
           h('h3', {}, sp.nameVi),
-          h('div', { class: 'sci' }, sp.nameSci),
+          h('div', { class: 'sci' }, sciName(sp)),
           h('div', { class: 'badges', style: 'margin:10px 0' }, rarityBadge(sp), dangerBadge(sp)),
           h('p', { style: 'margin:0 0 14px;color:#cfe9f2' }, sp.funFact),
           h(
@@ -353,7 +363,7 @@ export class Hud {
           h('div', { class: 'new-tag' }, t('controls.card.protectTag')),
           h('div', { class: 'p-photo' }, h('img', { src: photo || artUrl(sp.id), alt: photo ? t('controls.card.photoAlt', { name: sp.nameVi }) : sp.nameVi })),
           h('h3', {}, sp.nameVi),
-          h('div', { class: 'sci' }, sp.nameSci),
+          h('div', { class: 'sci' }, sciName(sp)),
           h('div', { class: 'badges', style: 'margin:10px 0' }, rarityBadge(sp), sp.redBookVN ? redBookBadge() : null),
           h('div', { class: 'p-sec' }, h('h4', {}, t('controls.card.ecoRole')), h('p', {}, sp.ecoRole)),
           h('div', { class: 'p-sec cons' }, h('h4', {}, t('controls.card.conservation')), h('p', {}, sp.conservation ?? CONSERVATION_FALLBACK)),

@@ -10,7 +10,7 @@
  * (src/core/sciName.ts). Tối đa 1 request/giây cho mỗi máy chủ; lỗi tạm thời thì chờ rồi thử lại 3 lần.
  *
  * Ảnh tải về là dữ liệu không tin cậy: chỉ lưu vào scripts/images/.cache/ (đã gitignore), chỉ xử lý bằng sharp.
- * Kết quả: public/species/<id>.webp (800 px) + <id>-thumb.webp (240 px, < 30 KB), src/data/image-credits.json,
+ * Kết quả: public/species/<id>.webp (800 px) + <id>-thumb.webp (240 px, < 30 KB), src/themes/bien-viet/image-credits.json,
  * scripts/images/report.json (ứng viên + lý do thiếu ảnh), docs/DUYET_ANH.html (trang duyệt cho người thật).
  * Loài đã có `verifiedByHuman: true` không bao giờ bị tải lại.
  */
@@ -282,7 +282,7 @@ async function main() {
     if (a === '--only' && args[i + 1]) args[i + 1].split(',').forEach((x) => x.trim() && only.add(x.trim()));
   });
   const species = readJson<SpeciesLite[]>(join(ROOT, 'src', 'data', 'species.json'), []);
-  if (!species.length) throw new Error('Không đọc được src/data/species.json');
+  if (!species.length) throw new Error('Không đọc được src/themes/bien-viet/species.json');
   for (const id of only) if (!species.some((s) => s.id === id)) throw new Error(`Không có loài "${id}"`);
   const credits = new Map(readJson<ImageCredit[]>(CREDITS, []).map((c) => [c.speciesId, c]));
   const report = readJson<Report>(REPORT, { generatedAt: '', entries: [] });

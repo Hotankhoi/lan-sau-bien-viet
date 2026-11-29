@@ -2,7 +2,7 @@ BẢN NHÁP – CẦN GIÁO VIÊN BỘ MÔN DUYỆT
 
 # Bài kiểm tra trước/sau – 10 câu và đáp án
 
-*(Tài liệu sinh tự động từ `src/data/prepost-questions.json` bằng `npx tsx scripts/prepost/build-prepost.ts --doc`. Không phát cho học sinh trước khi làm bài.)*
+*(Tài liệu sinh tự động từ `src/themes/bien-viet/prepost-questions.json` bằng `npx tsx scripts/prepost/build-prepost.ts --doc`. Không phát cho học sinh trước khi làm bài.)*
 
 - Học sinh mở `…/lan-sau-bien-viet/?mode=pretest` (trước khi chơi lần đầu) và `…/?mode=posttest` (sau đợt chơi), **trên cùng một máy**. Không ghi tên.
 - Hai bài có **cùng 10 câu**; thứ tự câu và thứ tự đáp án trong game được xáo khác nhau giữa bài trước và bài sau (mọi học sinh cùng một bài thấy cùng thứ tự). Thứ tự A–D dưới đây là thứ tự trong file dữ liệu, **không phải** thứ tự học sinh thấy.

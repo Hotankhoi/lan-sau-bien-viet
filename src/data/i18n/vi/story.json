@@ -1,0 +1,87 @@
+{
+  "title": "📜 Nhật ký thám hiểm",
+  "green": "♻️ {n} Điểm Xanh",
+  "intro": "Cùng các nhà khoa học điều tra những bí ẩn của biển Việt. Mỗi chương là một chuỗi nhiệm vụ em hoàn thành khi lặn; xong chương sẽ mở chương tiếp theo.",
+  "fiction": "Nhân vật và tình tiết trong truyện là hư cấu. Kiến thức khoa học lấy từ Sổ tay của game; câu nào chưa có nguồn được đánh dấu 🔎 và đang chờ chuyên gia kiểm tra.",
+  "empty": "Chưa có chương nào.",
+  "chapterN": "Chương {n}",
+  "unverified": "🔎 Nội dung khoa học của chương này đang chờ chuyên gia kiểm tra.",
+  "unverifiedEvent": "🔎 Nội dung khoa học của sự kiện này đang chờ chuyên gia kiểm tra.",
+  "unverifiedLine": "Câu này đang chờ chuyên gia kiểm tra",
+  "status": {
+    "locked": "🔒 Xong chương “{name}” để mở",
+    "lockedGeneric": "🔒 Chưa mở",
+    "available": "Chưa bắt đầu",
+    "active": "Đang làm · bước {n}/{total}",
+    "done": "🎁 Đã xong – chờ nhận thưởng",
+    "claimed": "✓ Hoàn thành"
+  },
+  "btn": {
+    "start": "▶️ Bắt đầu chương",
+    "continue": "Tiếp tục ▶",
+    "view": "Xem lại",
+    "claim": "🎁 Nhận thưởng",
+    "dive": "🤿 Lặn ngay",
+    "map": "🗺️ Mở bản đồ",
+    "next": "Sang chương tiếp ▶",
+    "list": "📜 Danh sách chương"
+  },
+  "step": {
+    "label": "Bước {n}/{total}",
+    "current": "Bước {n}/{total}: {title}",
+    "task": "🎯 Nhiệm vụ",
+    "count": "{have}/{need}",
+    "prevReport": "Kết quả bước trước",
+    "future": "Bước {n}",
+    "doneItem": "✓ Bước {n}: {title}",
+    "log": "📖 Các bước đã xong",
+    "where": "📍 Gợi ý: {where}",
+    "whereTier": "{region} · {tier} ({range})",
+    "anywhere": "📍 Lặn ở vùng biển nào cũng được.",
+    "eco": "Hệ sinh thái: {icon} {name}",
+    "minDive": "Mỗi lượt lặn cần ít nhất {n} giây mới được tính.",
+    "locked": "🔒 Nơi lặn này chưa mở: {why}",
+    "speciesGot": "Đã chụp",
+    "speciesTodo": "Chưa chụp",
+    "steps": "Các bước của chương"
+  },
+  "done": {
+    "heading": "🎉 Hoàn thành chương!",
+    "reward": "Phần thưởng",
+    "green": "+{n} Điểm Xanh",
+    "titleLine": "Danh hiệu: {icon} {title}",
+    "claimed": "✓ Đã nhận thưởng",
+    "claimedToast": "🎁 Nhận {n} Điểm Xanh và danh hiệu “{title}”!",
+    "coming": "Chương tiếp theo sẽ sớm ra mắt.",
+    "unlocked": "🔓 Đã mở: Chương {n} – {title}",
+    "titles": "🏅 Danh hiệu của em: {list}"
+  },
+  "toast": {
+    "started": "📜 Bắt đầu chương “{title}”",
+    "progress": "📜 {title}: {have}/{need}",
+    "step": "📜 Xong bước “{title}”! Mở Nhật ký thám hiểm để nhận nhiệm vụ tiếp theo.",
+    "chapter": "📜 Hoàn thành chương “{title}”! Vào Nhật ký thám hiểm để nhận thưởng."
+  },
+  "events": {
+    "heading": "🗓️ Sự kiện theo mùa",
+    "now": "Đang diễn ra",
+    "none": "Hôm nay không có sự kiện nào.",
+    "upcoming": "Sắp tới",
+    "upcomingItem": "{icon} {title} · {dates}"
+  },
+  "event": {
+    "on": "Đang diễn ra",
+    "dates": "{start} – {end}",
+    "bannerAria": "Mở thẻ sự kiện: {title}",
+    "mission": "🎯 Nhiệm vụ sự kiện",
+    "reward": "+{n} Điểm Xanh",
+    "claim": "🎁 Nhận thưởng",
+    "claimed": "✓ Đã nhận thưởng đợt này",
+    "claimedToast": "🎁 +{n} Điểm Xanh từ sự kiện “{title}”!",
+    "ended": "Sự kiện đã kết thúc.",
+    "toastStart": "🗓️ Sự kiện đang diễn ra: {icon} {title}. Xem trên màn hình chính!",
+    "toastProgress": "🗓️ {title}: {have}/{need}",
+    "toastDone": "🗓️ Xong nhiệm vụ sự kiện “{title}”! Mở thẻ sự kiện để nhận thưởng.",
+    "toastAuto": "🗓️ Nhận {n} Điểm Xanh từ sự kiện “{title}” đã kết thúc."
+  }
+}

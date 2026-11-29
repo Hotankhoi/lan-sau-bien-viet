@@ -6,7 +6,7 @@
     "sharedText": "Loài chưa có nguồn riêng dùng các nguồn chung sau (dữ liệu do nhóm học sinh tổng hợp):",
     "reviewTitle": "Người thẩm định",
     "reviewGlobal": "Người thẩm định toàn bộ nội dung:",
-    "reviewNote": "Người thẩm định là giáo viên bộ môn hoặc chuyên gia đã đồng ý ghi tên. Nhóm dự án điền vào file src/data/reviewers.json – không tự điền thay.",
+    "reviewNote": "Người thẩm định là giáo viên bộ môn hoặc chuyên gia đã đồng ý ghi tên. Nhóm dự án điền vào file src/themes/bien-viet/reviewers.json – không tự điền thay.",
     "verifyTitle": "Loài cần kiểm chứng ({n})",
     "verifyText": "Nhóm dự án đã đánh dấu các loài sau cần kiểm chứng lại thông tin trước khi dùng để dạy học:",
     "verifyNone": "Hiện không có loài nào bị đánh dấu cần kiểm chứng.",

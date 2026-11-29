@@ -3,7 +3,7 @@
  *
  * Nguyên tắc (docs/HOP_DONG_GD2.md mục 5 "H", docs/HOP_DONG_LUONG.md nguyên tắc 2):
  *  - KHÔNG viết kiến thức mới: mọi đáp án đúng, mệnh đề, giải thích là trích nguyên văn (hoặc cắt theo câu) từ
- *    src/data/species.json, ecosystems.json, các bảng IUCN_INFO / DANGER_INFO trong src/data/types.ts, chữ an toàn có sẵn
+ *    src/themes/bien-viet/species.json, ecosystems.json, các bảng IUCN_INFO / DANGER_INFO trong src/data/types.ts, chữ an toàn có sẵn
  *    trong src/systems/Quiz.ts và src/data/i18n/vi/controls.json. Phần do script viết chỉ là câu dẫn (khung câu hỏi) và vài
  *    đáp án nhiễu là hành vi sai rõ ràng (BUY_WRONG) – liệt kê trong docs/luong/CAN_XAC_MINH_H.md.
  *  - KHÔNG dùng loài needsVerification, KHÔNG dùng trường chưa xác minh: redBookVN (giá trị "dự kiến"), activeTime (chưa có).
@@ -15,9 +15,10 @@ import { CONSERVATION_FALLBACK, DANGER_INFO, IUCN_INFO, type Danger, type Ecosys
 import { hashSeed, mulberry32, shuffle } from '../../src/core/rng';
 import { QUESTION_EXPLANATION_MAX, QUESTION_OPTION_MAX, QUESTION_STEM_MAX, type BankQuestion, type QuestionLevel, type QuestionType } from '../../src/core/types';
 import { nameHeads } from '../prepost/select';
+import { THEME_REGION_IDS } from '../../src/theme';
 
 export const BANK_SEED = 20261127;
-const REGIONS: RegionId[] = ['bac_bo', 'mien_trung', 'mien_nam', 'khoi_xa'];
+const REGIONS: RegionId[] = [...THEME_REGION_IDS];
 const THREATENED: Iucn[] = ['VU', 'EN', 'CR'];
 const IUCN_LEVELS: Iucn[] = ['LC', 'NT', 'VU', 'EN', 'CR'];
 const DANGERS: Danger[] = ['an_toan', 'can_than', 'nguy_hiem', 'cuc_ky_nguy_hiem'];

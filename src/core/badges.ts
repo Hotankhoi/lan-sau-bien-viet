@@ -1,7 +1,7 @@
 /**
- * Huy hiệu (mục 5.3) – LUỒNG A sở hữu file này. Định nghĩa nằm trong src/data/badges.json.
+ * Huy hiệu (mục 5.3) – LUỒNG A sở hữu file này. Định nghĩa nằm trong src/themes/bien-viet/badges.json.
  * Nhóm: theo nhóm loài, số rác đã nhặt, số lần lặn đêm, số ảnh 3 sao (+ chuỗi ngày chơi).
- * Tách riêng với 18 thành tựu cũ (src/data/achievements.json). Hàm thuần.
+ * Tách riêng với 18 thành tựu cũ (src/themes/bien-viet/achievements.json). Hàm thuần.
  */
 import type { BadgeDef, BadgeRule, RegionId, SaveData, SpeciesLite, Tier } from './types';
 

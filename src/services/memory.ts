@@ -9,6 +9,7 @@
  * KHÔNG dùng cho người chơi thật.
  */
 import { generateJoinCode, isValidJoinCode, randomId } from '../core/classCode';
+import { t } from '../core/i18n';
 import { checkNickname } from '../core/filter';
 import { CHEER_IDS, CLASS_GOAL_MAX, LEADERBOARD_MAX, MAX_GREEN_PER_SYNC, MAX_TRASH_PER_SYNC, type CheerId, type ClassGoal } from '../core/types';
 import { checkProgress, checkResultInput, cleanQuizInput, validClassName, validQuizId } from './firebase-validate';
@@ -119,7 +120,7 @@ export function createMemoryBackend(opts: MemoryOptions = {}): ClassBackend & { 
     },
     async signInTeacher() {
       if (!ident.teacher) {
-        ident.teacher = { uid: 'gv_' + randomId(rand, 24), anonymous: false, displayName: opts.teacherName ?? 'Giáo viên (thử)' };
+        ident.teacher = { uid: 'gv_' + randomId(rand, 24), anonymous: false, displayName: opts.teacherName ?? t('backend.demoTeacher') };
         saveIdent();
       }
       listeners.forEach((f) => f(clone(ident.teacher)));

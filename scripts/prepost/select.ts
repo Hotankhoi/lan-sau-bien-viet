@@ -1,13 +1,14 @@
 /**
  * Chọn bộ 10 câu cố định cho bài kiểm tra trước/sau từ chính các mẫu câu của Chế độ lớp học
  * (makeQuiz trong src/systems/Quiz.ts). Không viết câu hỏi mới: nội dung câu, đáp án, giải thích
- * đều do makeQuiz sinh từ src/data/species.json. Logic thuần, có seed → chạy lại ra đúng bộ câu cũ
+ * đều do makeQuiz sinh từ src/themes/bien-viet/species.json. Logic thuần, có seed → chạy lại ra đúng bộ câu cũ
  * (nếu dữ liệu loài không đổi).
  */
 import { makeQuiz, type QuizQuestion } from '../../src/systems/Quiz';
 import type { Species, RegionId } from '../../src/data/types';
 import { hashSeed, mulberry32, shuffle } from '../../src/core/rng';
 import type { Question } from '../../src/core/types';
+import { THEME_REGION_IDS } from '../../src/theme';
 
 export const BANK_SEED = 20261126;
 
@@ -15,7 +16,7 @@ export type Kind = QuizQuestion['kind'];
 
 /** Số câu mỗi dạng (tổng 10): đủ 7 dạng câu của Chế độ lớp học. */
 export const PLAN: Record<Kind, number> = { name: 2, danger: 2, iucn: 2, fact: 1, behavior: 1, habitat: 1, safety: 1 };
-export const REGIONS_ALL: RegionId[] = ['bac_bo', 'mien_trung', 'mien_nam', 'khoi_xa'];
+export const REGIONS_ALL: RegionId[] = [...THEME_REGION_IDS];
 /** Mỗi vùng có ít nhất / nhiều nhất bao nhiêu câu (9 câu gắn loài chia cho 4 vùng). */
 export const REGION_MIN = 2;
 export const REGION_MAX = 3;

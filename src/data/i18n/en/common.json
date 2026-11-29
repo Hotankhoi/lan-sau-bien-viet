@@ -1,1 +1,10 @@
-{}
+{
+  "back": "Back",
+  "close": "Close",
+  "ok": "Got it",
+  "updating": "Being updated",
+  "pendingReview": "Awaiting expert review",
+  "storageBlocked": "Your browser is blocking saved data – you can still play, but your progress will not be saved.",
+  "greenPoints": "Green Points",
+  "researchPoints": "Research Points"
+}

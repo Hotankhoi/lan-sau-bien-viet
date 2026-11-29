@@ -21,6 +21,10 @@ test('manifest.webmanifest có scope/start_url = base và được gắn vào tr
   for (const i of m.icons) expect((await request.get(i.src)).ok()).toBe(true);
   await page.goto('./', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', `${BASE}manifest.webmanifest`);
+  // bản tiếng Anh <base>en/ có manifest riêng (start_url riêng, cùng scope)
+  const en = (await (await request.get('en/manifest.webmanifest')).json()) as { scope: string; start_url: string };
+  expect(en.scope).toBe(BASE);
+  expect(en.start_url).toBe(`${BASE}en/`);
 });
 
 test('service worker: lần đầu cache xong → mất mạng tải lại vẫn thấy màn tiêu đề (và link tiết học)', async ({ page, context }) => {
@@ -46,6 +50,13 @@ test('service worker: lần đầu cache xong → mất mạng tải lại vẫn
     await expect(page.locator('.menu .btn.primary')).toBeVisible();
     await page.goto('./?mode=lesson&class=10A1&task=mien_trung_3_loai&minutes=15', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.lesson-intro .lesson-task-title')).toHaveText('Nhà thám hiểm rạn san hô miền Trung', { timeout: 60_000 });
+    // bản tiếng Anh <base>en/ cũng đã được cache trước (en/index.html), kể cả khi có tham số (trang dự phòng + nhận biết theo đường dẫn)
+    await page.goto('./en/', { waitUntil: 'domcontentloaded' });
+    await expect(title).toHaveText('DEEP DIVE', { timeout: 60_000 });
+    await expect(page).toHaveTitle('Deep Dive: Vietnam Sea Field Journal');
+    await page.goto('./en/?test=1', { waitUntil: 'domcontentloaded' });
+    await expect(title).toHaveText('DEEP DIVE', { timeout: 60_000 });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   } finally {
     await context.setOffline(false);
   }

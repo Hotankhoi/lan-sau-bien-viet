@@ -3,7 +3,7 @@ import { SPECIES, SPECIES_BY_ID, REGIONS } from '../data/types';
 import { UPGRADES } from '../config';
 import { composeSvg } from '../art/contract';
 import { getArt } from '../art/species';
-import { REGION_WATER } from '../art/style-bible';
+import { regionWater } from '../theme';
 import { ACHIEVEMENTS } from './Achievement';
 import { Save, defaultSave, type SaveData } from './Save';
 
@@ -58,7 +58,7 @@ export async function makeTestPhoto(id: string): Promise<string> {
   cv.width = W;
   cv.height = H;
   const g = cv.getContext('2d')!;
-  const w = REGION_WATER[sp.region] ?? REGION_WATER.mien_trung;
+  const w = regionWater(sp.region);
   const top = sp.tier === 1 ? w.shallow : sp.tier === 2 ? w.deep : '#020814';
   const bot = sp.tier === 1 ? w.deep : sp.tier === 2 ? '#04101f' : '#000000';
   const bg = g.createLinearGradient(0, 0, 0, H);

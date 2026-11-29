@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import credits from '../../src/data/image-credits.json' with { type: 'json' };
-import species from '../../src/data/species.json' with { type: 'json' };
+import credits from '../../src/themes/bien-viet/image-credits.json' with { type: 'json' };
+import species from '../../src/themes/bien-viet/species.json' with { type: 'json' };
 
 /**
  * Màn "So sánh: Trong game – Ngoài đời" (mục 5.9): hai khung cùng cỡ, đủ nhãn, dòng ghi nguồn ảnh mở tab mới an toàn,

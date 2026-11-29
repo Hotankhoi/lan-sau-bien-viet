@@ -6,6 +6,7 @@
  * Hàm thuần: nhận hàm tra vùng của loài và hàm ngẫu nhiên.
  */
 import { shuffle } from '../rng';
+import { THEME_REGION_IDS } from '../../theme';
 import { QUIZ_MAX_QUESTIONS, type BankQuestion, type QuestionLevel, type QuestionType, type RegionId } from '../types';
 
 export interface BankFilter {
@@ -22,7 +23,8 @@ export const clampCount = (n: unknown): number => {
   return Number.isFinite(v) ? Math.max(1, Math.min(QUIZ_MAX_QUESTIONS, Math.round(v))) : 1;
 };
 
-const REGION_IDS: readonly RegionId[] = ['bac_bo', 'mien_trung', 'mien_nam', 'khoi_xa'];
+/** vùng của chủ đề đang dùng (theme.json) */
+const REGION_IDS: readonly RegionId[] = THEME_REGION_IDS;
 /** Câu chung về nhiều loài của MỘT vùng dùng topic "vung_<mã vùng>" (ví dụ "vung_mien_trung") để lọc vùng vẫn chọn được. */
 export const REGION_TOPIC_PREFIX = 'vung_';
 

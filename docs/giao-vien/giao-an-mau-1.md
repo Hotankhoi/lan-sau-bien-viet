@@ -11,7 +11,7 @@ BẢN NHÁP – CẦN GIÁO VIÊN BỘ MÔN DUYỆT
 | Chuẩn bị | Máy chiếu; máy tính/máy tính bảng/điện thoại cho học sinh (1 máy/1–2 em) hoặc 1 máy + chế độ chiếu chung `?mode=projector`; mở game trước trên từng máy (để chơi được khi mạng yếu); phiếu học tập (`phieu-hoc-tap.md`, phần A) |
 | Nhiệm vụ trong game | `mien_trung_3_loai` – Biển miền Trung, Tầng 1: chụp ảnh 3 loài |
 
-**Nội dung khoa học dùng trong giáo án chỉ lấy từ dữ liệu của game** (`src/data/species.json`, `src/data/ecosystems.json`). Giáo viên đối chiếu với tài liệu chính thống trước khi dạy; các loài game đánh dấu "cần kiểm chứng" không dùng làm kiến thức chính.
+**Nội dung khoa học dùng trong giáo án chỉ lấy từ dữ liệu của game** (`src/themes/bien-viet/species.json`, `src/themes/bien-viet/ecosystems.json`). Giáo viên đối chiếu với tài liệu chính thống trước khi dạy; các loài game đánh dấu "cần kiểm chứng" không dùng làm kiến thức chính.
 
 ## 1. Khởi động (5 phút)
 

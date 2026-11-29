@@ -29,8 +29,8 @@ export function viDate(ms: number): string {
 }
 
 /** Tên file tải về, không chứa biệt danh (file có thể bị gửi đi chỗ khác). */
-export function certificateFileName(ms: number): string {
+export function certificateFileName(ms: number, lang: 'vi' | 'en' = 'vi'): string {
   const d = new Date(Number.isFinite(ms) ? ms : 0);
   const p = (x: number) => String(x).padStart(2, '0');
-  return `lan-sau-chung-nhan-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.png`;
+  return `${lang === 'en' ? 'deep-dive-certificate' : 'lan-sau-chung-nhan'}-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.png`;
 }

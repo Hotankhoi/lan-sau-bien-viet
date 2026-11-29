@@ -1,6 +1,7 @@
 /** Tiện ích dùng chung của mảng lớp học (chữ hiển thị, đường link). */
 import { REGION_BY_ID, TIER_INFO, type RegionId, type Tier } from '../../data/types';
-import { t } from '../../core/i18n';
+import { getLang, t } from '../../core/i18n';
+import { editionPath } from '../../core/lang';
 import { buildModeUrl } from '../../core/lesson';
 import type { MissionGoal } from '../../core/types';
 
@@ -26,9 +27,9 @@ export function tierName(tier: Tier): string {
   return TIER_INFO[tier]?.name ?? String(tier);
 }
 
-/** Địa chỉ gốc của game (có base của GitHub Pages), không kèm tham số. */
+/** Địa chỉ gốc của game (có base của GitHub Pages), không kèm tham số. Theo ngôn ngữ đang dùng: tiếng Anh → bản <base>en/. */
 export function appBaseUrl(): string {
-  return window.location.origin + import.meta.env.BASE_URL;
+  return window.location.origin + editionPath(import.meta.env.BASE_URL, getLang());
 }
 
 /** Bỏ ?mode=… khỏi thanh địa chỉ (không tải lại trang) để lần tải lại sau vào game bình thường. */

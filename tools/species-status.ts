@@ -1,6 +1,6 @@
 /** In bảng trạng thái hình vẽ từng loài (dùng cho REPORT.md):  npx tsx tools/species-status.ts */
 import { readdirSync } from 'node:fs';
-import species from '../src/data/species.json';
+import species from '../src/themes/bien-viet/species.json';
 const have = new Set(readdirSync('src/art/species').map((f) => f.replace(/\.ts$/, '')));
 const NAME: Record<string, string> = { bac_bo: 'Vịnh Bắc Bộ', mien_trung: 'Biển miền Trung', mien_nam: 'Biển miền Nam', khoi_xa: 'Vùng khơi xa' };
 let out = '';

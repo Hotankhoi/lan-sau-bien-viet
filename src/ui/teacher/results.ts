@@ -2,7 +2,7 @@
  * Thẻ "Kết quả" (mục 6.6, GV5): theo lớp + đề – bảng biệt danh, điểm, thời gian làm, ngày làm, cờ "nghi bấm bừa";
  * câu sai nhiều nhất; loài ít bạn tìm thấy nhất (StudentDoc.found); nút Xuất CSV (UTF-8 có BOM, mở bằng Excel).
  */
-import { t } from '../../core/i18n';
+import { getLang, t } from '../../core/i18n';
 import { isSuspectedGuess, mostMissed, rareSpecies, resultsFileName, resultsToCsv, scoreSummary } from '../../core/quiz';
 import { GUESS_SEC_PER_QUESTION, type BankQuestion } from '../../core/types';
 import { SPECIES } from '../../data/types';
@@ -101,7 +101,7 @@ export function renderResults(hub: Hub, panel: HTMLElement): void {
         disabled: !rs.length,
         onclick: () => {
           Sound.ui();
-          downloadText(resultsToCsv(rs, byId, quiz ?? undefined), resultsFileName(quiz?.title ?? cls.name, Date.now()));
+          downloadText(resultsToCsv(rs, byId, quiz ?? undefined, undefined, getLang()), resultsFileName(quiz?.title ?? cls.name, Date.now(), getLang()));
           hub.ctx.toast(t('teacher.results.exported'), 'good');
         },
       },

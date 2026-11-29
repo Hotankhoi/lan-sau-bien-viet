@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Loài mẫu B – hình MẪU tự vẽ (sinh vật nằm đáy, không uốn thân). Không phải loài có thật. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <radialGradient id="mai" cx="0.45" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#b6e4d8"/>
+      <stop offset="0.6" stop-color="#4fa892"/>
+      <stop offset="1" stop-color="#22604f"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="160" cy="182" rx="140" ry="14" fill="#0b2b2a" fill-opacity="0.25"/>
+  <path d="M24 178 C30 92 92 34 160 34 C228 34 290 92 296 178 Z" fill="url(#mai)" stroke="#1b4d40" stroke-width="3"/>
+  <g fill="#e7fff7" fill-opacity="0.8">
+    <circle cx="110" cy="92" r="9"/>
+    <circle cx="160" cy="70" r="11"/>
+    <circle cx="212" cy="92" r="9"/>
+    <circle cx="84" cy="140" r="8"/>
+    <circle cx="136" cy="124" r="10"/>
+    <circle cx="186" cy="124" r="10"/>
+    <circle cx="238" cy="140" r="8"/>
+  </g>
+  <path d="M40 178 Q160 160 280 178" fill="none" stroke="#1b4d40" stroke-width="3" stroke-opacity="0.6"/>
+</svg>

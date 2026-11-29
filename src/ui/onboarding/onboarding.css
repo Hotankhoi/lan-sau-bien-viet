@@ -185,10 +185,27 @@
   background: var(--glass-strong);
   font-size: 14px;
   font-weight: 700;
-  animation: rise 0.35s ease;
+  animation: riseCenter 0.35s ease;
 }
 .rotate-hint[hidden] {
   display: none;
+}
+/* màn tiêu đề: nằm sát đáy, không che tên trò chơi; có thanh cài đặt/cập nhật ở đáy thì nằm trên thanh đó */
+#ui:has(> .screen > .title-wrap) > .rotate-hint {
+  top: auto;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+}
+#ui:has(> .screen > .title-wrap):has(> .pwa-bar) > .rotate-hint {
+  bottom: 150px;
+}
+/* chỉ nhắc ở màn tiêu đề và lúc lặn tự do: không đè trang chữ, bài kiểm tra, thẻ, hướng dẫn, đồng hồ tiết học */
+#ui:not(:has(> .screen > .title-wrap, > .hud)) > .rotate-hint,
+#ui:has(> .screen ~ .screen, > .hud ~ .screen, > .screen ~ .hud, > .tutorial, > .lesson-timer, > .modal, > .onb-wrap, > .cmp) > .rotate-hint {
+  display: none;
+}
+/* lúc lặn: dưới nút ⏸ */
+#ui:has(> .hud) > .rotate-hint {
+  top: calc(env(safe-area-inset-top, 0px) + 150px);
 }
 .rotate-hint .rh-icon {
   font-size: 18px;

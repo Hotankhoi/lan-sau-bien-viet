@@ -211,6 +211,10 @@
 .detail.full {
   z-index: 57;
 }
+/* nền gần đặc: hiệu ứng mờ (backdrop-filter) của .glass không chạy trong khung lật 3D (perspective) → chữ của thẻ nhanh bên dưới hiện xuyên qua, chồng lên tên loài */
+.detail.full .sheet {
+  background: rgba(4, 22, 38, 0.96);
+}
 .src-box {
   padding: 12px 14px;
   border-radius: 12px;
@@ -241,9 +245,17 @@
     padding: 10px 12px;
     gap: 8px;
   }
+  /* tên Sổ tay giữ trọn một dòng (không bẻ giữa chữ, vd. "Journ/al"); nút "Biển Đông cần chúng" không đủ chỗ thì xuống hàng dưới, giãn hết bề ngang */
   .journal-screen .topbar h2 {
     font-size: 20px;
-    flex: 1;
+    flex: 1 0 auto;
+    max-width: calc(100% - 60px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .journal-screen .topbar .sea-btn {
+    flex: 1 1 auto;
   }
   .journal-screen .topbar .spacer {
     display: none;
@@ -268,5 +280,31 @@
   }
   .qc-title h2 {
     font-size: 22px;
+  }
+}
+
+/* Màn hẹp hoặc thấp: tab vùng và bộ lọc mỗi loại một hàng cuộn ngang – xếp nhiều hàng thì trên điện thoại nhỏ không còn chỗ cho danh sách loài */
+@media (max-width: 700px), (max-height: 500px) {
+  .journal-screen .journal .tabs,
+  .journal-screen .journal .filters {
+    flex: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    /* mép phải mờ dần: báo còn nội dung phía sau */
+    -webkit-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    padding-right: 24px;
+  }
+  .journal-screen .journal .tabs::-webkit-scrollbar,
+  .journal-screen .journal .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .journal-screen .journal .tabs > *,
+  .journal-screen .journal .filters > * {
+    flex: none;
+    white-space: nowrap;
   }
 }

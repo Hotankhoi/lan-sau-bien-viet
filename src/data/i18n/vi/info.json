@@ -1,0 +1,61 @@
+{
+  "redbook": "Sách Đỏ Việt Nam là danh sách các loài động vật, thực vật quý hiếm đang bị đe dọa ở Việt Nam, do các nhà khoa học trong nước biên soạn (bản gần nhất xuất bản năm 2007). Loài có tên trong Sách Đỏ cần được ưu tiên bảo vệ; nhiều loài bị cấm săn bắt, mua bán.",
+  "conservationFallback": "Loài đang bị đe dọa. Hãy nói không với sản phẩm từ loài này và bảo vệ nơi sống của chúng.",
+  "rarity": {
+    "thuong_gap": "Thường gặp",
+    "it_gap": "Ít gặp",
+    "hiem": "Hiếm",
+    "huyen_thoai": "Huyền thoại"
+  },
+  "danger": {
+    "an_toan": "An toàn",
+    "can_than": "Cẩn thận",
+    "nguy_hiem": "Nguy hiểm",
+    "cuc_ky_nguy_hiem": "Cực kỳ nguy hiểm"
+  },
+  "iucn": {
+    "LC": {
+      "name": "Ít lo ngại (LC)",
+      "text": "Loài còn phổ biến, chưa bị đe dọa đáng kể. Dù vậy vẫn cần khai thác có trách nhiệm để giữ được như hiện nay."
+    },
+    "NT": {
+      "name": "Sắp bị đe dọa (NT)",
+      "text": "Loài gần đạt ngưỡng bị đe dọa. Nếu các mối nguy (đánh bắt, mất môi trường sống) tiếp diễn, loài có thể trở thành Sẽ nguy cấp."
+    },
+    "VU": {
+      "name": "Sẽ nguy cấp (VU)",
+      "text": "Loài đối mặt nguy cơ tuyệt chủng cao ngoài tự nhiên. Số lượng đang giảm hoặc vùng sống bị thu hẹp."
+    },
+    "EN": {
+      "name": "Nguy cấp (EN)",
+      "text": "Loài đối mặt nguy cơ tuyệt chủng rất cao ngoài tự nhiên. Cần hành động bảo tồn khẩn cấp."
+    },
+    "CR": {
+      "name": "Cực kỳ nguy cấp (CR)",
+      "text": "Bậc nguy hiểm nhất trước khi tuyệt chủng ngoài tự nhiên. Số lượng còn lại cực kỳ ít."
+    },
+    "NE": {
+      "name": "Chưa đánh giá (NE)",
+      "text": "Loài chưa được IUCN đánh giá đầy đủ. \"Chưa đánh giá\" không có nghĩa là an toàn – cần thêm nghiên cứu."
+    }
+  },
+  "behavior": {
+    "static": "Thường nằm yên trên đáy hoặc bám đá – hãy nhìn kỹ dưới chân.",
+    "buried": "Sống vùi trong cát ở vùng đáy – lại gần chậm rãi để nó nhô lên.",
+    "drift": "Trôi lững lờ theo dòng nước giữa tầng nước.",
+    "shy": "Rất nhút nhát – phải bơi thật chậm mới tiếp cận được.",
+    "school": "Bơi theo đàn – tìm những đám cá chuyển động cùng nhau.",
+    "wander": "Bơi lượn quanh rạn – kiên nhẫn quan sát.",
+    "fast_pass": "Lướt qua rất nhanh rồi biến mất – chuẩn bị máy ảnh sẵn.",
+    "camouflage": "Bậc thầy ngụy trang giữa đá – cần máy quét sinh học để phát hiện.",
+    "curious": "Tò mò – đứng yên một lúc, có thể nó sẽ tự bơi lại gần.",
+    "deep_glow": "Sống trong bóng tối sâu thẳm – cần đèn mạnh và tàu lặn."
+  },
+  "trash": {
+    "bag": "Túi nilon",
+    "bottle": "Chai nhựa",
+    "net": "Lưới ma",
+    "straw": "Ống hút nhựa",
+    "cup": "Cốc nhựa"
+  }
+}

@@ -119,6 +119,17 @@ function capture(el: HTMLElement, id: number) {
   }
 }
 
+/** Nút ⏸ khi lặn trên máy cảm ứng (máy không có phím Esc/P nên không có nút này thì không mở được màn Tạm dừng). */
+export function touchPauseButton(onPause: () => void): HTMLElement {
+  const b = h('button', { class: 'hud-pause', title: t('controls.touch.pause'), 'aria-label': t('controls.touch.pause'), onclick: onPause }, h('i', { 'aria-hidden': 'true' }));
+  b.addEventListener('pointerdown', (e) => {
+    Sound.unlock();
+    // chuột trên máy lai (laptop cảm ứng) vẫn bấm được nút này → chỉ ngón tay mới tính là "đang chạm"
+    if (e.pointerType !== 'mouse') markTouch();
+  });
+  return b;
+}
+
 /** Lớp điều khiển cảm ứng (chỉ hiện trên thiết bị cảm ứng). */
 export function touchLayer(onJournal: () => void): HTMLElement | null {
   if (!isTouchDevice()) return null;

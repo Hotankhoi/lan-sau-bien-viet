@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as T from '../core/types';
 import * as L from './firebase-limits';
+import { THEME_REGION_IDS } from '../theme';
 
 const RULES = readFileSync(new URL('../../firestore.rules', import.meta.url), 'utf8');
 const TYPES_SRC = readFileSync(new URL('../core/types.ts', import.meta.url), 'utf8');
@@ -48,7 +49,8 @@ const EXPECTED: Record<string, unknown> = {
   C_SPECIES_MAX: T.SPECIES_MAX,
   C_RESULT_DURATION_MAX: T.RESULT_DURATION_MAX,
   C_CHEER_IDS: [...T.CHEER_IDS],
-  C_REGION_IDS: unionOf('RegionId'),
+  // vùng thuộc chủ đề (theme.json): đổi chủ đề → sửa C_REGION_IDS trong firestore.rules cho khớp
+  C_REGION_IDS: [...THEME_REGION_IDS],
   C_TIERS: unionOf('Tier'),
   C_QUESTION_LEVELS: unionOf('QuestionLevel'),
   C_QUESTION_TYPES: unionOf('QuestionType'),

@@ -8,7 +8,8 @@ import { TIER_INFO } from '../data/types';
 import { getEnvironment } from '../art/environment';
 import type { PropArt } from '../art/environment/contract-env';
 import { buildStatic, RasterSettings } from '../art/rasterize';
-import { REGION_WATER, mix, rng, hexToRgb } from '../art/style-bible';
+import { mix, rng, hexToRgb } from '../art/style-bible';
+import { regionWater } from '../theme';
 
 export interface PropInstance {
   art: PropArt;
@@ -73,7 +74,7 @@ export class World {
       if (edge < 500) y -= (1 - edge / 500) ** 2 * 380;
       this.ground[i] = Math.max(this.H * 0.55, Math.min(this.H - 150, y));
     }
-    const w = REGION_WATER[region] ?? REGION_WATER.mien_trung;
+    const w = regionWater(region);
     this.waterTop = tier === 1 ? w.shallow : tier === 2 ? mix(w.shallow, w.deep, 0.55) : mix(w.deep, '#000000', 0.6);
     this.waterBottom = tier === 1 ? w.deep : tier === 2 ? mix(w.deep, '#000000', 0.45) : '#000000';
   }

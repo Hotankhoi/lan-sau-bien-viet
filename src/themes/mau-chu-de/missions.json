@@ -1,0 +1,6 @@
+[
+  { "id": "photo_any_2", "titleKey": "theme.mission.photo_any_2", "goal": { "kind": "photo_species", "count": 2 }, "reward": 15 },
+  { "id": "stars2_2", "titleKey": "theme.mission.stars2_2", "goal": { "kind": "photo_stars", "count": 2, "minStars": 2 }, "reward": 15 },
+  { "id": "trash_5", "titleKey": "theme.mission.trash_5", "goal": { "kind": "trash", "count": 5 }, "reward": 15 },
+  { "id": "dives_2", "titleKey": "theme.mission.dives_2", "goal": { "kind": "dives", "count": 2 }, "reward": 10 }
+]

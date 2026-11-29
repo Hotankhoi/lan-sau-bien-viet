@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CSV_BOM, parseCsv } from '../csv';
 import { GUESS_SEC_PER_QUESTION } from '../types';
-import { localDateTime, RESULT_CSV_HEADER, resultsCsvRows, resultsFileName, resultsToCsv, type QuizLike, type ResultRowLike } from './exportCsv';
+import { localDateTime, RESULT_CSV_HEADER, RESULT_CSV_HEADER_EN, resultsCsvRows, resultsFileName, resultsToCsv, type QuizLike, type ResultRowLike } from './exportCsv';
 
 const quiz: QuizLike = { id: 'de1', title: 'Rạn san hô', questionIds: ['q1', 'q2'], customQuestions: [{ id: 'c_1' }] };
 const quizzes = new Map([[quiz.id, quiz]]);
@@ -54,5 +54,17 @@ describe('xuất CSV kết quả', () => {
     expect(localDateTime(new Date(2026, 10, 27, 8, 5).getTime())).toBe('2026-11-27 08:05');
     expect(resultsFileName('Đề 1: Rạn san hô!', new Date(2026, 10, 27).getTime())).toBe('lan-sau-ket-qua-de-1-ran-san-ho-20261127.csv');
     expect(resultsFileName(null, new Date(2026, 0, 2).getTime())).toBe('lan-sau-ket-qua-20260102.csv');
+  });
+  it('bản tiếng Anh: tiêu đề cột, loại bài, cờ nghi bấm bừa, cột câu và tên file bằng tiếng Anh; số liệu như bản tiếng Việt', () => {
+    const vi = resultsCsvRows([r({ durationSec: GUESS_SEC_PER_QUESTION - 1, kind: 'homework', newSpecies: 2 })], quizzes, quiz, fixed);
+    const en = resultsCsvRows([r({ durationSec: GUESS_SEC_PER_QUESTION - 1, kind: 'homework', newSpecies: 2 })], quizzes, quiz, fixed, 'en');
+    expect(en[0]).toEqual([...RESULT_CSV_HEADER_EN, 'Q1 (q1)', 'Q2 (q2)', 'Q3 (c_1)']);
+    expect(en[1][2]).toBe('Homework');
+    expect(en[1][9]).toBe('Yes');
+    expect(en[1].filter((_, i) => i !== 2 && i !== 9)).toEqual(vi[1].filter((_, i) => i !== 2 && i !== 9));
+    expect(RESULT_CSV_HEADER_EN.length).toBe(RESULT_CSV_HEADER.length);
+    expect(en[0].join(' ')).not.toMatch(/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i);
+    expect(resultsToCsv([r({ kind: 'quiz' })], quizzes, undefined, fixed, 'en')).toContain('In class');
+    expect(resultsFileName('Đề 1: Rạn san hô!', new Date(2026, 10, 27).getTime(), 'en')).toBe('deep-dive-results-de-1-ran-san-ho-20261127.csv');
   });
 });

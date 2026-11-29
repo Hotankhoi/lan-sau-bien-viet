@@ -1,5 +1,5 @@
 /**
- * Sinh ngân hàng câu hỏi src/data/questions.json từ dữ liệu loài có sẵn (mục 6.5) – luồng H.
+ * Sinh ngân hàng câu hỏi src/themes/bien-viet/questions.json từ dữ liệu loài có sẵn (mục 6.5) – luồng H.
  *
  *   npx tsx scripts/questions/build-questions.ts            # chạy thử: in số câu theo mức × dạng, so với file hiện có, KHÔNG ghi
  *   npx tsx scripts/questions/build-questions.ts --write    # ghi file (giữ nguyên câu giáo viên đã duyệt reviewed: true và câu thêm tay)
@@ -9,7 +9,7 @@
  * (Yêu cầu tích hợp: thêm script npm "questions": "tsx scripts/questions/build-questions.ts".)
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { ECOSYSTEMS, SPECIES } from '../../src/data/types';
 import { sampleQuestionsCsv } from '../../src/core/quiz/csvImport';
 import { validateQuestion } from '../../src/core/quiz/model';
@@ -17,7 +17,7 @@ import type { BankQuestion } from '../../src/core/types';
 import { countBy, generateBank, mergeWithExisting } from './generate';
 
 const ROOT = process.cwd();
-const OUT = join(ROOT, 'src/data/questions.json');
+const OUT = join(ROOT, 'src/themes', process.env.VITE_THEME || 'bien-viet', 'questions.json');
 const SAMPLE = join(ROOT, 'docs/giao-vien/mau-cau-hoi.csv');
 const args = new Set(process.argv.slice(2));
 
@@ -52,6 +52,7 @@ function sync(path: string, content: string, label: string) {
   console.log(`${label}: đã ghi ${path}`);
 }
 
-sync(OUT, JSON.stringify({ questions: bank }, null, 2) + '\n', 'src/data/questions.json');
-// file mẫu cho giáo viên (UTF-8 có BOM, CRLF): các câu SAMPLE_QUESTION_IDS lấy từ ngân hàng
-sync(SAMPLE, sampleQuestionsCsv(bank), 'docs/giao-vien/mau-cau-hoi.csv');
+sync(OUT, JSON.stringify({ questions: bank }, null, 2) + '\n', relative(ROOT, OUT).split(sep).join('/'));
+// file mẫu cho giáo viên (UTF-8 có BOM, CRLF): các câu SAMPLE_QUESTION_IDS lấy từ ngân hàng – chỉ của chủ đề mặc định
+if ((process.env.VITE_THEME || 'bien-viet') === 'bien-viet') sync(SAMPLE, sampleQuestionsCsv(bank), 'docs/giao-vien/mau-cau-hoi.csv');
+else console.log('docs/giao-vien/mau-cau-hoi.csv: bỏ qua (file mẫu cho giáo viên chỉ sinh từ chủ đề mặc định)');

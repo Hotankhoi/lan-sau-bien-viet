@@ -1,20 +1,15 @@
 /**
- * Registry môi trường (chỉ agent điều phối sửa). Nạp src/art/environment/<region>/index.ts nếu có,
- * nếu chưa có thì dùng môi trường dự phòng vẽ đơn giản bằng code.
+ * Registry môi trường. Nạp src/themes/<chủ đề>/environment/<region>/index.ts (bí danh @theme) nếu có,
+ * nếu chưa có thì dùng môi trường dự phòng vẽ đơn giản bằng code, tô theo màu của vùng trong theme.json
+ * ("water", "seabed" – không khai báo thì dùng màu mặc định trong src/theme/index.ts).
  */
 import type { BackdropArt, PropArt, RegionEnvironmentArt } from './contract-env';
-import { linear, makeIds, rng, smoothPath, mix, shade, REGION_WATER } from '../style-bible';
+import { linear, makeIds, rng, smoothPath, mix, shade } from '../style-bible';
+import { regionSeabed, regionWater } from '../../theme';
 
-const modules = import.meta.glob<{ default: RegionEnvironmentArt }>('./*/index.ts', { eager: true });
+const modules = import.meta.glob<{ default: RegionEnvironmentArt }>('@theme/environment/*/index.ts', { eager: true });
 const registry = new Map<string, RegionEnvironmentArt>();
 for (const mod of Object.values(modules)) if (mod?.default?.region) registry.set(mod.default.region, mod.default);
-
-const FALLBACK_COLORS: Record<string, { sandTop: string; sandBot: string; rock: string; plant: string; coral: string[] }> = {
-  bac_bo: { sandTop: '#9c9a7c', sandBot: '#4c5446', rock: '#6f7a72', plant: '#5f8a4a', coral: ['#c98a6a', '#9fb38a'] },
-  mien_trung: { sandTop: '#efe2bf', sandBot: '#8fa39a', rock: '#7d8a8c', plant: '#3f9a6b', coral: ['#f08a6c', '#c86bd0', '#f2c14e', '#68c3a9'] },
-  mien_nam: { sandTop: '#f3e9c8', sandBot: '#9cae92', rock: '#9a9488', plant: '#5aa04a', coral: ['#e9a06b', '#d6c35a'] },
-  khoi_xa: { sandTop: '#dfe6e8', sandBot: '#4d6a86', rock: '#5c6b7c', plant: '#3f8c8c', coral: ['#ff8a7a', '#9a7bf0', '#5ad1c8', '#ffd166'] },
-};
 
 function rockProp(id: string, seed: number, color: string, h: number): PropArt {
   const r = rng(seed);
@@ -74,7 +69,7 @@ function hillsBackdrop(id: string, seed: number, color: string, parallax: number
   const pts: [number, number][] = [[0, 512]];
   let y = 300;
   for (let x = 0; x <= 2048; x += 128) {
-    y = x === 2048 ? pts[1]?.[1] ?? 300 : 220 + r() * 200;
+    y = x === 2048 ? (pts[1]?.[1] ?? 300) : 220 + r() * 200;
     pts.push([x, y]);
   }
   pts.push([2048, 512]);
@@ -91,8 +86,8 @@ function hillsBackdrop(id: string, seed: number, color: string, parallax: number
 }
 
 function fallback(region: string): RegionEnvironmentArt {
-  const c = FALLBACK_COLORS[region] ?? FALLBACK_COLORS.mien_trung;
-  const w = REGION_WATER[region] ?? REGION_WATER.mien_trung;
+  const c = regionSeabed(region);
+  const w = regionWater(region);
   const props: PropArt[] = [
     rockProp('rock1', 3, c.rock, 90),
     rockProp('rock2', 7, c.rock, 150),
@@ -101,12 +96,9 @@ function fallback(region: string): RegionEnvironmentArt {
     ...c.coral.map((col, i) => coralProp(`coral${i}`, 20 + i, col, 100 + i * 10)),
   ];
   return {
-    region: region as RegionEnvironmentArt['region'],
+    region,
     props,
-    backdrops: [
-      hillsBackdrop('far', 5, mix(w.deep, w.shallow, 0.35), 0.2, 420, 0.55),
-      hillsBackdrop('mid', 9, mix(w.deep, '#000000', 0.15), 0.45, 300, 0.6),
-    ],
+    backdrops: [hillsBackdrop('far', 5, mix(w.deep, w.shallow, 0.35), 0.2, 420, 0.55), hillsBackdrop('mid', 9, mix(w.deep, '#000000', 0.15), 0.45, 300, 0.6)],
     seabed: { top: c.sandTop, bottom: c.sandBot, speckle: shade(c.sandTop, -0.25) },
   };
 }

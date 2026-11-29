@@ -10,11 +10,11 @@ import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { composeSvg, displayLengthFor, isBending, orderLayers, type CreatureArt } from '../src/art/contract';
-import { REGION_WATER } from '../src/art/style-bible';
-import speciesList from '../src/data/species.json';
+import { regionWater } from '../src/theme';
+import speciesList from '@theme/species.json';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SPECIES_DIR = join(ROOT, 'src', 'art', 'species');
+const SPECIES_DIR = join(ROOT, 'src', 'themes', process.env.VITE_THEME || 'bien-viet', 'art');
 const OUT_DIR = join(ROOT, 'preview');
 const OUT_SPECIES = join(OUT_DIR, 'species');
 
@@ -56,7 +56,7 @@ function refImages(id: string): string {
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 function waterBg(region: string, tier: number) {
-  const w = REGION_WATER[region] ?? REGION_WATER.mien_trung;
+  const w = regionWater(region);
   const top = tier === 1 ? w.shallow : tier === 2 ? w.deep : '#020814';
   const bot = tier === 1 ? w.deep : tier === 2 ? '#04101f' : '#000000';
   return `linear-gradient(180deg, ${top}, ${bot})`;
@@ -150,7 +150,7 @@ async function main() {
     try {
       const art = await loadArt(id);
       if (!art) {
-        console.warn(`[bỏ qua] chưa có src/art/species/${id}.ts`);
+        console.warn(`[bỏ qua] chưa có src/themes/bien-viet/art/${id}.ts`);
         continue;
       }
       if (art.id !== id) console.warn(`[CẢNH BÁO] ${id}.ts có art.id = "${art.id}"`);

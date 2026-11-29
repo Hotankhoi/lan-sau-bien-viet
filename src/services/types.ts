@@ -70,7 +70,7 @@ export interface ResultDoc {
 export interface QuizDoc {
   id: string;
   title: string;
-  /** id câu trong src/data/questions.json */
+  /** id câu trong src/themes/bien-viet/questions.json */
   questionIds: string[];
   /** câu giáo viên tự soạn / nhập CSV (id riêng của đề, bắt đầu bằng "c_") */
   customQuestions: BankQuestion[];

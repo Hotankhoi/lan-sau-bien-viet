@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import blockedWords from '../data/blocked-words.json';
-import speciesJson from '../data/species.json';
+import speciesJson from '@theme/species.json';
 import { checkNickname, cleanNickname, containsBlocked, foldForMatch, NICKNAME_DIGIT_RUN_MAX } from './filter';
 import { NICKNAME_MAX, NICKNAME_MIN } from './types';
 

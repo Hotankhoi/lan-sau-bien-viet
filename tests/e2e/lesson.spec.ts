@@ -32,7 +32,7 @@ async function waitDiveReady(page: Page) {
   );
 }
 
-test('link tiết học: giới thiệu đúng nhiệm vụ → Bắt đầu → đồng hồ và nhiệm vụ khi lặn → nổi lên chỉ có "Lặn tiếp"', async ({ page }) => {
+test('link tiết học: giới thiệu đúng nhiệm vụ → Bắt đầu → đồng hồ và nhiệm vụ khi lặn → nổi lên chỉ có "Lặn tiếp"', async ({ page }, info) => {
   const errors = watchErrors(page);
   await open(page, './?mode=lesson&class=10A1&task=mien_trung_3_loai&minutes=15');
   const intro = page.locator('.lesson-intro');
@@ -54,8 +54,33 @@ test('link tiết học: giới thiệu đúng nhiệm vụ → Bắt đầu →
   const first = await timer.locator('.lt-clock').textContent();
   await expect(timer.locator('.lt-clock')).not.toHaveText(first ?? '', { timeout: 5_000 });
 
-  // nổi lên giữa giờ (menu tạm dừng) → màn tiết học: chỉ "Lặn tiếp", không bản đồ/nâng cấp
   await waitDiveReady(page);
+  if (info.project.name === 'mobile') {
+    // người mới: khung hướng dẫn không đè đồng hồ tiết học hay nút bấm (dọc, dọc nhỏ, ngang, máy tính bảng)
+    await expect(page.locator('.tutorial')).toBeVisible();
+    for (const [width, height] of [
+      [390, 844],
+      [360, 640],
+      [844, 390],
+      [667, 375],
+      [820, 1180],
+      [1024, 768],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(1200); // đồng hồ canh lại vị trí mỗi giây
+      const hits = await page.evaluate(() => {
+        const a = document.querySelector('.tutorial')!.getBoundingClientRect();
+        return ['.lesson-timer', '.hud-tl', '.hud-tr', '.hud-pause', '.joy', '.tbtns'].filter((sel) => {
+          const b = document.querySelector(sel)!.getBoundingClientRect();
+          return a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+        });
+      });
+      expect(hits, `${width}×${height}`).toEqual([]);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+  }
+
+  // nổi lên giữa giờ (menu tạm dừng) → màn tiết học: chỉ "Lặn tiếp", không bản đồ/nâng cấp
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: /Nổi lên ngay/ }).click();
   const mid = page.locator('.lesson-mid');

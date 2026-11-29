@@ -30,5 +30,5 @@ Bảng này chỉ nối **những gì có trong game** với ba chủ đề lớ
 
 ## 3. Ghi chú
 
-- Nội dung loài lấy từ `src/data/species.json`; các loài đánh dấu "cần kiểm chứng" (trang **🔎 Nguồn và thẩm định** trong game) không nên dùng làm kiến thức chính cho tới khi được thẩm định.
+- Nội dung loài lấy từ `src/themes/bien-viet/species.json`; các loài đánh dấu "cần kiểm chứng" (trang **🔎 Nguồn và thẩm định** trong game) không nên dùng làm kiến thức chính cho tới khi được thẩm định.
 - Thông tin Sách Đỏ Việt Nam trong game đang được nhóm dự án tra lại.

@@ -1,4 +1,6 @@
 /** Tiện ích DOM nhỏ gọn (không dùng framework). */
+import { getLang } from '../core/i18n';
+import { localeOf } from '../core/lang';
 import { composeSvg } from '../art/contract';
 import { getArt } from '../art/species';
 
@@ -74,5 +76,10 @@ export function stars(n: number, max = 3): HTMLElement {
 }
 
 export function fmt(n: number): string {
-  return Math.round(n).toLocaleString('vi-VN');
+  return Math.round(n).toLocaleString(localeOf(getLang()));
+}
+
+/** Số thập phân theo ngôn ngữ đang chọn (vi: 71,9 – en: 71.9). */
+export function fmt1(n: number, digits = 1): string {
+  return n.toLocaleString(localeOf(getLang()), { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }

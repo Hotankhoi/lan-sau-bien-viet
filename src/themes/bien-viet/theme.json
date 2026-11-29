@@ -1,0 +1,44 @@
+{
+  "id": "bien-viet",
+  "schema": 1,
+  "defaultRegion": "mien_trung",
+  "regions": [
+    {
+      "id": "bac_bo",
+      "tiers": [1, 2],
+      "water": { "shallow": "#3E8E7E", "deep": "#1F4E4A", "haze": "#9ccfbf" },
+      "seabed": { "sandTop": "#9c9a7c", "sandBot": "#4c5446", "rock": "#6f7a72", "plant": "#5f8a4a", "coral": ["#c98a6a", "#9fb38a"] },
+      "map": { "lon": 107.55, "lat": 20.35 },
+      "unlock": { "species": 6 }
+    },
+    {
+      "id": "mien_trung",
+      "tiers": [1, 2],
+      "water": { "shallow": "#3FC1D9", "deep": "#0F5C8C", "haze": "#bdf3ff" },
+      "seabed": { "sandTop": "#efe2bf", "sandBot": "#8fa39a", "rock": "#7d8a8c", "plant": "#3f9a6b", "coral": ["#f08a6c", "#c86bd0", "#f2c14e", "#68c3a9"] },
+      "map": { "lon": 109.95, "lat": 13.2 }
+    },
+    {
+      "id": "mien_nam",
+      "tiers": [1, 2],
+      "water": { "shallow": "#7CC6A4", "deep": "#1E6B6B", "haze": "#e9f5c8" },
+      "seabed": { "sandTop": "#f3e9c8", "sandBot": "#9cae92", "rock": "#9a9488", "plant": "#5aa04a", "coral": ["#e9a06b", "#d6c35a"] },
+      "map": { "lon": 107.45, "lat": 8.75, "label": "below" },
+      "unlock": { "species": 14 }
+    },
+    {
+      "id": "khoi_xa",
+      "tiers": [1, 2, 3],
+      "water": { "shallow": "#1E6FD9", "deep": "#031A3D", "abyss": "#01060f", "haze": "#8fc1ff" },
+      "seabed": { "sandTop": "#dfe6e8", "sandBot": "#4d6a86", "rock": "#5c6b7c", "plant": "#3f8c8c", "coral": ["#ff8a7a", "#9a7bf0", "#5ad1c8", "#ffd166"] },
+      "map": { "lon": 113.4, "lat": 12.6 },
+      "unlock": { "species": 24, "upgrades": { "tank": 2 } }
+    }
+  ],
+  "tiers": {
+    "1": { "depthTop": 0, "depthBottom": 30 },
+    "2": { "depthTop": 30, "depthBottom": 200 },
+    "3": { "depthTop": 200, "depthBottom": 900, "unlock": { "upgrades": { "sub": 1, "lamp": 1 } } }
+  },
+  "ecosystemIcons": { "ran_san_ho": "🪸", "co_bien": "🌿", "bien_khoi": "🌊", "bien_sau": "🌑" }
+}

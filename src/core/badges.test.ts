@@ -3,7 +3,7 @@ import { groupMembers, isEarned, newlyEarned, ruleProgress, toSpeciesLite } from
 import { defaultSave } from './save';
 import { hasKey, t } from './i18n';
 import type { BadgeDef, BadgeRule, SaveData, SpeciesLite } from './types';
-import badgesJson from '../data/badges.json';
+import badgesJson from '@theme/badges.json';
 import { SPECIES, isProtected } from '../data/types';
 
 const DEFS = badgesJson as BadgeDef[];
@@ -72,7 +72,7 @@ describe('newlyEarned', () => {
   });
 });
 
-describe('src/data/badges.json', () => {
+describe('src/themes/bien-viet/badges.json', () => {
   it('hợp lệ: ≥ 14 huy hiệu, id duy nhất, nameKey/descKey có trong i18n', () => {
     expect(DEFS.length).toBeGreaterThanOrEqual(14);
     expect(new Set(DEFS.map((d) => d.id)).size).toBe(DEFS.length);

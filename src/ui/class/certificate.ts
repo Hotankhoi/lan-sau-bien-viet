@@ -5,7 +5,7 @@
  * Chưa vào lớp vẫn dùng được; không cần máy chủ.
  */
 import '../trust/print.css';
-import { t } from '../../core/i18n';
+import { getLang, t } from '../../core/i18n';
 import { checkNickname } from '../../core/filter';
 import { NICKNAME_MAX } from '../../core/types';
 import { certificateFileName, certificateProgress, viDate } from '../../core/class/certificate';
@@ -99,7 +99,7 @@ export function openCertificate(ctx: UiCtx, back: () => void): void {
               if (!nick) return;
               Sound.ui();
               try {
-                await downloadCanvas(drawCertificate(nick, p.found, date), certificateFileName(date));
+                await downloadCanvas(drawCertificate(nick, p.found, date), certificateFileName(date, getLang()));
                 ctx.toast(t('class.cert.saved'), 'good');
               } catch {
                 ctx.toast(t('class.common.fileFail'), 'bad');

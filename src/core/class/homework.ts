@@ -1,12 +1,13 @@
 /**
  * Bài về nhà 10 phút (mục 6.4) – LUỒNG I. Hàm thuần, có test.
- * Lặn HOMEWORK_MINUTES phút ở vùng/tầng của đề (bỏ trống/sai → Biển miền Trung tầng 1) rồi làm bài.
+ * Lặn HOMEWORK_MINUTES phút ở vùng/tầng của đề (bỏ trống/sai → vùng mặc định của chủ đề, tầng 1) rồi làm bài.
  * Trạng thái đang làm lưu tạm trong sessionStorage (chỉ thẻ này): tải lại trang rồi mở lại link → đồng hồ chạy tiếp,
  * không bắt đầu lại từ đầu.
  */
 import { HOMEWORK_MINUTES, type QuizSettings, type RegionId, type Tier } from '../types';
+import { THEME_DEFAULT_REGION } from '../../theme';
 
-export const HOMEWORK_DEFAULT_PLACE: { region: RegionId; tier: Tier } = { region: 'mien_trung', tier: 1 };
+export const HOMEWORK_DEFAULT_PLACE: { region: RegionId; tier: Tier } = { region: THEME_DEFAULT_REGION, tier: 1 };
 /** Mở lại link sau khi đã hết giờ quá chừng này → coi là bài mới (không giữ trạng thái cũ mãi). */
 export const HOMEWORK_KEEP_MS = 6 * 3600_000;
 

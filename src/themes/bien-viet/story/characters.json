@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ts_lam",
+    "avatar": "👩‍🔬",
+    "name": { "vi": "Tiến sĩ Lam", "en": "Dr. Lam" },
+    "role": { "vi": "Nhà sinh học biển", "en": "Marine biologist" },
+    "fictional": true
+  },
+  {
+    "id": "ong_tu",
+    "avatar": "👴",
+    "name": { "vi": "Ông Tư", "en": "Mr. Tu" },
+    "role": { "vi": "Ngư dân về hưu ở làng chài ven biển", "en": "Retired fisherman from a seaside village" },
+    "fictional": true
+  }
+]

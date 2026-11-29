@@ -1,4 +1,6 @@
-/** Rác nhựa trôi dưới biển (để người chơi nhặt) – vẽ bằng SVG. */
+/** Rác nhựa trôi dưới biển (để người chơi nhặt) – vẽ bằng SVG. Tên rác (hiện khi nhặt): mảng i18n info.trash.<id>. */
+import { t } from '../core/i18n';
+
 export interface TrashArt {
   id: string;
   name: string;
@@ -10,7 +12,7 @@ export interface TrashArt {
 export const TRASH: TrashArt[] = [
   {
     id: 'bag',
-    name: 'Túi nilon',
+    name: t('info.trash.bag'),
     viewBox: [120, 140],
     sizePx: 54,
     svg:
@@ -20,7 +22,7 @@ export const TRASH: TrashArt[] = [
   },
   {
     id: 'bottle',
-    name: 'Chai nhựa',
+    name: t('info.trash.bottle'),
     viewBox: [160, 60],
     sizePx: 52,
     svg:
@@ -30,7 +32,7 @@ export const TRASH: TrashArt[] = [
   },
   {
     id: 'net',
-    name: 'Lưới ma',
+    name: t('info.trash.net'),
     viewBox: [160, 120],
     sizePx: 76,
     svg:
@@ -41,14 +43,14 @@ export const TRASH: TrashArt[] = [
   },
   {
     id: 'straw',
-    name: 'Ống hút nhựa',
+    name: t('info.trash.straw'),
     viewBox: [120, 30],
     sizePx: 38,
     svg: `<path d="M6 18L96 10L100 4L114 6L112 20L100 18L8 26Z" fill="#ff6b8a" stroke="#fff" stroke-opacity="0.6" stroke-width="1.5"/><path d="M14 20L94 13" stroke="#fff" stroke-opacity="0.7" stroke-width="2"/>`,
   },
   {
     id: 'cup',
-    name: 'Cốc nhựa',
+    name: t('info.trash.cup'),
     viewBox: [80, 90],
     sizePx: 40,
     svg:

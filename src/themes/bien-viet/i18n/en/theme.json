@@ -1,0 +1,13 @@
+{
+  "region": {
+    "bac_bo": { "name": "Gulf of Tonkin", "short": "North", "label": "Gulf of Tonkin", "mood": "Mystical, misty", "blurb": "The feet of Ha Long's limestone cliffs plunge into the water, with rock caves, a muddy-sandy seabed and peanut worm flats." },
+    "mien_trung": { "name": "Central Vietnam Sea", "short": "Central", "label": "Central Vietnam Sea", "mood": "Vivid, crystal-clear", "blurb": "Dense, colourful coral reefs, sea anemones and sea fans, with sunlight streaming through the clear water." },
+    "mien_nam": { "name": "Southern Vietnam Sea", "short": "South", "label": "Southern Vietnam Sea", "mood": "Warm, golden sunshine", "blurb": "Swaying seagrass meadows, white sand and the round granite boulders of Con Dao – Phu Quoc." },
+    "khoi_xa": { "name": "Offshore Waters (Hoang Sa – Truong Sa)", "short": "Offshore", "label": "Offshore Waters", "mood": "Vast, deep", "blurb": "Pristine coral atolls, steep rock walls dropping into the deep, and the open ocean." }
+  },
+  "tier": {
+    "1": { "name": "Zone 1 – Sunlight", "range": "0–30 m" },
+    "2": { "name": "Zone 2 – Twilight", "range": "30–200 m" },
+    "3": { "name": "Zone 3 – Abyss", "range": "> 200 m" }
+  }
+}

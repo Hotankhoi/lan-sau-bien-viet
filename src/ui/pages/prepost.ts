@@ -3,10 +3,11 @@
  * Không hỏi tên, không hiện đáp án đúng trong lúc làm (đo khách quan); cuối bài chỉ hiện điểm.
  * Kết quả lưu ở Save.data.prepost.pre | post (TestScore); làm lại phải xác nhận ghi đè.
  */
-import bankJson from '../../data/prepost-questions.json';
+import bankJson from '@theme/prepost-questions.json';
 import { buildTestForm, isTestScore, OPTION_LETTERS, scoreTest, type TestMode } from '../../core/prepost';
 import { localDateTime } from '../../core/metrics';
-import { t } from '../../core/i18n';
+import { getLang, t } from '../../core/i18n';
+import { overlayQuestions, type QuestionOverlay } from '../../core/quiz/overlay';
 import type { Question, TestScore } from '../../core/types';
 import { hasRealArt } from '../../art/species';
 import { Save } from '../../systems/Save';
@@ -14,7 +15,9 @@ import { Sound } from '../../systems/Audio';
 import type { UiCtx } from '../ctx';
 import { add, artUrl, clear, h } from '../dom';
 
-const BANK = bankJson as Question[];
+/** bản tiếng Anh (prepost-questions.en.json, sinh bằng npm run questions:en): cùng id, cùng thứ tự lựa chọn và đáp án */
+const EN = Object.values(import.meta.glob<{ questions: QuestionOverlay }>('@theme/prepost-questions.en.json', { eager: true, import: 'default' }))[0];
+const BANK: Question[] = getLang() === 'en' && EN ? overlayQuestions(bankJson as Question[], EN.questions ?? {}) : (bankJson as Question[]);
 
 const slot = (mode: TestMode) => (mode === 'pretest' ? 'pre' : 'post');
 

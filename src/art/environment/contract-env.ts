@@ -1,6 +1,6 @@
 /**
  * HỢP ĐỒNG HÌNH MÔI TRƯỜNG (chỉ agent điều phối được sửa file này)
- * Mỗi vùng: `src/art/environment/<region>/index.ts` export default một `RegionEnvironmentArt`.
+ * Mỗi vùng: `src/themes/<chủ đề>/environment/<region>/index.ts` export default một `RegionEnvironmentArt`.
  * Mọi hình vẽ SVG bằng tay trong code, không ảnh ngoài. id trong defs có tiền tố riêng (makeIds).
  */
 
@@ -51,7 +51,8 @@ export interface BackdropArt {
 }
 
 export interface RegionEnvironmentArt {
-  region: 'bac_bo' | 'mien_trung' | 'mien_nam' | 'khoi_xa';
+  /** id vùng của chủ đề (theme.json) */
+  region: string;
   /** vật thể trên đáy ở lớp chơi */
   props: PropArt[];
   /** nền xa parallax (lớp 2–3) */

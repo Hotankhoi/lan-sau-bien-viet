@@ -4,14 +4,16 @@
  * hàng chục hình SVG phức tạp trên máy người chơi.
  *   npm run art:thumbs            → tạo lại toàn bộ
  *   npm run art:thumbs -- rua_da  → chỉ một loài
- * Chạy lại sau khi sửa hình vẽ của loài.
+ * Chạy lại sau khi sửa hình vẽ của loài. Chủ đề khác: npx tsx scripts/theme/with-theme.ts <id> tools/make-thumbs.ts
+ * (hình vẽ bằng mã art/<id>.ts hoặc file art/<id>.svg|png|webp – loài chưa có hình thì bỏ qua).
  */
 import { chromium, type Browser } from 'playwright-core';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { composeSvg, type CreatureArt } from '../src/art/contract';
-import speciesList from '../src/data/species.json';
+import { fileURLToPath } from 'node:url';
+import { composeSvg } from '../src/art/contract';
+import speciesList from '@theme/species.json';
+import { loadArtNode } from '../scripts/theme/node-art';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public', 'thumbs');
@@ -31,15 +33,20 @@ async function launch(): Promise<Browser> {
 
 async function main() {
   const only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
-  const ids = speciesList.map((s) => s.id).filter((id) => !only.length || only.includes(id));
+  const list = (speciesList as { id: string; behavior?: string; art?: unknown }[]).filter((s) => !only.length || only.includes(s.id));
+  const themeId = process.env.VITE_THEME || 'bien-viet';
   mkdirSync(OUT, { recursive: true });
   const browser = await launch();
   const page = await browser.newPage();
   await page.setContent('<html><body></body></html>');
   let total = 0;
-  for (const id of ids) {
-    const mod = await import(pathToFileURL(join(ROOT, 'src', 'art', 'species', `${id}.ts`)).href);
-    const art = (mod.default ?? mod.art) as CreatureArt;
+  for (const sp of list) {
+    const id = sp.id;
+    const art = await loadArtNode(ROOT, themeId, sp);
+    if (!art) {
+      console.log(`bỏ qua ${id} (chưa có hình)`);
+      continue;
+    }
     const [vw, vh] = art.viewBox;
     const k = Math.min(BOX / vw, BOX / vh);
     const w = Math.max(1, Math.round(vw * k));
@@ -65,6 +72,6 @@ async function main() {
     console.log(`✓ ${id}.webp ${w}×${hgt} ${(buf.length / 1024).toFixed(1)} KB`);
   }
   await browser.close();
-  console.log(`Xong ${ids.length} ảnh, tổng ${(total / 1024).toFixed(0)} KB → public/thumbs/`);
+  console.log(`Xong ${list.length} loài, tổng ${(total / 1024).toFixed(0)} KB → public/thumbs/`);
 }
 main();

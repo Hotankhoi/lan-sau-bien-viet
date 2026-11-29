@@ -32,11 +32,13 @@ import { getArt } from '../art/species';
 import { Save } from '../systems/Save';
 import { Sound } from '../systems/Audio';
 import { LocalLog } from '../systems/LocalLog';
-import { t } from '../core/i18n';
+import { getLang, t } from '../core/i18n';
+import { localeOf } from '../core/lang';
 import { buildClue, isRedBookProvisional, isUnverified, starTotals, toSpeciesView, RED_BOOK_NO, RED_BOOK_YES } from '../core/species';
+import { sourceTitle } from './pages/model';
 import { maxStarsFor } from '../core/photoScore';
 import type { SpeciesView } from '../core/types';
-import { h, clear, artUrl, stars } from './dom';
+import { h, clear, artUrl, stars, fmt1 } from './dom';
 import { rarityBadge, dangerBadge, BOOK_ICON } from './Hud';
 import { ecoChip, ecoPopup } from './Ecosystem';
 import { SeaNeeds } from './SeaNeeds';
@@ -204,6 +206,7 @@ export class Journal {
   }
 
   private render() {
+    const tabScroll = this.tabsEl.scrollLeft;
     clear(this.tabsEl);
     const missingAll = SPECIES.filter((s) => !Save.discovered(s.id));
     const tabs: [Tab, string][] = [['all', t('journal.tab.all')], ...REGIONS.map((r) => [r.id, r.short] as [Tab, string]), ['protect', t('journal.tab.protect')], ['missing', t('journal.tab.missing')]];
@@ -219,6 +222,9 @@ export class Journal {
         ),
       );
     }
+    // màn hẹp: hàng tab cuộn ngang – vẽ lại vẫn giữ chỗ đang cuộn, tab đang chọn luôn thấy được
+    this.tabsEl.scrollLeft = tabScroll;
+    this.tabsEl.querySelector('.tab.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const all = this.listOf(this.tab);
     // tab "Chưa tìm thấy": tiến độ tính trên toàn bộ loài
     const base = this.tab === 'missing' ? SPECIES : all;
@@ -288,7 +294,7 @@ export class Journal {
       known && sp.redBookVN ? h('span', { class: 'rb-mark', title: t('journal.cons.redBookProvisional'), style: `color:${REDBOOK_COLOR}`, html: BOOK_ICON }) : null,
       h('div', { class: 'thumb' }, thumb),
       known
-        ? [h('div', { class: 'nm' }, sp.nameVi), h('div', { class: 'sci', style: 'font-size:16px' }, sp.nameSci), h('div', { class: 'card-stars', title: t('journal.starsTitle') }, stars(rec?.bestStars ?? 0, maxStarsFor(sp.behavior)))]
+        ? [h('div', { class: 'nm' }, sp.nameVi), h('div', { class: 'sci', style: 'font-size:16px' }, shown(sp.nameSci)), h('div', { class: 'card-stars', title: t('journal.starsTitle') }, stars(rec?.bestStars ?? 0, maxStarsFor(sp.behavior)))]
         : [
             h('div', { class: 'nm' }, t('journal.unknownName')),
             h('div', { class: 'hint' }, t('journal.where', { region: REGION_LABEL[sp.region], tier: sp.tier })),
@@ -386,7 +392,7 @@ export class Journal {
     const redText = h('div', { class: 'box-redbook', style: 'display:none' }, h('b', {}, t('journal.cons.redBookWhat')), REDBOOK_INFO, isRedBookProvisional(v) ? h('p', { class: 'rb-pending' }, t('journal.cons.redBookPending')) : null);
     const toggle = (el: HTMLElement | null) => el && (el.style.display = el.style.display === 'none' ? '' : 'none');
     const cons = isProtected(sp);
-    const sizeText = sp.sizeCm >= 100 ? t('journal.detail.meters', { n: (sp.sizeCm / 100).toLocaleString('vi-VN') }) : t('journal.detail.cm', { n: sp.sizeCm });
+    const sizeText = sp.sizeCm >= 100 ? t('journal.detail.meters', { n: (sp.sizeCm / 100).toLocaleString(localeOf(getLang())) }) : t('journal.detail.cm', { n: sp.sizeCm });
     const usesShared = !(sp.sources && sp.sources.length);
     this.layer('full', sp.nameVi, (close) =>
       h(
@@ -405,7 +411,14 @@ export class Journal {
           h(
             'div',
             { style: 'display:flex;gap:10px;align-items:flex-start' },
-            h('div', { style: 'flex:1;min-width:0' }, h('h2', {}, shown(v.nameVi)), h('div', { class: 'sci', style: 'font-size:18px' }, shown(v.nameSci)), h('div', { style: 'color:#a9c9d6' }, shown(sp.nameEn))),
+            h(
+              'div',
+              { style: 'flex:1;min-width:0' },
+              h('h2', {}, shown(v.nameVi)),
+              h('div', { class: 'sci', style: 'font-size:18px' }, shown(v.nameSci)),
+              // dòng tên tiếng Anh – bỏ khi tên hiển thị đã là tên tiếng Anh (chơi bằng tiếng Anh), tránh lặp tên
+              sp.nameEn && sp.nameEn.trim().toLowerCase() !== String(v.nameVi).trim().toLowerCase() ? h('div', { class: 'det-name-en', style: 'color:#a9c9d6' }, shown(sp.nameEn)) : null,
+            ),
             h('button', { class: 'btn icon qc-x', title: t('journal.detail.close'), 'aria-label': t('journal.detail.close'), onclick: close }, '✕'),
           ),
           h(
@@ -452,7 +465,10 @@ export class Journal {
             h(
               'ul',
               {},
-              v.sources.map((s) => h('li', {}, s.url && /^https:\/\//.test(s.url) ? h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title) : s.title)),
+              v.sources.map((s) => {
+                const title = sourceTitle(s);
+                return h('li', {}, s.url && /^https:\/\//.test(s.url) ? h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, title) : title);
+              }),
             ),
             h('p', { class: 'src-note' }, t('journal.detail.lastVerified', { date: v.conservation.lastVerified ?? t('common.updating') })),
           ),
@@ -484,7 +500,7 @@ function sizeCompare(sp: Species): string {
     <circle cx="16" cy="9" r="8"/><path d="M6 20Q16 15 26 20L28 56L23 56L22 98L17 98L16 62L15 98L10 98L9 56L4 56Z"/></g>`;
   const note =
     sp.sizeCm > human
-      ? t('journal.size.times', { n: (sp.sizeCm / human).toFixed(1).replace('.', ',') })
+      ? t('journal.size.times', { n: fmt1(sp.sizeCm / human) })
       : sp.sizeCm < 20
         ? t('journal.size.hand')
         : t('journal.size.percent', { n: Math.round((sp.sizeCm / human) * 100) });

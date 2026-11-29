@@ -1,16 +1,20 @@
 /**
  * Dữ liệu cho các trang của luồng E (không DOM, có test): người thẩm định, nguồn từng loài, danh sách gói.
  */
-import { PROJECT_SOURCES } from '../../core/species';
+import { t } from '../../core/i18n';
+import { PROJECT_SOURCES, RED_BOOK_SOURCE_TITLE } from '../../core/species';
 import type { SourceRef } from '../../core/types';
+
+/** Tên nguồn để hiện: "Sách Đỏ Việt Nam" (nguồn chung) → bản dịch theo ngôn ngữ đang chọn; nguồn khác giữ nguyên tên gốc. */
+export const sourceTitle = (s: SourceRef): string => (s.title === RED_BOOK_SOURCE_TITLE ? t('journal.detail.srcRedBook') : s.title);
 import type { RegionId, Species } from '../../data/types';
 
 // ---------------------------------------------------------------------------
-// Người thẩm định (src/data/reviewers.json)
+// Người thẩm định (src/themes/bien-viet/reviewers.json)
 // ---------------------------------------------------------------------------
 
 /**
- * Định dạng src/data/reviewers.json:
+ * Định dạng src/themes/bien-viet/reviewers.json:
  *   { "global": null | "Tên" | { "name": "…", "role": "…", "date": "YYYY-MM-DD" },
  *     "species": { "<id loài>": "Tên" | { "name": "…", "role": "…", "date": "…" } } }
  * Chỉ điền khi người thẩm định thật (giáo viên bộ môn, chuyên gia) đã đồng ý ghi tên. Để trống → "Đang chờ thẩm định".
@@ -101,12 +105,12 @@ const f = (pkg: string, k: string, status: FeatureStatus = 'available'): Package
 const pkg = (id: PackageDef['id'], icon: string, features: PackageFeature[]): PackageDef => ({ id, icon, nameKey: `pages.packages.${id}.name`, forKey: `pages.packages.${id}.for`, features });
 
 /**
- * "available" = có trong bản game của giai đoạn 1 (sau khi gộp các luồng). Agent chính kiểm lại danh sách này
+ * "available" = có trong bản game (kiểm lại sau mỗi giai đoạn: GĐ 2 thêm ngân hàng câu hỏi, GĐ 3 thêm tiếng Anh). Agent chính kiểm lại danh sách này
  * khi tích hợp (docs/luong/YEU_CAU_TICH_HOP_E.md); tính năng nào không vào bản gộp thì đổi thành "planned".
  */
 export const PACKAGES: PackageDef[] = [
   pkg('basic', '🎒', [f('basic', 'browser'), f('basic', 'content'), f('basic', 'journal'), f('basic', 'goals'), f('basic', 'backup'), f('basic', 'privacy')]),
-  pkg('class', '🏫', [f('class', 'all_basic'), f('class', 'classroom'), f('class', 'lesson'), f('class', 'projector'), f('class', 'offline'), f('class', 'teacher_docs'), f('class', 'question_bank', 'planned')]),
+  pkg('class', '🏫', [f('class', 'all_basic'), f('class', 'classroom'), f('class', 'lesson'), f('class', 'projector'), f('class', 'offline'), f('class', 'teacher_docs'), f('class', 'question_bank')]),
   pkg('school', '🏛️', [
     f('school', 'all_class'),
     f('school', 'prepost'),
@@ -114,7 +118,7 @@ export const PACKAGES: PackageDef[] = [
     f('school', 'sources'),
     f('school', 'reviewed', 'planned'),
     f('school', 'training', 'planned'),
-    f('school', 'english', 'planned'),
+    f('school', 'english'),
   ]),
   pkg('exhibit', '🐠', [f('exhibit', 'projector'), f('exhibit', 'offline'), f('exhibit', 'kiosk', 'planned'), f('exhibit', 'themed', 'planned')]),
 ];

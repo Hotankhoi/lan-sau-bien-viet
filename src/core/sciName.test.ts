@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import species from '../data/species.json';
+import species from '@theme/species.json';
 import { isExactSpeciesMatch, isSpeciesLevelName, normalizeSciName, titleHasSpeciesName } from './sciName';
 
 describe('normalizeSciName', () => {

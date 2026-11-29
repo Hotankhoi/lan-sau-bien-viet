@@ -1,0 +1,157 @@
+{
+  "id": "ch2_dong_co_bien",
+  "order": 2,
+  "icon": "🌿",
+  "character": "ts_lam",
+  "requires": "ch1_tay_trang_san_ho",
+  "title": { "vi": "Đồng cỏ dưới nước", "en": "The Underwater Meadow" },
+  "summary": {
+    "vi": "Tiến sĩ Lam mời em khảo sát thảm cỏ biển – bãi ăn của rùa xanh và bò biển, nơi ương nuôi cá con và cá ngựa.",
+    "en": "Dr. Lam invites you to survey seagrass meadows – feeding grounds for green sea turtles and dugongs, and nurseries for young fish and seahorses."
+  },
+  "reviewed": false,
+  "scienceStatus": "CAN_XAC_MINH",
+  "sources": [],
+  "steps": [
+    {
+      "id": "vuon_uom_ca_ngua",
+      "title": { "vi": "Vườn ươm cá ngựa", "en": "A seahorse nursery" },
+      "dialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Thảm cỏ biển là đồng cỏ dưới nước ở vùng nông, nơi ương nuôi cá con và cá ngựa.",
+            "en": "Seagrass meadows are underwater pastures in shallow water, and nurseries for young fish and seahorses."
+          },
+          "from": "ecosystems.json: co_bien.summary"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Cá ngựa đen là 'loài chỉ thị': nơi nào còn cá ngựa thì thảm cỏ biển ở đó còn khỏe. Em hãy tìm chúng ở Biển Bắc Bộ, và tiến lại thật nhẹ nhàng nhé.",
+            "en": "The spotted seahorse is an 'indicator species': where seahorses remain, the seagrass is still healthy. Look for them in the Gulf of Tonkin, and approach very gently."
+          },
+          "from": "species.json: ca_ngua_den.ecoRole, region, behavior"
+        }
+      ],
+      "task": { "vi": "Chụp ảnh cá ngựa đen ở Biển Bắc Bộ.", "en": "Photograph a spotted seahorse in the Gulf of Tonkin." },
+      "goal": { "kind": "photo_list", "species": ["ca_ngua_den"], "region": "bac_bo", "tier": 1 },
+      "doneDialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Ảnh đẹp quá! Ở cá ngựa, con đực mới là con mang thai: con cái đẻ trứng vào túi bụng con đực.",
+            "en": "What a lovely photo! In seahorses, it's the male that gets pregnant: the female lays her eggs in the male's belly pouch."
+          },
+          "from": "species.json: ca_ngua_den.funFact"
+        }
+      ]
+    },
+    {
+      "id": "cu_dan_dong_co",
+      "title": { "vi": "Cư dân đồng cỏ", "en": "Meadow residents" },
+      "dialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Thảm cỏ biển ở Biển miền Nam có rất nhiều cư dân: sao biển gối, hải sâm đen, cá dìa và nhiều loài khác.",
+            "en": "The seagrass in the Southern Vietnam Sea has many residents: chocolate chip sea stars, black sea cucumbers, spinefoots and more."
+          },
+          "from": "species.json: các loài co_bien ở mien_nam"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Hải sâm là 'máy lọc cát': nuốt cát, tiêu hóa chất hữu cơ rồi thải ra cát sạch, trả lại dinh dưỡng cho cỏ biển và san hô.",
+            "en": "Sea cucumbers are 'sand filters': they swallow sand, digest the organic matter and release clean sand, returning nutrients to seagrass and coral."
+          },
+          "from": "species.json: hai_sam_den.ecoRole"
+        }
+      ],
+      "task": {
+        "vi": "Chụp ảnh 3 loài khác nhau sống ở thảm cỏ biển Biển miền Nam.",
+        "en": "Photograph 3 different seagrass species in the Southern Vietnam Sea."
+      },
+      "goal": { "kind": "photo_ecosystem", "ecosystem": "co_bien", "region": "mien_nam", "count": 3 },
+      "doneDialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Cỏ biển còn giữ đáy cát và hấp thụ nhiều khí CO₂. Một đồng cỏ khỏe giúp ích cho cả vùng biển.",
+            "en": "Seagrass also holds the sandy seabed in place and absorbs a lot of CO₂. A healthy meadow helps the whole sea area."
+          },
+          "from": "ecosystems.json: co_bien.summary (câu sau là suy luận – xem NOI_DUNG_J.md)",
+          "status": "CAN_XAC_MINH"
+        }
+      ]
+    },
+    {
+      "id": "khach_quen",
+      "title": { "vi": "Vị khách quen của đồng cỏ", "en": "A regular visitor" },
+      "dialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Rùa xanh ăn cỏ biển và rong. Chúng gặm cỏ như 'người cắt cỏ', giúp thảm cỏ mọc khỏe.",
+            "en": "Green sea turtles eat seagrass and seaweed. They graze like 'lawn mowers', helping the meadow grow healthy."
+          },
+          "from": "species.json: rua_xanh.description, ecoRole"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": { "vi": "Rùa xanh nhút nhát lắm, em lặn chậm thôi nhé.", "en": "Green sea turtles are shy, so dive slowly." },
+          "from": "species.json: rua_xanh.behavior (luật chơi)"
+        }
+      ],
+      "task": { "vi": "Chụp ảnh rùa xanh ở Biển miền Nam.", "en": "Photograph a green sea turtle in the Southern Vietnam Sea." },
+      "goal": { "kind": "photo_list", "species": ["rua_xanh"], "region": "mien_nam", "tier": 1 },
+      "doneDialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Em có biết không? Tên 'rùa xanh' đến từ lớp mỡ màu xanh lục bên trong cơ thể, do ăn nhiều cỏ biển.",
+            "en": "Did you know? The name 'green turtle' comes from the greenish fat inside its body, from eating so much seagrass."
+          },
+          "from": "species.json: rua_xanh.funFact"
+        }
+      ]
+    },
+    {
+      "id": "bao_cao_anh",
+      "title": { "vi": "Báo cáo bằng ảnh", "en": "A photo report" },
+      "dialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Nạo vét, lấn biển, nuôi trồng và nước thải làm đục nước khiến cỏ biển không quang hợp được.",
+            "en": "Dredging, land reclamation, aquaculture and wastewater cloud the water so that seagrass cannot photosynthesise."
+          },
+          "from": "ecosystems.json: co_bien.threats"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Những bức ảnh đẹp sẽ giúp mọi người hiểu vì sao cần giữ gìn đồng cỏ biển. Em chụp thật đẹp nhé!",
+            "en": "Beautiful photos will help people understand why seagrass meadows need protecting. Make them good ones!"
+          }
+        }
+      ],
+      "task": { "vi": "Chụp 3 ảnh từ 2 sao trở lên ở Biển miền Nam.", "en": "Take 3 photos of 2 stars or more in the Southern Vietnam Sea." },
+      "goal": { "kind": "photo_stars", "count": 3, "minStars": 2, "region": "mien_nam" },
+      "doneDialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Báo cáo tuyệt vời! Cảm ơn em đã cùng tôi khảo sát đồng cỏ dưới nước.",
+            "en": "A wonderful report! Thank you for surveying the underwater meadow with me."
+          }
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "green": 50,
+    "icon": "🌿",
+    "title": { "vi": "Người giữ đồng cỏ biển", "en": "Seagrass Guardian" }
+  }
+}

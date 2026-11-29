@@ -1,0 +1,17 @@
+{
+  "title": "Lặn Sâu: Sổ tay Biển Việt",
+  "description": "Game giáo dục: lặn khám phá, chụp ảnh và ghi nhận {n} loài sinh vật biển Việt Nam.",
+  "lang": {
+    "label": "🌐 Ngôn ngữ (Language)",
+    "group": "Ngôn ngữ (Language)",
+    "switching": "Đang đổi ngôn ngữ – đang tải lại…",
+    "name": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "short": {
+      "vi": "VI",
+      "en": "EN"
+    }
+  }
+}

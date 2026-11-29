@@ -1,0 +1,547 @@
+/* Cốt truyện theo chương + sự kiện theo mùa (luồng J). Dùng lại biến màu và class chung trong ui.css. */
+
+.sty-screen {
+  z-index: 5;
+}
+.sty-screen .topbar .btn {
+  flex: none;
+}
+.sty-screen .topbar .pill {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sty-screen .topbar h2 {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: clamp(19px, 4.8vw, 26px);
+  overflow-wrap: anywhere;
+}
+.sty-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 22px 22px;
+  max-width: 1004px;
+  width: 100%;
+  margin: 0 auto;
+}
+.sty-sec {
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.sty-sec h3 {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 20px;
+}
+.sty-muted {
+  color: var(--ink-dim);
+}
+.sty-ok {
+  color: #7cffb2;
+  font-weight: 600;
+}
+.sty-green {
+  color: #7cffb2;
+  white-space: nowrap;
+}
+.sty-g-short {
+  display: none;
+}
+.sty-kicker {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+.sty-intro {
+  margin: 0 4px 14px;
+  color: var(--ink-dim);
+}
+.sty-foot {
+  font-size: 14px;
+  color: var(--ink-dim);
+  margin: 14px 4px 0;
+}
+.sty-titles {
+  margin: 0 0 14px;
+  white-space: normal;
+}
+
+/* ---------- danh sách chương ---------- */
+.sty-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.sty-chapter {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 18px;
+}
+.sty-chapter.locked {
+  opacity: 0.7;
+}
+.sty-chapter.active,
+.sty-chapter.done {
+  border-color: rgba(79, 227, 211, 0.55);
+}
+.sty-ch-icon {
+  flex: none;
+  width: 56px;
+  font-size: 40px;
+  line-height: 1.2;
+  text-align: center;
+}
+.sty-ch-main {
+  flex: 1;
+  min-width: 0;
+}
+.sty-ch-title {
+  margin: 2px 0 4px;
+  font-size: 21px;
+}
+.sty-ch-sum {
+  margin: 0 0 8px;
+}
+.sty-ch-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-dim);
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.sty-ch-ava {
+  font-size: 24px;
+}
+.sty-ch-step {
+  margin: 6px 0 8px;
+}
+.sty-ch-step-t {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.sty-ch-side {
+  flex: none;
+  align-self: center;
+}
+.sty-prog {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sty-prog .sty-bar {
+  flex: 1;
+}
+.sty-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sty-status {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink-dim);
+}
+.sty-status.active {
+  color: var(--accent);
+}
+.sty-status.done {
+  color: var(--gold);
+}
+.sty-status.claimed {
+  color: #7cffb2;
+}
+
+/* ---------- một chương ---------- */
+.sty-hero {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.sty-hero-ava {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  font-size: 50px;
+  line-height: 1;
+  border-radius: 50%;
+  background: rgba(79, 227, 211, 0.12);
+  border: 1px solid var(--line);
+}
+.sty-hero-main {
+  flex: 1;
+  min-width: 0;
+}
+.sty-hero-title {
+  margin: 2px 0 4px;
+  font-size: 24px;
+}
+.sty-hero-who {
+  color: var(--ink-dim);
+  margin-bottom: 6px;
+}
+.sty-unverified {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--ink-dim);
+  background: rgba(255, 199, 95, 0.08);
+  border: 1px dashed rgba(255, 199, 95, 0.45);
+}
+
+.sty-steps {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  padding: 0 0 4px;
+  margin: 0 0 14px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  touch-action: pan-x;
+}
+.sty-step {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sty-step-dot {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+}
+.sty-step.done .sty-step-dot {
+  background: #2f9e6a;
+}
+.sty-step.now {
+  border-color: var(--accent);
+}
+.sty-step.now .sty-step-dot {
+  background: var(--accent);
+  color: #03263a;
+}
+.sty-step.todo {
+  color: var(--ink-dim);
+}
+.sty-current h3 {
+  margin-top: 2px;
+}
+
+/* hội thoại */
+.sty-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+.sty-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.sty-line.alt {
+  flex-direction: row-reverse;
+}
+.sty-ava {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  line-height: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+}
+.sty-bubble {
+  min-width: 0;
+  max-width: 720px;
+  padding: 8px 12px;
+  border-radius: 4px 16px 16px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
+}
+.sty-line.alt .sty-bubble {
+  border-radius: 16px 4px 16px 16px;
+  background: rgba(255, 199, 95, 0.1);
+}
+.sty-speaker {
+  display: block;
+  font-size: 14px;
+  color: var(--accent);
+}
+.sty-line.alt .sty-speaker {
+  color: var(--gold);
+}
+.sty-bubble p {
+  margin: 2px 0 0;
+}
+.sty-unv {
+  cursor: help;
+}
+.sty-prev {
+  color: var(--ink-dim);
+}
+
+/* nhiệm vụ */
+.sty-task {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(79, 227, 211, 0.08);
+  border: 1px solid rgba(79, 227, 211, 0.35);
+}
+.sty-task-text {
+  margin: 4px 0 8px;
+  font-weight: 600;
+  font-size: 17px;
+}
+.sty-species {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.sty-sp {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+}
+.sty-sp.got {
+  color: #7cffb2;
+  border-color: rgba(124, 255, 178, 0.6);
+}
+.sty-hint {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+.sty-lock {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 15px;
+  color: var(--gold);
+}
+.sty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.sty-bottom {
+  margin: 0 0 8px;
+}
+
+/* phần thưởng */
+.sty-reward {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 199, 95, 0.08);
+  border: 1px solid rgba(255, 199, 95, 0.45);
+}
+.sty-reward h3 {
+  color: var(--gold);
+}
+.sty-reward p {
+  margin: 10px 0 0;
+}
+.sty-reward-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+.sty-reward-row .pill {
+  white-space: normal;
+}
+
+/* các bước đã xong */
+.sty-log-item {
+  border-top: 1px solid var(--line);
+}
+.sty-log-item summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.sty-log-item summary::-webkit-details-marker {
+  display: none;
+}
+.sty-log-item summary::after {
+  content: '▾';
+  margin-left: auto;
+  padding-left: 10px;
+  color: var(--ink-dim);
+}
+.sty-log-item[open] summary::after {
+  content: '▴';
+}
+
+/* ---------- sự kiện ---------- */
+.sty-ev-now {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sty-ev-item {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 16px;
+}
+.sty-ev-item-t {
+  flex: 1;
+  min-width: 0;
+}
+.sty-ev-soon {
+  margin-top: 10px;
+}
+.sty-ev-soon ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  color: var(--ink-dim);
+}
+
+/* dải sự kiện trên màn tiêu đề: không nới rộng cột menu (đóng góp chiều rộng 0, giãn bằng khung cha) */
+.sty-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 0;
+  min-width: 100%;
+  animation: rise 0.9s 0.3s ease both;
+}
+.sty-ev-btn {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 8px 14px;
+  text-align: left;
+  border-radius: 16px;
+  border-color: rgba(255, 199, 95, 0.65);
+  background: linear-gradient(180deg, rgba(96, 64, 8, 0.9), rgba(52, 33, 4, 0.92));
+}
+.sty-ev-ic {
+  font-size: 26px;
+}
+.sty-ev-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.sty-ev-txt small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.sty-ev-pr.ok {
+  color: #7cffb2;
+}
+.sty-ev-go {
+  font-size: 24px;
+}
+
+/* thẻ sự kiện */
+.sty-ev-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.sty-ev-head h3 {
+  margin: 0;
+}
+.sty-ev-big {
+  font-size: 46px;
+  line-height: 1;
+}
+.sty-ev-sum {
+  font-weight: 600;
+}
+.sty-event p {
+  margin: 0 0 8px;
+}
+.sty-event .sty-task {
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .sty-screen .topbar {
+    gap: 10px;
+    padding: 12px;
+  }
+  /* ô Điểm Xanh gọn (♻️ + số) để không bị cắt và chừa chỗ cho tiêu đề */
+  .sty-screen .topbar .sty-green {
+    flex: none;
+  }
+  .sty-screen .topbar .sty-g-full {
+    display: none;
+  }
+  .sty-screen .topbar .sty-g-short {
+    display: inline;
+  }
+  .sty-body {
+    padding: 0 12px 16px;
+  }
+  .sty-sec,
+  .sty-chapter,
+  .sty-hero {
+    padding: 12px;
+  }
+  .sty-chapter {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sty-ch-icon {
+    width: 40px;
+    font-size: 32px;
+  }
+  .sty-ch-side,
+  .sty-ch-side .btn {
+    width: 100%;
+  }
+  .sty-hero-ava {
+    width: 56px;
+    height: 56px;
+    font-size: 36px;
+  }
+  .sty-hero-title {
+    font-size: 20px;
+  }
+  .sty-ava {
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+  }
+  .sty-actions .btn {
+    flex: 1 1 auto;
+  }
+}

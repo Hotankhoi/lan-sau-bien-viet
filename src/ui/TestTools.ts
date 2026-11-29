@@ -10,6 +10,7 @@ import { Flow } from '../game/flow';
 import { bus } from '../game/bus';
 import { h } from './dom';
 import { toast } from './Hud';
+import { t } from '../core/i18n';
 import type { DiveScene } from '../scenes/DiveScene';
 
 export interface TestApi {
@@ -38,13 +39,13 @@ export function installTestTools(api: TestApi) {
 
   const progress = h('span', { class: 'tb-progress' });
   const status = h('div', { class: 'tt-status', role: 'status' });
-  const say = (t: string) => {
-    status.textContent = t;
+  const say = (text: string) => {
+    status.textContent = text;
   };
 
   const startPhotos = () =>
     fillTestPhotos((done, total) => {
-      progress.textContent = done < total ? ` · đang tạo ảnh ${done}/${total}` : '';
+      progress.textContent = done < total ? ` · ${t('tools.photos', { done, total })}` : '';
     });
 
   // lần đầu mở ?test=1: tạo bộ lưu "đã có tất cả"
@@ -62,12 +63,12 @@ export function installTestTools(api: TestApi) {
     const sc = scene();
     if (api.isDiving() && sc?.ready) {
       const ok = await sc.spawnTest(id);
-      say(ok ? `Đã gọi ${sp.nameVi} ra trước mặt thợ lặn.` : 'Chưa gọi được – đợi lượt lặn tải xong rồi thử lại.');
+      say(ok ? t('tools.summoned', { name: sp.nameVi }) : t('tools.summonFail'));
       if (ok) close();
       return;
     }
     // chưa lặn: vào đúng vùng/tầng của loài rồi gọi ra khi lượt lặn sẵn sàng
-    say(`Đang lặn xuống ${REGIONS.find((r) => r.id === sp.region)?.short} · Tầng ${sp.tier} để gọi ${sp.nameVi}…`);
+    say(t('tools.diving', { region: REGIONS.find((r) => r.id === sp.region)?.short ?? sp.region, tier: sp.tier, name: sp.nameVi }));
     bus.once('dive:ready', () => setTimeout(() => scene()?.spawnTest(id), 400));
     close();
     api.dive(sp.region, sp.tier);
@@ -79,7 +80,7 @@ export function installTestTools(api: TestApi) {
     Save.update((d) => {
       delete d.species[id];
     });
-    toast(api.root, `${label}: ${SPECIES_BY_ID.get(id)!.nameVi} (đã xóa khỏi Sổ tay kiểm thử – hãy chụp để xem thẻ ghi nhận)`, 'info');
+    toast(api.root, t('tools.fresh', { label, name: SPECIES_BY_ID.get(id)!.nameVi }), 'info');
     summon(id);
   };
 
@@ -92,7 +93,7 @@ export function installTestTools(api: TestApi) {
         'div',
         { class: 'tt-row' },
         h('span', { class: 'tt-reg' }, r.short),
-        r.tiers.map((t) => h('button', { class: 'btn tt-btn', 'data-jump': `${r.id}:${t}`, title: `${r.name} · ${TIER_INFO[t].name}`, onclick: () => (close(), api.dive(r.id, t)) }, `Tầng ${t}`)),
+        r.tiers.map((tr) => h('button', { class: 'btn tt-btn', 'data-jump': `${r.id}:${tr}`, title: `${r.name} · ${TIER_INFO[tr].name}`, onclick: () => (close(), api.dive(r.id, tr)) }, t('tools.tier', { n: tr }))),
       ),
     ),
   );
@@ -102,12 +103,12 @@ export function installTestTools(api: TestApi) {
   o2.addEventListener('change', () => {
     TestOpts.infiniteO2 = o2.checked;
     saveOpts();
-    say(o2.checked ? 'Oxy vô hạn: BẬT' : 'Oxy vô hạn: TẮT');
+    say(o2.checked ? t('tools.o2On') : t('tools.o2Off'));
   });
 
   const select = h(
     'select',
-    { class: 'tt-select', 'aria-label': 'Chọn loài để gọi' },
+    { class: 'tt-select', 'aria-label': t('tools.pick') },
     REGIONS.map((r) =>
       h(
         'optgroup',
@@ -126,23 +127,23 @@ export function installTestTools(api: TestApi) {
 
   const panel = h(
     'div',
-    { class: 'test-panel glass scroll', role: 'dialog', 'aria-label': 'Công cụ kiểm thử', hidden: true },
-    h('div', { class: 'tt-head' }, h('h3', {}, '🧰 Công cụ kiểm thử'), h('span', { class: 'tt-key' }, 'F9'), h('button', { class: 'btn icon tt-close', title: 'Đóng', onclick: () => close() }, '✕')),
-    h('h4', {}, 'Nhảy nhanh đến vùng / tầng'),
+    { class: 'test-panel glass scroll', role: 'dialog', 'aria-label': t('tools.panel'), hidden: true },
+    h('div', { class: 'tt-head' }, h('h3', {}, t('tools.head')), h('span', { class: 'tt-key' }, 'F9'), h('button', { class: 'btn icon tt-close', title: t('common.close'), onclick: () => close() }, '✕')),
+    h('h4', {}, t('tools.jump')),
     jump,
-    h('h4', {}, 'Lượt lặn'),
-    h('label', { class: 'tt-toggle' }, o2, ' Oxy vô hạn'),
-    h('div', { class: 'tt-summon' }, select, h('button', { class: 'btn primary tt-call', onclick: () => summon(select.value) }, 'Gọi ra')),
-    h('p', { class: 'tt-note' }, 'Loài xuất hiện ngay trước mặt thợ lặn. Nếu chưa lặn, game sẽ lặn xuống đúng vùng/tầng của loài đó.'),
-    h('h4', {}, 'Hiệu ứng ghi nhận đặc biệt'),
+    h('h4', {}, t('tools.dive')),
+    h('label', { class: 'tt-toggle' }, o2, ' ', t('tools.o2')),
+    h('div', { class: 'tt-summon' }, select, h('button', { class: 'btn primary tt-call', onclick: () => summon(select.value) }, t('tools.call'))),
+    h('p', { class: 'tt-note' }, t('tools.callNote')),
+    h('h4', {}, t('tools.special')),
     h(
       'div',
       { class: 'tt-grid' },
-      h('button', { class: 'btn gold tt-legend', onclick: () => summonFresh(legends, '★ Loài Huyền thoại') }, '★ Gọi loài Huyền thoại'),
-      h('button', { class: 'btn tt-redbook', onclick: () => summonFresh(redbook, '📕 Loài Sách Đỏ') }, '📕 Gọi loài Sách Đỏ'),
+      h('button', { class: 'btn gold tt-legend', onclick: () => summonFresh(legends, t('tools.legend')) }, t('tools.legendBtn')),
+      h('button', { class: 'btn tt-redbook', onclick: () => summonFresh(redbook, t('tools.redbook')) }, t('tools.redbookBtn')),
     ),
-    h('p', { class: 'tt-note' }, 'Loài được gọi sẽ bị xóa khỏi Sổ tay kiểm thử; chụp nó (giữ Space/chuột phải để ngắm, bấm để chụp) để xem thẻ ghi nhận.'),
-    h('h4', {}, 'Bộ lưu kiểm thử'),
+    h('p', { class: 'tt-note' }, t('tools.specialNote')),
+    h('h4', {}, t('tools.save')),
     h(
       'div',
       { class: 'tt-grid' },
@@ -156,10 +157,10 @@ export function installTestTools(api: TestApi) {
             Save.replace(emptySave(Save.data));
             close();
             api.title();
-            toast(api.root, 'Bộ lưu kiểm thử: chưa có gì (người chơi mới)', 'info');
+            toast(api.root, t('tools.emptyDone'), 'info');
           },
         },
-        '↺ Đặt lại: chưa có gì',
+        t('tools.emptyBtn'),
       ),
       h(
         'button',
@@ -170,14 +171,14 @@ export function installTestTools(api: TestApi) {
             startPhotos();
             close();
             api.title();
-            toast(api.root, 'Bộ lưu kiểm thử: đã có tất cả', 'info');
+            toast(api.root, t('tools.fullDone'), 'info');
           },
         },
-        '★ Đặt lại: đã có tất cả',
+        t('tools.fullBtn'),
       ),
     ),
     status,
-    h('p', { class: 'tt-note' }, 'Chế độ kiểm thử dùng bộ lưu riêng; tiến trình thật không bị đọc hay ghi đè.'),
+    h('p', { class: 'tt-note' }, t('tools.note')),
   );
 
   const open = () => {
@@ -190,8 +191,8 @@ export function installTestTools(api: TestApi) {
   }
   const toggle = () => (panel.hidden ? open() : close());
 
-  const btn = h('button', { class: 'tb-tools', title: 'Bảng công cụ kiểm thử (F9)', 'aria-expanded': 'false', onclick: () => toggle() }, '🧰');
-  const banner = h('div', { class: 'test-banner' }, h('span', {}, 'CHẾ ĐỘ KIỂM THỬ'), progress, btn);
+  const btn = h('button', { class: 'tb-tools', title: t('tools.btnTitle'), 'aria-expanded': 'false', onclick: () => toggle() }, '🧰');
+  const banner = h('div', { class: 'test-banner' }, h('span', {}, t('tools.banner')), progress, btn);
 
   document.body.append(banner, panel);
   window.addEventListener(

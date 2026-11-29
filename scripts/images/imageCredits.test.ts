@@ -1,14 +1,14 @@
 /**
  * Kiểm tra toàn vẹn ảnh thật đã đưa vào game (mục 5.9):
- *  - mọi file trong public/species/ có mục trong src/data/image-credits.json và ngược lại;
+ *  - mọi file trong public/species/ có mục trong src/themes/bien-viet/image-credits.json và ngược lại;
  *  - tổng dung lượng ảnh lớn < 10 MB, mỗi ảnh nhỏ (thumb) < 30 KB;
  *  - mọi mục ghi nguồn đủ trường, licenseCode thuộc tập cho phép, đúng loài có trong species.json, tên loài ở bậc loài.
  */
 import { describe, expect, it } from 'vitest';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import credits from '../../src/data/image-credits.json';
-import species from '../../src/data/species.json';
+import credits from '../../src/themes/bien-viet/image-credits.json';
+import species from '../../src/themes/bien-viet/species.json';
 import { isSpeciesLevelName } from '../../src/core/sciName';
 import type { ImageCredit } from '../../src/core/types';
 import { ALLOWED_CODES, creditProblems } from './lib';

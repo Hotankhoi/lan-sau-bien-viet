@@ -3,7 +3,7 @@
  *   ?mode=lesson&class=<MÃ>&task=<id>&minutes=15
  *   ?mode=projector · ?mode=pretest · ?mode=posttest (mục 5.8)
  */
-import tasksJson from '../data/lesson-tasks.json';
+import tasksJson from '@theme/lesson-tasks.json';
 import { hashSeed, mulberry32, shuffle } from './rng';
 import type { AppMode, DivePhotoLite, LessonParams, LessonTask, MissionGoal, Question, RegionId, Tier } from './types';
 
@@ -14,7 +14,7 @@ export const LESSON_MINUTES_MAX = 45;
 export const CLASS_CODE_MAX = 12;
 export const TASK_ID_MAX = 40;
 
-/** 6 nhiệm vụ tiết học đã chốt (src/data/lesson-tasks.json). */
+/** 6 nhiệm vụ tiết học đã chốt (src/themes/bien-viet/lesson-tasks.json). */
 export const LESSON_TASKS: readonly LessonTask[] = tasksJson as LessonTask[];
 
 export function findLessonTask(id: string, tasks: readonly LessonTask[] = LESSON_TASKS): LessonTask | undefined {
@@ -22,8 +22,8 @@ export function findLessonTask(id: string, tasks: readonly LessonTask[] = LESSON
 }
 
 /** Khóa i18n mô tả nhiệm vụ (tiêu đề nằm ở task.titleKey). */
-export function taskDescKey(task: Pick<LessonTask, 'id'>): string {
-  return `lesson.taskDesc.${task.id}`;
+export function taskDescKey(task: Pick<LessonTask, 'id' | 'descKey'>): string {
+  return task.descKey ?? `lesson.taskDesc.${task.id}`;
 }
 
 // ---------------------------------------------------------------------------

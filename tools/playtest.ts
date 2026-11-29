@@ -54,7 +54,7 @@ async function main() {
   await page.goto(URL);
   // bỏ hướng dẫn cho ảnh chụp sạch (trừ kịch bản tutorial); REGION=khoi_xa mở khoá mọi thứ để thử
   if (which !== 'tutorial') {
-    const ids: string[] = process.env.REGION ? (JSON.parse(readFileSync(join(process.cwd(), 'src/data/species.json'), 'utf8')) as { id: string }[]).map((x) => x.id) : [];
+    const ids: string[] = process.env.REGION ? (JSON.parse(readFileSync(join(process.cwd(), 'src/themes/bien-viet/species.json'), 'utf8')) as { id: string }[]).map((x) => x.id) : [];
     await page.evaluate((unlockIds) => {
       const k = 'lan-sau-save-v1';
       const d = JSON.parse(localStorage.getItem(k) ?? '{}');

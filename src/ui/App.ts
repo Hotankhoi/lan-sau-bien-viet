@@ -9,15 +9,18 @@ import { ACHIEVEMENTS, checkAchievements } from '../systems/Achievement';
 import { regionFound, regionLock, tierLock, totalFound } from '../systems/Progress';
 import { bus, toLite, type DiveSummary } from '../game/bus';
 import { Flow } from '../game/flow';
-import { Input } from '../game/input';
+import { Input, preferTouchHints } from '../game/input';
 import { h, clear, stars, fmt } from './dom';
 import { Hud, toast } from './Hud';
 import { Journal } from './Journal';
 import { installControls, resetControls } from './controls';
-import { vnMapSvg, SPOTS, MAP_W, MAP_H } from './vnmap';
+import { vnMapSvg, SPOTS, MAP_W, MAP_H, spotLabelBelow } from './vnmap';
+import { THEME_DEFAULT_REGION } from '../theme';
 import { classroomSetup, classroomQuiz } from './Classroom';
 import type { UiCtx } from './ctx';
-import { t } from '../core/i18n';
+import { getLang, t } from '../core/i18n';
+import { localeOf } from '../core/lang';
+import { langButtons, titleLangSwitch } from './lang';
 import { parseAppModeV2 } from '../core/appMode';
 import { LocalLog } from '../systems/LocalLog';
 import * as Progress from './progress';
@@ -29,6 +32,7 @@ import { openImageCredits } from './compare';
 import * as Teacher from './teacher';
 import * as ClassUi from './class';
 import * as Trust from './trust';
+import * as Story from './story';
 import { quickDiveMenu } from './quickdive';
 
 /** ?research=1: hiện nút "Xuất dữ liệu thử nghiệm" (mục 5.8) */
@@ -42,13 +46,8 @@ const RESEARCH = (() => {
 
 type Screen = 'title' | 'map' | 'dive' | 'summary' | 'upgrades' | 'achievements' | 'credits' | 'settings' | 'classroom' | 'quiz' | (string & {});
 
-const TIPS = [
-  'Nước hấp thụ ánh sáng đỏ trước tiên – xuống sâu, mọi thứ ngả xanh lam.',
-  'Cứ xuống sâu thêm 10 m, áp suất nước tăng thêm khoảng 1 atm.',
-  'Bơi chậm và nhẹ nhàng: sinh vật sẽ không hoảng sợ bỏ chạy.',
-  'Đừng chạm vào san hô – nhiều rạn cần hàng chục năm để phục hồi.',
-  'Rác nhựa có thể tồn tại hàng trăm năm dưới biển. Hãy nhặt khi thấy!',
-];
+/** Mẹo khi tải lượt lặn: app.tip.1 … app.tip.5 */
+const TIPS = [1, 2, 3, 4, 5].map((i) => t(`app.tip.${i}`));
 
 export class App {
   private root: HTMLElement;
@@ -58,7 +57,9 @@ export class App {
   private journal: Journal | null = null;
   private pauseEl: HTMLElement | null = null;
   private loadingEl: HTMLElement | null = null;
-  private selRegion: RegionId = 'mien_trung';
+  /** đã xong lần tải cảnh đầu tiên (sau đó dựng lại cảnh nền dùng lớp chờ trong suốt) */
+  private booted = false;
+  private selRegion: RegionId = THEME_DEFAULT_REGION;
   /** đang ở Chế độ lớp học: sau lượt lặn sẽ làm bài trắc nghiệm */
   private classMode = false;
   /** đã xử lý chế độ chạy từ URL (?mode=…) chưa */
@@ -70,9 +71,9 @@ export class App {
     installControls((k) => this.hotkey(k));
     bus.on('loading', (p: number) => this.loading(p));
     bus.on('dive:end', (s: DiveSummary) => this.summary(s));
-    bus.on('error', (e: string) => toast(this.root, `Lỗi: ${e}`, 'bad'));
+    bus.on('error', (e: string) => toast(this.root, t('app.error', { e }), 'bad'));
     bus.on('achievement', (a: { icon: string; name: string }) => {
-      if (this.screen !== 'dive') toast(this.root, `${a.icon} Thành tựu mới: ${a.name}`, 'ach');
+      if (this.screen !== 'dive') toast(this.root, t('app.achievementNew', { icon: a.icon, name: a.name }), 'ach');
     });
     if (!Save.available) setTimeout(() => toast(this.root, t('common.storageBlocked'), 'info'), 1500);
     checkAchievements();
@@ -80,6 +81,7 @@ export class App {
     Progress.onAppStart(this.ctx());
     Lesson.registerPwa(this.ctx());
     ClassUi.onAppStart(this.ctx());
+    Story.onAppStart(this.ctx());
     installRotateHint(this.root);
   }
 
@@ -154,7 +156,7 @@ export class App {
     return h(
       'div',
       { class: 'topbar' },
-      h('button', { class: 'btn icon', title: 'Quay lại', onclick: () => (Sound.ui(), back()) }, '←'),
+      h('button', { class: 'btn icon', title: t('common.back'), onclick: () => (Sound.ui(), back()) }, '←'),
       h('h2', {}, title),
       h('div', { class: 'spacer' }),
       ...extra,
@@ -162,11 +164,12 @@ export class App {
   }
 
   private points() {
-    return h('span', { class: 'pill', title: 'Điểm Nghiên cứu' }, `🔬 ${fmt(Save.data.research)} điểm`);
+    return h('span', { class: 'pill', title: t('common.researchPoints') }, t('app.points', { n: fmt(Save.data.research) }));
   }
 
   private loading(p: number) {
     if (p >= 1) {
+      this.booted = true;
       const el = this.loadingEl;
       this.loadingEl = null;
       if (el) {
@@ -176,10 +179,13 @@ export class App {
       return;
     }
     if (!this.loadingEl) {
+      // dựng lại cảnh nền sau lượt lặn (đã qua lần tải đầu): lớp chờ trong suốt, chỉ một thanh nhỏ dưới đáy – bảng tổng kết
+      // vẫn đọc được; vẫn chặn bấm cho tới khi cảnh nền dựng xong (bấm "Lặn tiếp" giữa chừng sẽ khởi động lại cảnh đang dựng dở)
+      const background = this.booted && Flow.params?.mode !== 'dive';
       this.loadingEl = h(
         'div',
-        { class: 'loading' },
-        h('div', { style: 'font-size:28px;font-weight:800' }, Flow.params?.mode === 'dive' ? 'Đang lặn xuống…' : 'LẶN SÂU'),
+        { class: background ? 'loading loading-bg' : 'loading', 'aria-busy': 'true' },
+        h('div', { style: 'font-size:28px;font-weight:800' }, Flow.params?.mode === 'dive' ? t('app.loading.dive') : t('title.name')),
         h('div', { class: 'bar' }, h('i', { style: 'width:5%' })),
         h('div', { class: 'tip' }, '💡 ' + TIPS[Math.floor(Math.random() * TIPS.length)]),
       );
@@ -233,9 +239,9 @@ export class App {
       h(
         'div',
         { class: 'panel glass pause-menu' },
-        h('h2', { style: 'margin:0 0 6px' }, 'Tạm dừng'),
-        h('button', { class: 'btn primary', onclick: resume }, 'Tiếp tục lặn'),
-        h('button', { class: 'btn', onclick: () => this.openJournal() }, '📖 Sổ tay'),
+        h('h2', { style: 'margin:0 0 6px' }, t('app.pause.title')),
+        h('button', { class: 'btn primary', onclick: resume }, t('app.pause.resume')),
+        h('button', { class: 'btn', onclick: () => this.openJournal() }, t('title.menu.journal')),
         h('button', {
           class: 'btn',
           onclick: () => {
@@ -244,8 +250,8 @@ export class App {
             const sc = Flow.params;
             if (sc) bus.emit('force:surface');
           },
-        }, '⬆️ Nổi lên ngay'),
-        h('div', { style: 'color:#a9c9d6;margin-top:6px' }, 'WASD: bơi · Shift: tăng tốc · Space/chuột phải: ngắm · Thả Space/click: chụp · F: đèn · E: quét · Q (giữ): nổi lên · Tab: Sổ tay'),
+        }, t('app.pause.surface')),
+        h('div', { style: 'color:#a9c9d6;margin-top:6px' }, t(preferTouchHints() ? 'app.pause.touch' : 'app.pause.keys')),
       ),
     );
     this.root.appendChild(this.pauseEl);
@@ -266,12 +272,14 @@ export class App {
         'div',
         { class: 'title-wrap' },
         h('div', { class: 'logo' }, h('div', { class: 'kicker' }, t('title.kicker')), h('h1', {}, t('title.name')), h('div', { class: 'sub' }, t('title.sub'))),
+        titleLangSwitch(() => toast(this.root, t('meta.lang.switching'), 'info')),
         h(
           'div',
           { class: 'menu' },
           h('button', { class: 'btn primary', onclick: () => (Sound.unlock(), Sound.ui(), maybeOnboarding(ctx).then(() => this.map())) }, t('title.menu.dive')),
           h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.openJournal()) }, t('title.menu.journal')),
           h('button', { class: 'btn', onclick: () => (Sound.unlock(), Sound.ui(), Progress.openGoals(ctx)) }, t('title.menu.goals')),
+          h('button', { class: 'btn', onclick: () => (Sound.unlock(), Sound.ui(), Story.openStory(ctx)) }, t('title.menu.story')),
           h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.upgrades()) }, t('title.menu.upgrades')),
           h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.achievements()) }, t('title.menu.achievements')),
           h('button', { class: 'btn', onclick: () => (Sound.unlock(), this.settings()) }, t('title.menu.settings')),
@@ -286,6 +294,7 @@ export class App {
           RESEARCH ? h('button', { class: 'btn ghost', style: 'grid-column:1/-1', onclick: () => Pages.openResearch(ctx) }, t('title.menu.research')) : null,
         ),
         quickDiveMenu(ctx),
+        Story.eventBanner(ctx),
         Progress.titlePanel(ctx),
         h(
           'div',
@@ -317,7 +326,7 @@ export class App {
       const { found, total } = regionFound(r.id);
       g.innerHTML = `<circle class="halo" r="26" fill="${col}" fill-opacity="0.35"/><circle class="core" r="15" fill="${col}" stroke="#03263a" stroke-width="3"/>
         <text y="6" text-anchor="middle" font-size="16">${locked ? '🔒' : '🤿'}</text>
-        <g transform="translate(0 ${r.id === 'mien_nam' ? 42 : -34})"><rect x="-74" y="-16" width="148" height="26" rx="13" fill="#04182b" fill-opacity="0.82" stroke="${col}" stroke-opacity="0.7"/>
+        <g transform="translate(0 ${spotLabelBelow(r.id) ? 42 : -34})"><rect x="-74" y="-16" width="148" height="26" rx="13" fill="#04182b" fill-opacity="0.82" stroke="${col}" stroke-opacity="0.7"/>
         <text y="3" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="14" fill="#eafcff">${r.short} · ${found}/${total}</text></g>`;
       g.addEventListener('click', () => {
         Sound.ui();
@@ -342,19 +351,20 @@ export class App {
         h('h3', { class: 'region-title' }, r.name),
         h('div', { class: 'mood' }, r.mood),
         h('p', { style: 'margin:0;color:#cfe9f2' }, r.blurb),
-        h('div', { class: 'progress-row' }, h('span', {}, `Đã ghi nhận ${found}/${total} loài`), h('div', { class: 'bar' }, h('i', { style: `width:${(found / total) * 100}%` }))),
+        h('div', { class: 'progress-row' }, h('span', {}, t('app.map.found', { found, total })), h('div', { class: 'bar' }, h('i', { style: `width:${(found / total) * 100}%` }))),
         lock ? h('div', { class: 'box-warn' }, '🔒 ', lock) : null,
         h(
           'div',
           { class: 'tier-btns' },
-          r.tiers.map((t: Tier) => {
-            const tl = tierLock(r.id, t);
-            const n = SPECIES.filter((s) => s.region === r.id && s.tier === t);
+          r.tiers.map((tier: Tier) => {
+            const tl = tierLock(r.id, tier);
+            const n = SPECIES.filter((s) => s.region === r.id && s.tier === tier);
             const f = n.filter((s) => Save.discovered(s.id)).length;
+            const sub = t('app.map.tierSub', { range: TIER_INFO[tier].range, found: f, total: n.length }) + (tier === 3 ? ` · ${t('app.map.subNote')}` : '');
             return h(
               'button',
-              { class: 'tier-btn', disabled: !!tl, onclick: () => (Sound.ui(), this.dive(r.id, t)) },
-              h('div', {}, h('div', { class: 'tb-name' }, `${TIER_INFO[t].name}`), h('div', { class: 'tb-sub' }, tl ? `🔒 ${tl}` : `${TIER_INFO[t].range} · ${f}/${n.length} loài${t === 3 ? ' · Tàu lặn “Hải Âu”' : ''}`)),
+              { class: 'tier-btn', disabled: !!tl, onclick: () => (Sound.ui(), this.dive(r.id, tier)) },
+              h('div', {}, h('div', { class: 'tb-name' }, `${TIER_INFO[tier].name}`), h('div', { class: 'tb-sub' }, tl ? `🔒 ${tl}` : sub)),
               h('span', { class: 'tb-go' }, tl ? '🔒' : '▶'),
             );
           }),
@@ -362,7 +372,7 @@ export class App {
       ].filter(Boolean) as HTMLElement[]));
     };
     renderSide();
-    const el = h('div', { class: 'screen dim' }, this.topbar('🗺️ Bản đồ biển Việt Nam', () => this.title(), this.points()), h('div', { class: 'map-layout' }, box, side));
+    const el = h('div', { class: 'screen dim' }, this.topbar(t('app.map.title'), () => this.title(), this.points()), h('div', { class: 'map-layout' }, box, side));
     this.set('map', el);
   }
 
@@ -370,7 +380,11 @@ export class App {
     this.set('dive', null);
     resetControls();
     this.hud?.destroy();
-    this.hud = new Hud(this.root, (id) => this.openJournal(id));
+    this.hud = new Hud(
+      this.root,
+      (id) => this.openJournal(id),
+      () => this.hotkey('pause'),
+    );
     Flow.dive(region, tier, { classroom: this.classMode });
   }
 
@@ -412,7 +426,7 @@ export class App {
         this.classMode = true;
         this.dive(region, tier);
       },
-      this.topbar('🏫 Chế độ lớp học', () => this.title()),
+      this.topbar(t('title.menu.classroom'), () => this.title()),
     );
     this.set('classroom', el);
   }
@@ -438,6 +452,7 @@ export class App {
     }
     Progress.onDiveEnd(this.ctx(), lite);
     ClassUi.onDiveEnd(this.ctx(), lite);
+    Story.onDiveEnd(this.ctx(), lite);
     if (this.classMode) {
       this.set(
         'quiz',
@@ -452,7 +467,7 @@ export class App {
       );
       return;
     }
-    const reason = s.reason === 'oxygen' ? 'Hết oxy – bạn đã tự động nổi lên an toàn. Các ảnh đã chụp vẫn được giữ lại.' : 'Bạn đã nổi lên an toàn.';
+    const reason = s.reason === 'oxygen' ? t('app.summary.oxygen') : t('app.summary.surfaced');
     const best = new Map<string, (typeof s.photos)[number]>();
     for (const p of s.photos) if (p.speciesId && (!best.has(p.speciesId) || best.get(p.speciesId)!.quality < p.quality)) best.set(p.speciesId, p);
     const el = h(
@@ -461,36 +476,40 @@ export class App {
       h(
         'div',
         { class: 'summary glass scroll' },
-        h('h2', { style: 'margin:0;font-size:30px' }, '🌊 Tổng kết lượt lặn'),
-        h('div', { style: 'color:#a9c9d6' }, `${REGION_BY_ID.get(s.region as RegionId)?.name} · ${TIER_INFO[s.tier as Tier].name} · ${Math.floor(s.seconds / 60)} phút ${s.seconds % 60} giây. ${reason}`),
+        h('h2', { style: 'margin:0;font-size:30px' }, t('app.summary.title')),
+        h(
+          'div',
+          { style: 'color:#a9c9d6' },
+          t('app.summary.line', { region: REGION_BY_ID.get(s.region as RegionId)?.name ?? s.region, tier: TIER_INFO[s.tier as Tier].name, m: Math.floor(s.seconds / 60), s: s.seconds % 60, reason }),
+        ),
         h(
           'div',
           { class: 'sum-stats' },
           [
-            [String(s.newSpecies.length), 'Loài mới'],
-            [`+${fmt(s.research)}`, 'Điểm Nghiên cứu'],
-            [`${s.green >= 0 ? '+' : ''}${s.green}`, 'Điểm Xanh'],
-            [String(s.trash), 'Rác đã nhặt'],
+            [String(s.newSpecies.length), t('app.summary.newSpecies')],
+            [`+${fmt(s.research)}`, t('common.researchPoints')],
+            [`${s.green >= 0 ? '+' : ''}${s.green}`, t('common.greenPoints')],
+            [String(s.trash), t('app.summary.trash')],
           ].map(([v, k]) => h('div', { class: 'stat' }, h('div', { class: 'v' }, v), h('div', { class: 'k' }, k))),
         ),
-        s.coralHits ? h('div', { class: 'box-warn' }, `🪸 Bạn đã va vào san hô ${s.coralHits} lần. San hô cần hàng chục năm để phục hồi – lần sau hãy bơi cẩn thận hơn nhé!`) : h('div', { class: 'science' }, '🪸 Tuyệt vời! Bạn không va vào san hô lần nào.'),
+        s.coralHits ? h('div', { class: 'box-warn' }, t('app.summary.coralHits', { n: s.coralHits })) : h('div', { class: 'science' }, t('app.summary.coralNone')),
         best.size
           ? h(
               'div',
               { class: 'photos' },
               [...best.values()].map((p) => {
                 const sp = SPECIES_BY_ID.get(p.speciesId!)!;
-                return h('figure', {}, p.photo ? h('img', { src: p.photo, alt: sp.nameVi }) : null, p.isNew ? h('span', { class: 'newtag' }, 'MỚI') : null, h('figcaption', {}, sp.nameVi, ' ', stars(p.stars)));
+                return h('figure', {}, p.photo ? h('img', { src: p.photo, alt: sp.nameVi }) : null, p.isNew ? h('span', { class: 'newtag' }, t('app.summary.newTag')) : null, h('figcaption', {}, sp.nameVi, ' ', stars(p.stars)));
               }),
             )
-          : h('div', { style: 'color:#a9c9d6' }, 'Lượt này bạn chưa chụp được sinh vật nào. Hãy giữ Space để ngắm và đưa sinh vật vào giữa khung nhé!'),
+          : h('div', { style: 'color:#a9c9d6' }, t(preferTouchHints() ? 'app.summary.noPhotosTouch' : 'app.summary.noPhotos')),
         h(
           'div',
           { style: 'display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end' },
-          h('button', { class: 'btn', onclick: () => this.openJournal(s.newSpecies[0]) }, '📖 Sổ tay'),
-          h('button', { class: 'btn', onclick: () => this.upgrades() }, '🛠️ Nâng cấp'),
-          h('button', { class: 'btn', onclick: () => this.map() }, '🗺️ Bản đồ'),
-          h('button', { class: 'btn primary', onclick: () => this.dive(s.region as RegionId, s.tier as Tier) }, '🤿 Lặn tiếp'),
+          h('button', { class: 'btn', onclick: () => this.openJournal(s.newSpecies[0]) }, t('title.menu.journal')),
+          h('button', { class: 'btn', onclick: () => this.upgrades() }, t('title.menu.upgrades')),
+          h('button', { class: 'btn', onclick: () => this.map() }, t('app.summary.map')),
+          h('button', { class: 'btn primary', onclick: () => this.dive(s.region as RegionId, s.tier as Tier) }, t('app.summary.again')),
         ),
       ),
     );
@@ -503,7 +522,7 @@ export class App {
     const pts = this.points();
     const render = () => {
       clear(grid);
-      pts.textContent = `🔬 ${fmt(Save.data.research)} điểm`;
+      pts.textContent = t('app.points', { n: fmt(Save.data.research) });
       for (const u of UPGRADES) {
         const lv = Save.level(u.id);
         const max = u.costs.length;
@@ -517,10 +536,10 @@ export class App {
             h('h3', {}, u.name),
             h('div', { class: 'lv' }, Array.from({ length: max }, (_, i) => h('i', { class: i < lv ? 'on' : '' }))),
             h('p', { style: 'margin:0;color:#cfe9f2' }, u.desc),
-            u.science && lv > 0 ? h('div', { class: 'science' }, '🔬 ', u.science) : u.science ? h('div', { style: 'color:#a9c9d6' }, 'Mở khóa để đọc giải thích khoa học.') : null,
+            u.science && lv > 0 ? h('div', { class: 'science' }, '🔬 ', u.science) : u.science ? h('div', { style: 'color:#a9c9d6' }, t('app.upgrades.locked')) : null,
             h('div', { style: 'flex:1' }),
             lv >= max
-              ? h('button', { class: 'btn', disabled: true }, '✓ Đã tối đa')
+              ? h('button', { class: 'btn', disabled: true }, t('app.upgrades.max'))
               : h(
                   'button',
                   {
@@ -532,19 +551,19 @@ export class App {
                         d.upgrades[u.id] = lv + 1;
                       });
                       Sound.discover(false);
-                      toast(this.root, `${u.icon} Đã nâng cấp: ${u.name}`, 'good');
+                      toast(this.root, t('app.upgrades.done', { icon: u.icon, name: u.name }), 'good');
                       if (u.science) toast(this.root, '🔬 ' + u.science, 'info');
                       render();
                     },
                   },
-                  `Nâng cấp · ${fmt(cost)} điểm`,
+                  t('app.upgrades.buy', { n: fmt(cost) }),
                 ),
           ),
         );
       }
     };
     render();
-    this.set('upgrades', h('div', { class: 'screen dim' }, this.topbar('🛠️ Nâng cấp thiết bị', () => this.title(), pts), grid));
+    this.set('upgrades', h('div', { class: 'screen dim' }, this.topbar(t('app.upgrades.title'), () => this.title(), pts), grid));
   }
 
   // ---------- Thành tựu ----------
@@ -554,11 +573,22 @@ export class App {
       'div',
       { class: 'cards scroll' },
       ACHIEVEMENTS.map((a) => {
-        const t = Save.data.achievements[a.id];
-        return h('div', { class: `acard glass ${t ? 'got' : 'locked'}` }, h('div', { class: 'ic' }, a.icon), h('div', {}, h('div', { style: 'font-weight:800;font-size:18px' }, a.name), h('div', { style: 'color:#cfe9f2' }, a.desc), t ? h('div', { style: 'color:#ffc75f;font-size:16px' }, `Đạt ngày ${new Date(t).toLocaleDateString('vi-VN')}`) : null));
+        const at = Save.data.achievements[a.id];
+        return h(
+          'div',
+          { class: `acard glass ${at ? 'got' : 'locked'}` },
+          h('div', { class: 'ic' }, a.icon),
+          h(
+            'div',
+            {},
+            h('div', { style: 'font-weight:800;font-size:18px' }, a.name),
+            h('div', { style: 'color:#cfe9f2' }, a.desc),
+            at ? h('div', { style: 'color:#ffc75f;font-size:16px' }, t('app.achievements.earned', { date: new Date(at).toLocaleDateString(localeOf(getLang())) })) : null,
+          ),
+        );
       }),
     );
-    this.set('achievements', h('div', { class: 'screen dim' }, this.topbar('🏆 Thành tựu', () => this.title(), h('span', { class: 'pill' }, `${got}/${ACHIEVEMENTS.length}`)), grid));
+    this.set('achievements', h('div', { class: 'screen dim' }, this.topbar(t('title.menu.achievements'), () => this.title(), h('span', { class: 'pill' }, `${got}/${ACHIEVEMENTS.length}`)), grid));
   }
 
   // ---------- Nguồn & AI ----------
@@ -668,6 +698,7 @@ export class App {
         h(
           'section',
           { class: 'glass' },
+          h('div', { class: 'setting-row lang-row' }, h('label', {}, t('meta.lang.label')), langButtons(false, () => toast(this.root, t('meta.lang.switching'), 'info'))),
           h('div', { class: 'setting-row' }, h('label', {}, t('settings.volume')), range(s.volume, (v) => (Save.update((d) => (d.settings.volume = v)), Sound.setVolume(v, Save.data.settings.music)))),
           h('div', { class: 'setting-row' }, h('label', {}, t('settings.music')), range(s.music, (v) => (Save.update((d) => (d.settings.music = v)), Sound.setVolume(Save.data.settings.volume, v)))),
           h('div', { class: 'setting-row' }, h('label', {}, t('settings.quality')), qBtn('low', t('settings.qualityLow')), qBtn('high', t('settings.qualityHigh'))),

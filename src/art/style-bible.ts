@@ -13,6 +13,7 @@
  *  8. Chiều sáng: nguồn sáng từ phía trên, hơi lệch về phía đầu.
  * Kích thước: viewBox cá tối thiểu 512×256. Vẽ đầu quay sang PHẢI.
  */
+import { THEME_WATER, type ThemeWater } from '../theme';
 
 // ---------- ID ----------
 
@@ -42,13 +43,8 @@ export const STROKE = {
 
 // ---------- Màu ----------
 
-/** Bảng màu nước theo vùng (bảng 6.3) – [nông, sâu] */
-export const REGION_WATER: Record<string, { shallow: string; deep: string; abyss?: string; haze: string }> = {
-  bac_bo: { shallow: '#3E8E7E', deep: '#1F4E4A', haze: '#9ccfbf' },
-  mien_trung: { shallow: '#3FC1D9', deep: '#0F5C8C', haze: '#bdf3ff' },
-  mien_nam: { shallow: '#7CC6A4', deep: '#1E6B6B', haze: '#e9f5c8' },
-  khoi_xa: { shallow: '#1E6FD9', deep: '#031A3D', abyss: '#01060f', haze: '#8fc1ff' },
-};
+/** Bảng màu nước theo vùng (bảng 6.3) – nay đọc từ regions[].water trong theme.json; vùng lạ: dùng regionWater(id) từ src/theme. */
+export const REGION_WATER: Record<string, ThemeWater> = THEME_WATER;
 
 /** Màu giao diện */
 export const UI = {

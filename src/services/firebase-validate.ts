@@ -28,11 +28,13 @@ import {
 } from '../core/types';
 import { ID_MAX, ID_RE, QID_RE, QUESTION_OPTIONS, QUIZ_MINUTES_MAX, STARS_PER_SPECIES } from './firebase-limits';
 import { nicknameLengthOk } from '../core/filter';
+import { THEME_REGION_IDS } from '../theme';
 import { BackendError, isBackendError, type BackendErrorCode, type ProgressSync, type QuizDoc, type ResultDoc } from './types';
 
 const LEVELS: readonly QuestionLevel[] = ['nhan_biet', 'thong_hieu', 'van_dung'];
 const TYPES: readonly QuestionType[] = ['mcq4', 'true_false_4', 'short_answer'];
-const REGIONS: readonly RegionId[] = ['bac_bo', 'mien_trung', 'mien_nam', 'khoi_xa'];
+/** vùng của chủ đề đang dùng – firestore.rules C_REGION_IDS phải khớp (firebase-rules.test.ts) */
+const REGIONS: readonly RegionId[] = THEME_REGION_IDS;
 const TIERS: readonly Tier[] = [1, 2, 3];
 const ORIGINS = ['auto', 'teacher', 'csv'] as const;
 // eslint-disable-next-line no-control-regex

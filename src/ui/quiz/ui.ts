@@ -1,6 +1,7 @@
 /** Tiện ích giao diện dùng chung cho trình làm bài và trang giáo viên (luồng H). */
 import './quiz.css';
-import { t } from '../../core/i18n';
+import { t, getLang } from '../../core/i18n';
+import { localeOf } from '../../core/lang';
 import type { BankQuestion } from '../../core/types';
 import { h } from '../dom';
 
@@ -20,7 +21,7 @@ export function mmss(sec: number): string {
 
 /** Điểm kiểu Việt Nam: 7,25 */
 export function fmtScore(n: number): string {
-  return (Math.round(n * 100) / 100).toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+  return (Math.round(n * 100) / 100).toLocaleString(localeOf(getLang()), { maximumFractionDigits: 2 });
 }
 
 export interface ConfirmOptions {

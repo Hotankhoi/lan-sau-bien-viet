@@ -1,5 +1,6 @@
 /** Tiện ích dùng chung của mảng lớp học / tin cậy (luồng I): địa chỉ, sao chép, tải file, hộp xác nhận, ảnh. */
-import { t } from '../../core/i18n';
+import { getLang, t } from '../../core/i18n';
+import { editionPath } from '../../core/lang';
 import type { NicknameReason } from '../../core/filter';
 import { NICKNAME_MAX, NICKNAME_MIN } from '../../core/types';
 import { stripParams } from '../../core/class/url';
@@ -24,9 +25,9 @@ export function clearOwnParams(): void {
   }
 }
 
-/** Địa chỉ gốc của game (có base của GitHub Pages), không kèm tham số – để tạo link chia sẻ. */
+/** Địa chỉ gốc của game (có base của GitHub Pages), không kèm tham số – để tạo link chia sẻ. Theo ngôn ngữ đang dùng: tiếng Anh → bản <base>en/. */
 export function appBase(): string {
-  return window.location.origin + import.meta.env.BASE_URL;
+  return window.location.origin + editionPath(import.meta.env.BASE_URL, getLang());
 }
 
 /**

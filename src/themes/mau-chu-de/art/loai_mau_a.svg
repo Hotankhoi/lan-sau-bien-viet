@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Loài mẫu A – hình MẪU tự vẽ cho khuôn chủ đề (không phải loài có thật). Đầu quay sang PHẢI. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 256" width="512" height="256">
+  <defs>
+    <linearGradient id="than" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2683c"/>
+      <stop offset="0.55" stop-color="#f59a52"/>
+      <stop offset="1" stop-color="#fde3b8"/>
+    </linearGradient>
+    <linearGradient id="vay" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c94f2c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f08a4b" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <path d="M112 128 L34 62 Q52 128 34 194 Z" fill="url(#vay)" stroke="#9c3f22" stroke-width="2" stroke-opacity="0.5"/>
+  <path d="M220 70 Q270 18 330 64 Z" fill="url(#vay)"/>
+  <path d="M230 186 Q262 226 300 190 Z" fill="url(#vay)"/>
+  <path d="M478 132 C452 66 334 56 250 66 C170 76 124 104 100 128 C124 152 170 182 250 190 C334 198 452 192 478 132 Z" fill="url(#than)" stroke="#9c3f22" stroke-width="2.2" stroke-opacity="0.6"/>
+  <path d="M190 84 Q210 128 190 176" fill="none" stroke="#fff6e8" stroke-width="10" stroke-opacity="0.75" stroke-linecap="round"/>
+  <path d="M300 72 Q322 128 300 186" fill="none" stroke="#fff6e8" stroke-width="10" stroke-opacity="0.75" stroke-linecap="round"/>
+  <path d="M396 92 Q384 134 400 170" fill="none" stroke="#9c3f22" stroke-width="2" stroke-opacity="0.45"/>
+  <circle cx="430" cy="116" r="13" fill="#fffaf0" stroke="#5a2a18" stroke-width="2"/>
+  <circle cx="433" cy="116" r="7" fill="#1d1410"/>
+  <circle cx="436" cy="112" r="2.5" fill="#ffffff"/>
+</svg>

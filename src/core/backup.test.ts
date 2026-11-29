@@ -211,6 +211,21 @@ describe('encodeBackup / decodeBackup', () => {
     expect(r.data.mystery).toEqual([]);
     expect(r.data.stats.visitedTiers).toEqual([]);
   });
+  it('mã sao lưu v3 (bản giai đoạn 2) vẫn nhập được ở v4: giữ tiến trình + lớp đã vào, story/events rỗng', () => {
+    const v3 = { ...richSave(), version: 3 } as Record<string, unknown>;
+    delete v3.story;
+    delete v3.events;
+    const p = utf8ToBase64url(JSON.stringify(v3));
+    const r = decodeBackup(`LSBV3.${p}.${crc32Hex(enc(p))}`);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.data.version).toBe(SAVE_VERSION);
+    expect(r.data.species).toEqual(richSave().species);
+    expect(r.data.green).toBe(richSave().green);
+    expect(r.data.classLink).toEqual(richSave().classLink);
+    expect(r.data.story).toEqual({ chapters: {}, active: null });
+    expect(r.data.events).toEqual({ seen: {}, progress: {}, counted: {}, claimed: {} });
+  });
   it('không bao giờ ném lỗi', () => {
     for (const x of [null, undefined, 42, {}, [], 'LSBV', 'LSBV2.', 'LSBV2.a.b', '.'.repeat(50)]) {
       expect(() => decodeBackup(x as unknown as string)).not.toThrow();
@@ -273,6 +288,7 @@ describe('mã sao lưu của phiên bản cũ (v1)', () => {
 describe('tiện ích', () => {
   it('tên file theo ngày', () => {
     expect(backupFileName(new Date(2026, 0, 5, 23, 59))).toBe('lan-sau-sao-luu-20260105.txt');
+    expect(backupFileName(new Date(2026, 0, 5, 23, 59), 'en')).toBe('deep-dive-backup-20260105.txt');
   });
   it('tóm tắt bộ lưu', () => {
     expect(summarize(richSave())).toEqual({ species: 3, photos: 2, green: 37, greenTotal: 412, research: 4321, dives: 12, badges: 2, streakBest: 9 });

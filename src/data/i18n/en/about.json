@@ -1,0 +1,31 @@
+{
+  "title": "📚 Data Sources & AI Disclosure",
+  "data": {
+    "h": "Species data sources",
+    "iucn": "IUCN Red List (iucnredlist.org)",
+    "fishbase": "FishBase (fishbase.se)",
+    "worms": "World Register of Marine Species – WoRMS (marinespecies.org)",
+    "redbook": "Vietnam Red Data Book",
+    "btn": "🔎 Sources & Review"
+  },
+  "images": {
+    "h": "Images",
+    "art": "The sea creatures and environments you see while playing are drawn with code (SVG/WebGL).",
+    "photos": "The \"Compare: In the Game – In Real Life\" screen uses real photos by authors on iNaturalist and Wikimedia Commons, only under CC0, Public Domain, CC BY or CC BY-SA licences; every photo has been resized and converted to WebP. For the list of authors and licences, see the \"📷 Photo Credits\" button.",
+    "other": "Sound is generated live with Web Audio. Font: Be Vietnam Pro (Google Fonts, SIL Open Font License).",
+    "btn": "📷 Photo Credits"
+  },
+  "ai": {
+    "h": "AI use disclosure",
+    "quote": "“The game's source code and illustrations were built with the help of an AI tool (Claude). The ideas, gameplay design, and the selection and verification of scientific data were done by the student team.”",
+    "photos": "The real photos on the Compare screen were not made by AI: they belong to the authors listed on the Photo Credits page. AI only wrote the tools that download, resize and credit the photos."
+  },
+  "team": {
+    "h": "Project team",
+    "name": "Team name",
+    "school": "School",
+    "members": "Members",
+    "advisor": "Supervising teacher",
+    "none": "(not filled in yet)"
+  }
+}

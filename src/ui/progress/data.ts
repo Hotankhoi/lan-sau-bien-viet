@@ -1,6 +1,6 @@
 /** Dữ liệu của mảng "Mục tiêu dài hạn" (nạp JSON một lần) + vài tiện ích hiển thị dùng chung. */
-import missionsJson from '../../data/missions.json';
-import badgesJson from '../../data/badges.json';
+import missionsJson from '@theme/missions.json';
+import badgesJson from '@theme/badges.json';
 import shopJson from '../../data/shop.json';
 import { SPECIES, isProtected } from '../../data/types';
 import { toSpeciesLite, ruleProgress } from '../../core/badges';

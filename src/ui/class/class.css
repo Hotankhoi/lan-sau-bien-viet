@@ -74,6 +74,13 @@
   font-weight: 800;
   font-size: 20px;
 }
+/* chữ gợi ý giữ kiểu viết thường ("e.g. K7M2QX"), cỡ chữ thường */
+.cls-code::placeholder {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  font-size: 16px;
+}
 .btn.cls-danger {
   border-color: var(--danger);
   background: linear-gradient(180deg, rgba(160, 50, 50, 0.6), rgba(90, 20, 30, 0.6));

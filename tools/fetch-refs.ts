@@ -13,7 +13,7 @@ import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import speciesList from '../src/data/species.json';
+import speciesList from '../src/themes/bien-viet/species.json';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REF = join(ROOT, 'references');

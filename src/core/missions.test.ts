@@ -3,7 +3,7 @@ import { MIN_DIVE_SECONDS, MISSIONS_PER_DAY, applyDive, claimAll, claimReward, d
 import { addDays } from './date';
 import { hasKey, t } from './i18n';
 import type { DailyState, DiveSummaryLite, MissionDef, MissionGoal } from './types';
-import missionsJson from '../data/missions.json';
+import missionsJson from '@theme/missions.json';
 
 const DEFS = missionsJson as MissionDef[];
 
@@ -194,7 +194,7 @@ describe('claimReward', () => {
   });
 });
 
-describe('src/data/missions.json', () => {
+describe('src/themes/bien-viet/missions.json', () => {
   it('hợp lệ: ≥ 12 nhiệm vụ, id duy nhất, đủ các loại mục tiêu', () => {
     expect(DEFS.length).toBeGreaterThanOrEqual(12);
     expect(new Set(DEFS.map((d) => d.id)).size).toBe(DEFS.length);

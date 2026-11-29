@@ -5,23 +5,31 @@
  * File: UTF-8 (có hoặc không BOM), dấu phân cách "," hoặc ";" (Excel tiếng Việt) hoặc Tab – tự nhận ra.
  * Cột (tên cột không phân biệt hoa/thường, có dấu hay không dấu đều được): xem QUESTION_CSV_HEADER và docs/giao-vien/mau-cau-hoi.csv.
  *   dang       mcq4 | true_false_4 | short_answer   (hoặc: trắc nghiệm / đúng sai / trả lời ngắn)
- *   muc_do     nhan_biet | thong_hieu | van_dung     (hoặc: nhận biết / thông hiểu / vận dụng; để trống = nhận biết)
+ *   muc_do     nhan_biet | thong_hieu | van_dung     (hoặc: nhận biết / thông hiểu / vận dụng; recall / understand / apply; để trống = nhận biết)
  *   cau_hoi    câu dẫn
  *   A B C D    4 đáp án (mcq4) / 4 mệnh đề (true_false_4) / để trống (short_answer)
  *   dap_an     mcq4: A–D · true_false_4: 4 ý Đ/S theo thứ tự A–D (ví dụ "Đ,S,Đ,S" hoặc "ĐSĐS") · short_answer: các cách viết được chấp nhận, ngăn bằng "|"
  *   giai_thich (không bắt buộc)
  *   ma_loai    (không bắt buộc) id loài trong game, ví dụ ca_ngua_den
  * Câu nhập vào: id "c_…", origin "csv", reviewed: false (giáo viên duyệt trong trang Tạo đề).
+ * Bản tiếng Anh: file mẫu dùng tên cột tiếng Anh (QUESTION_CSV_HEADER_EN – đều là bí danh nhận được), mức độ recall/understand/apply,
+ * Đúng/Sai viết T/F; báo thiếu cột bằng tên cột tiếng Anh (opts.lang = 'en').
  */
 import { detectDelimiter, parseCsvRecords, toCsv } from '../csv';
 import { hashSeed } from '../rng';
 import { QUIZ_MAX_CUSTOM, type BankQuestion, type QuestionLevel, type QuestionType } from '../types';
 import { CUSTOM_PREFIX, OPTION_COUNT, QUESTION_ID_MAX, validateQuestion, type QuestionIssue } from './model';
+import { shownAnswers } from './overlay';
 import { foldKey } from './text';
 
 /** Thứ tự cột của file mẫu. */
 export const QUESTION_CSV_HEADER = ['dang', 'muc_do', 'cau_hoi', 'A', 'B', 'C', 'D', 'dap_an', 'giai_thich', 'ma_loai'] as const;
+/** File mẫu của bản tiếng Anh: cùng thứ tự cột, tên cột tiếng Anh (đều nằm trong COL_ALIASES). */
+export const QUESTION_CSV_HEADER_EN = ['type', 'level', 'question', 'A', 'B', 'C', 'D', 'answer', 'explanation', 'species_id'] as const;
 type Col = 'dang' | 'muc_do' | 'cau_hoi' | 'a' | 'b' | 'c' | 'd' | 'dap_an' | 'giai_thich' | 'ma_loai';
+export type CsvLang = 'vi' | 'en';
+/** Mức độ trong file tiếng Anh. */
+export const LEVEL_EN: Record<QuestionLevel, string> = { nhan_biet: 'recall', thong_hieu: 'understand', van_dung: 'apply' };
 
 const COL_ALIASES: Record<Col, string[]> = {
   dang: ['dang', 'dang_cau', 'loai_cau', 'kieu', 'type'],
@@ -36,6 +44,7 @@ const COL_ALIASES: Record<Col, string[]> = {
   ma_loai: ['ma_loai', 'loai', 'species', 'species_id'],
 };
 const REQUIRED: Col[] = ['dang', 'cau_hoi', 'dap_an'];
+const COL_EN: Record<Col, string> = Object.fromEntries(QUESTION_CSV_HEADER.map((c, i) => [c.toLowerCase(), QUESTION_CSV_HEADER_EN[i]])) as Record<Col, string>;
 
 const TYPE_ALIASES: Record<string, QuestionType> = {
   mcq4: 'mcq4',
@@ -49,6 +58,7 @@ const TYPE_ALIASES: Record<string, QuestionType> = {
   ds: 'true_false_4',
   short_answer: 'short_answer',
   short: 'short_answer',
+  multiple_choice: 'mcq4',
   tra_loi_ngan: 'short_answer',
   tln: 'short_answer',
 };
@@ -61,6 +71,15 @@ const LEVEL_ALIASES: Record<string, QuestionLevel> = {
   hieu: 'thong_hieu',
   van_dung: 'van_dung',
   vd: 'van_dung',
+  // tiếng Anh
+  recall: 'nhan_biet',
+  remember: 'nhan_biet',
+  knowledge: 'nhan_biet',
+  understand: 'thong_hieu',
+  understanding: 'thong_hieu',
+  comprehension: 'thong_hieu',
+  apply: 'van_dung',
+  application: 'van_dung',
 };
 const TRUE_TOKENS = new Set(['d', 'dung', 't', 'true', '1', 'yes', 'co']);
 const FALSE_TOKENS = new Set(['s', 'sai', 'f', 'false', '0', 'no', 'khong']);
@@ -86,6 +105,8 @@ export interface CsvImportOptions {
   existingIds?: ReadonlySet<string>;
   /** còn được thêm tối đa bao nhiêu câu (mặc định QUIZ_MAX_CUSTOM) */
   room?: number;
+  /** ngôn ngữ giao diện – 'en': báo thiếu cột bằng tên cột tiếng Anh */
+  lang?: CsvLang;
 }
 
 /** Topic của câu giáo viên soạn không gắn loài. */
@@ -150,7 +171,7 @@ export function importQuestionsCsv(text: string, opts: CsvImportOptions = {}): C
   });
   const missing = REQUIRED.filter((c) => !colIndex.has(c));
   if (missing.length) {
-    errors.push({ line: header.line, code: 'header_missing', params: { cols: missing.join(', ') } });
+    errors.push({ line: header.line, code: 'header_missing', params: { cols: missing.map((c) => (opts.lang === 'en' ? COL_EN[c] : c)).join(', ') } });
     return { questions, errors, rows: Math.max(0, records.length - 1) };
   }
 
@@ -223,15 +244,16 @@ export function importQuestionsCsv(text: string, opts: CsvImportOptions = {}): C
   return { questions, errors, rows: data.length };
 }
 
-/** Câu → một dòng CSV theo QUESTION_CSV_HEADER (dùng cho file mẫu và "Tải câu đã chọn"). */
-export function questionToCsvRow(q: BankQuestion): string[] {
+/** Câu → một dòng CSV theo QUESTION_CSV_HEADER (dùng cho file mẫu). Tiếng Anh: mức độ recall/understand/apply, Đúng/Sai là T/F, đáp án ngắn đã dịch. */
+export function questionToCsvRow(q: BankQuestion, lang: CsvLang = 'vi'): string[] {
   const typeName = q.type;
   const opts = q.type === 'short_answer' ? ['', '', '', ''] : q.options.slice(0, OPTION_COUNT);
+  const [T, F] = lang === 'en' ? ['T', 'F'] : ['Đ', 'S'];
   let ans = '';
   if (q.type === 'mcq4') ans = 'ABCD'[q.answer as number] ?? '';
-  else if (q.type === 'true_false_4') ans = (q.answer as boolean[]).map((x) => (x ? 'Đ' : 'S')).join(',');
-  else ans = (q.answer as string[]).join(' | ');
-  return [typeName, q.level, q.stem, ...opts, ans, q.explanation, q.speciesId ?? ''];
+  else if (q.type === 'true_false_4') ans = (q.answer as boolean[]).map((x) => (x ? T : F)).join(',');
+  else ans = shownAnswers(q).join(' | ');
+  return [typeName, lang === 'en' ? LEVEL_EN[q.level] : q.level, q.stem, ...opts, ans, q.explanation, q.speciesId ?? ''];
 }
 
 /**
@@ -241,11 +263,14 @@ export function questionToCsvRow(q: BankQuestion): string[] {
 export const SAMPLE_QUESTION_IDS = ['q_look_ca_khoang_co', 'q_sci_ca_ngua_den', 'q_role_ca_ngua_den', 'q_tf_rua_xanh', 'q_ecosum_co_bien', 'q_help_bot_bien', 'q_tf_an_toan_1', 'q_sos_115'] as const;
 
 /** Nội dung file mẫu (UTF-8 có BOM, CRLF – mở được bằng Excel). Câu không còn trong ngân hàng thì bỏ qua. */
-export function sampleQuestionsCsv(bank: readonly BankQuestion[]): string {
+export function sampleQuestionsCsv(bank: readonly BankQuestion[], lang: CsvLang = 'vi'): string {
   const byId = new Map(bank.map((q) => [q.id, q]));
   const rows = SAMPLE_QUESTION_IDS.flatMap((id) => {
     const q = byId.get(id);
-    return q ? [questionToCsvRow(q)] : [];
+    return q ? [questionToCsvRow(q, lang)] : [];
   });
-  return toCsv([[...QUESTION_CSV_HEADER], ...rows]);
+  return toCsv([[...(lang === 'en' ? QUESTION_CSV_HEADER_EN : QUESTION_CSV_HEADER)], ...rows]);
 }
+
+/** Tên file mẫu theo ngôn ngữ. */
+export const sampleCsvFileName = (lang: CsvLang = 'vi') => (lang === 'en' ? 'question-template.csv' : 'mau-cau-hoi.csv');

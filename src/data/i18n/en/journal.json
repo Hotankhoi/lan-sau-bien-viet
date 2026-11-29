@@ -1,0 +1,109 @@
+{
+  "title": "📖 Field Journal",
+  "close": "Close",
+  "seaBtn": "🌏 The East Sea needs them",
+  "progress": "{found}/{total} species · {pct}%",
+  "starsTotal": "⭐ {got}/{max}",
+  "starsTotalTitle": "Total of the best stars for every species (up to 3 stars per species)",
+  "tab": {
+    "all": "All",
+    "protect": "🛡️ Needs protection",
+    "missing": "🔍 Not found yet",
+    "count": "{name} · {n}/{total}",
+    "missingCount": "{name} · {n}"
+  },
+  "filter": {
+    "tier": "All zones",
+    "rarity": "All rarities",
+    "danger": "All danger levels",
+    "iucn": "All conservation statuses",
+    "none": "No species match the filters."
+  },
+  "protectBanner": {
+    "title": "Recorded {found}/{total} species in need of protection",
+    "text": "Includes species listed by the IUCN as Vulnerable (VU), Endangered (EN) or Critically Endangered (CR), or listed in the Vietnam Red Data Book."
+  },
+  "missingBanner": {
+    "title": "{n} species not found yet",
+    "text": "Each card is a clue: where the species lives and how to approach it. Dive in the right region and the right depth zone to record them!",
+    "done": "You have recorded every species! 🎉"
+  },
+  "unknown": "Species not recorded yet",
+  "unknownName": "???",
+  "where": "{region} · Zone {tier}",
+  "clue": {
+    "livesIn": "Lives in: {eco}",
+    "title": "🔍 Clue",
+    "hint": "Dive in the right region and depth zone to find this species. Its name and picture only appear after you photograph it.",
+    "region": "Sea region",
+    "tier": "Depth zone"
+  },
+  "stars": "{n}/{max} stars",
+  "starsTitle": "The most stars you have earned for this species",
+  "quick": {
+    "yourPhoto": "📸 Your best photo",
+    "artwork": "🎨 Drawing – you don't have a photo of this species yet",
+    "photoAlt": "Your photo of the {name}",
+    "artAlt": "Drawing of the {name}",
+    "fact": "💡 Did you know?",
+    "readMore": "📖 Read more",
+    "compare": "🔍 Compare with a real photo",
+    "report": "✉️ Report a content error",
+    "reportSubject": "[Deep Dive] Content error report – {name} ({id})",
+    "seen": "Times photographed: {n}"
+  },
+  "cons": {
+    "iucn": "IUCN: {name}",
+    "iucnUnknown": "IUCN: Being updated",
+    "iucnTitle": "Tap to see an explanation",
+    "redBook": "VN Red Data Book",
+    "redBookProvisional": "VN Red Data Book · provisional",
+    "redBookProvisionalTitle": "Provisional data – awaiting verification against the Vietnam Red Data Book (2007)",
+    "redBookUnknown": "VN Red Data Book: Being updated",
+    "redBookNo": "Not in the VN Red Data Book",
+    "redBookWhat": "What is the Vietnam Red Data Book? ",
+    "redBookPending": "The Red Data Book information for this species is provisional; the team is checking it again against the Vietnam Red Data Book (2007).",
+    "message": "🛡️ Conservation message",
+    "title": "🛡️ Conservation status"
+  },
+  "detail": {
+    "close": "Close the read-more section",
+    "identify": "🔎 Identification",
+    "ecoRole": "🌏 Role in the East Sea ecosystem",
+    "ecoMore": "🌏 See the species of this ecosystem",
+    "size": "Maximum size",
+    "region": "Sea region",
+    "tier": "Depth zone",
+    "tierValue": "{name} ({range})",
+    "description": "Description",
+    "danger": "⚠ Why is it dangerous?",
+    "sources": "📚 Sources",
+    "sourcesShared": "This species doesn't have its own sources yet – below are the shared sources for the game's data.",
+    "srcRedBook": "Vietnam Red Data Book (Sách Đỏ Việt Nam)",
+    "lastVerified": "Verified on: {date}",
+    "verify": "✎ Some information about this species is still being checked by the team.",
+    "meters": "{n} m",
+    "cm": "{n} cm"
+  },
+  "size": {
+    "human": "Person 1.7 m",
+    "times": "{n} times as long as a person is tall",
+    "hand": "about the size of a hand",
+    "percent": "{n}% of a person's height"
+  },
+  "sea": {
+    "title": "🌏 The East Sea needs them",
+    "met": "Met {found}/{total} species",
+    "threats": "⚠ Threats",
+    "intro": "The four ecosystems of the East Sea link together into one web of life. Each card shows why that ecosystem matters, what threatens it, and the species you have met there.",
+    "legendRed": "Listed in the Vietnam Red Data Book (provisional – awaiting verification)",
+    "legendUnknown": "Species not met yet (silhouette)",
+    "quote": "Every species is a link in the chain. Lose one link, and the whole chain is shaken.",
+    "unknown": "Species not met yet"
+  },
+  "eco": {
+    "chipTitle": "Tap to see a summary of the ecosystem",
+    "summary": "Summary",
+    "threats": "⚠ Threats"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "tank": {
+    "name": "Large oxygen tank",
+    "desc": "Each level adds 50 seconds of dive time."
+  },
+  "fins": {
+    "name": "Carbon fins",
+    "desc": "Swim faster and use less oxygen when boosting."
+  },
+  "macro": {
+    "name": "Macro lens",
+    "desc": "Photos of small creatures (seahorses, octopuses, cone snails...) reach 3★ more easily."
+  },
+  "scanner": {
+    "name": "Bio-scanner",
+    "desc": "Unlocks Scan (E): reveals camouflaged creatures and those buried in sand."
+  },
+  "lamp": {
+    "name": "High-power dive lamp",
+    "desc": "A longer, wider beam. Required to see clearly in Zone 3."
+  },
+  "sub": {
+    "name": "Mini submarine “Hải Âu” (Seagull)",
+    "desc": "Required for Zone 3 (> 200 m).",
+    "science": "At a depth of 200 m, water pressure is about 21 atm – 21 times the pressure at the surface. Recreational scuba divers usually go no deeper than about 30–40 m; going deeper requires training and specialised equipment. That is why scientists use submersibles with pressure-resistant hulls to explore the deep sea."
+  },
+  "lock": {
+    "species": "Record any {need} species to unlock ({n}/{need})",
+    "speciesPart": "record {need} species ({n}/{need})",
+    "level": "{name} level {lv}",
+    "needOne": "Requires {a}",
+    "needAnd": "Requires {a} and {b}",
+    "needPlus": "Requires {a} + {b}"
+  }
+}

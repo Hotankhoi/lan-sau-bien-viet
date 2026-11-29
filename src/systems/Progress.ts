@@ -1,6 +1,15 @@
-/** Luật mở khóa vùng/tầng (MASTER_PROMPT mục 6.2). */
+/** Luật mở khóa vùng/tầng (MASTER_PROMPT mục 6.2) – đọc từ theme.json (regions[].unlock, tiers.<n>.unlock). */
 import { SPECIES, type RegionId, type Tier } from '../data/types';
 import { Save } from './Save';
+import { t } from '../core/i18n';
+import { unlockGap, type UnlockGap } from '../core/theme';
+import { THEME_DEFAULT_REGION, regionUnlock, tierUnlock } from '../theme';
+
+/** "Cần A" / "Cần A và B" / "Cần A + B" (chữ: gear.lock.*) */
+function needText(need: string[], joiner: 'needAnd' | 'needPlus'): string | null {
+  if (!need.length) return null;
+  return need.length === 1 ? t('gear.lock.needOne', { a: need[0] }) : t(`gear.lock.${joiner}`, { a: need[0], b: need.slice(1).join(', ') });
+}
 
 export function totalFound(): number {
   return SPECIES.filter((s) => Save.discovered(s.id)).length;
@@ -11,26 +20,25 @@ export function regionFound(r: RegionId): { found: number; total: number } {
   return { found: list.filter((s) => Save.discovered(s.id)).length, total: list.length };
 }
 
-/** null = đã mở; chuỗi = lý do còn khóa */
-export function regionLock(r: RegionId): string | null {
-  const n = totalFound();
-  if (r === 'mien_trung') return null;
-  if (r === 'bac_bo') return n >= 6 ? null : `Ghi nhận 6 loài bất kỳ để mở (${n}/6)`;
-  if (r === 'mien_nam') return n >= 14 ? null : `Ghi nhận 14 loài để mở (${n}/14)`;
+/** Chữ cho phần còn thiếu: chỉ thiếu loài → "Ghi nhận N loài để mở (n/N)"; còn lại → "Cần A và B" / "Cần A + B". */
+function gapText(g: UnlockGap, joiner: 'needAnd' | 'needPlus'): string | null {
+  if (g.species && !g.upgrades.length) return t('gear.lock.species', { n: g.species.have, need: g.species.need });
   const need: string[] = [];
-  if (n < 24) need.push(`ghi nhận 24 loài (${n}/24)`);
-  if (Save.level('tank') < 2) need.push('Bình oxy lớn cấp 2');
-  return need.length ? `Cần ${need.join(' và ')}` : null;
+  if (g.species) need.push(t('gear.lock.speciesPart', { n: g.species.have, need: g.species.need }));
+  for (const u of g.upgrades) need.push(u.need > 1 ? t('gear.lock.level', { name: t(`gear.${u.id}.name`), lv: u.need }) : t(`gear.${u.id}.name`));
+  return needText(need, joiner);
 }
 
-export function tierLock(r: RegionId, t: Tier): string | null {
+/** null = đã mở; chuỗi = lý do còn khóa. Vùng mặc định của chủ đề luôn mở. */
+export function regionLock(r: RegionId): string | null {
+  if (r === THEME_DEFAULT_REGION) return null;
+  const g = unlockGap(regionUnlock(r), totalFound(), (id) => Save.level(id));
+  return g ? gapText(g, 'needAnd') : null;
+}
+
+export function tierLock(r: RegionId, tier: Tier): string | null {
   const rl = regionLock(r);
   if (rl) return rl;
-  if (t === 3) {
-    const need: string[] = [];
-    if (!Save.level('sub')) need.push('Tàu lặn mini “Hải Âu”');
-    if (!Save.level('lamp')) need.push('Đèn lặn công suất cao');
-    return need.length ? `Cần ${need.join(' + ')}` : null;
-  }
-  return null;
+  const g = unlockGap(tierUnlock(tier), totalFound(), (id) => Save.level(id));
+  return g ? gapText(g, 'needPlus') : null;
 }

@@ -7,7 +7,7 @@ Không ai được tự điền số liệu/khoa học khi chưa có nguồn. Kh
 
 | Loài / mục | Trường | Lý do |
 |---|---|---|
-| 10 loài có `needsVerification: true` trong `src/data/species.json` (xem `npm run validate:data`) | nhiều trường | Đội dự án đã đánh dấu cần kiểm chứng từ trước. |
+| 10 loài có `needsVerification: true` trong `src/themes/bien-viet/species.json` (xem `npm run validate:data`) | nhiều trường | Đội dự án đã đánh dấu cần kiểm chứng từ trước. |
 | Mọi loài | `redBookVN` | `DU_LIEU_BAO_TON.json` ghi rõ giá trị là "dự kiến", phải tra Sách Đỏ Việt Nam (2007). |
 | Rùa da, ốc anh vũ, hải sâm vú | `iucn`, `redBookVN` | Loài thêm sau, chưa tra lại (REPORT.md). |
 | Mọi loài | `activeTime` (ngày/đêm) | Chưa có dữ liệu → để mặc định `"both"` (xuất hiện cả ngày lẫn đêm). |
@@ -20,7 +20,7 @@ Gộp từ ghi chép của từng luồng (`docs/luong/CAN_XAC_MINH_<X>.md`). T�
 - **5 loài chưa có ảnh thật** (mực ống; 2 tên mới tới bậc giống; 2 tên cấp họ) → hiện "Chưa có ảnh thật – đang cập nhật".
 - **10 câu kiểm tra trước/sau** và câu hỏi chiếu chung `reviewed: false` → giáo viên duyệt.
 - **Tài liệu giáo viên** `docs/giao-vien/` là bản nháp → giáo viên bộ môn duyệt.
-- **Người thẩm định** `src/data/reviewers.json` trống → mọi loài hiện "Đang chờ thẩm định".
+- **Người thẩm định** `src/themes/bien-viet/reviewers.json` trống → mọi loài hiện "Đang chờ thẩm định".
 
 <!-- BEGIN CAC_LUONG -->
 
@@ -28,7 +28,7 @@ Gộp từ ghi chép của từng luồng (`docs/luong/CAN_XAC_MINH_<X>.md`). T�
 
 _(gộp từ `docs/luong/CAN_XAC_MINH_A.md`)_
 
-Luồng A không thêm kiến thức khoa học mới. Mọi nội dung về loài đều lấy từ `src/data/species.json` / `ecosystems.json` sẵn có. Những chỗ **phụ thuộc** vào dữ liệu chưa xác minh:
+Luồng A không thêm kiến thức khoa học mới. Mọi nội dung về loài đều lấy từ `src/themes/bien-viet/species.json` / `ecosystems.json` sẵn có. Những chỗ **phụ thuộc** vào dữ liệu chưa xác minh:
 
 | Chỗ dùng | Trường dữ liệu | Lý do cần xác minh |
 |---|---|---|
@@ -42,7 +42,7 @@ Không gắn nhận định khoa học cho đồ trang trí rạn san hô (mô t
 
 _(gộp từ `docs/luong/CAN_XAC_MINH_C.md`)_
 
-Không có chữ nào về loài do luồng C tự viết: Sổ tay, thẻ nhanh, manh mối và màn so sánh chỉ lấy từ `src/data/species.json`. Chỗ thiếu dữ liệu hiện **"Đang cập nhật"** (`t('common.updating')`).
+Không có chữ nào về loài do luồng C tự viết: Sổ tay, thẻ nhanh, manh mối và màn so sánh chỉ lấy từ `src/themes/bien-viet/species.json`. Chỗ thiếu dữ liệu hiện **"Đang cập nhật"** (`t('common.updating')`).
 
 #### 1. Ảnh thật
 
@@ -54,7 +54,7 @@ Không có chữ nào về loài do luồng C tự viết: Sổ tay, thẻ nhanh
 | `ca_den_long` | Myctophidae (họ) | Tên cấp họ. | Nếu muốn có ảnh: chuyên gia chọn một loài đại diện có ở Biển Đông và sửa `nameSci`. |
 | `ca_riu_bien` | Sternoptychidae (họ) | Tên cấp họ. | Như trên. |
 
-Nhóm dự án đã duyệt 41 ảnh chính ngày 27/11/2026 qua `docs/DUYET_ANH.html` (đúng loài, phù hợp học sinh) → `verifiedByHuman: true` trong `src/data/image-credits.json`.
+Nhóm dự án đã duyệt 41 ảnh chính ngày 27/11/2026 qua `docs/DUYET_ANH.html` (đúng loài, phù hợp học sinh) → `verifiedByHuman: true` trong `src/themes/bien-viet/image-credits.json`.
 
 #### 2. Thông tin loài hiển thị "Đang cập nhật"
 
@@ -73,7 +73,7 @@ _(gộp từ `docs/luong/CAN_XAC_MINH_E.md`)_
 
 Không ai tự điền nội dung khoa học/người thẩm định khi chưa có nguồn. Khi xác minh xong: sửa dữ liệu, xóa dòng ở đây.
 
-#### 1. Bộ 10 câu bài kiểm tra trước/sau – `src/data/prepost-questions.json` (tất cả `reviewed: false`)
+#### 1. Bộ 10 câu bài kiểm tra trước/sau – `src/themes/bien-viet/prepost-questions.json` (tất cả `reviewed: false`)
 
 Câu sinh tự động bằng mẫu câu của Chế độ lớp học (`src/systems/Quiz.ts`) từ `species.json`. Giáo viên bộ môn duyệt từng câu (bản dễ đọc + ô đánh dấu: `docs/giao-vien/bai-kiem-tra-truoc-sau.md`), sửa trực tiếp file JSON (giữ `id`, nên giữ số lựa chọn), đặt `"reviewed": true`, rồi chạy `npx tsx scripts/prepost/build-prepost.ts --doc`. **Duyệt xong trước đợt thử nghiệm, không sửa giữa chừng.**
 
@@ -87,7 +87,7 @@ Câu sinh tự động bằng mẫu câu của Chế độ lớp học (`src/sys
 | `pp-name-rua_doi_moi`, `pp-name-ca_co` | Hình là hình **vẽ bằng mã** trong game – kiểm tra hình đủ đặc điểm nhận dạng. |
 | `pp-safety` | Nội dung an toàn (không chạm, lên bờ, báo người lớn, gọi 115) – giáo viên xác nhận phù hợp. |
 
-#### 2. Người thẩm định – `src/data/reviewers.json`
+#### 2. Người thẩm định – `src/themes/bien-viet/reviewers.json`
 
 | Mục | Trường | Lý do |
 |---|---|---|
@@ -150,7 +150,7 @@ Các điểm dưới đây luồng G chưa tự kiểm chứng được. Mục 1
 
 _(gộp từ `docs/luong/CAN_XAC_MINH_H.md`)_
 
-Mọi câu trong `src/data/questions.json` do script `scripts/questions/` **sinh tự động** từ dữ liệu có sẵn của game (`src/data/species.json`, `src/data/ecosystems.json`, chữ an toàn trong `src/systems/Quiz.ts` và `src/data/i18n/vi/controls.json`). Không có kiến thức mới; mọi câu `reviewed: false` và hiện nhãn **"Câu tự động – chờ giáo viên duyệt"** cho tới khi giáo viên bộ môn duyệt.
+Mọi câu trong `src/themes/bien-viet/questions.json` do script `scripts/questions/` **sinh tự động** từ dữ liệu có sẵn của game (`src/themes/bien-viet/species.json`, `src/themes/bien-viet/ecosystems.json`, chữ an toàn trong `src/systems/Quiz.ts` và `src/data/i18n/vi/controls.json`). Không có kiến thức mới; mọi câu `reviewed: false` và hiện nhãn **"Câu tự động – chờ giáo viên duyệt"** cho tới khi giáo viên bộ môn duyệt.
 
 #### 1. Những gì KHÔNG dùng để sinh câu
 
@@ -249,3 +249,75 @@ Những điều luồng I **không tự khẳng định** trong game; cần nhó
 | 7 | **Firebase Anonymous Auth trên máy dùng chung** (máy phòng tin học) | Vào lớp | Nhiều em dùng chung một trình duyệt → cùng một mã ẩn danh; em sau vào lớp sẽ ghi đè biệt danh của em trước trên máy đó | Hướng dẫn giáo viên: mỗi em một máy/trình duyệt, hoặc em trước bấm "Rời lớp" trước khi đổi người (ghi vào hướng dẫn lớp học của luồng H) |
 
 <!-- END CAC_LUONG_GD2 -->
+
+## Giai đoạn 3 – các luồng
+
+<!-- BEGIN CAC_LUONG_GD3 -->
+
+### Luồng J – Cốt truyện theo chương, sự kiện theo lịch
+
+_(gộp từ `docs/luong/NOI_DUNG_J.md`)_
+
+Agent chính gộp vào `docs/NOI_DUNG_CAN_XAC_MINH.md`. Mọi chương/sự kiện đều `"reviewed": false`, `"scienceStatus": "CAN_XAC_MINH"`, `"sources": []`. Trong game: thẻ chương/sự kiện có dòng "🔎 Nội dung khoa học … đang chờ chuyên gia kiểm tra"; từng câu chưa có nguồn có dấu 🔎 (`"status": "CAN_XAC_MINH"` trong JSON). Không có con số, năm hay tỉ lệ nào mới.
+
+File: `src/themes/bien-viet/story/chapters/ch1-tay-trang-san-ho.json`, `ch2-dong-co-bien.json`, `story/characters.json`, `src/themes/bien-viet/events.json`.
+
+#### 1. Câu khoa học CHƯA có nguồn trong repo (`status: "CAN_XAC_MINH"`) – cần chuyên gia duyệt
+
+| # | Chương / bước | Câu (tiếng Việt) | Ghi chú cho người duyệt |
+|---|---|---|---|
+| 1 | Ch1 · `manh_moi_tao` · dialog[1] | "Nhiều loài san hô cũng sống chung với tảo cộng sinh theo cách gần giống như vậy, và màu của san hô một phần đến từ lớp tảo này." | Repo chỉ có câu về tảo cộng sinh ở **trai tai tượng** (species.json `trai_tai_tuong.funFact`). Quan hệ san hô – tảo cộng sinh và nguồn gốc màu san hô chưa có nguồn. |
+| 2 | Ch1 · `manh_moi_tao` · doneDialog[0] | "Khi nước biển nóng lên bất thường, san hô có thể mất lớp tảo cộng sinh và trắng bệch ra. Đó là hiện tượng tẩy trắng san hô." | Repo có "nước biển nóng lên gây tẩy trắng san hô" (ecosystems.json `ran_san_ho.threats`), **chưa có** cơ chế "mất tảo cộng sinh". |
+| 3 | Ch1 · `manh_moi_tao` · doneDialog[1] | "San hô bị tẩy trắng chưa chết ngay, nhưng nếu tình trạng kéo dài, san hô có thể chết." | Không ghi thời gian cụ thể – vẫn cần nguồn. |
+| 4 | Ch1 · `don_rac` · doneDialog[0] | "Báo cáo điều tra đã xong: san hô có thể trắng đi vì nhiều nguyên nhân, trong đó có nước biển nóng lên. Ta không tự làm biển mát lại được, nhưng có thể giúp rạn khỏe hơn bằng cách lặn nhẹ nhàng, không xả rác và bảo vệ các loài sống trên rạn." | "San hô trắng đi vì nhiều nguyên nhân" và "giảm áp lực tại chỗ giúp rạn khỏe hơn" là suy luận chung, chưa có nguồn. |
+| 5 | Ch2 · `cu_dan_dong_co` · doneDialog[0] | "Cỏ biển còn giữ đáy cát và hấp thụ nhiều khí CO₂. Một đồng cỏ khỏe giúp ích cho cả vùng biển." | Câu đầu từ ecosystems.json `co_bien.summary`; câu sau là suy luận. |
+
+#### 2. Câu suy ra từ dữ liệu của game hoặc lời khuyên hành vi (không đánh dấu 🔎 – nên đọc lại)
+
+| Chương / bước | Câu | Dựa trên |
+|---|---|---|
+| Ch1 · `nguoi_lam_vuon` · dialog[0] | "Trên rạn, tảo có thể mọc phủ kín cả san hô." | species.json `ca_vet_dau_gu.ecoRole` ("giúp san hô sống không bị tảo phủ kín") |
+| Ch1 · `nguoi_lam_vuon` · doneDialog[0] | "Bảo vệ những 'người làm vườn' như cá vẹt cũng là bảo vệ rạn san hô." | suy ra từ `ca_vet_dau_gu.ecoRole` |
+| Ch1 · `lan_nhe_nhang` · dialog[0] | "Chúng ta không thể làm nước biển mát lại trong một ngày." | nhận định chung |
+| Ch1 · `lan_nhe_nhang` · dialog[1] | "Thợ lặn có trách nhiệm luôn giữ khoảng cách và không chạm vào san hô." | lời khuyên hành vi; luật Điểm Xanh của game (chạm san hô bị trừ điểm) |
+| Ch1 · `nghi_pham_sao_bien` · dialog[2] | "sao biển gai phủ đầy gai nhọn. Chỉ chụp ảnh thôi, đừng chạm vào!" | species.json `sao_bien_gai.appearance`, `danger: nguy_hiem` |
+| Ch2 · `vuon_uom_ca_ngua` · dialog[1], `khach_quen` · dialog[1] | "tiến lại thật nhẹ nhàng", "Rùa xanh nhút nhát lắm" | hành vi `shy` trong game (luật chơi, không phải nhận định khoa học) |
+
+#### 3. Câu lấy nguyên ý từ dữ liệu sẵn có (trường `"from"` trong JSON)
+
+Các câu này chỉ chắc chắn bằng dữ liệu gốc (species.json / ecosystems.json – bản thân dữ liệu đó còn chờ thẩm định ở nhiều loài): ch1 – `ecosystems.json: ran_san_ho.summary`, `ran_san_ho.threats`; `sao_bien_gai.description`, `sao_bien_gai.ecoRole`; `trai_tai_tuong.funFact`; `ca_vet_dau_gu.description/ecoRole`. Ch2 – `co_bien.summary`, `co_bien.threats`; `ca_ngua_den.ecoRole/funFact`; `hai_sam_den.ecoRole`; `rua_xanh.description/ecoRole/funFact`. Khi dữ liệu gốc được sửa, cần sửa theo câu tương ứng trong chương.
+
+#### 4. Tình tiết hư cấu (không phải khoa học)
+
+- Nhân vật **Tiến sĩ Lam** (nhà sinh học biển, 👩‍🔬) và **Ông Tư** (ngư dân về hưu, 👴) là hư cấu (`"fictional": true`); giao diện ghi "Nhân vật và tình tiết trong truyện là hư cấu". Nên kiểm tra lại không trùng tên một người thật nổi tiếng trong ngành.
+- Ông Tư thấy mảng san hô trắng gần làng; "hôm nay em chỉ gặp vài con sao biển gai"; rác trôi dạt về rạn sau sóng to – là cốt truyện, không phải số liệu.
+
+#### 5. Sự kiện theo lịch (`events.json`)
+
+| Sự kiện | Câu | Trạng thái |
+|---|---|---|
+| Tuần lễ Biển và Hải đảo Việt Nam | Ngày **1–8/6** | Lấy từ đề bài (MASTER PROMPT mục 7) – nhóm xác nhận lại |
+| | "Đây là dịp để mọi người cùng tìm hiểu về biển, đảo quê hương và chung tay giữ gìn biển sạch." | CAN_XAC_MINH (mô tả mục đích, chưa có nguồn) |
+| | Tên tiếng Anh "Vietnam Sea and Islands Week" | CAN_XAC_MINH (chưa đối chiếu tên chính thức) |
+| Ngày Đại dương Thế giới | Ngày **8/6** | Lấy từ đề bài |
+| | "Một ngày để mọi người trên thế giới cùng nghĩ về đại dương và cách bảo vệ đại dương." | CAN_XAC_MINH |
+| | Tên tiếng Anh "World Oceans Day" | CAN_XAC_MINH (đối chiếu cách viết chính thức) |
+
+Không ghi năm bắt đầu, cơ quan tổ chức hay chủ đề từng năm.
+
+#### 6. Bản tiếng Anh (luồng J tự viết – cần người duyệt)
+
+Toàn bộ trường `"en"` của 2 chương, 2 nhân vật, 2 sự kiện và `src/data/i18n/en/story.json`. Tên loài tiếng Anh lấy theo `nameEn` trong species.json (spotted seahorse, fluted giant clam, green humphead parrotfish, crown-of-thorns starfish, green sea turtle, chocolate chip sea star, black sea cucumber, spinefoot). Tên vùng viết "Central / Northern / Southern Vietnam (waters)" – cần khớp với bản dịch tên vùng của luồng M (`theme.region.*.name`).
+
+### Luồng M – Bản dịch tiếng Anh
+
+_(gộp từ `docs/luong/NOI_DUNG_M.md`)_
+
+Để agent chính gộp vào `docs/NOI_DUNG_CAN_XAC_MINH.md`. Chi tiết, danh sách từng loài và cách duyệt: **`docs/BAN_DICH_CAN_DUYET.md`**.
+
+- **Toàn bộ bản dịch nội dung khoa học tiếng Anh chưa được người duyệt** (do AI dịch): 46 loài (`src/themes/bien-viet/i18n/en/species.json`, 265 trường), 4 hệ sinh thái (`ecosystems.json`), 18 thành tựu, mô tả 4 vùng biển và 3 tầng (`theme.json`). Mỗi mục loài/hệ sinh thái/thành tựu có `"_reviewed": false`.
+- Ưu tiên duyệt: 15 cảnh báo nguy hiểm (`dangerNote`) và chuỗi sơ cứu `controls.danger.realLife`; 20 thông điệp bảo tồn (`conservation`, có một câu khẳng định pháp lý về mua bán sản phẩm đồi mồi); bản tiếng Anh của trang Quyền riêng tư và Thư gửi phụ huynh.
+- Bản dịch không thêm kiến thức và giữ nguyên mọi số liệu (test tự động so các con số). Mọi điểm chưa chắc của bản gốc (10 loài `needsVerification`, Sách Đỏ "dự kiến", "cần tra lại Sách Đỏ" của trai tai tượng) vẫn còn nguyên trong bản dịch.
+- Câu gốc tiếng Việt nên xem lại (được dịch sát, chưa sửa): `ca_den_long.ecoRole` ("mang theo carbon xuống đáy biển"), `ca_map_vay_den.funFact` (khái quát cho mọi cá mập), `ca_song_cham_nau.funFact` (khái quát cho mọi cá song). Xem `docs/BAN_DICH_CAN_DUYET.md` mục 4.
+
+<!-- END CAC_LUONG_GD3 -->

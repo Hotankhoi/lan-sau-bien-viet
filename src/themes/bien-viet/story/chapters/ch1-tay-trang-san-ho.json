@@ -1,0 +1,269 @@
+{
+  "id": "ch1_tay_trang_san_ho",
+  "order": 1,
+  "icon": "🪸",
+  "character": "ts_lam",
+  "requires": null,
+  "title": { "vi": "Những mảng san hô trắng", "en": "The White Patches on the Reef" },
+  "summary": {
+    "vi": "Ông Tư báo tin rạn san hô gần làng chài xuất hiện những mảng trắng bệch. Cùng Tiến sĩ Lam lặn xuống điều tra xem rạn đang gặp chuyện gì.",
+    "en": "Mr. Tu reports pale white patches appearing on the reef near his fishing village. Dive with Dr. Lam to investigate what is happening to the reef."
+  },
+  "reviewed": false,
+  "scienceStatus": "CAN_XAC_MINH",
+  "sources": [],
+  "steps": [
+    {
+      "id": "khao_sat_ran",
+      "title": { "vi": "Khảo sát rạn", "en": "Survey the reef" },
+      "dialog": [
+        {
+          "speaker": "ong_tu",
+          "text": {
+            "vi": "Cô Lam ơi, mấy hôm nay ra rạn gần làng, tôi thấy có những mảng san hô trắng bệch, không còn màu như trước.",
+            "en": "Dr. Lam, these past few days I've seen patches of coral on the reef near the village that have turned pale white. They're not colourful like before."
+          },
+          "from": "tình tiết hư cấu"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Cảm ơn bác đã báo. Rạn san hô chỉ chiếm diện tích rất nhỏ của Biển Đông nhưng là nơi sinh sống, kiếm ăn và sinh sản của rất nhiều loài sinh vật biển.",
+            "en": "Thank you for telling me. Coral reefs cover only a tiny part of the East Sea, yet a great many sea creatures live, feed and breed there."
+          },
+          "from": "ecosystems.json: ran_san_ho.summary"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Trước khi tìm nguyên nhân, ta cần biết rạn còn những ai. Em hãy lặn xuống rạn san hô miền Trung và chụp ảnh các cư dân ở đó nhé!",
+            "en": "Before we look for a cause, we need to know who still lives on the reef. Dive down to the reef in the Central Vietnam Sea and photograph its residents!"
+          }
+        }
+      ],
+      "task": {
+        "vi": "Chụp ảnh 3 loài khác nhau sống ở rạn san hô Biển miền Trung (tầng 1).",
+        "en": "Photograph 3 different reef species in the Central Vietnam Sea (Zone 1)."
+      },
+      "goal": { "kind": "photo_ecosystem", "ecosystem": "ran_san_ho", "region": "mien_trung", "tier": 1, "count": 3 },
+      "doneDialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Ảnh rõ lắm! Rạn vẫn còn nhiều cư dân. Giờ ta bắt đầu tìm xem điều gì có thể làm san hô trắng đi.",
+            "en": "Great photos! The reef still has plenty of residents. Now let's find out what could be turning the coral white."
+          }
+        }
+      ]
+    },
+    {
+      "id": "nghi_pham_sao_bien",
+      "title": { "vi": "Nghi phạm thứ nhất", "en": "The first suspect" },
+      "dialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Tài liệu về rạn san hô ghi lại nhiều mối đe dọa: nước biển nóng lên gây tẩy trắng san hô, đánh bắt bằng thuốc nổ và hóa chất, sao biển gai bùng phát, rác thải và du lịch thiếu ý thức.",
+            "en": "The reef records list many threats: warming seawater that causes coral bleaching, fishing with explosives and chemicals, crown-of-thorns starfish outbreaks, litter, and careless tourism."
+          },
+          "from": "ecosystems.json: ran_san_ho.threats"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Nghi phạm đầu tiên là sao biển gai. Loài này ăn polyp san hô, và khi bùng phát số lượng có thể phá hủy cả rạn.",
+            "en": "Our first suspect is the crown-of-thorns starfish. It eats coral polyps, and when its numbers explode it can destroy a whole reef."
+          },
+          "from": "species.json: sao_bien_gai.description"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Cẩn thận nhé: sao biển gai phủ đầy gai nhọn. Chỉ chụp ảnh thôi, đừng chạm vào!",
+            "en": "Be careful: it is covered in long, sharp spines. Take photos only – don't touch it!"
+          },
+          "from": "species.json: sao_bien_gai.appearance, danger"
+        }
+      ],
+      "task": { "vi": "Chụp ảnh sao biển gai ở rạn san hô miền Trung.", "en": "Photograph a crown-of-thorns starfish on the reef in the Central Vietnam Sea." },
+      "goal": { "kind": "photo_list", "species": ["sao_bien_gai"], "region": "mien_trung", "tier": 1 },
+      "doneDialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Đúng là có sao biển gai. Nhưng khi số lượng ít, chúng còn giúp các loài san hô mọc chậm có chỗ phát triển. Điều đáng sợ là khi chúng bùng phát.",
+            "en": "There are crown-of-thorns starfish here. But in small numbers they even give slow-growing corals room to grow. The danger is when they explode in number."
+          },
+          "from": "species.json: sao_bien_gai.ecoRole"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Hôm nay em chỉ gặp vài con, nên có lẽ còn nguyên nhân khác. Ta cần thêm manh mối.",
+            "en": "You only met a few today, so there may be another cause. We need more clues."
+          },
+          "from": "tình tiết hư cấu"
+        }
+      ]
+    },
+    {
+      "id": "manh_moi_tao",
+      "title": { "vi": "Manh mối từ trai tai tượng", "en": "A clue from the giant clam" },
+      "dialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Manh mối tiếp theo nằm ở trai tai tượng vảy. Trong màng áo của trai có tảo cộng sinh: tảo quang hợp và 'nuôi' trai bằng đường, nên trai cần nắng như cây xanh.",
+            "en": "Our next clue is the fluted giant clam. Symbiotic algae live in its mantle: they photosynthesise and 'feed' the clam with sugar, so the clam needs sunlight just like a green plant."
+          },
+          "from": "species.json: trai_tai_tuong.funFact"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Nhiều loài san hô cũng sống chung với tảo cộng sinh theo cách gần giống như vậy, và màu của san hô một phần đến từ lớp tảo này.",
+            "en": "Many corals also live together with symbiotic algae in a similar way, and part of a coral's colour comes from these algae."
+          },
+          "status": "CAN_XAC_MINH"
+        }
+      ],
+      "task": { "vi": "Chụp ảnh trai tai tượng vảy ở rạn nông miền Trung.", "en": "Photograph a fluted giant clam on the shallow reef in the Central Vietnam Sea." },
+      "goal": { "kind": "photo_list", "species": ["trai_tai_tuong"], "region": "mien_trung", "tier": 1 },
+      "doneDialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Khi nước biển nóng lên bất thường, san hô có thể mất lớp tảo cộng sinh và trắng bệch ra. Đó là hiện tượng tẩy trắng san hô.",
+            "en": "When seawater becomes unusually warm, corals can lose their symbiotic algae and turn pale white. This is called coral bleaching."
+          },
+          "status": "CAN_XAC_MINH"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "San hô bị tẩy trắng chưa chết ngay, nhưng nếu tình trạng kéo dài, san hô có thể chết.",
+            "en": "Bleached coral is not dead yet, but if the stress goes on for too long, the coral can die."
+          },
+          "status": "CAN_XAC_MINH"
+        }
+      ]
+    },
+    {
+      "id": "nguoi_lam_vuon",
+      "title": { "vi": "Người làm vườn của rạn", "en": "The reef's gardener" },
+      "dialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Trên rạn, tảo có thể mọc phủ kín cả san hô. May là rạn có những 'người làm vườn'.",
+            "en": "On a reef, algae can grow over the coral and smother it. Luckily, the reef has its own 'gardeners'."
+          },
+          "from": "species.json: ca_vet_dau_gu.ecoRole"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Cá vẹt đầu gù đi theo đàn, gặm tảo và san hô chết, giúp san hô còn sống không bị tảo phủ kín, rồi thải ra cát trắng mịn.",
+            "en": "Green humphead parrotfish travel in schools, grazing on algae and dead coral. This keeps living coral from being smothered by algae, and they leave behind fine white sand."
+          },
+          "from": "species.json: ca_vet_dau_gu.description, ecoRole"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Chúng sống sâu hơn một chút. Em hãy xuống tầng 2 ở miền Trung tìm chúng nhé.",
+            "en": "They live a little deeper. Head down to Zone 2 in the Central Vietnam Sea to find them."
+          },
+          "from": "species.json: ca_vet_dau_gu.tier (luật chơi)"
+        }
+      ],
+      "task": { "vi": "Xuống tầng 2 Biển miền Trung, chụp ảnh cá vẹt đầu gù.", "en": "Go down to Zone 2 in the Central Vietnam Sea and photograph a green humphead parrotfish." },
+      "goal": { "kind": "photo_list", "species": ["ca_vet_dau_gu"], "region": "mien_trung", "tier": 2 },
+      "doneDialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Tuyệt vời! Bảo vệ những 'người làm vườn' như cá vẹt cũng là bảo vệ rạn san hô.",
+            "en": "Wonderful! Protecting 'gardeners' like the parrotfish also protects the coral reef."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lan_nhe_nhang",
+      "title": { "vi": "Lặn nhẹ nhàng", "en": "Dive gently" },
+      "dialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Chúng ta không thể làm nước biển mát lại trong một ngày. Nhưng ta có thể không làm rạn yếu thêm.",
+            "en": "We can't cool the sea down in a day. But we can avoid making the reef any weaker."
+          }
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Du lịch thiếu ý thức cũng là một mối đe dọa của rạn. Thợ lặn có trách nhiệm luôn giữ khoảng cách và không chạm vào san hô.",
+            "en": "Careless tourism is also a threat to reefs. Responsible divers keep their distance and never touch the coral."
+          },
+          "from": "ecosystems.json: ran_san_ho.threats; luật Điểm Xanh của game"
+        }
+      ],
+      "task": { "vi": "Lặn 2 lượt ở Biển miền Trung mà không chạm vào san hô.", "en": "Make 2 dives in the Central Vietnam Sea without touching any coral." },
+      "goal": { "kind": "no_coral_dive", "count": 2, "region": "mien_trung" },
+      "doneDialog": [
+        {
+          "speaker": "ts_lam",
+          "text": { "vi": "Em lặn rất khéo! Rạn san hô cảm ơn em đấy.", "en": "Very skilful diving! The reef thanks you." }
+        }
+      ]
+    },
+    {
+      "id": "don_rac",
+      "title": { "vi": "Dọn rác cho rạn", "en": "Clean up the reef" },
+      "dialog": [
+        {
+          "speaker": "ong_tu",
+          "text": {
+            "vi": "Sau mỗi đợt sóng to, rác lại trôi dạt về rạn gần làng. Bà con chúng tôi vẫn hay đi nhặt.",
+            "en": "After every big swell, litter washes onto the reef near the village. We villagers often go out to pick it up."
+          },
+          "from": "tình tiết hư cấu"
+        },
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Rác thải cũng nằm trong danh sách mối đe dọa của rạn. Em giúp một tay nhé!",
+            "en": "Litter is on the list of reef threats too. Let's lend a hand!"
+          },
+          "from": "ecosystems.json: ran_san_ho.threats"
+        }
+      ],
+      "task": { "vi": "Nhặt 5 món rác ở Biển miền Trung.", "en": "Pick up 5 pieces of litter in the Central Vietnam Sea." },
+      "goal": { "kind": "trash", "count": 5, "region": "mien_trung" },
+      "doneDialog": [
+        {
+          "speaker": "ts_lam",
+          "text": {
+            "vi": "Báo cáo điều tra đã xong: san hô có thể trắng đi vì nhiều nguyên nhân, trong đó có nước biển nóng lên. Ta không tự làm biển mát lại được, nhưng có thể giúp rạn khỏe hơn bằng cách lặn nhẹ nhàng, không xả rác và bảo vệ các loài sống trên rạn.",
+            "en": "Our investigation report is complete: coral can turn white for several reasons, including warming seawater. We can't cool the sea ourselves, but we can help keep the reef healthier by diving gently, not littering, and protecting the species that live there."
+          },
+          "status": "CAN_XAC_MINH"
+        },
+        {
+          "speaker": "ong_tu",
+          "text": {
+            "vi": "Cảm ơn cô Lam và cháu nhé! Tôi sẽ kể lại cho bà con trong làng.",
+            "en": "Thank you, Dr. Lam – and you too, young diver! I'll tell everyone in the village."
+          }
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "green": 60,
+    "icon": "🏅",
+    "title": { "vi": "Thám tử rạn san hô", "en": "Reef Detective" },
+    "unlockText": { "vi": "Mở khóa Chương 2: Đồng cỏ dưới nước.", "en": "Unlocks Chapter 2: The Underwater Meadow." }
+  }
+}

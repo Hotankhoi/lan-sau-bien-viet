@@ -42,7 +42,7 @@ service cloud.firestore {
     function C_SPECIES_MAX() { return 200; }                                        // SPECIES_MAX
     function C_RESULT_DURATION_MAX() { return 14400; }                              // RESULT_DURATION_MAX (4 * 3600)
     function C_CHEER_IDS() { return ['clap', 'wave', 'turtle', 'fish', 'coral', 'star', 'heart', 'strong']; } // CHEER_IDS
-    function C_REGION_IDS() { return ['bac_bo', 'mien_trung', 'mien_nam', 'khoi_xa']; }  // type RegionId
+    function C_REGION_IDS() { return ['bac_bo', 'mien_trung', 'mien_nam', 'khoi_xa']; }  // vùng của chủ đề (src/themes/<id>/theme.json)
     function C_TIERS() { return [1, 2, 3]; }                                             // type Tier
     function C_QUESTION_LEVELS() { return ['nhan_biet', 'thong_hieu', 'van_dung']; }     // type QuestionLevel
     function C_QUESTION_TYPES() { return ['mcq4', 'true_false_4', 'short_answer']; }    // type QuestionType

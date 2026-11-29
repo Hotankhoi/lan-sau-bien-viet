@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import species from '../../src/data/species.json' with { type: 'json' };
+import species from '../../src/themes/bien-viet/species.json' with { type: 'json' };
 
 /**
  * Sổ tay 3 lớp (mục 5.4): tổng sao x/138, sao trên thẻ, tab "Chưa tìm thấy" (manh mối không lộ tên/ảnh),

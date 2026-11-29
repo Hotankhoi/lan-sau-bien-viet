@@ -7,7 +7,8 @@ import { mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { BackdropArt, PropArt, RegionEnvironmentArt } from '../src/art/environment/contract-env';
-import { REGION_WATER, rng } from '../src/art/style-bible';
+import { rng } from '../src/art/style-bible';
+import { THEME_DEFAULT_REGION, regionWater } from '../src/theme';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -15,10 +16,10 @@ const svgOf = (a: { viewBox: [number, number]; defs: string; svg: string }, w: n
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${a.viewBox[0]} ${a.viewBox[1]}" width="${w}" height="${h}" preserveAspectRatio="none"><defs>${a.defs}</defs>${a.svg}</svg>`;
 
 async function main() {
-  const region = process.argv[2] ?? 'mien_trung';
-  const mod = await import(pathToFileURL(join(ROOT, 'src/art/environment', region, 'index.ts')).href + `?t=${Date.now()}`);
+  const region = process.argv[2] ?? THEME_DEFAULT_REGION;
+  const mod = await import(pathToFileURL(join(ROOT, 'src/themes', process.env.VITE_THEME || 'bien-viet', 'environment', region, 'index.ts')).href + `?t=${Date.now()}`);
   const env: RegionEnvironmentArt = mod.default;
-  const water = REGION_WATER[region];
+  const water = regionWater(region);
   const W = 1600;
   const H = 820;
   const groundY = 640;

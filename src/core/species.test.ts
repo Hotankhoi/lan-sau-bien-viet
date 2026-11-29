@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import speciesJson from '../data/species.json';
+import speciesJson from '@theme/species.json';
 import { CAN_XAC_MINH, type BehaviorId } from './types';
 import { SPECIAL_BY_BEHAVIOR } from './photoScore';
 import { PROJECT_SOURCES, RED_BOOK_NO, RED_BOOK_YES, buildClue, isRedBookProvisional, isUnverified, redBookValue, starTotals, toSpeciesView, unverifiedFields, type SpeciesJsonLike } from './species';

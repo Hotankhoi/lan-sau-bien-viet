@@ -13,7 +13,7 @@ export const CAN_XAC_MINH = 'CAN_XAC_MINH' as const;
 export type Unverified = typeof CAN_XAC_MINH;
 
 /** Phiên bản dữ liệu lưu hiện tại. v1 = trước giai đoạn 1 (khóa "lan-sau-save-v1"), v2 = giai đoạn 1, v3 = giai đoạn 2. */
-export const SAVE_VERSION = 3 as const;
+export const SAVE_VERSION = 4 as const;
 
 /** Khung giờ đêm theo giờ máy: 18:00 → 05:59 */
 export const NIGHT_START_HOUR = 18;
@@ -22,7 +22,8 @@ export const NIGHT_END_HOUR = 6;
 /** Khóa ngày dạng "YYYYMMDD" theo giờ máy, ví dụ "20261126" */
 export type DayKey = string;
 
-export type RegionId = 'bac_bo' | 'mien_trung' | 'mien_nam' | 'khoi_xa';
+/** id vùng của chủ đề (theme.json) – chuỗi tự do từ giai đoạn 3 (khung dùng lại) */
+export type RegionId = string;
 export type Tier = 1 | 2 | 3;
 export type GameRarity = 'thuong_gap' | 'it_gap' | 'hiem' | 'huyen_thoai';
 export type Rarity3 = 'common' | 'uncommon' | 'rare';
@@ -144,7 +145,7 @@ export interface DiveSummaryLite {
 // Nhiệm vụ hằng ngày + chuỗi ngày chơi (mục 5.3) – luồng A
 // ---------------------------------------------------------------------------
 
-/** Loại mục tiêu của nhiệm vụ. Định nghĩa cụ thể nằm trong src/data/missions.json */
+/** Loại mục tiêu của nhiệm vụ. Định nghĩa cụ thể nằm trong src/themes/bien-viet/missions.json */
 export type MissionGoal =
   | { kind: 'photo_species'; count: number; tier?: Tier; region?: RegionId; newOnly?: boolean }
   | { kind: 'photo_stars'; count: number; minStars: 2 | 3 }
@@ -185,7 +186,7 @@ export interface StreakState {
 }
 
 // ---------------------------------------------------------------------------
-// Huy hiệu (mục 5.3) – luồng A; định nghĩa trong src/data/badges.json
+// Huy hiệu (mục 5.3) – luồng A; định nghĩa trong src/themes/bien-viet/badges.json
 // ---------------------------------------------------------------------------
 
 export type BadgeRule =
@@ -341,6 +342,10 @@ export interface SaveData {
   classLink: ClassLink | null;
   /** v3: loài bí ẩn đã mở khóa qua tiết học – mục 6.4 */
   mystery: MysteryState[];
+  /** v4: tiến độ cốt truyện theo chương – mục 7 (HS1) */
+  story: StoryState;
+  /** v4: sự kiện theo lịch đã xem/làm/nhận thưởng – mục 7 (HS1) */
+  events: EventState;
 }
 
 /** Mã sao lưu (mục 5.1) */
@@ -403,6 +408,8 @@ export interface LessonTask {
   tier: Tier;
   /** khóa i18n tiêu đề + mô tả nhiệm vụ */
   titleKey: string;
+  /** khóa i18n mô tả (tùy chọn – chủ đề khác tự đặt; mặc định lesson.taskDesc.<id>) */
+  descKey?: string;
   goal: MissionGoal;
   /** số phút gợi ý */
   minutes: number;
@@ -518,7 +525,7 @@ export interface MysteryState {
 }
 
 // ---------------------------------------------------------------------------
-// Ngân hàng câu hỏi (mục 6.5) – luồng H. src/data/questions.json: { "questions": BankQuestion[] }
+// Ngân hàng câu hỏi (mục 6.5) – luồng H. src/themes/bien-viet/questions.json: { "questions": BankQuestion[] }
 // ---------------------------------------------------------------------------
 
 export type QuestionLevel = 'nhan_biet' | 'thong_hieu' | 'van_dung';
@@ -544,6 +551,11 @@ export interface BankQuestion {
   reviewed: boolean;
   /** nguồn gốc câu (không bắt buộc) */
   origin?: 'auto' | 'teacher' | 'csv';
+  /**
+   * Chỉ có khi đã phủ bản dịch (src/core/quiz/overlay.ts), câu trả lời ngắn: các đáp án để HIỆN cho người dùng (bản dịch).
+   * Chấm điểm vẫn theo `answer` (bản dịch + đáp án gốc). Không lưu lên máy chủ (đề chỉ lưu id câu ngân hàng).
+   */
+  answerShown?: string[];
 }
 
 /** Câu trả lời của học sinh cho một câu (theo thứ tự GỐC của đáp án, không phải thứ tự đã xáo). */
@@ -566,9 +578,55 @@ export interface QuizSettings {
   minutes: number;
   /** đề giao về nhà (mục 6.4): học sinh lặn HOMEWORK_MINUTES phút rồi làm bài */
   homework: boolean;
-  /** vùng/tầng cho phần lặn của bài về nhà (bỏ trống → mien_trung tầng 1) */
+  /** vùng/tầng cho phần lặn của bài về nhà (bỏ trống → vùng mặc định của chủ đề, tầng 1) */
   region?: RegionId;
   tier?: Tier;
   /** bộ lọc đã dùng khi tạo đề (chỉ để giáo viên xem lại) */
   filter?: { regions?: RegionId[]; levels?: QuestionLevel[]; types?: QuestionType[]; count?: number };
+}
+
+// ===========================================================================
+// GIAI ĐOẠN 3 (mục 7) – hợp đồng chung cho các luồng J, K, L, M. Chỉ agent chính được sửa phần trạng thái lưu;
+// luồng J được BỔ SUNG kiểu dữ liệu chương/sự kiện trong src/core/story.ts, src/core/events.ts.
+// ===========================================================================
+
+/** Chữ nội dung theo ngôn ngữ, viết thẳng trong JSON của chủ đề (chương truyện, sự kiện). Thiếu "en" → dùng "vi". */
+export interface LocalText {
+  vi: string;
+  en?: string;
+}
+
+/** Tiến độ một chương truyện (mục 7, HS1). */
+export interface ChapterProgress {
+  /** bước đang làm (0 = bước đầu); bằng số bước của chương khi đã xong mọi bước */
+  step: number;
+  /** tiến độ của bước đang làm (ví dụ số loài đã chụp) */
+  progress: number;
+  /** id đã tính cho bước đang làm (để bước "chụp các loài trong danh sách" không đếm trùng); đổi bước → xóa */
+  counted: string[];
+  /** lúc bắt đầu chương (ms) */
+  startedAt: number;
+  /** lúc xong bước cuối (ms), null = chưa xong */
+  doneAt: number | null;
+  /** đã nhận thưởng cuối chương */
+  claimed: boolean;
+}
+
+/** v4: cốt truyện. Chương chưa mở/chưa bắt đầu thì không có trong "chapters". */
+export interface StoryState {
+  chapters: Record<string, ChapterProgress>;
+  /** chương đang theo dõi trên màn tiêu đề / sau lượt lặn (null = chưa chọn) */
+  active: string | null;
+}
+
+/** v4: sự kiện theo lịch. Khóa dạng "<id sự kiện>:<năm>" (ví dụ "tuan_le_bien_dao:2027") – mỗi năm làm lại được. */
+export interface EventState {
+  /** đã xem lời giới thiệu: khóa → thời điểm (ms) */
+  seen: Record<string, number>;
+  /** tiến độ nhiệm vụ của sự kiện: khóa → số */
+  progress: Record<string, number>;
+  /** id đã tính cho nhiệm vụ sự kiện (không đếm trùng loài): khóa → danh sách */
+  counted: Record<string, string[]>;
+  /** đã nhận thưởng: khóa → thời điểm (ms) */
+  claimed: Record<string, number>;
 }

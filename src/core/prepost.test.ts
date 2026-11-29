@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { answerCorrectness, buildTestForm, isTestScore, normalizeAnswers, PREPOST_COUNT, scoreTest, validateBank } from './prepost';
 import type { Question } from './types';
-import bankJson from '../data/prepost-questions.json';
-import speciesJson from '../data/species.json';
+import bankJson from '@theme/prepost-questions.json';
+import speciesJson from '@theme/species.json';
 
 const BANK = bankJson as Question[];
 
@@ -99,7 +99,7 @@ describe('scoreTest', () => {
   });
 });
 
-describe('ngân hàng câu src/data/prepost-questions.json', () => {
+describe('ngân hàng câu src/themes/bien-viet/prepost-questions.json', () => {
   const SPECIES = speciesJson as { id: string; region: string; needsVerification?: boolean }[];
   const byId = new Map(SPECIES.map((s) => [s.id, s]));
   it('hợp lệ: đủ 10 câu, id không trùng, đáp án trong khoảng', () => {

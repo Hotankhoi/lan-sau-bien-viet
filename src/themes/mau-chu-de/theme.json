@@ -1,0 +1,20 @@
+{
+  "id": "mau-chu-de",
+  "schema": 1,
+  "defaultRegion": "vung_mau",
+  "regions": [
+    {
+      "id": "vung_mau",
+      "tiers": [1, 2],
+      "water": { "shallow": "#4FB3BF", "deep": "#16506B", "haze": "#c8f0f0" },
+      "seabed": { "sandTop": "#d9cfa6", "sandBot": "#6f8a7c", "rock": "#7a8478", "plant": "#5c8f4e", "coral": ["#d98b6a", "#a7b86a"] },
+      "map": { "lon": 106.8, "lat": 10.4, "label": "above" }
+    }
+  ],
+  "tiers": {
+    "1": { "depthTop": 0, "depthBottom": 30 },
+    "2": { "depthTop": 30, "depthBottom": 200 },
+    "3": { "depthTop": 200, "depthBottom": 900 }
+  },
+  "ecosystemIcons": { "he_mau": "🧪" }
+}

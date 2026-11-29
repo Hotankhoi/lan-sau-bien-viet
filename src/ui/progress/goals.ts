@@ -3,7 +3,8 @@ import { Save } from '../../systems/Save';
 import { Sound } from '../../systems/Audio';
 import { regionLock } from '../../systems/Progress';
 import { ECOSYSTEM_BY_ID, ECOSYSTEM_ICON, REGION_BY_ID, SPECIES, SPECIES_BY_ID, TIER_INFO } from '../../data/types';
-import { t } from '../../core/i18n';
+import { t, getLang } from '../../core/i18n';
+import { localeOf } from '../../core/lang';
 import { dayKey } from '../../core/date';
 import { rumorOfDay } from '../../core/daily';
 import { currentStreak, playedToday } from '../../core/streak';
@@ -183,7 +184,7 @@ function badgesTab(): HTMLElement {
           h('div', { class: 'pg-b-name' }, badgeName(b)),
           h('div', { class: 'pg-b-desc' }, badgeDesc(b, d)),
           at
-            ? h('div', { class: 'pg-b-date' }, t('progress.badges.earnedOn', { date: new Date(at).toLocaleDateString('vi-VN') }))
+            ? h('div', { class: 'pg-b-date' }, t('progress.badges.earnedOn', { date: new Date(at).toLocaleDateString(localeOf(getLang())) }))
             : h('div', { class: 'pg-m-row' }, bar(p.have / p.need), h('span', { class: 'pg-m-count' }, t('progress.missions.progress', { have: p.have, need: p.need }))),
         ),
       ),

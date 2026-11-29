@@ -5,8 +5,9 @@
  */
 import { homeworkLink } from '../../core/appMode';
 import { cryptoRand, randomId } from '../../core/classCode';
-import { t } from '../../core/i18n';
-import { CUSTOM_PREFIX, filterBank, importQuestionsCsv, LEVELS, OPTION_COUNT, pickQuestions, replaceQuestion, sampleQuestionsCsv, TEACHER_TOPIC, TYPES, validateQuestion, type BankFilter } from '../../core/quiz';
+import { getLang, t } from '../../core/i18n';
+import { localeOf } from '../../core/lang';
+import { CUSTOM_PREFIX, filterBank, importQuestionsCsv, LEVELS, OPTION_COUNT, pickQuestions, replaceQuestion, sampleCsvFileName, sampleQuestionsCsv, TEACHER_TOPIC, TYPES, validateQuestion, type BankFilter } from '../../core/quiz';
 import {
   HOMEWORK_MINUTES,
   QUESTION_EXPLANATION_MAX,
@@ -21,6 +22,7 @@ import {
   type QuizSettings,
 } from '../../core/types';
 import { REGIONS, SPECIES, SPECIES_BY_ID, TIER_INFO, type RegionId, type Tier } from '../../data/types';
+import { THEME_DEFAULT_REGION } from '../../theme';
 import type { QuizDoc } from '../../services/types';
 import { Sound } from '../../systems/Audio';
 import { add, clear, h } from '../dom';
@@ -63,7 +65,7 @@ const newDraft = (): Draft => ({
   filter: { regions: [], levels: [], types: [], count: DEFAULT_QUIZ_COUNT },
   minutes: DEFAULT_QUIZ_MINUTES,
   homework: false,
-  region: 'mien_trung',
+  region: THEME_DEFAULT_REGION,
   tier: 1,
 });
 
@@ -114,7 +116,7 @@ function customForm(onAdd: (q: BankQuestion) => void, onCancel: () => void): HTM
     'select',
     { class: 'tq-select', 'data-field': 'q-species' },
     h('option', { value: '' }, t('teacher.custom.noSpecies')),
-    [...SPECIES].sort((a, b) => a.nameVi.localeCompare(b.nameVi, 'vi')).map((s) => h('option', { value: s.id }, s.nameVi)),
+    [...SPECIES].sort((a, b) => a.nameVi.localeCompare(b.nameVi, localeOf(getLang()))).map((s) => h('option', { value: s.id }, s.nameVi)),
   );
   const counter = (el: HTMLInputElement | HTMLTextAreaElement, max: number) => {
     const c = h('small', { class: 'tq-muted' }, `0/${max}`);
@@ -274,7 +276,7 @@ export function renderQuizBuilder(hub: Hub, panel: HTMLElement, saved?: QuizDoc)
       h(
         'div',
         { class: 'th-join-text' },
-        h('p', {}, t('teacher.quiz.homeworkHow', { min: HOMEWORK_MINUTES, region: regionName(quiz.settings.region ?? 'mien_trung'), tier: tierName(quiz.settings.tier ?? 1) })),
+        h('p', {}, t('teacher.quiz.homeworkHow', { min: HOMEWORK_MINUTES, region: regionName(quiz.settings.region ?? THEME_DEFAULT_REGION), tier: tierName(quiz.settings.tier ?? 1) })),
         linkBox(hub.ctx, url, t('teacher.quiz.homeworkLink')),
         h(
           'div',
@@ -340,7 +342,7 @@ export function renderQuizBuilder(hub: Hub, panel: HTMLElement, saved?: QuizDoc)
                 filter: { regions: [...(f.regions ?? [])], levels: [...(f.levels ?? [])], types: [...(f.types ?? [])], count: f.count ?? DEFAULT_QUIZ_COUNT },
                 minutes: q.settings.minutes,
                 homework: q.settings.homework,
-                region: q.settings.region ?? 'mien_trung',
+                region: q.settings.region ?? THEME_DEFAULT_REGION,
                 tier: q.settings.tier ?? 1,
               });
               clear(panel);
@@ -554,7 +556,7 @@ export function renderQuizBuilder(hub: Hub, panel: HTMLElement, saved?: QuizDoc)
       }
       const ids = new Set([...d.bankQs.map((q) => q.id), ...d.custom.map((q) => q.id)]);
       const room = Math.max(0, Math.min(QUIZ_MAX_CUSTOM - d.custom.length, QUIZ_MAX_QUESTIONS - total(d)));
-      const res = importQuestionsCsv(text, { speciesIds: SPECIES_IDS, existingIds: ids, room });
+      const res = importQuestionsCsv(text, { speciesIds: SPECIES_IDS, existingIds: ids, room, lang: getLang() });
       d.custom.push(...res.questions);
       add(
         csvReport,
@@ -616,7 +618,7 @@ export function renderQuizBuilder(hub: Hub, panel: HTMLElement, saved?: QuizDoc)
         'div',
         { class: 'tq-row' },
         h('label', { class: 'btn th-file-btn' }, t('teacher.csv.choose'), file),
-        h('button', { class: 'btn ghost', 'data-act': 'csv-sample', onclick: () => (Sound.ui(), downloadText(sampleQuestionsCsv(bank), 'mau-cau-hoi.csv')) }, t('teacher.csv.sample')),
+        h('button', { class: 'btn ghost', 'data-act': 'csv-sample', onclick: () => (Sound.ui(), downloadText(sampleQuestionsCsv(bank, getLang()), sampleCsvFileName(getLang()))) }, t('teacher.csv.sample')),
       ),
       csvReport,
     );

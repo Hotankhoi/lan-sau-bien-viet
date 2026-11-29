@@ -197,3 +197,61 @@ describe('migrate – v2 → v3 (giai đoạn 2)', () => {
     expect(m.stats.visitedTiers).toEqual(['mien_trung:1']);
   });
 });
+
+describe('migrate – v3 → v4 (giai đoạn 3)', () => {
+  /** Bản lưu v3 đúng như game giai đoạn 2 ghi ra – chưa có story, events. */
+  function v3Save(): Record<string, unknown> {
+    const d = defaultSave() as unknown as Record<string, unknown>;
+    d.version = 3;
+    delete d.story;
+    delete d.events;
+    d.species = { ca_khoang_co: { count: 4, bestStars: 3, firstSeen: 1762700000000, photo: 'data:image/jpeg;base64,AAAA' } };
+    d.green = 35;
+    d.greenTotal = 120;
+    d.stats = { ...(d.stats as Record<string, unknown>), dives: 9, visitedTiers: ['mien_trung:1'] };
+    d.classLink = { classId: 'abcdefghijklmnopqrst', joinCode: 'K7M2QX', className: '10A1', nickname: 'Cá Heo 07', uid: 'anon-1', joinedAt: 1762700000000, syncedGreen: 50, syncedTrash: 4 };
+    d.mystery = [{ speciesId: 'rua_xanh', taskId: 'mien_trung_3_loai', unlockedAt: 1762700000000, foundAt: null }];
+    return d;
+  }
+  it('giữ nguyên mọi tiến trình v3 (kể cả lớp đã vào, loài bí ẩn), story/events mặc định rỗng', () => {
+    const raw = v3Save();
+    const m = migrate(structuredClone(raw));
+    expect(m.version).toBe(4);
+    expect(m.species).toEqual(raw.species);
+    expect(m.green).toBe(35);
+    expect(m.greenTotal).toBe(120);
+    expect(m.stats.visitedTiers).toEqual(['mien_trung:1']);
+    expect(m.classLink).toEqual(raw.classLink);
+    expect(m.mystery).toEqual(raw.mystery);
+    expect(m.story).toEqual({ chapters: {}, active: null });
+    expect(m.events).toEqual({ seen: {}, progress: {}, counted: {}, claimed: {} });
+  });
+  it('v3 có sẵn trường lạ tên story/events (không thể có thật) vẫn bị bỏ qua', () => {
+    const m = migrate({ ...v3Save(), story: { chapters: { c1: { step: 3 } }, active: 'c1' }, events: { claimed: { 'x:2027': 1 } } });
+    expect(m.story).toEqual({ chapters: {}, active: null });
+    expect(m.events.claimed).toEqual({});
+  });
+  it('v4 → v4 không đổi (idempotent)', () => {
+    const m = defaultSave();
+    m.story = {
+      chapters: { ch1_tay_trang: { step: 2, progress: 1, counted: ['sao_bien_gai'], startedAt: 1762700000000, doneAt: null, claimed: false } },
+      active: 'ch1_tay_trang',
+    };
+    m.events = { seen: { 'tuan_le_bien_dao:2027': 1780000000000 }, progress: { 'tuan_le_bien_dao:2027': 2 }, counted: { 'tuan_le_bien_dao:2027': ['rua_xanh', 'ca_ngua_den'] }, claimed: {} };
+    expect(migrate(structuredClone(m))).toEqual(m);
+    expect(migrate(JSON.parse(JSON.stringify(m)))).toEqual(m);
+  });
+  it('v4 hỏng: chương/khóa sai bị bỏ, số âm/không hữu hạn được làm sạch, active trỏ chương không có → null', () => {
+    const m = migrate({
+      ...defaultSave(),
+      story: {
+        chapters: { 'Sai Ten': { step: 1 }, ok: { step: -3, progress: 'x', counted: ['a', 'a', 5], doneAt: 'no', claimed: 'yes' }, rong: null },
+        active: 'khong_co',
+      },
+      events: { seen: { 'a:2027': 5, 'KHÓA SAI': 1 }, progress: { 'a:2027': Infinity }, counted: { 'a:2027': ['x', 'x'], 'b b': ['y'] }, claimed: 'x' },
+    });
+    expect(m.story.chapters).toEqual({ ok: { step: 0, progress: 0, counted: ['a'], startedAt: 0, doneAt: null, claimed: false } });
+    expect(m.story.active).toBeNull();
+    expect(m.events).toEqual({ seen: { 'a:2027': 5 }, progress: {}, counted: { 'a:2027': ['x'] }, claimed: {} });
+  });
+});

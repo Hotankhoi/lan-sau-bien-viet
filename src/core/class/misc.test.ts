@@ -19,6 +19,7 @@ describe('chứng nhận', () => {
     const ms = new Date(2026, 10, 7, 9, 30).getTime();
     expect(viDate(ms)).toBe('07/11/2026');
     expect(certificateFileName(ms)).toBe('lan-sau-chung-nhan-20261107.png');
+    expect(certificateFileName(ms, 'en')).toBe('deep-dive-certificate-20261107.png');
   });
 });
 

@@ -1,0 +1,62 @@
+{
+  "setup": {
+    "found": "{mood} · đã ghi nhận {found}/{total} loài",
+    "forTeacher": "Dành cho giáo viên",
+    "step1": "Chọn một vùng biển đã mở và tầng độ sâu.",
+    "step2": "Học sinh lặn một lượt (khoảng 3–5 phút): quan sát, chụp ảnh sinh vật, nhặt rác, không chạm san hô.",
+    "step3": "Sau khi nổi lên, học sinh làm 5 câu trắc nghiệm về chính những loài vừa ghi nhận.",
+    "step4": "Cuối bài hiện điểm và đáp án kèm giải thích để cả lớp cùng thảo luận.",
+    "region": "1. Chọn vùng biển",
+    "tier": "2. Chọn tầng độ sâu",
+    "start": "🤿 Bắt đầu lượt lặn của lớp"
+  },
+  "quiz": {
+    "kicker": "CHẾ ĐỘ LỚP HỌC",
+    "title": "📝 Bài trắc nghiệm sau lượt lặn",
+    "seen": "Trong lượt lặn vừa rồi em đã ghi nhận: {names}.",
+    "noneSeen": "Lượt này em chưa chụp được loài nào – các câu hỏi sẽ về những loài sống ở vùng biển em vừa lặn.",
+    "answer": "Hãy trả lời {n} câu hỏi dưới đây nhé!",
+    "newSpecies": "Loài mới",
+    "photos": "Ảnh chụp được",
+    "trash": "Rác đã nhặt",
+    "coral": "Lần chạm san hô",
+    "start": "Bắt đầu làm bài ▶",
+    "next": "Câu tiếp theo ▶",
+    "result": "Xem kết quả ▶",
+    "right": "✅ Chính xác!",
+    "wrong": "❌ Chưa đúng.",
+    "counter": "Câu {i}/{n}",
+    "artAlt": "Hình minh họa loài được hỏi"
+  },
+  "result": {
+    "kicker": "KẾT QUẢ",
+    "perfect": "Xuất sắc! Em là nhà hải dương học nhí thực thụ.",
+    "good": "Rất tốt! Em đã quan sát khá kỹ.",
+    "tryAgain": "Cố lên! Lặn thêm một lượt, quan sát thật kỹ rồi thử lại nhé.",
+    "review": "Đáp án và giải thích",
+    "item": "{mark} Câu {i}. {text}",
+    "correct": "Đáp án đúng:",
+    "chosen": "Em đã chọn:",
+    "home": "Về màn hình chính",
+    "again": "🤿 Lượt lặn mới"
+  },
+  "q": {
+    "name": "Đây là loài sinh vật nào?",
+    "nameExplain": "Đây là {name} ({sci}). {desc}",
+    "danger": "Khi gặp {name} dưới biển, mức độ nguy hiểm với con người là gì?",
+    "dangerExplain": "{name}: {level}. {note}",
+    "dangerNone": "Loài này không gây hại nếu ta chỉ quan sát và không chạm vào.",
+    "iucn": "Theo Danh sách Đỏ IUCN, tình trạng bảo tồn của {name} là gì?",
+    "fact": "Điều nào sau đây đúng về {name}?",
+    "factExplain": "Bạn có biết? {fact}",
+    "behavior": "Muốn tìm và chụp được {name}, cách nào phù hợp nhất?",
+    "habitat": "Trong game, {name} sống ở vùng biển nào?",
+    "habitatExplain": "{name} được ghi nhận ở {region}, {tier} ({range}).",
+    "safety": "Ngoài đời thật, nếu bị sinh vật biển chích hoặc đốt, em nên làm gì?",
+    "safetyExplain": "Ngoài đời thật: tuyệt đối không chạm vào sinh vật biển. Nếu bị chích/đốt, lên bờ ngay, báo người lớn và gọi cấp cứu 115.",
+    "safetyAnswer": "Lên bờ ngay, báo người lớn và gọi cấp cứu 115",
+    "safetyWrong1": "Tiếp tục bơi cho quen rồi sẽ hết đau",
+    "safetyWrong2": "Tự nặn vết thương rồi giấu không cho ai biết",
+    "safetyWrong3": "Bắt con vật đó mang về để mọi người xem"
+  }
+}

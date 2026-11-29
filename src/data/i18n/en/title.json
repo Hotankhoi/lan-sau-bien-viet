@@ -1,0 +1,32 @@
+{
+  "kicker": "Lặn Sâu · Educational game",
+  "name": "DEEP DIVE",
+  "sub": "VIETNAM SEA FIELD JOURNAL",
+  "menu": {
+    "dive": "🤿 Dive now",
+    "journal": "📖 Field Journal",
+    "goals": "🎯 Goals",
+    "story": "📜 Expedition Log",
+    "upgrades": "🛠️ Upgrades",
+    "achievements": "🏆 Achievements",
+    "settings": "⚙️ Settings",
+    "classroom": "🏫 Classroom mode",
+    "lesson": "⏱️ Create a lesson",
+    "myClass": "🧑‍🎓 My class",
+    "teacher": "👩‍🏫 Teacher page",
+    "sources": "🔎 Sources & Review",
+    "packages": "📦 Packages",
+    "privacy": "🔒 Privacy",
+    "credits": "📚 Data Sources & AI Disclosure",
+    "research": "📊 Export trial data"
+  },
+  "foot": {
+    "species": "📖 {n}/{total} species recorded",
+    "research": "🔬 {n} points",
+    "green": "♻️ {n} Green Points"
+  },
+  "settings": {
+    "backup": "💾 Back up progress",
+    "backupBtn": "Back up / Restore"
+  }
+}

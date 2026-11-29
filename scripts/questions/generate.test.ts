@@ -8,10 +8,11 @@ import { CAN_XAC_MINH, type BankQuestion } from '../../src/core/types';
 import { BEHAVIOR_SETS, BEHAVIORS, BUY_RIGHT, countBy, fit, generateBank, groupOf, HELP_PROBLEMS, mentions, mergeWithExisting, nameAnswers, REAL_LIFE, SAFETY_RIGHT, SAFETY_WRONG, sentences } from './generate';
 
 const ROOT = process.cwd();
-const FILE = JSON.parse(readFileSync(join(ROOT, 'src/data/questions.json'), 'utf8')) as { questions: BankQuestion[] };
+const FILE = JSON.parse(readFileSync(join(ROOT, 'src/themes/bien-viet/questions.json'), 'utf8')) as { questions: BankQuestion[] };
 const bank = generateBank(SPECIES, ECOSYSTEMS);
 const controls = readFileSync(join(ROOT, 'src/data/i18n/vi/controls.json'), 'utf8');
-const quizTs = readFileSync(join(ROOT, 'src/systems/Quiz.ts'), 'utf8');
+// câu an toàn của Chế độ lớp học (src/systems/Quiz.ts) nằm ở khóa classroom.q.safety* (giai đoạn 3 – luồng K)
+const quizTs = readFileSync(join(ROOT, 'src/data/i18n/vi/classroom.json'), 'utf8');
 const speciesText = (id: string) => {
   const s = SPECIES_BY_ID.get(id)!;
   return [s.description, s.ecoRole, s.funFact, s.dangerNote ?? '', s.conservation ?? ''].join('\n');

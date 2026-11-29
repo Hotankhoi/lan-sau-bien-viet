@@ -1,0 +1,26 @@
+{
+  "ran_san_ho": {
+    "_reviewed": false,
+    "name": "Coral reef",
+    "summary": "Coral reefs cover only a very small part of the East Sea, yet they are where a great many marine species live, feed and breed. Coral reefs also shield the coast from waves and storms.",
+    "threats": "Warming seawater causing coral bleaching, fishing with explosives and chemicals, outbreaks of crown-of-thorns starfish, trash, and careless tourism."
+  },
+  "co_bien": {
+    "_reviewed": false,
+    "name": "Seagrass meadow",
+    "summary": "Underwater meadows in shallow waters, serving as feeding grounds for dugongs and green turtles and as nurseries for young fish and seahorses. Seagrass also holds the sandy seabed in place and absorbs a lot of CO₂.",
+    "threats": "Dredging, land reclamation, aquaculture and wastewater make the water murky, so the seagrass can't photosynthesise."
+  },
+  "bien_khoi": {
+    "_reviewed": false,
+    "name": "Open ocean",
+    "summary": "The vast waters far from the shore, home to large schools of fish and giant migratory species such as whale sharks, manta rays and hammerhead sharks.",
+    "threats": "Overfishing, shark finning, entanglement in fishing nets, floating plastic trash."
+  },
+  "bien_sau": {
+    "_reviewed": false,
+    "name": "Deep sea",
+    "summary": "The pitch-dark zone below 200 m. Creatures here survive on food sinking down from above, and make their own light. It is the least known part of the East Sea.",
+    "threats": "Bottom trawling, trash sinking to the seabed, and seabed mining in the future."
+  }
+}

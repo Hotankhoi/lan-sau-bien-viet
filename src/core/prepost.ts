@@ -1,6 +1,6 @@
 /**
  * Bài kiểm tra trước/sau (mục 5.8) – LUỒNG E sở hữu file này.
- * 10 câu cố định lấy từ ngân hàng câu đã có (src/data/prepost-questions.json, sinh một lần bằng
+ * 10 câu cố định lấy từ ngân hàng câu đã có (src/themes/bien-viet/prepost-questions.json, sinh một lần bằng
  * scripts/prepost/build-prepost.ts); thứ tự câu và thứ tự đáp án xáo khác nhau giữa pretest và posttest.
  * Seed cố định theo mode → mọi học sinh làm cùng một mode thấy cùng một thứ tự (so sánh được giữa các máy).
  * Hàm thuần: không đọc/ghi bộ lưu, không DOM.

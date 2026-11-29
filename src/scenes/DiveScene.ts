@@ -25,6 +25,7 @@ import { bus, type DiveSummary, type HudState, type PhotoResult } from '../game/
 import { Input, preferTouchHints } from '../game/input';
 import { View } from '../game/view';
 import { rng } from '../art/style-bible';
+import { THEME_DEFAULT_REGION } from '../theme';
 import { TEST_MODE, TestOpts } from '../systems/testFlag';
 import { dayKey, diveSeed, isNight } from '../core/date';
 import { isActiveNow, rumorOfDay, RARE_SPAWN_CHANCE, RUMOR_SPAWN_CHANCE } from '../core/daily';
@@ -335,7 +336,7 @@ export class DiveScene extends Phaser.Scene {
     const force = (reason?: 'timeout') => this.diver && this.endDive(reason === 'timeout' ? 'timeout' : 'surface');
     bus.on('force:surface', force);
     this.offs.push(() => bus.off('force:surface', force));
-    if (p.mode === 'dive' && !Save.data.tutorialDone && Save.data.settings.tutorial && p.region === 'mien_trung' && p.tier === 1) this.setTutorial(0);
+    if (p.mode === 'dive' && !Save.data.tutorialDone && Save.data.settings.tutorial && p.region === THEME_DEFAULT_REGION && p.tier === 1) this.setTutorial(0);
     if (this.mysteryId) this.time.delayedCall(1600, () => !this.ended && bus.emit('toast', { text: t('controls.mystery.hint'), kind: 'info' }));
     this.ready = true;
     bus.emit('loading', 1);

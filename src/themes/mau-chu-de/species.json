@@ -1,0 +1,36 @@
+[
+  {
+    "id": "loai_mau_a", "nameVi": "Loài mẫu A", "nameSci": "CAN_XAC_MINH", "nameEn": "Sample species A",
+    "region": "vung_mau", "tier": 1, "rarity": "thuong_gap", "danger": "an_toan", "iucn": "NE",
+    "sizeCm": 30, "behavior": "wander", "ecosystem": "he_mau", "redBookVN": false, "activeTime": "both",
+    "visual": "Hình mẫu tự vẽ (art/loai_mau_a.svg) – không phải loài có thật.",
+    "appearance": "CAN_XAC_MINH",
+    "description": "CAN_XAC_MINH",
+    "funFact": "CAN_XAC_MINH",
+    "ecoRole": "CAN_XAC_MINH",
+    "needsVerification": true
+  },
+  {
+    "id": "loai_mau_b", "nameVi": "Loài mẫu B", "nameSci": "CAN_XAC_MINH", "nameEn": "Sample species B",
+    "region": "vung_mau", "tier": 1, "rarity": "it_gap", "danger": "an_toan", "iucn": "NE",
+    "sizeCm": 20, "behavior": "static", "ecosystem": "he_mau", "redBookVN": false, "activeTime": "both",
+    "visual": "Hình mẫu tự vẽ (art/loai_mau_b.svg, nằm đáy, không uốn thân) – không phải loài có thật.",
+    "appearance": "CAN_XAC_MINH",
+    "description": "CAN_XAC_MINH",
+    "funFact": "CAN_XAC_MINH",
+    "ecoRole": "CAN_XAC_MINH",
+    "needsVerification": true
+  },
+  {
+    "id": "loai_mau_c", "nameVi": "Loài mẫu C", "nameSci": "CAN_XAC_MINH", "nameEn": "Sample species C",
+    "region": "vung_mau", "tier": 2, "rarity": "hiem", "danger": "an_toan", "iucn": "NE",
+    "sizeCm": 45, "behavior": "wander", "ecosystem": "he_mau", "redBookVN": false, "activeTime": "both",
+    "art": { "animation": "fish", "facing": "left" },
+    "visual": "Ảnh PNG mẫu nền trong suốt (art/loai_mau_c.png, vẽ quay đầu sang TRÁI nên đặt art.facing = left) – không phải loài có thật.",
+    "appearance": "CAN_XAC_MINH",
+    "description": "CAN_XAC_MINH",
+    "funFact": "CAN_XAC_MINH",
+    "ecoRole": "CAN_XAC_MINH",
+    "needsVerification": true
+  }
+]

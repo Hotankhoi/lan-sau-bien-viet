@@ -1,0 +1,23 @@
+{
+  "region": {
+    "vung_mau": { "name": "Sample area", "short": "Sample area", "label": "Sample area", "mood": "Theme template", "blurb": "Test area of the sample theme – replace it with the real content of the new theme." }
+  },
+  "tier": {
+    "1": { "name": "Tier 1 – Shallow", "range": "0–30 m" },
+    "2": { "name": "Tier 2 – Deep", "range": "30–200 m" },
+    "3": { "name": "Tier 3 – Very deep", "range": "> 200 m" }
+  },
+  "mission": {
+    "photo_any_2": "Photograph {n} species",
+    "stars2_2": "Take {n} photos rated 2★ or more",
+    "trash_5": "Pick up {n} pieces of litter",
+    "dives_2": "Complete {n} dives"
+  },
+  "badge": {
+    "eco_he_mau": { "name": "Friend of the sample ecosystem", "desc": "Record all {n} species of the sample ecosystem" },
+    "trash_25": { "name": "Litter picker", "desc": "Pick up {n} pieces of litter in total" }
+  },
+  "lessonTask": {
+    "vung_mau_2_loai": { "title": "Explore the sample area", "desc": "Dive Tier 1 in the sample area and photograph 2 different species." }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "region": {
+    "bac_bo": { "name": "Vịnh Bắc Bộ", "short": "Bắc Bộ", "label": "Vịnh Bắc Bộ", "mood": "Huyền ảo, hơi sương", "blurb": "Chân núi đá vôi Hạ Long nhô xuống nước, hang đá, đáy bùn cát và bãi sá sùng." },
+    "mien_trung": { "name": "Biển miền Trung", "short": "Miền Trung", "label": "Biển miền Trung", "mood": "Rực rỡ, trong vắt", "blurb": "Rạn san hô dày đặc nhiều màu, hải quỳ, quạt biển, nắng chiếu xuyên làn nước trong." },
+    "mien_nam": { "name": "Biển miền Nam", "short": "Miền Nam", "label": "Biển miền Nam", "mood": "Ấm áp, nắng vàng", "blurb": "Thảm cỏ biển đung đưa, cát trắng, đá granite tròn của Côn Đảo – Phú Quốc." },
+    "khoi_xa": { "name": "Vùng khơi xa (Hoàng Sa – Trường Sa)", "short": "Khơi xa", "label": "Vùng khơi xa", "mood": "Bao la, sâu thẳm", "blurb": "Rạn san hô vòng nguyên sơ, vách đá dốc đứng đổ xuống vực sâu, đại dương mở." }
+  },
+  "tier": {
+    "1": { "name": "Tầng 1 – Nắng", "range": "0–30 m" },
+    "2": { "name": "Tầng 2 – Chạng vạng", "range": "30–200 m" },
+    "3": { "name": "Tầng 3 – Vực thẳm", "range": "> 200 m" }
+  }
+}

@@ -32,6 +32,8 @@ export const PROJECT_SOURCES: SourceRef[] = [
   { title: 'World Register of Marine Species (WoRMS)', url: 'https://www.marinespecies.org' },
   { title: 'Sách Đỏ Việt Nam' },
 ];
+/** Tên nguồn Sách Đỏ Việt Nam trong PROJECT_SOURCES – giao diện thay bằng bản dịch (journal.detail.srcRedBook) khi khác tiếng Việt. */
+export const RED_BOOK_SOURCE_TITLE = 'Sách Đỏ Việt Nam';
 
 /** Giá trị "Có"/"Không" của trường Sách Đỏ trong SpeciesView. */
 export const RED_BOOK_YES = 'Có';

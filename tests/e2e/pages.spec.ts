@@ -5,7 +5,7 @@ import { csvCell } from '../../src/core/csv';
 import { buildTestForm } from '../../src/core/prepost';
 import type { Question } from '../../src/core/types';
 
-const BANK = JSON.parse(readFileSync('src/data/prepost-questions.json', 'utf8')) as Question[];
+const BANK = JSON.parse(readFileSync('src/themes/bien-viet/prepost-questions.json', 'utf8')) as Question[];
 
 /**
  * Luồng E: trang Nguồn và thẩm định, Các gói, Xuất dữ liệu thử nghiệm (?research=1), bài kiểm tra trước/sau.

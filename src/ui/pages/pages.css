@@ -54,7 +54,7 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.pg-badge {
+.pg-flag {
   display: inline-block;
   margin-left: 8px;
   padding: 1px 9px;
@@ -63,17 +63,17 @@
   font-weight: 700;
   white-space: nowrap;
 }
-.pg-badge.warn {
+.pg-flag.warn {
   background: rgba(255, 199, 95, 0.16);
   border: 1px solid rgba(255, 199, 95, 0.6);
   color: var(--gold);
 }
-.pg-chips {
+.pg-src-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-.pg-chips .pill {
+.pg-src-chips .pill {
   white-space: normal;
 }
 .pg-actions {
@@ -133,7 +133,7 @@
   margin: 4px 0 14px;
   color: var(--ink-dim);
 }
-.pg-ok,
+.pg-avail,
 .pg-plan {
   font-style: normal;
   display: inline-block;
@@ -141,7 +141,7 @@
   text-align: center;
   flex: none;
 }
-.pg-ok {
+.pg-avail {
   color: #6be28b;
   font-weight: 800;
 }

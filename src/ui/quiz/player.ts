@@ -8,6 +8,7 @@
  */
 import { t } from '../../core/i18n';
 import { displayedOptions, gradeQuiz, isAnswered, OPTION_COUNT, prepareQuiz, toDisplayedResponse, toOriginalResponse, type PreparedQuestion } from '../../core/quiz';
+import { shownAnswers } from '../../core/quiz/overlay';
 import { QUESTION_OPTION_MAX, RESULT_DURATION_MAX, type AnswerRecord, type BankQuestion, type QuestionResponse } from '../../core/types';
 import { backendErrorKey } from '../../services/errors';
 import type { ResultDoc } from '../../services/types';
@@ -473,7 +474,7 @@ export function runQuiz(ctx: UiCtx, opts: PlayQuizOptions, run: RunOptions = {})
         ),
       );
     } else {
-      const acc = q.answer as string[];
+      const acc = shownAnswers(q);
       lines.push(
         h('div', {}, h('b', {}, t('teacher.play.rightAnswer')), ` ${acc[0] ?? ''}`, acc.length > 1 ? h('span', { class: 'tq-muted' }, ` (${t('teacher.play.alsoAccepted', { list: acc.slice(1).join('; ') })})`) : null),
       );
