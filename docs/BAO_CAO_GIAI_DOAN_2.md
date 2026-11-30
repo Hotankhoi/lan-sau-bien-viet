@@ -47,6 +47,7 @@ Chỗ nối giữa các luồng do agent chính sửa khi gộp: App truyền c�
 
 ## 3. Chưa làm / làm khác đề bài
 
+- **Cập nhật 30/11/2026:** nhóm đã tạo dự án `lansau-cc9d8`, cấu hình đã gắn vào `src/services/config.ts`; chưa thử vòng thật. Lúc viết báo cáo này:
 - **Chưa có dự án Firebase thật** (điểm dừng 2). `src/services/config.ts` để `FIREBASE_CONFIG = null` → trên bản build thường, "Lớp của em" và "Trang giáo viên" báo "Chưa kết nối máy chủ lớp học", phần chơi một mình không đổi.
 - **Không có App Check** (cần reCAPTCHA – dịch vụ bên thứ ba) → xem rủi ro mục 9.
 - Security Rules **không giới hạn tần suất** đồng bộ / cổ vũ và không kiểm từng phần tử `answers[]`, `customQuestions[]` (vượt ngân sách 1.000 biểu thức của engine rules) – client kiểm thay (`firebase-validate.ts`). Bộ lọc từ cấm chạy ở client; rules chỉ kiểm độ dài + bộ ký tự. Biệt danh chỉ giáo viên của lớp thấy.

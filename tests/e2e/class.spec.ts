@@ -390,7 +390,7 @@ test('chứng nhận: đủ loài → biệt danh nhập tại chỗ (không g�
   expect(errors).toEqual([]);
 });
 
-test('chưa có máy chủ lớp học (không backend=fake) → báo chưa kết nối, chứng nhận vẫn mở được', async ({ page }) => {
+test('chưa có máy chủ lớp học (?test=1 không backend=fake) → báo chưa kết nối, chứng nhận vẫn mở được', async ({ page }) => {
   const errors = watchErrors(page);
   await seed(page, { save: smallSave() });
   await open(page, './?test=1');

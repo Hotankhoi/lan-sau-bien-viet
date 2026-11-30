@@ -172,8 +172,8 @@ _(gộp từ `docs/luong/HDKT_G.md`)_
 | File | Vai trò | Ai sở hữu |
 |---|---|---|
 | `src/services/types.ts` | Hợp đồng `ClassBackend`, kiểu tài liệu Firestore, `BackendError` | agent chính |
-| `src/services/index.ts` | `getBackend()` chọn bản: `?test=1&backend=fake` → bản giả; build có `VITE_FIREBASE_EMULATOR=1` → emulator; `FIREBASE_CONFIG` khác `null` → Firebase thật; còn lại → "chưa kết nối". SDK Firebase **tải lười** (import động), nên người chỉ chơi một mình không phải tải SDK. | agent chính |
-| `src/services/config.ts` | `FIREBASE_CONFIG` (đang `null`) + địa chỉ emulator | agent chính |
+| `src/services/index.ts` | `getBackend()` chọn bản: `?test=1&backend=fake` → bản giả; build có `VITE_FIREBASE_EMULATOR=1` → emulator; `?test=1` → không bao giờ chạm máy chủ thật ("chưa kết nối"); `FIREBASE_CONFIG` khác `null` → Firebase thật; còn lại → "chưa kết nối". SDK Firebase **tải lười** (import động), nên người chỉ chơi một mình không phải tải SDK. | agent chính |
+| `src/services/config.ts` | `FIREBASE_CONFIG` (dự án `lansau-cc9d8`) + địa chỉ emulator | agent chính |
 | `src/services/memory.ts` | Bản giả (unit test + e2e), kiểm quyền giống rules | agent chính |
 | `src/services/firebase.ts` | `createFirebaseBackend(opts)`: hiện thực toàn bộ `ClassBackend` bằng `firebase/app`, `firebase/auth`, `firebase/firestore`. Có hai app riêng: `lan-sau-hs` cho học sinh (ẩn danh) và `lan-sau-gv` cho giáo viên (Google). | G |
 | `src/services/firebase-validate.ts` | Hàm thuần: kiểm dữ liệu trước khi gửi (phần rules không kiểm được) + `toBackendError` (đổi lỗi Firebase sang mã của hợp đồng) | G |
@@ -334,7 +334,8 @@ Do **người của nhóm** tự làm, bằng tài khoản Google của nhóm ho
    - Nếu có dòng `measurementId` (chỉ có khi bật Analytics) thì bỏ đi.
    - Cấu hình web **không phải bí mật**: bảo mật dựa vào `firestore.rules`.
    - **Tuyệt đối không** đưa vào kho mã: file khóa service account (`*-firebase-adminsdk-*.json`), mật khẩu, hay token đăng nhập.
-   - Sau khi dán, hai e2e đang giả định *chưa có cấu hình* phải sửa (ví dụ chỉ chạy khi `FIREBASE_CONFIG` là `null`): `tests/e2e/teacher.spec.ts` ("chưa kết nối máy chủ lớp học") và `tests/e2e/class.spec.ts` ("chưa có máy chủ lớp học").
+   - **Đã làm 30/11/2026:** cấu hình của dự án `lansau-cc9d8` nằm trong `src/services/config.ts`.
+   - Kiểm thử không chạm máy chủ thật: `?test=1` luôn báo "chưa kết nối", và `playwright.config.ts` chặn các tên miền Firebase.
 8. **Đưa luật + chỉ mục lên dự án**, trên máy của người trong nhóm:
 
    ```bash

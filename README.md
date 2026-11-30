@@ -69,7 +69,7 @@ Repo đã có sẵn `.github/workflows/deploy.yml`: mỗi lần push lên nhánh
 
 ## Lớp học trực tuyến (giai đoạn 2)
 
-Dùng **Firebase** gói miễn phí Spark (Firestore + Authentication, không Cloud Functions). **Cần nhóm tự tạo dự án Firebase** và dán cấu hình vào `src/services/config.ts` – làm theo `docs/HUONG_DAN_KY_THUAT.md` mục 7.6. Khi chưa có cấu hình, "Lớp của em" và "Trang giáo viên" báo **"Chưa kết nối máy chủ lớp học"**; mọi phần chơi một mình vẫn dùng bình thường.
+Dùng **Firebase** gói miễn phí Spark (Firestore + Authentication, không Cloud Functions). Dự án Firebase của nhóm là `lansau-cc9d8`, cấu hình ở `src/services/config.ts` (cách tạo và đổi: `docs/HUONG_DAN_KY_THUAT.md` mục 7.6). Khi không có cấu hình, hoặc ở chế độ kiểm thử `?test=1`, "Lớp của em" và "Trang giáo viên" báo **"Chưa kết nối máy chủ lớp học"**; mọi phần chơi một mình vẫn dùng bình thường.
 
 | Địa chỉ (thêm vào sau `/lan-sau-bien-viet/`) | Dùng để |
 |---|---|
@@ -98,7 +98,7 @@ Dùng **Firebase** gói miễn phí Spark (Firestore + Authentication, không Cl
 4. **Duyệt câu hỏi** bài kiểm tra trước/sau (`reviewed: false`) và tài liệu giáo viên.
 5. Nếu muốn có nút **Báo lỗi nội dung**: điền email của nhóm/giáo viên (không dùng email học sinh) vào `contentReportEmail` trong `src/data/contact.json`.
 6. **Chơi thử** trên laptop và máy tính bảng, ghi lại góp ý.
-7. **Tạo dự án Firebase** (giai đoạn 2) theo `docs/HUONG_DAN_KY_THUAT.md` mục 7.6 và gửi cấu hình web cho người làm kỹ thuật. Chưa có thì lớp học trực tuyến chưa dùng được.
+7. ~~**Tạo dự án Firebase**~~ – đã tạo và gắn cấu hình 30/11/2026. Còn phải **thêm `hotankhoi.github.io` vào Authorized domains** và thử một vòng thật (tạo lớp, vào lớp, nộp bài) – `docs/HUONG_DAN_KY_THUAT.md` mục 7.6, bước 5 và 10.
 8. **Duyệt ngân hàng câu hỏi** `src/themes/bien-viet/questions.json` (278 câu `reviewed: false`; 44 câu vận dụng cần duyệt trước), **rà danh sách từ cấm** `src/data/blocked-words.json`, **duyệt thư gửi phụ huynh** và hướng dẫn lớp học trong `docs/giao-vien/`.
 9. **Duyệt nội dung giai đoạn 3**: 2 chương cốt truyện + 2 sự kiện (`reviewed: false`, câu `CAN_XAC_MINH` trong `docs/NOI_DUNG_CAN_XAC_MINH.md`), bản dịch tiếng Anh (`docs/BAN_DICH_CAN_DUYET.md` – ưu tiên tên loài, IUCN, lưu ý nguy hiểm, bảo tồn, trang Quyền riêng tư). Trang **Các gói** chưa có giá: chỉ điền khi nhóm có bảng giá.
 

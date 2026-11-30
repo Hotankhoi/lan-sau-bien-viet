@@ -308,7 +308,7 @@ test('giáo viên tạo lớp + đề (ngân hàng + CSV) → học sinh làm b�
 
 test('chưa kết nối máy chủ lớp học: thông báo + công cụ không cần máy chủ', async ({ page }) => {
   const errors = watchErrors(page);
-  // bản build chưa có cấu hình Firebase (src/services/config.ts: FIREBASE_CONFIG = null) và không có backend=fake
+  // ?test=1 không có backend=fake → không bao giờ nối máy chủ thật (src/services/index.ts)
   await open(page, './?test=1&mode=teacher');
   await expect(page.locator('[data-role="not-configured"]')).toHaveText('Chưa kết nối máy chủ lớp học. Phần chơi một mình vẫn dùng bình thường.', { timeout: 60_000 });
   await expect(page.locator('[data-act="sign-in"]')).toHaveCount(0);
@@ -316,5 +316,27 @@ test('chưa kết nối máy chủ lớp học: thông báo + công cụ không 
   await expectNoHScroll(page);
   await page.locator('[data-tool="lesson"]').click();
   await expect(page.locator('.lb-tasks')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('đã có cấu hình máy chủ: hiện nút đăng nhập Google; mất mạng thì báo lỗi dễ hiểu, không treo', async ({ page }) => {
+  const errors = watchErrors(page);
+  const hit: string[] = [];
+  page.on('response', (r) => {
+    if (/identitytoolkit|securetoken|firestore\.googleapis|firebaseapp\.com/.test(r.url())) hit.push(r.url());
+  });
+  await page.addInitScript(() => localStorage.setItem('lan-sau-save-v1', JSON.stringify({ version: 3, tutorialDone: true, onboardingDone: true })));
+  await open(page, './?mode=teacher');
+  const btn = page.locator('[data-act="sign-in"]');
+  await expect(btn).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('[data-role="not-configured"]')).toHaveCount(0);
+  for (const tool of ['lesson', 'classroom', 'parents']) await expect(page.locator(`[data-tool="${tool}"]`)).toBeVisible();
+  await expectNoHScroll(page);
+  // playwright.config.ts chặn máy chủ thật → như máy mất mạng
+  await btn.click();
+  await expect(page.locator('.tq-err')).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('.tq-err')).toHaveText(/^(Không kết nối được máy chủ|Cửa sổ đăng nhập đã đóng)/);
+  await expect(btn).toBeEnabled();
+  expect(hit).toEqual([]);
   expect(errors).toEqual([]);
 });

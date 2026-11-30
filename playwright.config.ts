@@ -8,6 +8,10 @@ import { defineConfig } from '@playwright/test';
 const PORT = Number(process.env.PW_PORT ?? 4173);
 const BASE_URL = `http://127.0.0.1:${PORT}/lan-sau-bien-viet/`;
 
+/** Bản build có cấu hình Firebase thật: e2e không bao giờ được chạm tới máy chủ thật → các tên miền này không phân giải được. */
+const BLOCKED = ['firestore.googleapis.com', 'identitytoolkit.googleapis.com', 'securetoken.googleapis.com', 'apis.google.com', 'accounts.google.com', '*.firebaseapp.com', '*.web.app'];
+const BLOCK_FIREBASE = `--host-resolver-rules=${BLOCKED.map((d) => `MAP ${d} ~NOTFOUND`).join(',')}`;
+
 export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 120_000,
@@ -18,7 +22,7 @@ export default defineConfig({
   use: {
     baseURL: BASE_URL,
     channel: process.env.PW_CHANNEL ?? 'msedge',
-    launchOptions: { args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] },
+    launchOptions: { args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', BLOCK_FIREBASE] },
     trace: 'off',
   },
   projects: [

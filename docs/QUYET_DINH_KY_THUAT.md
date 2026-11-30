@@ -741,7 +741,7 @@ Người dùng vắng mặt trong lúc làm; chỗ nào hợp đồng chưa nói
 
 39. **"Trang thử tạm"** cho phần học sinh trong e2e (luồng I chưa ghép "Lớp của em"): `window.__lanSauTeacherTest.playAsStudent(mã, biệt danh, quizId, {failTimes})` trong `src/ui/teacher/testHook.ts`, **chỉ có khi `?test=1&backend=fake`**; gọi đúng các lệnh backend của học sinh (`ensureStudent`, `joinClass`, `getQuiz`, `submitResult`) và `playQuiz` thật; `failTimes` giả lỗi mạng để thử nút Thử lại.
 40. Cờ "nghi bấm bừa" trong e2e kiểm tra bằng 2 bài làm ghi thẳng vào "máy chủ" giả (localStorage) với thời gian biết trước (bài của học sinh thật làm bằng Playwright có thời gian không cố định).
-41. Test "chưa kết nối máy chủ" dựa vào `FIREBASE_CONFIG = null` trong bản build (đúng hiện trạng giai đoạn 2).
+41. Test "chưa kết nối máy chủ" dựa vào `FIREBASE_CONFIG = null` trong bản build (đúng hiện trạng giai đoạn 2). Từ 30/11/2026 dựa vào `?test=1`: đã có dự án `lansau-cc9d8`, và chế độ kiểm thử không được nối máy chủ thật vì bộ lưu kiểm thử có tiến trình giả.
 
 ### Luồng I – Lớp của em, bài về nhà, thách đấu, chứng nhận, trang tin cậy
 
