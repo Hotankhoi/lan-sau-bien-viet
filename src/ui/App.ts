@@ -197,6 +197,7 @@ export class App {
   private hotkey(k: 'journal' | 'pause') {
     if (k === 'journal') {
       if (this.journal) this.journal.close();
+      else if (this.screen === 'dive' && this.hud?.hasModal()) return; // thẻ loài mới / cảnh báo đang mở: trả lời thẻ trước
       else if (this.screen === 'dive' || this.screen === 'title' || this.screen === 'map') this.openJournal();
       return;
     }
@@ -204,7 +205,7 @@ export class App {
       if (!this.journal.back()) this.journal.close();
       return;
     }
-    if (this.screen === 'dive') this.togglePause();
+    if (this.screen === 'dive' && !(this.hud?.hasModal() && !this.pauseEl)) this.togglePause();
   }
 
   openJournal(id?: string) {
@@ -212,11 +213,17 @@ export class App {
     const wasPaused = Input.paused;
     Input.paused = true;
     resetControls();
+    // mở từ màn Tạm dừng: giấu bảng tạm dừng (nó nằm trên Sổ tay), đóng Sổ tay thì hiện lại
+    if (this.pauseEl) this.pauseEl.hidden = true;
     this.journal = new Journal(
       this.root,
       () => {
         this.journal = null;
-        if (this.screen === 'dive' && !this.pauseEl && !wasPaused) Input.paused = false;
+        if (this.pauseEl) this.pauseEl.hidden = false;
+        if (this.screen === 'dive' && !this.pauseEl && !wasPaused) {
+          Input.paused = false;
+          this.hud?.flushModals();
+        }
         if (this.screen === 'title') this.title();
       },
       id,
@@ -228,6 +235,7 @@ export class App {
       this.pauseEl.remove();
       this.pauseEl = null;
       Input.paused = false;
+      this.hud?.flushModals();
       return;
     }
     Input.paused = true;
@@ -384,6 +392,7 @@ export class App {
       this.root,
       (id) => this.openJournal(id),
       () => this.hotkey('pause'),
+      () => !!(this.pauseEl || this.journal),
     );
     Flow.dive(region, tier, { classroom: this.classMode });
   }

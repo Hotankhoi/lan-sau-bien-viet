@@ -3,6 +3,8 @@ import { bus, type HudState, type PhotoResult } from '../game/bus';
 import { Input } from '../game/input';
 import { SPECIES_BY_ID, RARITY_INFO, DANGER_INFO, REDBOOK_COLOR, CONSERVATION_FALLBACK, isProtected, type Species, sciName } from '../data/types';
 import { Save } from '../systems/Save';
+import { shouldMove } from '../core/overlap';
+import { photoImg } from './photoImg';
 import { h, artUrl, stars, fmt, fmt1 } from './dom';
 import { touchLayer, touchPauseButton } from './controls';
 import type { AchievementDef } from '../systems/Achievement';
@@ -68,16 +70,21 @@ export class Hud {
   private scanBtn: HTMLElement;
   private scanCd: HTMLElement;
   private tut: HTMLElement | null = null;
+  /** lúc xét chỗ đặt hướng dẫn gần nhất (ms) */
+  private tutAt = 0;
   private popT: number | undefined;
   private offs: (() => void)[] = [];
   private queue: (() => void)[] = [];
   private modalOpen = false;
+  private dead = false;
   private lastStars = -1;
 
   constructor(
     private root: HTMLElement,
     private openJournal: (id?: string) => void,
     openPause: () => void,
+    /** màn Tạm dừng hoặc Sổ tay đang mở trên lượt lặn */
+    private busy: () => boolean = () => false,
   ) {
     this.o2Bar = h('i');
     this.o2Txt = h('span', { class: 'o2-txt' }, t('controls.hud.pct', { n: 100 }));
@@ -146,6 +153,7 @@ export class Hud {
   }
 
   destroy() {
+    this.dead = true;
     this.offs.forEach((f) => f());
     this.el.remove();
     this.tut?.remove();
@@ -153,15 +161,26 @@ export class Hud {
     clearTimeout(this.popT);
   }
 
+  /** Đang có thẻ (loài mới, cảnh báo) hoặc màn so sánh mở trên lượt lặn. */
+  hasModal(): boolean {
+    return this.modalOpen;
+  }
   private enqueue(fn: () => void) {
-    if (this.modalOpen) this.queue.push(fn);
+    if (this.dead) return;
+    // đang tạm dừng hoặc mở Sổ tay: thẻ đợi tới khi người chơi quay lại lượt lặn
+    if (this.modalOpen || this.busy()) this.queue.push(fn);
     else fn();
   }
   private closeModal() {
     this.modalOpen = false;
+    if (this.dead || this.busy()) return;
     Input.paused = false;
-    const next = this.queue.shift();
-    if (next) next();
+    this.flushModals();
+  }
+  /** Mở thẻ đang đợi (gọi khi đóng màn Tạm dừng / Sổ tay). */
+  flushModals() {
+    if (this.dead || this.modalOpen || this.busy()) return;
+    this.queue.shift()?.();
   }
 
   private update(s: HudState) {
@@ -194,12 +213,16 @@ export class Hud {
       this.vf.style.opacity = '0';
       this.aimHud(null);
     }
+    this.placeTutorial(s);
     // markers
     const ms = this.markers;
     while (ms.children.length < s.markers.length) ms.appendChild(h('div', { class: 'marker' }));
     while (ms.children.length > s.markers.length) ms.lastChild!.remove();
     s.markers.forEach((m, i) => {
       const el = ms.children[i] as HTMLElement;
+      // nhãn cảnh báo rơi vào tên trên khung ngắm → đứng ngay trên tên
+      const f = s.frame;
+      if (f && m.kind === 'warn' && Math.abs(m.x - f.x - f.w / 2) < 150 && m.y > f.y - 46 && m.y < f.y + 22) m.y = f.y - 42;
       el.className = `marker ${m.kind}${m.kind === 'warn' && m.label && m.label !== DANGER_INFO.can_than.name ? ' d' : ''}`;
       el.style.left = `${m.x}px`;
       el.style.top = `${m.y}px`;
@@ -283,6 +306,7 @@ export class Hud {
         : h('div', { class: 'pp-name pp-none' }, r.reason ?? t('controls.photo.none')),
     );
     this.el.appendChild(pop);
+    this.tutAt = 0;
     this.popT = window.setTimeout(() => pop.remove(), 3200);
     if (sp && r.isNew) {
       const delay = sp.rarity === 'huyen_thoai' ? 1700 : 500;
@@ -295,9 +319,11 @@ export class Hud {
     Input.paused = true;
     Input.aim = false;
     const legend = sp.rarity === 'huyen_thoai';
+    // sang Sổ tay: thẻ kế tiếp (nếu có) đợi tới khi đóng Sổ tay
     const closeNow = () => {
       wrap.remove();
-      this.closeModal();
+      this.modalOpen = false;
+      Input.paused = false;
     };
     // sau thẻ "Ghi nhận loài mới": tự mở màn "So sánh: Trong game – Ngoài đời" (nếu cài đặt bật)
     const close = () => {
@@ -361,7 +387,7 @@ export class Hud {
           'div',
           { class: 'dcard pcard glass' },
           h('div', { class: 'new-tag' }, t('controls.card.protectTag')),
-          h('div', { class: 'p-photo' }, h('img', { src: photo || artUrl(sp.id), alt: photo ? t('controls.card.photoAlt', { name: sp.nameVi }) : sp.nameVi })),
+          h('div', { class: 'p-photo' }, photo ? photoImg(sp.id, photo, { alt: t('controls.card.photoAlt', { name: sp.nameVi }) }) : h('img', { src: artUrl(sp.id), alt: sp.nameVi })),
           h('h3', {}, sp.nameVi),
           h('div', { class: 'sci' }, sciName(sp)),
           h('div', { class: 'badges', style: 'margin:10px 0' }, rarityBadge(sp), sp.redBookVN ? redBookBadge() : null),
@@ -400,13 +426,64 @@ export class Hud {
     this.root.appendChild(m);
   }
 
+  /** Cảm ứng: gợi ý dưới khung ngắm rơi vào joystick / cụm nút → đưa lên trên khung. */
+  private placeHint(s: HudState) {
+    const btns = this.el.querySelectorAll('.touch .joy, .touch .tbtn');
+    if (!s.frame || !btns.length || !this.vfHint.textContent) return;
+    const box = this.el.getBoundingClientRect();
+    const f = s.frame;
+    const w = this.vfHint.offsetWidth;
+    const hh = this.vfHint.offsetHeight;
+    const cx = f.x + f.w / 2 + shiftInside(f.x + f.w / 2, w, this.el.clientWidth);
+    const below = { x: cx - w / 2, y: f.y + f.h + 24, w, h: hh };
+    const above = { x: cx - w / 2, y: f.y - 42 - hh, w, h: hh };
+    const obstacles = [...btns, ...(this.tut ? [this.tut] : [])].map((b) => {
+      const r = b.getBoundingClientRect();
+      return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height };
+    });
+    const up = this.vf.classList.contains('hint-up');
+    if (above.y > 0 && shouldMove(up ? above : below, up ? below : above, obstacles)) this.vf.classList.toggle('hint-up');
+    else if (up && !shouldMove(below, above, obstacles)) this.vf.classList.remove('hint-up');
+  }
+
+  /** Hướng dẫn đang che khung ngắm/gợi ý hoặc thợ lặn → dời sang đầu kia của màn hình (nếu chỗ kia thoáng hơn). */
+  private placeTutorial(s: HudState) {
+    const tut = this.tut;
+    const now = performance.now();
+    if (now - this.tutAt < 350) return;
+    this.tutAt = now;
+    this.placeHint(s);
+    if (!tut) return;
+    const box = this.el.getBoundingClientRect();
+    // màn ngang thấp và tiết học có chỗ đặt riêng (ui.css)
+    if (box.height <= 500 || this.root.querySelector(':scope > .lesson-timer')) {
+      tut.classList.remove('flip');
+      return;
+    }
+    const rect = () => {
+      const r = tut.getBoundingClientRect();
+      return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height };
+    };
+    const obstacles = [{ x: s.diver.x - 70, y: s.diver.y - 40, w: 140, h: 80 }];
+    if (s.frame) {
+      const hint = this.vfHint.textContent ? this.vfHint.offsetHeight + 28 : 12;
+      obstacles.push({ x: s.frame.x, y: s.frame.y - 34, w: s.frame.w, h: s.frame.h + 34 + hint });
+    }
+    const pop = this.el.querySelector('.photo-pop')?.getBoundingClientRect();
+    if (pop) obstacles.push({ x: pop.left - box.left, y: pop.top - box.top, w: pop.width, h: pop.height });
+    const cur = rect();
+    tut.classList.toggle('flip');
+    if (!shouldMove(cur, rect(), obstacles)) tut.classList.toggle('flip');
+  }
+
   private tutorial(x: { step: number; total: number; text: string } | null) {
+    const flip = !!x && !!this.tut?.classList.contains('flip');
     this.tut?.remove();
     this.tut = null;
     if (!x) return;
     this.tut = h(
       'div',
-      { class: `tutorial glass${this.el.classList.contains('has-touch') ? ' on-touch' : ''}`, role: 'status' },
+      { class: `tutorial glass${this.el.classList.contains('has-touch') ? ' on-touch' : ''}${flip ? ' flip' : ''}`, role: 'status' },
       h('span', { class: 'step' }, t('controls.tutorial.step', { n: x.step + 1, total: x.total })),
       h('span', { class: 'tut-text' }, x.text),
       h('button', { class: 'btn ghost', onclick: () => bus.emit('tutorial:skip') }, t('controls.tutorial.skip')),

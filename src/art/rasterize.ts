@@ -43,27 +43,38 @@ export function measure(defs: string, inner: string, viewBox: [number, number], 
   return [x, y, x2 - x, y2 - y];
 }
 
-/** Vẽ chuỗi SVG hoàn chỉnh lên canvas kích thước w×h. */
-export function svgToCanvas(svg: string, w: number, h: number): Promise<HTMLCanvasElement> {
+/** Nạp chuỗi SVG hoàn chỉnh thành ảnh (chưa vẽ ra điểm ảnh). Lỗi → null. */
+export function loadSvg(svg: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(w));
-    canvas.height = Math.max(1, Math.round(h));
     const img = new Image();
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
     img.onload = () => {
-      const ctx = canvas.getContext('2d')!;
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       URL.revokeObjectURL(url);
-      resolve(canvas);
+      resolve(img);
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
       console.warn('Không rasterize được SVG');
-      resolve(canvas);
+      resolve(null);
     };
     img.src = url;
   });
+}
+
+/**
+ * Vẽ ảnh SVG lên canvas w×h. `cpu`: vẽ bằng CPU – đưa lên GPU ngay không phải đọc ngược (nhanh hơn khi cần liền).
+ */
+export function drawSvg(img: HTMLImageElement | null, w: number, h: number, cpu = false): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(w));
+  canvas.height = Math.max(1, Math.round(h));
+  if (img) canvas.getContext('2d', { willReadFrequently: cpu })!.drawImage(img, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
+/** Vẽ chuỗi SVG hoàn chỉnh lên canvas kích thước w×h. */
+export async function svgToCanvas(svg: string, w: number, h: number): Promise<HTMLCanvasElement> {
+  return drawSvg(await loadSvg(svg), w, h);
 }
 
 export interface BuiltPart {
@@ -85,12 +96,27 @@ export interface BuiltCreature {
 
 const cache = new Map<string, Promise<BuiltCreature>>();
 
-/** Độ phân giải texture mặc định (đặt theo chất lượng đồ họa). */
-export const RasterSettings = { res: Math.min(2, window.devicePixelRatio || 1) * 1.15, maxTex: 4096 };
+/**
+ * Độ phân giải texture mặc định (px texture / px game). Tối thiểu 1,5: camera phóng tới 1,25 lần trên màn hình lớn,
+ * thấp hơn mức đó hình trong game bị nhòe.
+ */
+export const RasterSettings = { res: Math.max(1.5, Math.min(2, window.devicePixelRatio || 1) * 1.15), maxTex: 4096 };
 
-async function addTexture(scene: Phaser.Scene, key: string, svg: string, w: number, h: number) {
+export interface RasterSource {
+  svg: (w: number, h: number) => string;
+  w: number;
+  h: number;
+}
+const sources = new Map<string, RasterSource>();
+/** Cách vẽ lại một texture ở cỡ khác (cho ảnh chụp nét – photoDetail.ts). */
+export function rasterSource(key: string): RasterSource | undefined {
+  return sources.get(key);
+}
+
+async function addTexture(scene: Phaser.Scene, key: string, svg: (w: number, h: number) => string, w: number, h: number, detail = true) {
+  if (detail) sources.set(key, { svg, w, h });
   if (scene.textures.exists(key)) return;
-  const canvas = await svgToCanvas(svg, w, h);
+  const canvas = await svgToCanvas(svg(w, h), w, h);
   if (!scene.textures.exists(key)) scene.textures.addCanvas(key, canvas);
 }
 
@@ -115,14 +141,14 @@ export function buildCreature(scene: Phaser.Scene, art: CreatureArt, displayLeng
     if (bendLayers.length) {
       const inner = bendLayers.map((l) => l.svg).join('');
       const crop = measure(art.defs, inner, art.viewBox);
-      const svg = composeSvg({ ...art, layers: bendLayers }, { mode: 'game', crop, width: crop[2] * scale * res, height: crop[3] * scale * res });
+      const svg = (w: number, h: number) => composeSvg({ ...art, layers: bendLayers }, { mode: 'game', crop, width: w, height: h });
       await addTexture(scene, k('body'), svg, crop[2] * scale * res, crop[3] * scale * res);
       result.body = { key: k('body'), crop };
     }
     for (const layer of ordered) {
       if (isBending(layer)) continue;
       const crop = measure(art.defs, layer.svg, art.viewBox, 0.03);
-      const svg = composeSvg({ ...art, layers: [layer] }, { mode: 'game', crop, width: crop[2] * scale * res, height: crop[3] * scale * res, alarm: 1 });
+      const svg = (w: number, h: number) => composeSvg({ ...art, layers: [layer] }, { mode: 'game', crop, width: w, height: h, alarm: 1 });
       const key = k(layer.name);
       await addTexture(scene, key, svg, crop[2] * scale * res, crop[3] * scale * res);
       (layer.z === 'back' ? result.back : result.front).push({ layer, key, crop });
@@ -140,9 +166,12 @@ export async function buildStatic(
   a: { viewBox: [number, number]; defs: string; svg: string },
   w: number,
   h: number,
+  /** true = có thể vẽ lại bản nét khi chụp ảnh (vật thể nhỏ, không phải nền) */
+  detail = false,
 ): Promise<string> {
   if (scene.textures.exists(key)) return key;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${a.viewBox[0]} ${a.viewBox[1]}" width="${Math.round(w)}" height="${Math.round(h)}" preserveAspectRatio="none"><defs>${a.defs}</defs>${a.svg}</svg>`;
-  await addTexture(scene, key, svg, w, h);
+  const svg = (sw: number, sh: number) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${a.viewBox[0]} ${a.viewBox[1]}" width="${Math.round(sw)}" height="${Math.round(sh)}" preserveAspectRatio="none"><defs>${a.defs}</defs>${a.svg}</svg>`;
+  await addTexture(scene, key, svg, w, h, detail);
   return key;
 }

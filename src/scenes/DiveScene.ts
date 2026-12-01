@@ -10,7 +10,10 @@ import { SPECIES, SPECIES_BY_ID, RARITY_INFO, DANGER_INFO, speciesOf, type Regio
 import shopData from '../data/shop.json';
 import { getArt } from '../art/species';
 import { displayLengthFor } from '../art/contract';
+import { prepareDetail, swapInDetail, type DetailWant } from '../art/photoDetail';
 import { buildCreature, buildStatic } from '../art/rasterize';
+import { PHOTO_SIZE, PHOTO_THUMB, photoTiles, zoomOrigin } from '../core/photoTiles';
+import { PhotoStore } from '../systems/PhotoStore';
 import diverArt from '../art/diver';
 import subArt from '../art/submarine';
 import { TRASH } from '../art/trash';
@@ -143,6 +146,9 @@ function tutorialText(id: TutorialId): string {
 
 const toRect = (r: Phaser.Geom.Rectangle): Rect => ({ x: r.x, y: r.y, w: r.width, h: r.height });
 
+/** Thời gian đứng hình tối đa (ms) để vẽ bản nét lúc chụp. */
+const PHOTO_DETAIL_MS = 450;
+
 export class DiveScene extends Phaser.Scene {
   params!: DiveParams;
   world!: World;
@@ -256,6 +262,7 @@ export class DiveScene extends Phaser.Scene {
     this.lock = null;
     this.lockT = 0;
     this.frameW = 0;
+    this.photoHold = false;
     this.aimFrame = null;
     this.aiming = false;
   }
@@ -740,7 +747,7 @@ export class DiveScene extends Phaser.Scene {
   // ---------------- Vòng lặp ----------------
 
   update(time: number, deltaMs: number) {
-    if (!this.ready) return;
+    if (!this.ready || this.photoHold) return;
     const realDt = Math.min(0.05, deltaMs / 1000);
     if (Input.paused && this.params.mode === 'dive') {
       this.updateFx(time);
@@ -1175,22 +1182,37 @@ export class DiveScene extends Phaser.Scene {
     this.lock = null; // chụp xong thì thôi "ngắm nhanh": chạm lần nữa để chọn lại
     Sound.shutter();
     bus.emit('flash');
-    const dpr = View.dpr;
-    const cap = (cb: (url: string) => void) => {
-      this.game.renderer.snapshotArea(Math.round(screen.x * dpr), Math.round(screen.y * dpr), Math.max(1, Math.round(screen.w * dpr)), Math.max(1, Math.round(screen.h * dpr)), (img) => {
+    // chụp sau khi cả khung hình này cập nhật xong (camera, sinh vật, đèn đã ở vị trí mới)
+    const cap = (cb: (url: string, hd: HTMLCanvasElement | null) => void) => {
+      this.events.once(Phaser.Scenes.Events.POST_UPDATE, async () => {
+        let hd: HTMLCanvasElement | null = null;
+        let url = '';
+        this.photoHold = true;
         try {
-          const cv = document.createElement('canvas');
-          cv.width = 300;
-          cv.height = 210;
-          const ctx = cv.getContext('2d')!;
-          ctx.drawImage(img as HTMLImageElement, 0, 0, 300, 210);
-          cb(cv.toDataURL('image/jpeg', 0.78));
+          // không bao giờ đứng hình lâu: trình duyệt nạp hình chậm (thẻ bị ẩn…) thì chụp luôn bằng hình thường
+          await Promise.race([prepareDetail(this, this.detailWants(toRect(world), g.c), Save.data.settings.quality, PHOTO_DETAIL_MS), new Promise((r) => setTimeout(r, PHOTO_DETAIL_MS * 2))]);
         } catch {
-          cb('');
+          /* không có bản nét: ảnh dùng hình thường */
         }
+        this.photoHold = false;
+        if (!this.sys.isActive()) return; // đã rời lượt lặn giữa chừng
+        try {
+          hd = this.renderPhoto(screen);
+          const cv = document.createElement('canvas');
+          cv.width = PHOTO_THUMB.w;
+          cv.height = PHOTO_THUMB.h;
+          const ctx = cv.getContext('2d')!;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(hd, 0, 0, cv.width, cv.height);
+          url = cv.toDataURL('image/jpeg', 0.82);
+        } catch (e) {
+          console.warn('photo render failed', e);
+          hd = null;
+        }
+        cb(url, hd);
       });
     };
-    cap((photo) => {
+    cap((photo, hd) => {
       const res: PhotoResult = { speciesId: null, stars: 0, points: 0, isNew: false, photo, quality: 0, reason: g.reason };
       if (g.c && g.stars > 0) {
         const sp = g.c.sp;
@@ -1207,22 +1229,28 @@ export class DiveScene extends Phaser.Scene {
         res.isNew = !Save.discovered(sp.id);
         this.session.research += points;
         if (res.isNew) this.session.newSpecies.push(sp.id);
+        let kept = false;
         Save.update((d) => {
           d.research += points;
           d.researchTotal += points;
           d.stats.photos++;
           if (stars >= 3) d.stats.threeStarPhotos++;
           const rec = d.species[sp.id];
-          if (!rec) d.species[sp.id] = { count: 1, bestStars: stars, photo, firstSeen: Date.now() };
-          else {
+          if (!rec) {
+            d.species[sp.id] = { count: 1, bestStars: stars, photo, firstSeen: Date.now() };
+            kept = true;
+          } else {
             rec.count++;
             // sao cũ không bao giờ bị hạ; ảnh chỉ thay khi bằng hoặc nhiều sao hơn
             if (stars >= rec.bestStars) {
               rec.bestStars = stars;
               rec.photo = photo;
+              kept = true;
             }
           }
         });
+        // nén ngay (toBlob đợi lúc trình duyệt rảnh – game đang chạy thì có khi chậm vài giây)
+        if (kept && hd && photo) void PhotoStore.put(sp.id, photo, hd.toDataURL('image/jpeg', 0.9));
         if (res.isNew && sp.rarity === 'huyen_thoai') {
           this.slowmo = 0.25;
           this.slowmoT = 2.2;
@@ -1237,6 +1265,108 @@ export class DiveScene extends Phaser.Scene {
       }
       checkAchievements();
     });
+  }
+
+  /**
+   * Vẽ lại đúng vùng khung ngắm ở cỡ ảnh (nét hơn màn hình nhiều lần): phóng camera quanh khung, vẽ từng ô vừa canvas rồi
+   * ghép. Vẽ thêm và trả lại trạng thái cũ trong cùng một nhịp nên người chơi không thấy. Ảnh không có thợ lặn, bóng
+   * tiền cảnh mờ, viền tối khi ngắm, viền đỏ khi thiếu oxy – giống ảnh do chính thợ lặn chụp.
+   */
+  private renderPhoto(screen: Rect): HTMLCanvasElement {
+    const r = this.game.renderer;
+    const cam = this.cameras.main;
+    const dpr = View.dpr;
+    const size = PHOTO_SIZE[Save.data.settings.quality];
+    const out = document.createElement('canvas');
+    out.width = size.w;
+    out.height = size.h;
+    const ctx = out.getContext('2d')!;
+    ctx.imageSmoothingQuality = 'high';
+    const z = cam.zoom;
+    // px ảnh mỗi px canvas; k·z = 1 thì không có gốc phóng: lệch một chút, ảnh vẽ ra co lại đúng cỡ
+    const want = size.w / Math.max(1, screen.w * dpr);
+    const k = zoomOrigin(0, z, want, 0) === null ? want * 1.03 : want;
+    const fit = k / want;
+    const fx = this.fx;
+    const keepFx = fx ? { ...fx.params } : null;
+    const keep = { ox: cam.originX, oy: cam.originY, bounds: cam.useBounds };
+    const hidden: { setVisible(v: boolean): unknown }[] = [];
+    for (const o of [this.diver, this.shadows.get('diver'), this.scanRing]) {
+      if (o?.visible) {
+        o.setVisible(false);
+        hidden.push(o);
+      }
+    }
+    const showFg = this.world.hideForeground();
+    const swapBack = swapInDetail(this);
+    try {
+      cam.useBounds = false;
+      cam.setZoom(k * z);
+      for (const t of photoTiles(Math.round(size.w * fit), Math.round(size.h * fit), cam.width, cam.height)) {
+        // góc trên-trái của ô, tính theo px canvas đang hiển thị
+        const X = screen.x * dpr + t.x / k;
+        const Y = screen.y * dpr + t.y / k;
+        const ox = zoomOrigin(cam.width / 2, z, k, X);
+        const oy = zoomOrigin(cam.height / 2, z, k, Y);
+        if (ox === null || oy === null) continue;
+        cam.setOrigin(ox / cam.width, oy / cam.height);
+        if (fx && keepFx) {
+          Object.assign(fx.params, keepFx, {
+            lampX: (keepFx.lampX - X) * k,
+            lampY: (keepFx.lampY - Y) * k,
+            selfX: (keepFx.selfX - X) * k,
+            selfY: (keepFx.selfY - Y) * k,
+            haloR: keepFx.haloR * k,
+            lampRange: keepFx.lampRange * k,
+            scrollX: (keepFx.scrollX + X) * k,
+            scrollY: (keepFx.scrollY + Y) * k,
+            zoom: keepFx.zoom * k,
+            wobble: 0,
+            vignette: 0,
+            aim: 0,
+            hurt: 0,
+            lowO2: 0,
+          });
+        }
+        r.preRender();
+        this.sys.render(r);
+        r.postRender();
+        ctx.drawImage(this.game.canvas, 0, 0, t.w, t.h, t.x / fit, t.y / fit, t.w / fit, t.h / fit);
+      }
+    } finally {
+      swapBack();
+      showFg();
+      hidden.forEach((o) => o.setVisible(true));
+      cam.setZoom(z);
+      cam.setOrigin(keep.ox, keep.oy);
+      cam.useBounds = keep.bounds;
+      if (fx && keepFx) Object.assign(fx.params, keepFx);
+    }
+    return out;
+  }
+
+  /** Đang dựng ảnh: game đứng hình rất ngắn (dưới chớp đèn) để vẽ bản nét đúng khoảnh khắc bấm chụp. */
+  private photoHold = false;
+
+  /** Những hình nằm trong khung ảnh, xếp theo thứ tự ưu tiên: chủ thể, sinh vật khác (gần tâm trước), vật thể. */
+  private detailWants(frame: Rect, subject: Creature | null): DetailWant[] {
+    const ppu = PHOTO_SIZE[Save.data.settings.quality].w / frame.w;
+    const cx = frame.x + frame.w / 2;
+    const cy = frame.y + frame.h / 2;
+    const out: DetailWant[] = [];
+    const inFrame = this.creatures
+      .filter((c) => c === subject || (c.view.visible && intersectArea(c.rect, frame) > 0))
+      .sort((p, q) => (p === subject ? -1 : q === subject ? 1 : Math.hypot(p.x - cx, p.y - cy) - Math.hypot(q.x - cx, q.y - cy)));
+    for (const c of inFrame) {
+      const bt = c.view.built;
+      for (const part of [bt.body, ...bt.back, ...bt.front]) if (part) out.push({ key: part.key, pxPerTex: ppu / bt.res });
+    }
+    for (const pr of this.world.props) {
+      if (intersectArea({ x: pr.x - pr.w / 2, y: pr.y - pr.h, w: pr.w, h: pr.h }, frame) <= 0) continue;
+      const key = pr.obj.texture.key;
+      out.push({ key, pxPerTex: (ppu * pr.h) / Math.max(1, this.textures.get(key).source[0].height) });
+    }
+    return out;
   }
 
   private doScan() {
@@ -1423,6 +1553,7 @@ export class DiveScene extends Phaser.Scene {
       surfacing: this.surfaceT,
       sprint: Input.sprint,
       frame,
+      diver: toScreen(this.dx, this.dy),
       markers,
       minimap: {
         diverX: this.dx,

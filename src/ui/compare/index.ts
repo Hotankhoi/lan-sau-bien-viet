@@ -11,6 +11,7 @@ import { isUnverified, toSpeciesView } from '../../core/species';
 import { maxStarsFor } from '../../core/photoScore';
 import { t } from '../../core/i18n';
 import { Save } from '../../systems/Save';
+import { photoImg } from '../photoImg';
 import { h, artUrl, stars } from '../dom';
 import type { UiCtx } from '../ctx';
 import './compare.css';
@@ -140,7 +141,7 @@ export function openCompare(root: HTMLElement, speciesId: string, opts: OpenOpts
   const name = sp.nameVi;
   return overlay(root, 'compare', t('compare.title'), (close) => {
     const gameImg = rec?.photo
-      ? h('img', { src: rec.photo, alt: t('compare.photoAlt', { name }), decoding: 'async' })
+      ? photoImg(speciesId, rec.photo, { alt: t('compare.photoAlt', { name }) })
       : h('img', { src: artUrl(speciesId), alt: t('compare.artAlt', { name }), decoding: 'async', class: 'art' });
     const gameSub = rec?.photo
       ? h('div', { class: 'cmp-sub' }, t('compare.yourPhoto'), ' ', stars(rec.bestStars ?? 0, maxStarsFor(sp.behavior)))

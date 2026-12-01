@@ -9,6 +9,7 @@ import { challengeLink } from '../../core/appMode';
 import { maxStarsFor } from '../../core/photoScore';
 import { SPECIES_BY_ID, type Species, sciName } from '../../data/types';
 import { Save } from '../../systems/Save';
+import { PhotoStore } from '../../systems/PhotoStore';
 import { Sound } from '../../systems/Audio';
 import { toast } from '../Hud';
 import { artUrl, h } from '../dom';
@@ -52,7 +53,7 @@ export function shareCardButton(speciesId: string): HTMLElement | null {
 export async function downloadShareCard(sp: Species): Promise<void> {
   const rec = Save.data.species[sp.id];
   try {
-    const canvas = await drawShareCard(sp, rec?.photo ?? '', Math.min(maxStarsFor(sp.behavior), rec?.bestStars ?? 0), maxStarsFor(sp.behavior));
+    const canvas = await drawShareCard(sp, rec?.photo ? ((await PhotoStore.get(sp.id, rec.photo)) ?? rec.photo) : '', Math.min(maxStarsFor(sp.behavior), rec?.bestStars ?? 0), maxStarsFor(sp.behavior));
     await downloadCanvas(canvas, `${getLang() === 'en' ? 'deep-dive' : 'lan-sau'}-${sp.id}.png`);
     toast(uiRoot(), t('class.card.saved'), 'good');
   } catch {

@@ -7,6 +7,7 @@ export interface PhotoResult {
   stars: number;
   points: number;
   isNew: boolean;
+  /** ảnh nhỏ (data URL); bản nét ở PhotoStore */
   photo: string;
   quality: number;
   reason?: string;
@@ -60,6 +61,8 @@ export interface HudState {
   surfacing: number; // 0..1
   sprint: boolean;
   frame?: { x: number; y: number; w: number; h: number; focus: number; label: string };
+  /** thợ lặn trên màn hình (px CSS) */
+  diver: { x: number; y: number };
   markers: { x: number; y: number; kind: 'warn' | 'scan' | 'new'; label?: string }[];
   minimap: { diverX: number; diverY: number; W: number; H: number; ground: number[]; dots: { x: number; y: number; c: string }[] };
 }

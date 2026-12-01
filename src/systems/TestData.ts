@@ -46,14 +46,14 @@ export function emptySave(prev?: SaveData): SaveData {
 
 const photoCache = new Map<string, string>();
 
-/** Ảnh 300×210 giống ảnh chụp trong game: hình vẽ của loài trên nền nước của vùng/tầng tương ứng. */
+/** Ảnh 480×336 giống ảnh chụp trong game: hình vẽ của loài trên nền nước của vùng/tầng tương ứng. */
 export async function makeTestPhoto(id: string): Promise<string> {
   const hit = photoCache.get(id);
   if (hit) return hit;
   const sp = SPECIES_BY_ID.get(id)!;
   const art = getArt(id);
-  const W = 300;
-  const H = 210;
+  const W = 480;
+  const H = 336;
   const cv = document.createElement('canvas');
   cv.width = W;
   cv.height = H;

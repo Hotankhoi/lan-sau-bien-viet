@@ -201,7 +201,9 @@ export class World {
           `<g fill="none" stroke="${sb.speckle}" stroke-opacity="0.35" stroke-width="2">${ripples}</g>` +
           `<path d="M${pts.join('L')}" fill="none" stroke="${sb.rim ?? '#ffffff'}" stroke-opacity="0.45" stroke-width="5"/>`,
       };
-      const res = quality === 'high' ? 1 : 0.6;
+      // máy ít RAM giữ mức cũ; còn lại nét hơn (đáy biển hiện rõ trong ảnh chụp)
+      const roomy = ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) > 4;
+      const res = quality === 'high' ? (roomy ? 1.5 : 1) : 0.6;
       const key = await buildStatic(s, `sb:${this.region}:${this.tier}:${cx}`, svg, chunk * res, h * res);
       s.add.image(cx, top, key).setOrigin(0, 0).setDisplaySize(chunk + 1, h).setDepth(10);
     }
@@ -229,6 +231,13 @@ export class World {
   }
 
   private fgItems: { img: Phaser.GameObjects.Image; h: number }[] = [];
+
+  /** Ẩn tiền cảnh mờ (ảnh chụp không để bóng mờ che sinh vật). Trả về hàm khôi phục. */
+  hideForeground(): () => void {
+    const shown = this.fgItems.filter((f) => f.img.visible);
+    shown.forEach((f) => f.img.setVisible(false));
+    return () => shown.forEach((f) => f.img.setVisible(true));
+  }
 
   private async placeProps(props: PropArt[], quality: 'high' | 'low') {
     const r = this.rand;
@@ -272,7 +281,7 @@ export class World {
     // một texture cho mỗi loại vật thể, vẽ ở cỡ lớn nhất (tiết kiệm thời gian tải)
     const th = p.heightPx * 1.25 * res;
     const tw = (p.viewBox[0] / p.viewBox[1]) * th;
-    const key = await buildStatic(s, `pr:${this.region}:${p.id}`, p, Math.max(8, tw), Math.max(8, th));
+    const key = await buildStatic(s, `pr:${this.region}:${p.id}`, p, Math.max(8, tw), Math.max(8, th), true);
     let obj: Phaser.GameObjects.Image | Phaser.GameObjects.Rope;
     const sway = p.sway ?? 0;
     const tex = s.textures.get(key).getSourceImage() as HTMLCanvasElement;

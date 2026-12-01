@@ -5,6 +5,7 @@
  */
 import { defaultSave as coreDefault, migrate } from '../core/save';
 import type { SaveData as CoreSaveData, SpeciesRecord as CoreSpeciesRecord } from '../core/types';
+import { PhotoStore } from './PhotoStore';
 import { TEST_MODE } from './testFlag';
 
 export type SaveData = CoreSaveData;
@@ -87,6 +88,7 @@ export const Save = {
   },
   reset(): void {
     data = defaultSave();
+    void PhotoStore.clear();
     try {
       window.localStorage.removeItem(KEY);
     } catch {

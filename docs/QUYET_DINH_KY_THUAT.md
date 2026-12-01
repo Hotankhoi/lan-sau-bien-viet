@@ -1036,3 +1036,11 @@ Người dùng vắng mặt (AFK) – các quyết định dưới đây do agen
 | 17 | Danh sách namespace trong test **khai báo cứng** (14 mảng); namespace mới của luồng K/J không bị test này kiểm. | Tránh đụng việc song song của luồng K. | Thêm tên mảng vào `UI_NAMESPACES` khi muốn test luôn mảng mới. |
 
 <!-- END CAC_LUONG_GD3 -->
+
+## Ảnh chụp nét (01/12/2026)
+
+| Quyết định | Lý do | Đổi lại thế nào |
+|---|---|---|
+| Lúc bấm chụp, vẽ lại đúng vùng khung ngắm ở 1200×840 (chất lượng thấp 900×630) thay vì cắt ảnh màn hình rồi phóng to. Hình SVG trong khung được vẽ lại ở cỡ lớn, game đứng tối đa 0,9 giây dưới chớp đèn. | Ảnh cũ lưu 300×210 nên mờ khi hiện to. | `PHOTO_SIZE` trong `src/core/photoTiles.ts`, `PHOTO_DETAIL_MS` trong `src/scenes/DiveScene.ts` |
+| Bộ lưu chính chỉ giữ ảnh nhỏ 480×336; ảnh nét nằm trong IndexedDB trên máy (`src/systems/PhotoStore.ts`), không gửi đi đâu, xóa cùng "Xóa dữ liệu lưu". Mã sao lưu không mang ảnh nét. | Không làm đầy localStorage, không đổi dạng bộ lưu. | – |
+| Ảnh đã chụp trước bản này giữ nguyên độ nét cũ; chụp lại với số sao bằng hoặc cao hơn thì được thay. | Không có dữ liệu để dựng lại ảnh cũ. | – |

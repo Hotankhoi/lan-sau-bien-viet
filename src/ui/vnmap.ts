@@ -163,7 +163,7 @@ ${isle(pqX, pqY, 7, 13, 10)}${isle(cdX, cdY, 4, 3)}
   <text x="${hsX}" y="${hsY - 37}" font-size="14" fill="#ffc75f">${label('ofVietnam')}</text>
   <text x="${tsX + 10}" y="${tsY + 106}" font-size="17" fill="#fff4d6">${label('truongSa')}</text>
   <text x="${tsX + 10}" y="${tsY + 125}" font-size="14" fill="#ffc75f">${label('ofVietnam')}</text>
-  <text x="${P(112.4, 14)[0]}" y="${P(112.4, 14)[1]}" font-size="34" font-style="italic" font-weight="600" fill="#bff3ff" fill-opacity="0.55" letter-spacing="8">${label('eastSea')}</text>
+  <text x="${P(112.9, 14.35)[0]}" y="${P(112.9, 14.35)[1]}" font-size="34" font-style="italic" font-weight="600" fill="#bff3ff" fill-opacity="0.55" letter-spacing="8">${label('eastSea')}</text>
   <text x="${P(107.1, 19.6)[0]}" y="${P(107.1, 19.6)[1]}" font-size="15" font-style="italic" font-weight="600" fill="#d6f8ff" fill-opacity="0.8">${label('gulf')}</text>
   <text x="${P(104.55, 21.75)[0]}" y="${P(104.55, 21.75)[1]}" font-size="21" font-weight="800" fill="#7a5a2e" fill-opacity="0.8" letter-spacing="4">${label('country')}</text>
 </g>

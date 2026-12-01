@@ -30,6 +30,7 @@ import {
 import contact from '../data/contact.json';
 import { getArt } from '../art/species';
 import { Save } from '../systems/Save';
+import { photoImg } from './photoImg';
 import { Sound } from '../systems/Audio';
 import { LocalLog } from '../systems/LocalLog';
 import { getLang, t } from '../core/i18n';
@@ -334,7 +335,7 @@ export class Journal {
         h(
           'figure',
           { class: 'qc-photo' },
-          h('div', { class: 'qc-img' }, rec?.photo ? h('img', { src: rec.photo, alt: t('journal.quick.photoAlt', { name: sp.nameVi }) }) : h('img', { class: 'art', src: artUrl(sp.id), alt: t('journal.quick.artAlt', { name: sp.nameVi }) })),
+          h('div', { class: 'qc-img' }, rec?.photo ? photoImg(sp.id, rec.photo, { alt: t('journal.quick.photoAlt', { name: sp.nameVi }) }) : h('img', { class: 'art', src: artUrl(sp.id), alt: t('journal.quick.artAlt', { name: sp.nameVi }) })),
           h('figcaption', {}, rec?.photo ? t('journal.quick.yourPhoto') : t('journal.quick.artwork'), rec?.count ? h('span', { class: 'qc-seen' }, ' · ', t('journal.quick.seen', { n: rec.count })) : null),
         ),
         h('div', { class: 'qc-row' }, h('span', { class: 'qc-stars', title: t('journal.starsTitle') }, stars(best, max), h('b', {}, t('journal.stars', { n: best, max }))), ...consChips(v)),
@@ -402,7 +403,7 @@ export class Journal {
           'div',
           { class: 'left' },
           h('div', { class: 'bigart' }, h('img', { src: artUrl(sp.id), alt: t('journal.quick.artAlt', { name: sp.nameVi }) })),
-          rec?.photo ? h('div', { class: 'best-photo' }, h('img', { src: rec.photo, alt: t('journal.quick.photoAlt', { name: sp.nameVi }) }), h('div', {}, h('div', { style: 'font-weight:700' }, t('journal.quick.yourPhoto')), stars(rec.bestStars, maxStarsFor(sp.behavior)), h('div', { style: 'color:#a9c9d6' }, t('journal.quick.seen', { n: rec.count })))) : null,
+          rec?.photo ? h('div', { class: 'best-photo' }, photoImg(sp.id, rec.photo, { alt: t('journal.quick.photoAlt', { name: sp.nameVi }) }), h('div', {}, h('div', { style: 'font-weight:700' }, t('journal.quick.yourPhoto')), stars(rec.bestStars, maxStarsFor(sp.behavior)), h('div', { style: 'color:#a9c9d6' }, t('journal.quick.seen', { n: rec.count })))) : null,
           h('div', { class: 'size-cmp', html: sizeCompare(sp) }),
         ),
         h(
